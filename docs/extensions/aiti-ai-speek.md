@@ -12,7 +12,7 @@ ext:
   soul: AI 说给你听。
   type: aiti-ext
   category: 聊天增强
-  version: "0.2.5"
+  version: "0.2.7"
   status: beta
   author: aiti-ai
   publisher: aiti-ai

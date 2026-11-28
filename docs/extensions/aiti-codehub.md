@@ -17,6 +17,7 @@ ext:
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
+  npm: "@aiti-ai/aiti-codehub"
   license: MIT
   tags: [codehub, workitem, yunxiao, github, gitee, gitlab, repository, multi-account, agent]
 ---
