@@ -13,7 +13,7 @@ ext:
   type: extension
   category: 研发协作
   version: "0.1.0"
-  status: beta
+  status: active
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
@@ -24,8 +24,6 @@ ext:
 # aiti-codehub（研发平台）
 
 > ❝ **需求、分支、会话，在同一个地方。** ❞
-
-> 🟡 **内测中**：尚未随发行版分发、未上架 npm；当前仅在实验区源码部署（建议 dev 实例），接口与行为可能变化。
 
 把研发平台的工作项与代码库收进工作台：不用在浏览器、IDE、会话之间来回找「这个需求对应哪个分支、哪次对话」。
 
@@ -57,6 +55,8 @@ ext:
 
 自建 GitLab / GitHub Enterprise 可配 `baseUrl`。
 
-## 安装（内测）
+## 安装
 
-未上架 npm、未随发行版预装；当前从实验区源码部署到 **dev 实例** 后 reload 生效，生产实例需显式确认。凭据存服务端 `config/providers/<id>.json`（0600），接口不回显。
+随 **aiti-agent**（`@aiti-ai/pi-web`）发行版捆绑（npm 包 / release 归档 / docker 镜像均内置）——在工作台内的扩展管理器（ExtMan / 应用中心）启用即可。独立 npm 包暂未上架。
+
+手动安装：把本包放到 `~/.pi/web/extensions/aiti-codehub/` 并 reload。凭据存服务端 `config/providers/<id>.json`（0600），接口不回显。

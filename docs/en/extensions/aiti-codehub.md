@@ -8,8 +8,6 @@ description: One hub for work items and repositories across Yunxiao, GitHub, Git
 
 > **Requirements, branches and sessions in one place.**
 
-> 🟡 **Internal beta**: not distributed with releases and not on npm; currently deployed from the experimental source only (dev instance recommended). Interfaces and behavior may change.
-
 Brings work items and repositories from your R&D platforms into the workbench, so you stop hunting across a browser, an IDE and a chat for "which branch belongs to this requirement, and which conversation produced it".
 
 ## Two surfaces
@@ -40,6 +38,8 @@ A platform can hold several accounts (personal + work + bot): the default accoun
 
 Self-hosted GitLab and GitHub Enterprise are supported through `baseUrl`.
 
-## Install (beta)
+## Install
 
-Not on npm and not bundled with releases. Deploy from the experimental source to a **dev instance** and reload; a production instance needs explicit confirmation. Credentials are stored server-side under `config/providers/<id>.json` (mode 0600) and are never echoed by the API.
+Bundled with **aiti-agent** (`@aiti-ai/pi-web`) releases (npm package, release archive and docker images all carry it) — enable it from the in-app extension manager (ExtMan / App Center). A standalone npm package is not published yet.
+
+Manual install: place this package at `~/.pi/web/extensions/aiti-codehub/` and reload. Credentials are stored server-side under `config/providers/<id>.json` (mode 0600) and are never echoed by the API.
