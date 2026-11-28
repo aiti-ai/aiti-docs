@@ -5,7 +5,7 @@ ext:
   id: aiti-channels
   name: IM 渠道
   nameEn: "IM Channels"
-  description: IM 渠道接入 + cc-connect 大前端外壳 —— 托管 cc-connect 进程、六 tab 管理面板、机器人向导五步、对话实时流、移动端远程控制
+  description: IM 渠道接入 + cc-connect 大前端外壳 —— 托管 cc-connect 进程、六 tab 管理面板、机器人向导（Model/Backend 选择）、对话实时流、移动端远程控制
   descriptionEn: "IM channel integration + a full frontend shell for cc-connect — hosts the cc-connect process, a six-tab management panel, a five-step bot wizard, live chat, and mobile remote control"
   iconUrl: "/ext-icons/aiti-channels.svg"
   soulEn: "AI shouldn't be locked inside a web page — DingTalk/Feishu/WeChat are all its windows."
@@ -34,7 +34,7 @@ IM 渠道接入扩展：托管 cc-connect 进程，给 cc-connect 一个大前�
 ## 面板（六 tab）
 
 - **总览**：状态驱动 onboarding——按实例真实状态给出下一步（未安装→装、未运行→启动、无机器人→打开向导、未绑定→诊断、全就绪→手机接入/对话）
-- **机器人**：机器人列表（= cc-connect 项目，1:1）+ **向导五步**（基础→选平台→凭据→生效→验证，全程不换 tab；生效动作按创建路径自动判定 reload 或 restart）+ 行内项目设置（心跳/工作区/模型）+ 回复颗粒度
+- **机器人**：机器人列表（= cc-connect 项目，1:1）+ **向导五步**（基础→选平台→凭据→生效→验证，全程不换 tab；生效动作按创建路径自动判定 reload 或 restart）+ **Model/Backend 选择**（piweb: pi-web 模型清单 + pi-web 会话后端切换；CLI agents: 文本输入 agent options.model）+ 行内项目设置（心跳/工作区/模型）+ 回复颗粒度
 - **对话**：bridge WebSocket 实时流 + 会话管理（出站发送/删除）+ 消息日志
 - **自动化**：定时任务（cron）/ Providers（37 预设 + 项目级激活）/ Skills（已装矩阵 + 预设市场，统一搜索）
 - **系统**：安装/更新（justget 双源）、进程托管（systemd transient unit + 外部进程接管）、全局设置、配置批量生成（带整份重写警示）、实例日志（journald 或文件尾）
