@@ -7,6 +7,7 @@ ext:
   nameEn: "CodeHub"
   description: 云效 / GitHub / Gitee / GitLab 的工作项与代码库统一入口——工作项搜索 / 详情 / 评论、仓库与分支、克隆到工作区、建合并请求；多账号；AI 工具 + skills
   descriptionEn: "CodeHub — one hub for work items and repositories across Yunxiao / GitHub / Gitee / GitLab: search / detail / comments, repositories and branches, clone into a workspace, merge requests; multi-account; AI tools + skills"
+  iconUrl: "/ext-icons/aiti-codehub.svg"
   soul: 需求、分支、会话，在同一个地方。
   soulEn: "Requirements, branches and sessions in one place."
   type: extension
