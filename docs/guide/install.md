@@ -9,6 +9,17 @@ tags: [guide, install]
 
 aiti Web（npm 包名 **`@aiti-ai/pi-web`**）是自托管的 AI 开发工作台：一条命令启动，浏览器即用，自带 63+ 内置扩展，无需逐个安装。
 
+## 版本通道（stable / next）
+
+发布分两步走：新版本发布后先进入 **next** 通道接受实测，验证通过才晋升（promote）为 **stable**——`@latest` / 官网下载始终指向已验证的 stable 版，不会把未实测的构建推给你。
+
+| 通道 | 含义 | 安装 |
+|---|---|---|
+| **stable**（默认） | 已实测验证的发布版 | `npm install -g @aiti-ai/pi-web@latest`（默认行为，无需任何参数） |
+| **next** | 已发布、待实测的尝鲜版 | `npm install -g @aiti-ai/pi-web@next --allow-scripts=@aiti-ai/pi-web` |
+
+一键安装脚本同理：默认装 stable；`--channel next` 或 `AITI_CHANNEL=next` 装尝鲜版；`--ref vX.Y.Z` 锁定指定版本不变。当前各通道指向哪个版本见 [aiti.pw/releases.json](https://aiti.pw/releases.json)（`channels.stable` / `channels.next`）。
+
 ## 安装（选一种）
 
 :::: tabs#install

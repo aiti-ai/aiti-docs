@@ -32,7 +32,8 @@
     $geRepo = if ($env:AITI_GITEE_REPO) { $env:AITI_GITEE_REPO } else { "aiti-ai/aiti-ai" }
     $mirror = if ($env:AITI_MIRROR) { $env:AITI_MIRROR } else { "auto" }
     $installRoot = if ($env:AITI_INSTALL_DIR) { $env:AITI_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA "aiti" }
-    $tag = $env:AITI_RELEASE_TAG   # pin a version, e.g. "v0.15.7" (default: latest release)
+    $tag = $env:AITI_RELEASE_TAG   # pin a version, e.g. "v0.15.7" (default: stable channel)
+    $channel = if ($env:AITI_CHANNEL) { $env:AITI_CHANNEL } else { "stable" }   # stable | next
 
     Say ""
     Say "aiti Web installer  (prebuilt - no npm)"
@@ -79,6 +80,32 @@
     }
     function FetchJson([string]$url) {
         try { return Invoke-RestMethod -Uri $url -UseBasicParsing } catch { return $null }
+    }
+
+    # ---- version channel (aiti.pw is the staged-release authority) ----
+    # Publishing never claims latest; promote-release flips stable after verification.
+    # Resolve the channel tag from aiti.pw/releases.json (CN-reachable); when the site
+    # is unreachable, fall back to the registries' own latest (= stable after promote).
+    # An explicit AITI_RELEASE_TAG wins over the channel.
+    function ResolveChannelTag([string]$name) {
+        $rel = FetchJson "https://aiti.pw/releases.json"
+        if (-not $rel -or -not $rel.channels) { return $null }
+        $ch = if ($name -eq "next") { $rel.channels.next } else { $rel.channels.stable }
+        if ($ch -and $ch.tag -match '^v\d') { return [string]$ch.tag }
+        return $null
+    }
+    if (-not $tag) {
+        $channelTag = ResolveChannelTag $channel
+        if ($channelTag) {
+            $tag = $channelTag
+            Say "Channel: $channel -> $tag"
+        } else {
+            Say "channel lookup unavailable (aiti.pw unreachable or no $channel channel) - using the registries' latest"
+            if ($channel -eq "next") {
+                Say "no next channel available right now - install stable (default) or pin AITI_RELEASE_TAG." -ForegroundColor Yellow
+                exit 1
+            }
+        }
     }
 
     # ---- release sources (GitHub primary, Gitee mirror fallback) ----

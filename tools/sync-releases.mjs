@@ -12,7 +12,7 @@
 //   node tools/sync-releases.mjs --tag v0.x.y   # 只拉一个
 //
 // 幂等：文件内容与远端一致时跳过；GITHUB_TOKEN 可选（提额）。
-import { writeFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { writeFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -34,7 +34,8 @@ const api = async (path) => {
 
 mkdirSync(OUT, { recursive: true });
 const releases = await api(`/repos/${REPO}/releases?per_page=100`);
-let added = 0, skipped = 0, updated = 0;
+const remoteTags = new Set(releases.filter((r) => !r.draft).map((r) => r.tag_name));
+let added = 0, skipped = 0, updated = 0, pruned = 0;
 for (const r of releases) {
   if (r.draft) continue;
   const tag = r.tag_name;
@@ -49,4 +50,16 @@ for (const r of releases) {
   if (existsSync(file) && FORCE) updated++; else added++;
   console.log(`+ ${tag} (${date})`);
 }
-console.log(`[sync-releases] added=${added} updated=${updated} skipped=${skipped} → ${OUT}`);
+// Prune: a release deleted upstream (e.g. a withdrawn/unsanitized build) must not
+// linger in the docs timeline — delete the local file the remote no longer has.
+for (const name of readdirSync(OUT)) {
+  const m = name.match(/^(v.+)\.md$/);
+  if (!m || remoteTags.has(m[1])) continue;
+  const file = join(OUT, name);
+  const body = readFileSync(file, "utf8");
+  if (!FORCE && !body.includes("release-date:")) continue; // un-synced stray file — leave it alone
+  rmSync(file);
+  pruned++;
+  console.log(`- ${name} (gone upstream)`);
+}
+console.log(`[sync-releases] added=${added} updated=${updated} skipped=${skipped} pruned=${pruned} → ${OUT}`);

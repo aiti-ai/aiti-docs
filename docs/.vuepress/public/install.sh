@@ -3,6 +3,7 @@
 #
 #   curl -fsSL https://aiti.pw/install.sh | sh
 #   curl -fsSL https://aiti.pw/install.sh | sh -s -- --ref v0.15.7     # pin a version
+#   curl -fsSL https://aiti.pw/install.sh | sh -s -- --channel next    # testing channel
 #
 # Installs the prebuilt archive from GitHub Releases — no npm involved on
 # your machine. The archive bundles node_modules, so you only need the
@@ -42,10 +43,13 @@ INSTALL_ROOT="${AITI_INSTALL_DIR:-$HOME/.aiti}"
 BIN_DIR="${AITI_BIN_DIR:-$HOME/.local/bin}"
 
 REF=""
+CHANNEL="${AITI_CHANNEL:-stable}"   # stable = verified/promoted; next = testing
 while [ $# -gt 0 ]; do
   case "$1" in
     --ref) REF="${2:-}"; shift 2 ;;
     --ref=*) REF="${1#*=}"; shift ;;
+    --channel) CHANNEL="${2:-}"; shift 2 ;;
+    --channel=*) CHANNEL="${1#*=}"; shift ;;
     *) say "${Y}unknown option: $1${N}"; shift ;;
   esac
 done
@@ -120,6 +124,27 @@ resolve_release() {
   return 0
 }
 
+# ---- version channel (aiti.pw is the staged-release authority) ----
+# Publishing never claims latest; promote-release flips stable after verification.
+# The channel tag resolves from aiti.pw/releases.json (CN-reachable, no GitHub API
+# quota). When the site is unreachable we fall back to the registries' own latest
+# (which equals stable after promotion). An explicit --ref wins over the channel.
+resolve_channel_tag() {
+  fetch "https://aiti.pw/releases.json" "$TMP/releases.json" || return 1
+  # line/space-agnostic: squeeze whitespace, then pull the tag out of the channel block
+  FLAT="$(tr -d ' \n\r\t' < "$TMP/releases.json")"
+  case "$CHANNEL" in
+    next)
+      TAG_CH="$(printf '%s' "$FLAT" | sed 's/.*"channels":{[^}]*"next":{"tag":"\([^"]*\)".*/\1/')"
+      ;;
+    *)
+      TAG_CH="$(printf '%s' "$FLAT" | sed 's/.*"channels":{"stable":{"tag":"\([^"]*\)".*/\1/')"
+      ;;
+  esac
+  [ "$TAG_CH" = "$FLAT" ] && return 1   # sed no-match echoes the input back
+  case "$TAG_CH" in v[0-9]*) REF="$TAG_CH"; return 0 ;; *) return 1 ;; esac
+}
+
 # asset_url <src> <asset-name> → prints the browser_download_url, or empty
 asset_url() {
   grep -o '"browser_download_url": *"[^"]*"' "$TMP/release-$1.json" \
@@ -161,6 +186,17 @@ case "$MIRROR" in
 esac
 
 # ---- resolve + download + verify (first source that fully works wins) ----
+if [ -z "$REF" ]; then
+  if resolve_channel_tag; then
+    say "Channel: ${CHANNEL} → ${B}${REF}${N}"
+  else
+    say "${Y}channel lookup unavailable (aiti.pw unreachable or no ${CHANNEL} channel) — using the registries' latest${N}"
+    if [ "$CHANNEL" = "next" ]; then
+      bad "no next channel available right now — install stable (default) or pin --ref explicitly."
+      exit 1
+    fi
+  fi
+fi
 TAG=""
 FETCHED=""
 for SRC in $SOURCES; do

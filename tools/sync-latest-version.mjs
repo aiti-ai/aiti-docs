@@ -6,8 +6,10 @@
 // 版本"。本脚本把它们统一改写为 @aiti-ai/pi-web 当前最新发布版，由
 // pre-commit 钩子（githooks/pre-commit）在每次提交前自动执行。
 //
-// 版本来源（按序兜底）：npmjs 官方 registry（显式 --registry，本机默认私源
-// 不可依赖）→ GitHub Releases latest → 本地缓存 tools/.latest-version.json。
+// 版本来源（按序兜底）：本仓 releases/CHANNEL.json 的 stable（发布分步化的权威源——
+// 发布不占 latest，promote 后 stable 才前移，见 staged-release-promote-plan）→ npmjs
+// 官方 registry（显式 --registry，本机默认私源不可依赖）→ GitHub Releases latest →
+// 本地缓存 tools/.latest-version.json。
 // 缓存 24h 内直接复用，避免每次提交都查网络。
 //
 // 豁免机制：需要保留旧版本号的行，在行尾加 `<!-- version-pin -->` 注释，
@@ -81,7 +83,22 @@ const latestFromGithub = async () => {
   return v;
 };
 
+// Stable 通道（本地文件，零网络）：releases/CHANNEL.json 由 promote 流程更新；
+// 文件缺失/损坏/条目不在 releases/ 里时返回 null，落回网络源。
+function stableFromChannelFile() {
+  try {
+    const { stable } = JSON.parse(readFileSync(join(ROOT, "releases", "CHANNEL.json"), "utf8"));
+    if (typeof stable === "string" && /^v\d/.test(stable)) {
+      const v = stable.replace(/^v/, "");
+      if (/^\d+\.\d+\.\d+/.test(v) && existsSync(join(ROOT, "releases", stable + ".md"))) return v;
+    }
+  } catch { /* missing/corrupt → fall through to the network sources */ }
+  return null;
+}
+
 async function resolveLatest() {
+  const fromChannel = stableFromChannelFile();
+  if (fromChannel && !REFRESH) return { version: fromChannel, source: "channel", cacheWritten: false };
   const cache = readCache();
   if (!REFRESH && cache && Date.now() - Date.parse(cache.fetchedAt) < TTL_MS) {
     return { version: cache.version, source: "cache", cacheWritten: false };

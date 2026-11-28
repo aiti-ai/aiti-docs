@@ -5,13 +5,18 @@
  * releases/v<version>.md 同步来的 file-based release notes，tools/sync-releases.mjs 负责
  * 拉取落盘），解析 Highlights / Changes 分组，产出两样东西：
  *
- * 1. `/releases.json`（public 目录）——变更历史数据（版本时间线），客户端/自动化可消费。
+ * 1. `/releases.json`（public 目录）——变更历史数据 + 版本通道（stable/next），客户端/自动化可消费
+ *    （install 脚本与自更新链路的版本解析源，见 tools/sync-latest-version.mjs 头注）。
  * 2. **__RELEASES_CATALOG__ 全局常量**（vuepress `define` 钩子注入客户端 bundle）——
  *    ReleaseList 组件 SSR 预渲染可用（内容进静态搜索/SEO）。
  *
  * md 结构契约（aiti-ai scripts/draft-release-notes.mjs 产出）：
  *   ## Highlights        → highlights[]
  *   ### <分组名>         → sections[{ title, items[] }]（Changes / Internal 下的分组）
+ *
+ * 版本通道（schemaVersion 2）：stable 读本仓 releases/CHANNEL.json（{"stable": "vX.Y.Z..."}，
+ * 由 promote-release 流程更新——发布不占 latest，验证后 promote 时 stable 才前移）；
+ * next 自动推导 = releases 列表最新条目且 ≠ stable。无 CHANNEL.json 时 stable 回落最新条目。
  *
  * 生命周期：onPrepared（启动/构建）生成；watch() 声明 releases/*.md（dev 热更新重建）。
  */
@@ -101,6 +106,31 @@ interface AppLike {
   dir: { source: () => string; public: () => string };
 }
 
+/** 版本通道：stable 来自 releases/CHANNEL.json（promote 流程更新），next = 最新 release 且 ≠ stable。
+ *  文件缺失/损坏时 stable 回落最新条目（兼容未引入 CHANNEL.json 的历史状态）。 */
+export interface ReleaseChannels {
+  stable: { tag: string; version: string };
+  next: { tag: string; version: string } | null;
+}
+
+function resolveChannels(releasesDir: string, releases: ReleaseEntry[]): ReleaseChannels {
+  const newest = releases[0] ?? null;
+  let stableTag = newest?.tag ?? "";
+  try {
+    const parsed = JSON.parse(readFileSync(join(releasesDir, "CHANNEL.json"), "utf8")) as { stable?: string };
+    if (typeof parsed.stable === "string" && parsed.stable.startsWith("v") && releases.some((r) => r.tag === parsed.stable)) {
+      stableTag = parsed.stable;
+    }
+  } catch { /* CHANNEL.json 缺失/损坏 → 回落最新条目 */ }
+  const toChannel = (tag: string) => {
+    const entry = releases.find((r) => r.tag === tag);
+    return entry ? { tag: entry.tag, version: entry.version } : null;
+  };
+  const stable = toChannel(stableTag);
+  const nextTag = newest && newest.tag !== stableTag ? newest.tag : null;
+  return { stable, next: nextTag ? toChannel(nextTag) : null };
+}
+
 /** 写 public/releases.json（schemaVersion 1：版本时间线倒序）。
  *
  * 幂等设计（releases.json 进 git，是每版本一条的最终数据文件）：
@@ -109,20 +139,22 @@ interface AppLike {
  * 才追加条目并刷新时间戳，一次提交定稿。 */
 const buildCatalog = (app: AppLike, releasesDir: string) => {
   const releases = scanReleasesDir(releasesDir);
+  const channels = resolveChannels(releasesDir, releases);
   const outFile = resolve(app.dir.public(), "releases.json");
   mkdirSync(dirname(outFile), { recursive: true });
-  let prev: { generatedAt?: string; releases?: unknown } | null = null;
+  let prev: { generatedAt?: string; releases?: unknown; channels?: unknown } | null = null;
   if (existsSync(outFile)) {
     try { prev = JSON.parse(readFileSync(outFile, "utf8")); } catch { /* 损坏则视为无旧文件 */ }
   }
   const sameSet =
     prev !== null && Array.isArray(prev.releases) &&
-    JSON.stringify(prev.releases) === JSON.stringify(releases);
+    JSON.stringify(prev.releases) === JSON.stringify(releases) &&
+    JSON.stringify(prev.channels ?? null) === JSON.stringify(channels);
   const generatedAt = sameSet && prev?.generatedAt ? prev.generatedAt : new Date().toISOString();
   const body =
-    JSON.stringify({ schemaVersion: 1, generatedAt, count: releases.length, releases }, null, 2) + "\n";
+    JSON.stringify({ schemaVersion: 2, generatedAt, channels, count: releases.length, releases }, null, 2) + "\n";
   if (!existsSync(outFile) || readFileSync(outFile, "utf8") !== body) writeFileSync(outFile, body, "utf8");
-  return { generatedAt, releases };
+  return { generatedAt, releases, channels };
 };
 
 const releasesChangelog = (): PluginObject => {

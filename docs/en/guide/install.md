@@ -9,6 +9,22 @@ tags: [guide, install]
 
 aiti Web (npm package **`@aiti-ai/pi-web`**) is a self-hosted AI development workbench: one command to start, ready in your browser, with 63+ bundled extensions out of the box.
 
+## Release channels (stable / next)
+
+Publishing is a two-step process: a new build first lands on the **next** channel for live
+verification, and only gets promoted to **stable** once verified — `@latest` and the site
+download always point at the verified stable build, never at an unverified one.
+
+| Channel | Meaning | Install |
+|---|---|---|
+| **stable** (default) | verified release | `npm install -g @aiti-ai/pi-web@latest` (default, no flags) |
+| **next** | published, under verification | `npm install -g @aiti-ai/pi-web@next --allow-scripts=@aiti-ai/pi-web` |
+
+The one-shot installers follow the same rule: stable by default; `--channel next` or
+`AITI_CHANNEL=next` for the testing build; `--ref vX.Y.Z` pins an exact version. Which tag
+each channel points at lives at [aiti.pw/releases.json](https://aiti.pw/releases.json)
+(`channels.stable` / `channels.next`).
+
 ## Install (pick one)
 
 :::: tabs#install
