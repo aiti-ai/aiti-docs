@@ -46,8 +46,13 @@ export interface ReleaseEntry {
   en?: { highlights: string[]; sections: ReleaseSection[] };
 }
 
-/** 解析单个 release notes md（draft-release-notes.mjs 的产物结构）。 */
-export function parseReleaseMd(tag: string, md: string): ReleaseEntry {
+/** 解析单个 release notes md（draft-release-notes.mjs 的产物结构）。
+ *
+ * Bilingual Highlights use `### 中文` / `### English` subgroups; `pickLang`
+ * selects one locale (default files pass "zh", releases/en files pass "en").
+ * Direct bullets under `## Highlights` (older notes) are kept for either.
+ */
+export function parseReleaseMd(tag: string, md: string, pickLang: "zh" | "en" | null = null): ReleaseEntry {
   const version = tag.replace(/^v/, "");
   const url = `https://github.com/aiti-ai/aiti-ai/releases/tag/${tag}`;
   const lines = md.split("\n");
@@ -55,10 +60,13 @@ export function parseReleaseMd(tag: string, md: string): ReleaseEntry {
   const highlights: string[] = [];
   const sections: ReleaseSection[] = [];
   let current: { kind: "highlights" | "section"; section?: ReleaseSection } | null = null;
+  let highlightLang: "zh" | "en" | null = null;
 
   for (const raw of lines) {
     const line = raw.trimEnd();
-    if (/^##\s+Highlights/.test(line)) { current = { kind: "highlights" }; continue; }
+    if (/^##\s+Highlights/.test(line)) { current = { kind: "highlights" }; highlightLang = null; continue; }
+    if (current?.kind === "highlights" && /^###\s*(?:中文|中文（简体）|Chinese)\s*$/.test(line)) { highlightLang = "zh"; continue; }
+    if (current?.kind === "highlights" && /^###\s*(?:English|英文)\s*$/.test(line)) { highlightLang = "en"; continue; }
     const h3 = line.match(/^###\s+(.+)/);
     if (h3 && current) {
       const section: ReleaseSection = { title: h3[1].trim(), items: [] };
@@ -69,7 +77,10 @@ export function parseReleaseMd(tag: string, md: string): ReleaseEntry {
     if (/^##\s+/.test(line)) { current = null; continue; }
     const item = line.match(/^[-*]\s+(.+)/);
     if (item && current) {
-      if (current.kind === "highlights") highlights.push(item[1].trim());
+      if (current.kind === "highlights") {
+        if (pickLang && highlightLang && highlightLang !== pickLang) continue;
+        highlights.push(item[1].trim());
+      }
       else if (current.kind === "section" && current.section) current.section.items.push(item[1].trim());
     }
   }
@@ -89,7 +100,7 @@ export function scanReleasesDir(dir: string): ReleaseEntry[] {
     const m = name.match(/^(v.+)\.md$/);
     if (!m) continue;
     try {
-      byTag.set(m[1], parseReleaseMd(m[1], readFileSync(join(dir, name), "utf8")));
+      byTag.set(m[1], parseReleaseMd(m[1], readFileSync(join(dir, name), "utf8"), "zh"));
     } catch { /* 单文件损坏不拖垮整体 */ }
   }
   const enDir = join(dir, "en");
@@ -98,7 +109,7 @@ export function scanReleasesDir(dir: string): ReleaseEntry[] {
       const m = name.match(/^(v.+)\.md$/);
       if (!m) continue;
       try {
-        const en = parseReleaseMd(m[1], readFileSync(join(enDir, name), "utf8"));
+        const en = parseReleaseMd(m[1], readFileSync(join(enDir, name), "utf8"), "en");
         if (!en.highlights.length && !en.sections.length) continue;
         const entry = byTag.get(m[1]);
         if (entry) {
