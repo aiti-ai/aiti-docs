@@ -20,6 +20,8 @@ Open any session: the control row under the composer (on phones, the bottom acti
 
 Desktop and mobile share one registration (`composerTools` slot), so behaviour is identical. It does not render on the welcome page (no session).
 
+**The session row carries a pending chip (`sessionRowMeta` slot)**: once armed, a small ⏱ pill appears after the message count in the sidebar (it shows the remaining minutes during the countdown). **The countdown is server-side and keyed by session id — it does not depend on which session you have open**: switch to another session or close the page and the archive still happens; the chip is how the armed session stays visible after you switch away.
+
 ## 2. Click semantics (same source as the sidebar archive)
 
 **Every click confirms first** — there is no "tap and it happens" path:
@@ -70,6 +72,8 @@ deadline verdict ── still running ─────────────►
 | The run had already ended when you clicked | the deadline judges the file: normal → countdown → archived; failed/stopped → not archived, with a reason (never a silent archive at click time) |
 | Extension reload / server restart | resumed from the state file; expired countdowns are verified immediately; "waiting" entries interrupted by a restart expire after 6 hours |
 | Older host without event bus / toast service | state still comes from the API (button is correct); notifications fall back to replay on the next open |
+| Switching sessions / closing the page | unaffected: the countdown is session-keyed on the server, archives on time, and never disturbs the view when the archived session is not the open one |
+| The run ends in another process (no terminal event here) | waiting entries fall back to a probe (60 s, then 1/2/5 min backoff): once the session is no longer running the countdown starts and the deadline verdict still applies |
 | External-source sessions | menu actions only, no pending archive |
 
 ## 6. Endpoints
