@@ -23,6 +23,7 @@ Models configured inside pi-web (providers, API keys, combo models — all in `m
 | `POST /v1/chat/completions` | OpenAI-compatible: streaming / non-streaming, full `tools` passthrough, multimodal image input |
 | `POST /v1/messages` | Anthropic Messages: Claude Code-style clients that only understand `ANTHROPIC_BASE_URL` connect directly |
 | `GET /v1/models` | Model catalog (`?all=1` for the full list; by default only credentialed models) |
+| `POST /v1/responses` | OpenAI Responses (the wire Codex ≥0.5x speaks, function_call round trips and streaming events included) |
 | `POST /v1/images/generations` | Host image models (`b64_json` or a temporary `url`) |
 
 Model names accept three forms: `provider/modelId` (exact), a bare model id (same-name collisions resolved by credential availability — measured CLIs rewrite model strings, and both `glm-5.3-flash` and `opencode/glm-5.3-flash` land correctly), and aliases in `gateway.json` (for clients that hardcode names like `gpt-4o`); unknown names can also fall back to a configured `fallbackModel`.
@@ -39,8 +40,9 @@ When creating a new session on an external agent backend, the model picker gains
 |---|---|
 | Claude Code (native + ACP) | ✅ end to end, tool calls included, mid-session model switch (hot) |
 | opencode (ACP) | ✅ end to end (inline `OPENCODE_CONFIG_CONTENT`); model switch needs a session restart |
-| codex (native + ACP) | ⛔ current CLI dropped `wire_api="chat"` — Responses API only, waiting on `/v1/responses` |
-| omp / pi-acp | ⛔ adapters do not pass the injection through yet (recipe in place, enable after verification) |
+| codex (native + ACP) | ✅ end to end over the OpenAI Responses protocol (isolated `CODEX_HOME`; tool calls verified with the CLI) |
+| omp | ⛔ adapter does not pass the injection through yet (recipe in place, enable after verification) |
+| pi-acp | — not needed: pi-acp uses pi's own `models.json` + credentials, the same configuration we run |
 | gemini / cursor / qwen / kimi / goose / droid … | not wired: no base-URL override, per-CLI work needed |
 
 **Option 2: three environment variables**

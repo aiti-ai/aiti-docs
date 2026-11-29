@@ -40,6 +40,7 @@ pi-web 里配好的模型（provider、API key、组合模型，全在 `models.j
 | `POST /v1/chat/completions` | OpenAI 兼容：流式 / 非流式、`tools` 函数调用全透传、多模态图片输入 |
 | `POST /v1/messages` | Anthropic Messages：Claude Code 这类只认 `ANTHROPIC_BASE_URL` 的客户端直连 |
 | `GET /v1/models` | 模型目录（`?all=1` 出全量，默认只列有凭据的） |
+| `POST /v1/responses` | OpenAI Responses（Codex ≥0.5x 的 wire，含 function_call 往返与流式事件） |
 | `POST /v1/images/generations` | 宿主图像模型出图（`b64_json` 或临时 `url`） |
 
 模型名支持三种写法：`provider/modelId`（精确）、裸 model id（同名冲突时按凭据可用性择优——实测 CLI 会改写模型名，`glm-5.3-flash` / `opencode/glm-5.3-flash` 都能落对），以及 `gateway.json` 里的别名（给硬编码 `gpt-4o` 之类的客户端兜底，未识别的名字还能配 `fallbackModel`）。
@@ -56,8 +57,9 @@ pi-web 里配好的模型（provider、API key、组合模型，全在 `models.j
 |---|---|
 | Claude Code（原生 + ACP） | ✅ 端到端，含工具调用与运行中换模型（热切换） |
 | opencode（ACP） | ✅ 端到端（内联 `OPENCODE_CONFIG_CONTENT`），切模型需重启会话 |
-| codex（原生 + ACP） | ⛔ 新版已移除 `wire_api="chat"`，只认 Responses API → 等 `/v1/responses` |
-| omp / pi-acp | ⛔ 适配器暂不透传注入（配方已写好，验证后再开） |
+| codex（原生 + ACP） | ✅ 端到端（OpenAI Responses 协议，`CODEX_HOME` 隔离配置；CLI 直测含工具调用） |
+| omp | ⛔ 适配器暂不透传注入（配方已写好，验证后再开） |
+| pi-acp | — 不需要：pi-acp 用 pi 自己的 `models.json` + 凭据，与我们同配置 |
 | gemini / cursor / qwen / kimi / goose / droid 等 | 未接：无 base-url 覆盖入口，需各自适配 |
 
 **方式二：手写三行环境变量**
