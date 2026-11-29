@@ -12,7 +12,7 @@ tags: [guide, features, overview, capabilities]
 
 aiti-agent is built on top of the open-source [pi-web](https://github.com/agegr/pi-web). This page separates two layers: first the capabilities upstream pi-web already provides (the base), then the enhancements and in-house features this project adds on top; planned unique capabilities have their own section.
 
-Start with the **five signature capabilities**: one sidebar for many agents, full-stack usage and statistics, multi-workspace parallelism, sessions detached from the service process, and the composer/message workflow. The composer and message area (§4) are the most frequently used chain day to day, so that section goes down to "which extension owns which contract".
+Start with the **six signature capabilities**: one sidebar for many agents, full-stack usage and statistics, multi-workspace parallelism, sessions detached from the service process, the composer/message workflow, and **handing pi's model configuration straight to external tools**.
 
 **Source legend** (every item is tagged):
 
@@ -28,7 +28,7 @@ Basis: a path-by-path comparison with the upstream pi-web mainline. The upstream
 
 ---
 
-## 1. Five signature capabilities (start here)
+## 1. Six signature capabilities (start here)
 
 ### 🟢 Signature one: every agent's history, in one sidebar
 
@@ -79,6 +79,18 @@ Upstream treats the composer as a send control and messages as read-only text. T
 - **It can read to you** (`aiti-ai-speek` follow mode): one click on 🔊 enters follow mode; each finished reply is queued in order and the current sentence is highlighted in the message flow and auto-scrolled (audiobook style); three engines — browser Web Speech / edge-tts / local ONNX — with voice cloning. With follow mode off there are zero subscriptions and zero requests.
 
 > Result: leaving mid-sentence to look something up, queueing three ideas while the AI is busy, not wanting to read a long answer, needing to quote a paragraph back — none of these require "copy by hand / remember by hand / scroll by hand" anymore. Mechanisms are detailed in §4.
+
+### 🟢 Signature six: the models configured in pi, usable directly from outside (Model Gateway)
+
+Configure your models once inside pi-web (providers, API keys, combo models — all in `models.json`) and until now only this web app could use them. `aiti-model-gateway` exports that configuration as **standard APIs**: an external CLI, script or another AI tool only swaps its base URL and shares the same models — while not a single real key leaves the machine:
+
+- **Both protocols**: OpenAI Chat Completions (streaming plus full `tools` / `tool_calls` passthrough) and **Anthropic Messages** (`POST /v1/messages`, so Claude Code-style clients that only understand `ANTHROPIC_BASE_URL` connect directly); plus `/v1/models` and `/v1/images/generations` (reusing the host image catalog).
+- **Credential isolation**: external callers only ever hold gateway-issued tokens (stored as `sha256(salt+token)`, revocable at any time, immediately dead after revocation, and revoking everything does not reopen the endpoint); the real provider keys stay inside pi-web.
+- **One model, two places**: when creating a new session on an external agent backend (25 ACP backends, Claude Code / Codex / omp …), the model picker now shows a "pi: model" group — selecting one routes that agent's LLM traffic through the gateway; a pi model can also be switched mid-session (hot switch where the backend supports it, with an explicit "restart to apply" hint for env-only backends).
+- **Accounting without double counting**: gateway traffic is attributed per token — clients without their own token stats count into the AI usage totals, while token-journalling agents only show up in the gateway dimension, so the same spend is never counted twice.
+- **Model names don't have to match**: aliases cover clients that hardcode names like `gpt-4o`, and unknown model names can fall back to a configured model; even CLIs that rewrite `provider/model` (Claude Code does, as measured) resolve correctly.
+
+> Result: one model subscription serves the web UI, Claude Code / Codex in the terminal, and your own scripts — no new keys or configs per tool, and every consumer is counted in the same usage report. Configuration lives in §5 "Model gateway"; implementation details in [aiti-model-gateway](/en/extensions/aiti-model-gateway.md).
 
 ---
 
@@ -267,6 +279,18 @@ Scans existing provider and model configuration in Codex / ZCode / OpenCode, dra
 #### Model list and multi-key rotation (`pi-models-combo` · pi plugin)
 A leaner model list (filtered to what you need), sticky rotation across multiple API keys to avoid rate limits, and aggregation of several providers into one "combo model" — one model name routed to different backends by policy.
 
+#### Model gateway (`aiti-model-gateway`) · 🟡 beta
+
+> 🟡 **Beta**: not shipped with releases yet — currently source-deployed from the experimental area; the API surface is stable and it will join releases once published.
+
+**Turns pi's model setup into an API for the outside world** — the "configure once, use everywhere" piece:
+
+- **Export surface**: `/v1/chat/completions` (streaming / non-streaming, `tools` function calling, multimodal image input), `/v1/messages` (Anthropic Messages — Claude Code connects directly), `/v1/models` (with `?all=1` for the full catalog), `/v1/images/generations` (host image models, `response_format: b64_json|url`).
+- **Admin surface**: a browser panel (toolbar "Gateway") with four tabs — overview / tokens (plaintext shown once at issue time, revocable, with a usage subject) / aliases / usage; the admin side trusts the pi-web login on the same host, so no token has to be pasted.
+- **Token semantics**: `Authorization: Bearer` / `x-api-key` / `?token=`; `subject` decides accounting (`external` counts into the totals, `agent` only into the gateway dimension).
+- **External agent wiring**: the ACP batch layer injects the "pi models" group and the spawn env into every ACP backend, `aiti-claude-code-agent` / `aiti-omp-agent` are adapted individually (omp gets a gateway-shaped `PI_MODELS_JSON`), and mid-session switching follows each backend's declared capability bit.
+- **Env-first, no file writes**: prefer pure env injection (`ANTHROPIC_BASE_URL` / `OPENAI_BASE_URL` + token); the forms that must write config (codex's `CODEX_HOME`, claude's isolated `CLAUDE_CONFIG_DIR`) only touch temp/cache directories and never the user's own configuration.
+
 #### Provider balance (`aiti-provider-usage`)
 Balance / quota queries for 16 adapter ids; a "remaining quota" block sits in the session info panel with the current session expanded first; the overview has a 5-minute TTL cache plus manual refresh, and it is aware of multi-key pool totals.
 
@@ -415,7 +439,7 @@ Hosts the cc-connect process, providing overview / project / channel / session p
 ## 10. 🟢 UI and framework (all in-house extensions)
 
 #### Session manager (`session-manager`)
-Manages all sessions across projects: tag tree with colors, favorites, FTS5 search, advanced agent/tag filters, archive and a board overview; new sessions can pick a branch or worktree, it carries the All Sessions sidebar DockStack orchestration, and it parses history from 23 agents. With multiple workspaces running, projects can be 📌 pinned, drag-reordered, hidden or moved/archived as a group; switching projects also automatically asks `aiti-folder` to open a folder instance for the new working directory (see "five signatures").
+Manages all sessions across projects: tag tree with colors, favorites, FTS5 search, advanced agent/tag filters, archive and a board overview; new sessions can pick a branch or worktree, it carries the All Sessions sidebar DockStack orchestration, and it parses history from 23 agents. With multiple workspaces running, projects can be 📌 pinned, drag-reordered, hidden or moved/archived as a group; switching projects also automatically asks `aiti-folder` to open a folder instance for the new working directory (see "five signatures"). The composer toolbar also offers **one-click / pending archive**: a running session can be armed to archive three minutes after a normal finish, cancels itself on errors or stops, and notifies when it lands — see [One-click Archive & Pending Archive](/en/extensions/session-manager-composer-archive.md).
 
 #### App center (`aiti-app-center`)
 The "start menu" after all left-sidebar blocks collapse: an app view (action / panel / management entry cards, hover shortcuts to pin + info pages) and a switch view (feature toggles grouped by extension), two views toggled in one row; tag categories, per-view search, and edit mode for ordering / hiding / restoring.
@@ -471,6 +495,7 @@ Everything above runs inside the workbench process. There is a broader integrati
 Turns "demo video" into a reproducible engineering artifact instead of manual screen recording and editing. The core idea: **AI writes the script during authoring; runtime has zero AI** — you type, it produces the video.
 
 - **One pipeline end to end**: the AI reads the video-authoring skill → explores the target site (dry-run probe) → writes `scene.json` (steps + narration nodes + overlay layer) → validates with `/dryrun` → TTS first (content-hash cache, known durations) → deterministic replay in chromium with frame capture → ffmpeg composition → `final.mp4` + subtitles + chapters + report + waveform. A structured editor in the panel also lets you make videos without writing JSON.
+- **One-click / pending archive**: archive the open session straight from the composer toolbar (mobile: `＋` panel); a running session arms a pending archive that **fires three minutes after a normal finish and cancels itself on errors or stops**, with a notification when it lands — "send the review and the commit instruction, then walk away".
 - **Frame-accurate deterministic recording**: CDP grabs JPEG frames at paint time and stitches them (no white flashes, sharp text), with `recordVideo` as a fallback; each step stays on screen exactly as long as its narration, so picture and sound align naturally.
 - **Real interactions that feel live**: a pseudo cursor ring + click ripples (rings only on click optionally) that survive navigation; four effect types (spotlight / focus ring / dim surroundings / confetti) timed automatically by narration.
 - **Sixteen overlay blocks**: lower thirds, title cards, annotations, badges, arrows, image cards, plus 13 built-in blocks (tweets, macOS notifications, YT lower thirds, data charts, Spotify cards, logo end cards, IG/TikTok follows, Reddit posts, flowcharts, app showcases, UI 3D reveals, custom local HTML); four transitions and three filter packs (`flash-white` / `chromatic` / `glitch`), with transition time kept outside narration.
@@ -500,7 +525,7 @@ These extensions are still being honed in the experimental area and are not dist
 
 There are also `aiti-bridge-probe` (bridge connection diagnostics) and `demo-lazy` (lazy-loading demo), two diagnostic/example extensions.
 
-**R&D and model experiments (🟡 internal beta)**: [`aiti-codehub`](/en/extensions/aiti-codehub.md) brings Yunxiao / GitHub / Gitee / GitLab work items and repositories into the workbench (multiple accounts, AI tools, workspace clone); `aiti-model-gateway` exports configured models as an OpenAI-compatible API for external agents via gateway tokens. Neither is distributed with releases.
+**R&D and model experiments (🟡 internal beta)**: [`aiti-codehub`](/en/extensions/aiti-codehub.md) brings Yunxiao / GitHub / Gitee / GitLab work items and repositories into the workbench (multiple accounts, AI tools, workspace clone); `aiti-model-gateway` exports pi's configured models as dual-protocol (OpenAI + Anthropic) APIs for external tools (see "Signature six"; wiring details in §5). Neither is distributed with releases.
 
 ---
 

@@ -1,0 +1,94 @@
+---
+title: aiti-model-gateway（模型网关）
+icon: 🔑
+ext:
+  id: aiti-model-gateway
+  name: 模型网关
+  nameEn: "Model Gateway"
+  description: 把 pi 里配好的模型导出成 OpenAI / Anthropic 双协议 API，外部 agent 与脚本换个 base URL 就能用；网关 token 隔离真实 key，用量并账不重复
+  descriptionEn: "Exports pi's configured models as dual-protocol (OpenAI + Anthropic) APIs so external agents and scripts can reuse them with only a base-URL change; gateway tokens isolate real keys and usage is merged without double counting"
+  iconUrl: "/ext-icons/aiti-model-gateway.svg"
+  soul: 配一次模型，到处都能用。
+  soulEn: "Configure the model once, use it everywhere."
+  type: extension
+  category: 模型与用量
+  version: "0.1.0"
+  status: beta
+  author: aiti-ai
+  publisher: aiti-ai
+  website: https://aiti.pw
+  license: MIT
+  tags: [gateway, openai-compatible, anthropic, messages-api, model-export, token, usage, agent]
+---
+
+# aiti-model-gateway（模型网关）
+
+> ❝ **配一次模型，到处都能用。** ❞
+
+pi-web 里配好的模型（provider、API key、组合模型，全在 `models.json`）过去只有这个网页吃得到。模型网关把它们**原样导出成标准 API**：外部 CLI、脚本、别的 AI 工具只要改一个 base URL，就能用同一批模型——而真实的 provider key 一颗都不出本机。
+
+## 它解决什么问题
+
+- **同一份模型订阅，多个工具复用**：终端里跑 Claude Code / Codex、写个小脚本调 API、网页里自己聊——不用每换一个工具就重新配一次 key，也不用把 key 抄给第三方工具。
+- **凭据不外流**：外部只拿网关签发的 token（可随时吊销、吊销即失效），真 key 留在 pi-web。
+- **用量还是同一本账**：谁用了多少、用了哪个模型，统一进 AI 用量报表（并按来源去重，不重复计）。
+
+## 两套协议
+
+| 接口 | 用途 |
+|---|---|
+| `POST /v1/chat/completions` | OpenAI 兼容：流式 / 非流式、`tools` 函数调用全透传、多模态图片输入 |
+| `POST /v1/messages` | Anthropic Messages：Claude Code 这类只认 `ANTHROPIC_BASE_URL` 的客户端直连 |
+| `GET /v1/models` | 模型目录（`?all=1` 出全量，默认只列有凭据的） |
+| `POST /v1/images/generations` | 宿主图像模型出图（`b64_json` 或临时 `url`） |
+
+模型名支持三种写法：`provider/modelId`（精确）、裸 model id（同名冲突时按凭据可用性择优——实测 CLI 会改写模型名，`glm-5.3-flash` / `opencode/glm-5.3-flash` 都能落对），以及 `gateway.json` 里的别名（给硬编码 `gpt-4o` 之类的客户端兜底，未识别的名字还能配 `fallbackModel`）。
+
+## 接入外部 agent
+
+**方式一：模型选择器里选「pi 模型」**（推荐）
+
+新建会话选外部 agent 后端（25 家 ACP 后端、Claude Code / Codex / omp 等）时，模型选择器多出一个「pi: 模型」分组；选中即让该 agent 的 LLM 请求接到网关——不用手写任何配置文件。运行中还能换 pi 模型，支持的后端热切换（claude 类每轮请求自带模型），只认启动期 env 的后端会提示「重启生效」。
+
+**方式二：手写三行环境变量**
+
+```bash
+# Claude Code（anthropic 协议，base 不带 /v1）
+ANTHROPIC_BASE_URL=https://<host>/api/extensions/aiti-model-gateway \
+AUTH_TOKEN=<网关 token> \
+ANTHROPIC_MODEL=<provider>/<model> \
+claude
+```
+
+```bash
+# 任何 OpenAI 兼容客户端
+OPENAI_BASE_URL=https://<host>/api/extensions/aiti-model-gateway/v1
+OPENAI_API_KEY=<网关 token>
+```
+
+> 注意两点实测结论：Claude Code 会读 `~/.claude/settings.json` 的 `env` 块并**覆盖进程 env**，需要隔离时给 `CLAUDE_CONFIG_DIR`；它的 base URL 不要带 `/v1`（SDK 自己追加 `/v1/messages`）。
+
+## Token 与用量
+
+- **签发**：浏览器面板（工具栏「网关」）→ Token 页签；明文只显示一次，落盘只存 `sha256(salt+token)`；也可让 AI 在会话里代签。
+- **携带**：`Authorization: Bearer` / `x-api-key` / `?token=` 三种。
+- **吊销**：立即生效；即使把 token 全吊销，端点也不会自动变回开放（要回到开放得显式删 `tokens.json`）。
+- **用量归类**：每个 token 带 `subject`——`external`（客户端自己没有统计，如脚本、qoderclicn）计入 AI 用量总账；`agent`（claude / zcode 这类自己落盘 token 的）只进「网关」维度，避免同一笔消耗算两遍。
+- **管理面免 token**：面板与 `/admin/*` 信任 pi-web 自身登录（代理/隧道已认证），不会让操作者反复粘贴 token。
+
+## 典型用法
+
+| 场景 | 做法 |
+|---|---|
+| 团队/个人想把订阅共享给多个 CLI | 每个工具签一个 token，用量按 token 分开看 |
+| 只想让 Claude Code 用 pi 里的某个便宜模型 | 面板签发 token → 三行 env → `claude` |
+| 自写脚本批量跑推理 | `OPENAI_BASE_URL` + 网关 token，模型名用 `/v1/models` 里的 id |
+| 给硬编码模型名的工具兜底 | 面板「别名」页签：`gpt-4o → provider/model`；或 `fallbackModel` |
+
+## 部署与状态
+
+> 🟡 **内测中**：未随发行版分发、未上架 npm，当前仅在实验区源码部署（建议 dev 实例）。接口面已稳定，正式发布后再进发行版。
+
+- 数据：`<config>/gateway.json`（别名 / 并发 / 超时 / 兜底模型）、`<config>/tokens.json`（只存哈希）、`<state>/usage.jsonl`（AI 用量扩展不可用时的降级账本）。
+- 面板：工具栏「网关」→ 概览 / Token / 别名 / 用量四区；也可从右侧停靠页打开。
+- 依赖：无额外服务；模型来自宿主 `models.json`，图像来自宿主图像模型目录。

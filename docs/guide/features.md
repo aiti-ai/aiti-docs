@@ -12,7 +12,7 @@ tags: [guide, features, overview, capabilities]
 
 aiti-agent 构建于开源项目 [pi-web](https://github.com/agegr/pi-web) 之上。本文按来源分两层介绍：先列上游 pi-web 原生提供的能力（底座），再逐项展开本项目在其上新增的增强与自研特性；规划中的独有能力单列一节。
 
-开头先给**五大招牌能力**：多 Agent 会话汇聚、全栈用量与统计、多工作区并行、会话脱离服务进程、输入与消息工作流。其中输入框与消息区（§四）是日常使用频率最高的一条链，细化到「哪个扩展接管了什么契约」。
+开头先给**六大招牌能力**：多 Agent 会话汇聚、全栈用量与统计、多工作区并行、会话脱离服务进程、输入与消息工作流，以及**把 pi 的模型配置直接开放给外部工具用**。其中输入框与消息区（§四）是日常使用频率最高的一条链，细化到「哪个扩展接管了什么契约」。
 
 **来源图例**（每个功能都标注）：
 
@@ -79,6 +79,18 @@ aiti-agent 构建于开源项目 [pi-web](https://github.com/agegr/pi-web) 之�
 - **听得走**（`aiti-ai-speek` 跟读模式）：点一下 🔊 进入跟读，AI 的每条完成回复按顺序入队朗读，当前句在消息流里高亮并自动滚动（听书式）；浏览器 Web Speech / edge-tts / 本地 ONNX 三档引擎，可克隆音色；关闭跟读时零订阅、零请求。
 
 > 结果：打字打到一半去查资料、AI 忙时先排三条想法、看长回答懒得读、需要把某一段引用回来——这些日常动作都不用再「手动复制 / 手动记 / 手动翻」。机制细节见 §四「输入与消息」。
+
+### 🟢 招牌六：pi 里配好的模型，直接给外面用（模型网关）
+
+在 pi-web 里配一遍模型（provider / API key / 组合模型全在 `models.json`），过去只有这个网页吃得到。`aiti-model-gateway` 把这套配置**原样导出成标准 API**——外部 CLI、脚本、别的 AI 工具改个 base URL 就能用同一批模型，而真实 key 一颗都不出本机：
+
+- **两套协议都支持**：OpenAI Chat Completions（流式 + `tools` / `tool_calls` 全透传）与 **Anthropic Messages**（`POST /v1/messages`，Claude Code 这类只认 `ANTHROPIC_BASE_URL` 的客户端直连即可），另有 `/v1/models`、`/v1/images/generations`（复用宿主图像模型目录）。
+- **凭据隔离**：外部只拿网关自己签发的 token（只存 `sha256(salt+token)`、可随时吊销、吊销即失效、全吊销也不自动开门），provider 真 key 永远留在 pi-web 里。
+- **同一模型两处可用**：新建会话选外部 agent 后端（25 家 ACP 后端、Claude Code / Codex / omp 等）时，模型选择器里直接出现「pi: 模型」分组——选中即把该 agent 的 LLM 请求接到网关；运行中还能换 pi 模型（支持的后端热切换，只认启动期 env 的后端会明确提示「重启生效」）。
+- **用量并账、不重复计**：网关流量按 token 归类——没有自带统计的客户端计入 AI 用量总账，自带 token 落盘的 agent 只进「网关」维度，避免同一笔消耗算两遍。
+- **模型名不较真**：给硬编码 `gpt-4o` 之类名字的客户端配别名，也能让未识别的模型名兜底到指定模型；CLI 把 `provider/model` 拆开或改名（实测 Claude Code 会）也能正确解析。
+
+> 结果：同一份模型订阅，网页里能用、终端里的 Claude Code / Codex 能用、自己写的小脚本也能用，换工具不用再换 key、换配置；谁用了多少还统一记在用量报表里。配置与接入方式见 §五「模型网关」，实现细节见 [aiti-model-gateway](/extensions/aiti-model-gateway.md)。
 
 ---
 
@@ -267,6 +279,18 @@ AI 忙的时候可以先把想法排上，而且队列本身是可操作的：
 #### 模型列表与多 Key 轮转（`pi-models-combo` · pi 插件）
 精简模型列表（按需要过滤显示），多把 API Key 粘性轮转以避开限流，还能把多家提供商聚合成一个「组合模型」——同一个模型名背后按策略分流到不同后端。
 
+#### 模型网关（`aiti-model-gateway`）· 🟡 内测中
+
+> 🟡 **内测中**：未随发行版分发，当前仅在实验区源码部署；接口已稳定，正式发布后再进发行版。
+
+**把 pi 的模型设置直接变成对外的 API**——这是「一次配置，到处可用」的那一环：
+
+- **导出面**：`/v1/chat/completions`（流式 / 非流式、`tools` 函数调用、多模态图片输入）、`/v1/messages`（Anthropic Messages 协议，Claude Code 直连）、`/v1/models`（含 `?all=1` 全量）、`/v1/images/generations`（宿主图像模型 + `response_format: b64_json|url`）。
+- **管理面**：浏览器面板（工具栏「网关」）四区——概览 / Token（签发即显示一次明文、可吊销、带用途分类）/ 别名 / 用量；同机管理面信任 pi-web 登录，不用再拿 token 过闸。
+- **token 语义**：`Authorization: Bearer` / `x-api-key` / `?token=` 三种携带；`subject` 决定用量归属（`external` 计入总账，`agent` 只进网关维度）。
+- **外部 agent 联动**：ACP 批量层给全部 ACP 后端注入「pi 模型」分组与启动 env，`aiti-claude-code-agent` / `aiti-omp-agent` 单独适配（omp 走 `PI_MODELS_JSON` 网关目录），运行中切换按各后端声明的能力位提示。
+- **不写文件优先**：优先纯 env（`ANTHROPIC_BASE_URL` / `OPENAI_BASE_URL` + token）注入；必须落配置的形态（codex 的 `CODEX_HOME`、claude 的隔离 `CLAUDE_CONFIG_DIR`）也只写临时/缓存目录，不动用户原配置。
+
 #### 提供商余额（`aiti-provider-usage`）
 16 个适配器 id 的余额 / 配额查询，会话信息面板常驻「剩余额度」区块且当前会话置顶展开；总览 5 分钟 TTL 缓存 + 手动刷新，多 Key 池总量感知。
 
@@ -415,7 +439,7 @@ Monaco 编辑接管 + 保存（mtime 冲突 409、白名单与大小校验）、
 ## 十、🟢 界面与框架（全部自研扩展）
 
 #### 会话管理面板（`session-manager`）
-跨项目统一管理所有会话：tag 树 + 颜色、收藏、FTS5 搜索、agent/tag 高级过滤、归档与看板总览；新建会话可挑分支与 Worktree，承载 All Sessions 侧栏 DockStack 编排，并解析 23 家 agent 的历史。多工作区同时运行时，项目可 📌 置顶、拖拽调序、隐藏或整组搬移/归档；项目切换还会自动触发 `aiti-folder` 为新工作目录开文件夹实例（见「五大招牌」）。
+跨项目统一管理所有会话：tag 树 + 颜色、收藏、FTS5 搜索、agent/tag 高级过滤、归档与看板总览；新建会话可挑分支与 Worktree，承载 All Sessions 侧栏 DockStack 编排，并解析 23 家 agent 的历史。多工作区同时运行时，项目可 📌 置顶、拖拽调序、隐藏或整组搬移/归档；项目切换还会自动触发 `aiti-folder` 为新工作目录开文件夹实例（见「五大招牌」）。输入框工具条还提供**一键归档 / 待归档**：运行中的会话置为待归档后，正常结束 3 分钟自动归档、报错或中止自动取消，完成后弹通知——详见 [输入框一键归档与待归档](/extensions/session-manager-composer-archive.md)。
 
 #### 应用中心（`aiti-app-center`）
 左栏区块全折叠后的「开始菜单」：应用视图（动作 / 面板 / 管理入口卡，hover 快捷钉 + 信息页）与开关视图（feature 开关按扩展分组）双视图单行切换；tag 分类、按视图搜索、编辑模式排序 / 隐藏 / 恢复。
@@ -471,6 +495,7 @@ Monaco 编辑接管 + 保存（mtime 冲突 409、白名单与大小校验）、
 把「演示视频」变成一门可重现的工程，而不是靠人手录屏剪辑。核心思路：**AI 在创作期写脚本，运行时零 AI**——你打字，它出片。
 
 - **一条链路到底**：AI 读视频创作 skill → 探索目标站点（dry-run 探针）→ 写 `scene.json`（步骤 + 旁白节点 + 展示层）→ `/dryrun` 校验 → TTS 先行（内容哈希缓存，时长已知）→ 在 chromium 里确定性回放并采集画面 → ffmpeg 合成 → `final.mp4` + 字幕 + 章节 + 报告 + 波形图。也可用面板里的结构化编辑器，不写 JSON 也能做片。
+- **一键归档 / 待归档**：输入框工具条（手机 ＋ 面板）即可归档当前会话；运行中的会话置为「待归档」，**正常结束 3 分钟后自动归档，报错或中止自动取消**，完成后弹通知——「发了审核并提交代码指令就可以走人」。
 - **逐帧确定性录制**：CDP 在绘制时刻抓 JPEG 帧再拼接（无白场、文字锐利），另有 `recordVideo` 兜底；每一步在屏幕上停留的时长严格等于其旁白时长，因此画面与声音天然对齐。
 - **真实交互的现场感**：伪光标环 + 点击涟漪（可只在点击时出环）、导航后仍存活；四类特效（聚光灯 / 聚焦环 / 周遭压暗 / 彩带）按旁白自动定时。
 - **十六种覆盖层块**：下三分之一条、标题卡、标注、徽标、箭头、图片卡，外加 13 个内置块（推文、macOS 通知、YT 下三分之一、数据图表、Spotify 卡、Logo 片尾、IG/TikTok 关注、Reddit 帖、流程图、应用展示、UI 3D 揭幕、自定义本地 HTML）；四种转场与三种滤镜包（`flash-white` / `chromatic` / `glitch`），转场时长保留不抢旁白。
@@ -500,7 +525,7 @@ Monaco 编辑接管 + 保存（mtime 冲突 409、白名单与大小校验）、
 
 另有 `aiti-bridge-probe`（桥连接诊断）与 `demo-lazy`（懒加载演示）两个诊断/示例用途的实验扩展。
 
-**研发与模型实验（🟡 内测中）**：[`aiti-codehub`](/extensions/aiti-codehub.md) 把云效 / GitHub / Gitee / GitLab 的工作项与代码库收进工作台（多账号、AI 工具、工作区克隆）；`aiti-model-gateway` 把已配置模型导出为 OpenAI 兼容 API，供外部 agent 用网关 token 接入。两者都未随发行版分发。
+**研发与模型实验（🟡 内测中）**：[`aiti-codehub`](/extensions/aiti-codehub.md) 把云效 / GitHub / Gitee / GitLab 的工作项与代码库收进工作台（多账号、AI 工具、工作区克隆）；`aiti-model-gateway` 把 pi 里配好的模型直接导出成 OpenAI / Anthropic 双协议 API 供外部工具复用（见「招牌六」，接入细节见 §五）。两者都未随发行版分发。
 
 ---
 

@@ -137,6 +137,7 @@ export const zhSidebar = sidebar({
         // 会话与项目
         "session-manager.md",
         "session-manager-archive.md",
+        "session-manager-composer-archive.md",
         "aiti-recovery.md",
         "aiti-quickstart.md",
         "aiti-agent-manager.md",
@@ -179,6 +180,7 @@ export const zhSidebar = sidebar({
         "aiti-msg-nav.md",
         "aiti-msg-anchor.md",
         // 模型与 AI
+        "aiti-model-gateway.md",
         "aiti-model-check.md",
         "aiti-model-wizard.md",
         "aiti-models-import.md",

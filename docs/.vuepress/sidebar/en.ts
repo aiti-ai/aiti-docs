@@ -136,6 +136,7 @@ export const enSidebar = sidebar({
         // Sessions & projects
         "session-manager.md",
         "session-manager-archive.md",
+        "session-manager-composer-archive.md",
         "aiti-recovery.md",
         "aiti-quickstart.md",
         "aiti-agent-manager.md",
@@ -178,6 +179,7 @@ export const enSidebar = sidebar({
         "aiti-msg-nav.md",
         "aiti-msg-anchor.md",
         // Models & AI
+        "aiti-model-gateway.md",
         "aiti-model-check.md",
         "aiti-model-wizard.md",
         "aiti-models-import.md",
