@@ -54,7 +54,7 @@ deadline verdict ── still running ─────────────►
 - **Confirmation at click time, verdict at deadline time**: the confirmation expresses "I want this archived"; "never archive an abnormal run" is the safety verdict at **automatic execution**, so a session whose error the user did not notice cannot be archived away. The two decisions never swap roles.
 - **Verdict source**: at the deadline, the file-derived last run outcome (the last assistant `stopReason`: `stop`/`length` = normal, `error` = failed, `aborted` = stopped, anything else = unfinished); the countdown itself is started by the server watching `agent_settled`.
 - **Three gates before archiving**: the session is still indexed, its file-derived outcome is still "completed", and `runArchive`'s running guard lets it through. Otherwise nothing is archived; a still-running session goes back to waiting and re-arms on that run's end.
-- **Configurable grace**: Settings → Extensions → session-manager → Features → "Pending archive grace (minutes)", default 3, fractions allowed.
+- **Configurable grace (extman)**: Extension manager → Session Manager → **Features → Pending archive grace (minutes)**, default 3, fractions allowed. **Changes apply immediately**: the next countdown uses the new value and a countdown already running is restarted with it (no reload).
 - **Reliable**: state lives in `state/pending-archive.json`; extension reloads and process restarts resume it, and it keeps working with the page closed (server-side timers, no browser dependency). A dev/prod pair sharing the data dir is guarded by an atomic directory lock.
 
 ## 4. Notifications
