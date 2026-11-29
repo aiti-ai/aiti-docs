@@ -41,6 +41,7 @@ pi-web 里配好的模型（provider、API key、组合模型，全在 `models.j
 | `POST /v1/messages` | Anthropic Messages：Claude Code 这类只认 `ANTHROPIC_BASE_URL` 的客户端直连 |
 | `GET /v1/models` | 模型目录（`?all=1` 出全量，默认只列有凭据的） |
 | `POST /v1/responses` | OpenAI Responses（Codex ≥0.5x 的 wire，含 function_call 往返与流式事件） |
+| `POST /v1beta/models/<model>:generateContent` / `:streamGenerateContent` | Gemini REST（gemini-cli 的原生协议；模型名可带 `/`，工具声明与 functionCall 往返、SSE 增量帧都支持） |
 | `POST /v1/images/generations` | 宿主图像模型出图（`b64_json` 或临时 `url`） |
 
 模型名支持三种写法：`provider/modelId`（精确）、裸 model id（同名冲突时按凭据可用性择优——实测 CLI 会改写模型名，`glm-5.3-flash` / `opencode/glm-5.3-flash` 都能落对），以及 `gateway.json` 里的别名（给硬编码 `gpt-4o` 之类的客户端兜底，未识别的名字还能配 `fallbackModel`）。
@@ -62,10 +63,16 @@ pi-web 里配好的模型（provider、API key、组合模型，全在 `models.j
 | codex（原生 + ACP） | ✅ 端到端（OpenAI Responses 协议，`CODEX_HOME` 隔离配置；CLI 直测含工具调用） |
 | omp（Oh My Pi） | ✅ 端到端（隔离 `PI_CODING_AGENT_DIR` + 网关 models.json；fork 只读该目录、且缓存需清） |
 | pi-acp | — 不需要：pi-acp 用 pi 自己的 `models.json` + 凭据，与我们同配置 |
-| gemini / qwen / iflow / cline / copilot / cursor / codebuddy 等 16 家 | 未接：二进制里没有 base-url 覆盖入口（自家端点或托管服务） |
-| droid / goose / iflow / kimi / devin / auggie | 实测不成立：droid 需 Factory 鉴权、goose 要 config.yaml、kimi / iflow 的 base-url 是给自家云、devin 走自家托管后端、auggie 的形状未文档化 |
-| cline / codebuddy | **支持自定义 provider，但卡自家账号**：cline 可用 `CLINE_PROVIDER_SETTINGS_PATH`、codebuddy 可用 `customModels` + `CODEBUDDY_CONFIG_DIR`；实测均返回 401 要求登录自有账号。登录后我们生成的配置即生效 |
-| gemini / cursor-agent | 无 provider 配置入口（gemini 只有泛化 baseUrl；cursor 的 `CURSOR_API_URL` 是自家 controller） |
+| cline（`cbc`/`cline`） | ✅ 端到端（隔离 data dir 写 `providers.json`，`CLINE_PROVIDER`/`CLINE_MODEL` 选路；ACP 门禁用 `CLINE_API_KEY` 满足，**不需要 Cline 账号**） |
+| codebuddy（`cbc`） | ✅ 端到端（`CODEBUDDY_BASE_URL` 覆盖模型端点 + `CODEBUDDY_API_KEY`；此前 401 是没设 base-url 时打自家端点所致） |
+| gemini-cli | ✅ 端到端（网关新增 Gemini `v1beta` 形状；`GOOGLE_GEMINI_BASE_URL` + `GEMINI_API_KEY` + 隔离 `GEMINI_CLI_HOME`） |
+| iflow | ✅ 端到端（ACP 只读真实 `~/.iflow/settings.json`，但系统设置层 `IFLOW_CLI_SYSTEM_SETTINGS_PATH` 优先级更高——网关配置写那里，用户文件不动） |
+| kimi（kimi-code） | ✅ 端到端（`KIMI_CODE_HOME` 隔离 + `[providers.gateway]` + `[models."<ref>"]`） |
+| deepseek harness（`dsh`） | ✅ 端到端（`cordis.patch.yml` 的 `llm-pi-ai.providers` + **`acp` 条目** provider/model；只改 `agent-default-model` 无效） |
+| zcode（桌面端 CLI） | ✅ 端到端（需 runtime ≥ 3.17；personal provider 文档用 `api-key` + `openai-chat-completions`、`<gw>/v1`，**模型选择靠 `modelOrder[0]`**，且该通道不能设 `ZCODE_BASE_URL`） |
+| hermes / goose | ✅ 端到端（hermes：`HERMES_HOME` + `config.yaml` 单条 `model`；goose：`GOOSE_PROVIDER`/`GOOSE_MODEL` + `OPENAI_HOST`，**host 不带 `/v1`**） |
+| copilot / cursor / droid / auggie / amp | ⛔ 无全局 provider 入口（copilot 二进制里没有 base-url；cursor 的 `CURSOR_API_URL` 是自家 controller；droid 需 Factory 鉴权；auggie 的 provider 只在子 agent frontmatter；amp 走自家 thread 协议） |
+| openclaw | ⛔ 配置可注入（`OPENCLAW_CONFIG_PATH`），但 ACP 需要它自己的 `gateway` daemon（127.0.0.1:18789） |
 
 **方式二：手写三行环境变量**
 
