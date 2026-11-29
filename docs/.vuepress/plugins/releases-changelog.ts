@@ -1,9 +1,9 @@
 /**
  * releases-changelog — 变更历史（release notes）编译插件。
  *
- * 参考 extensions-catalog 的模式：扫描本仓 releases/*.md（从 aiti-ai 仓
- * releases/v<version>.md 同步来的 file-based release notes，tools/sync-releases.mjs 负责
- * 拉取落盘），解析 Highlights / Changes 分组，产出两样东西：
+ * 参考 extensions-catalog 的模式：扫描本仓 releases/*.md（默认中文；英文在
+ * releases/en/*.md，由 tools/sync-releases.mjs 从 aiti-ai GitHub Release 同步落盘），
+ * 解析 Highlights / Changes 分组，产出两样东西：
  *
  * 1. `/releases.json`（public 目录）——变更历史数据 + 版本通道（stable/next），客户端/自动化可消费
  *    （install 脚本与自更新链路的版本解析源，见 tools/sync-latest-version.mjs 头注）。
@@ -18,7 +18,7 @@
  * 由 promote-release 流程更新——发布不占 latest，验证后 promote 时 stable 才前移）；
  * next 自动推导 = releases 列表最新条目且 ≠ stable。无 CHANNEL.json 时 stable 回落最新条目。
  *
- * 生命周期：onPrepared（启动/构建）生成；watch() 声明 releases/*.md（dev 热更新重建）。
+ * 生命周期：onPrepared（启动/构建）生成；watch() 声明 releases 目录（dev 热更新重建）。
  */
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -42,6 +42,8 @@ export interface ReleaseEntry {
   sections: ReleaseSection[];
   /** 是否有实质内容（旧版 body 只有 compare 链接 → false） */
   substantive: boolean;
+  /** English notes for the /en locale (releases/en/<tag>.md); the top-level fields are the default zh locale. */
+  en?: { highlights: string[]; sections: ReleaseSection[] };
 }
 
 /** 解析单个 release notes md（draft-release-notes.mjs 的产物结构）。 */
@@ -80,13 +82,38 @@ export function parseReleaseMd(tag: string, md: string): ReleaseEntry {
 export function scanReleasesDir(dir: string): ReleaseEntry[] {
   if (!existsSync(dir)) return [];
   const out: ReleaseEntry[] = [];
+  // Default locale (zh) lives at releases/<tag>.md; English lives at
+  // releases/en/<tag>.md. tools/sync-releases.mjs only writes the en/ tree.
+  const byTag = new Map<string, ReleaseEntry>();
   for (const name of readdirSync(dir)) {
     const m = name.match(/^(v.+)\.md$/);
     if (!m) continue;
     try {
-      out.push(parseReleaseMd(m[1], readFileSync(join(dir, name), "utf8")));
+      byTag.set(m[1], parseReleaseMd(m[1], readFileSync(join(dir, name), "utf8")));
     } catch { /* 单文件损坏不拖垮整体 */ }
   }
+  const enDir = join(dir, "en");
+  if (existsSync(enDir)) {
+    for (const name of readdirSync(enDir)) {
+      const m = name.match(/^(v.+)\.md$/);
+      if (!m) continue;
+      try {
+        const en = parseReleaseMd(m[1], readFileSync(join(enDir, name), "utf8"));
+        if (!en.highlights.length && !en.sections.length) continue;
+        const entry = byTag.get(m[1]);
+        if (entry) {
+          entry.en = { highlights: en.highlights, sections: en.sections };
+          // The default file carries the Chinese summary; the change list stays
+          // the raw commit list from the en file (identifiers, not prose).
+          if (!entry.sections.length) entry.sections = en.sections;
+          entry.substantive = entry.substantive || en.substantive;
+        } else {
+          byTag.set(m[1], en); // en-only release: fall back to English for both locales
+        }
+      } catch { /* single bad file must not break the catalog */ }
+    }
+  }
+  out.push(...byTag.values());
   out.sort((a, b) => compareReleaseTags(b.tag, a.tag)); // 新→旧；fork 构建号数值感知（aiti.10 > aiti.9，字符串序会错位）
   return out;
 }

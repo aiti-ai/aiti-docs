@@ -19,12 +19,32 @@ interface ReleaseSection {
   title: string;
   items: string[];
 }
+/** Section titles come from the English notes; translate them for the default locale. */
+const SECTION_TITLES_ZH: Record<string, string> = {
+  Features: "新功能",
+  "New extensions": "新扩展",
+  "New extensions & packages": "新扩展与包",
+  "Extension upgrades": "扩展升级",
+  "Bug Fixes": "问题修复",
+  Performance: "性能",
+  "Survive-restart hosting": "托管重启存活",
+  "Host & tooling": "宿主与工具链",
+  Internationalization: "国际化",
+  "Editor, chat & composer UX": "编辑器、聊天与输入框",
+  "Host UI & layout": "宿主界面与布局",
+  "Stability fixes": "稳定性修复",
+  Internal: "内部改动",
+};
+
 interface ReleaseEntry {
   tag: string;
   version: string;
   url: string;
+  /** Default locale (zh) notes */
   highlights: string[];
   sections: ReleaseSection[];
+  /** English notes for /en (releases/en/<tag>.md); absent → fall back to default */
+  en?: { highlights: string[]; sections: ReleaseSection[] };
   substantive: boolean;
 }
 
@@ -67,10 +87,18 @@ export default defineComponent({
 
     const t = (zh: string, en: string) => (isEn.value ? en : zh);
 
-    const renderHighlights = (e: ReleaseEntry) =>
-      e.highlights.length
-        ? h("ul", { class: "release-highlights" }, e.highlights.map((it) => h("li", { innerHTML: it })))
+    /** Pick the locale's notes: /en uses the en tree, everything else the default (zh). */
+    const notesOf = (e: ReleaseEntry) =>
+      isEn.value && e.en ? e.en : { highlights: e.highlights, sections: e.sections };
+
+    const sectionTitle = (title: string) => (isEn.value ? title : SECTION_TITLES_ZH[title] ?? title);
+
+    const renderHighlights = (e: ReleaseEntry) => {
+      const items = notesOf(e).highlights;
+      return items.length
+        ? h("ul", { class: "release-highlights" }, items.map((it) => h("li", { innerHTML: it })))
         : null;
+    };
 
     const renderSections = (e: ReleaseEntry) => {
       const visible = e.sections.filter((s) => s.items.length);
@@ -84,7 +112,7 @@ export default defineComponent({
         [
           ...normal.map((s) =>
             h("div", { class: "release-section", key: s.title }, [
-              h("h4", s.title),
+              h("h4", sectionTitle(s.title)),
               h("ul", s.items.map((it) => h("li", { innerHTML: it }))),
             ]),
           ),
@@ -100,7 +128,7 @@ export default defineComponent({
                         class: "release-internal-toggle",
                         onClick: () => toggleInternal(e.tag),
                       },
-                      `${open ? "▾" : "▸"} ${internal.title} (${internal.items.length})`,
+                      `${open ? "▾" : "▸"} ${sectionTitle(internal.title)} (${internal.items.length})`,
                     ),
                     ...(open
                       ? [h("ul", internal.items.map((it) => h("li", { innerHTML: it })))]
@@ -128,7 +156,7 @@ export default defineComponent({
                   "p",
                   { class: "release-legacy" },
                   t(
-                    "此版本早于 file-based release notes 管线，完整变更见 ",
+                    "此版本早于文件式 release notes 管线，完整变更见 ",
                     "This release predates the file-based notes pipeline — see ",
                   ) + h("a", { href: e.url, target: "_blank", rel: "noopener" }, "GitHub Release"),
                 ),

@@ -90,7 +90,9 @@ function stableFromChannelFile() {
     const { stable } = JSON.parse(readFileSync(join(ROOT, "releases", "CHANNEL.json"), "utf8"));
     if (typeof stable === "string" && /^v\d/.test(stable)) {
       const v = stable.replace(/^v/, "");
-      if (/^\d+\.\d+\.\d+/.test(v) && existsSync(join(ROOT, "releases", stable + ".md"))) return v;
+      const hasNotes = existsSync(join(ROOT, "releases", stable + ".md")) ||
+        existsSync(join(ROOT, "releases", "en", stable + ".md"));
+      if (/^\d+\.\d+\.\d+/.test(v) && hasNotes) return v;
     }
   } catch { /* missing/corrupt → fall through to the network sources */ }
   return null;

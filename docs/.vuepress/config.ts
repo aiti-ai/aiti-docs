@@ -86,7 +86,7 @@ export default defineUserConfig({
     }),
     // 扩展注册表：扫描 docs/extensions/*.md 的 ext frontmatter → 生成 /extensions.json
     extensionsCatalog(),
-    // 变更历史：扫描 releases/*.md（aiti-ai release notes 同步件）→ 生成 /releases.json
+    // 变更历史：扫描 releases/*.md（默认中文）与 releases/en/*.md（英文同步件）→ 生成 /releases.json
     releasesChangelog(),
     // SEO 增强：keywords / og:image / twitter 卡片 / JSON-LD / llms.txt（依赖 extensions.json，须在其后）
     seoEnhance(),

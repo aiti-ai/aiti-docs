@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// sync-releases.mjs — 从 aiti-ai 仓 GitHub Releases 拉取 release notes → releases/*.md
+// sync-releases.mjs — 从 aiti-ai 仓 GitHub Releases 拉取英文 release notes → releases/en/*.md
 //
 // 数据契约：aiti-ai 仓的 file-based release notes（scripts/draft-release-notes.mjs 起草、
-// assemble-release-notes.mjs 装配为 Release body）。每个 release 落为 releases/<tag>.md。
+// assemble-release-notes.mjs 装配为 Release body）。英文原件落 releases/en/<tag>.md；
+// 默认中文译文在 releases/<tag>.md，人工维护 —— 本脚本只写 en/ 子树，不碰中文文件。
 // 旧版本（file-based 管线之前）body 只有 compare 链接 → 也落盘（substantive:false，
 // 文档站展示为"见 GitHub"），保证时间线完整。
 //
@@ -17,7 +18,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = join(ROOT, "releases");
+const OUT = join(ROOT, "releases", "en");
 const REPO = "aiti-ai/aiti-ai";
 const TOKEN = process.env.GITHUB_TOKEN || "";
 const args = process.argv.slice(2);
