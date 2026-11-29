@@ -5,8 +5,8 @@ ext:
   id: aiti-codehub
   name: 研发平台
   nameEn: "CodeHub"
-  description: 云效 / GitHub / Gitee / GitLab 的工作项与代码库统一入口——工作项搜索 / 详情 / 评论、仓库与分支、克隆到工作区、建合并请求；多账号；AI 工具 + skills
-  descriptionEn: "CodeHub — one hub for work items and repositories across Yunxiao / GitHub / Gitee / GitLab: search / detail / comments, repositories and branches, clone into a workspace, merge requests; multi-account; AI tools + skills"
+  description: 云效 / GitHub / Gitee / GitLab / CODING / AtomGit｜GitCode / CNB / Gitea / Bitbucket 的工作项与代码库统一入口——工作项搜索 / 详情 / 评论、仓库与分支、克隆到工作区、建合并请求；多账号；AI 工具 + skills
+  descriptionEn: "CodeHub — one hub for work items and repositories across Yunxiao, GitHub, Gitee, GitLab, CODING, AtomGit|GitCode, CNB, Gitea/Forgejo and Bitbucket: search / detail / comments, repositories and branches, clone into a workspace, merge requests; multi-account; AI tools + skills"
   iconUrl: "/ext-icons/aiti-codehub.svg"
   soul: 需求、分支、会话，在同一个地方。
   soulEn: "Requirements, branches and sessions in one place."
@@ -19,7 +19,7 @@ ext:
   website: https://aiti.pw
   npm: "@aiti-ai/aiti-codehub"
   license: MIT
-  tags: [codehub, workitem, yunxiao, github, gitee, gitlab, repository, multi-account, agent]
+  tags: [codehub, workitem, yunxiao, github, gitee, gitlab, coding, atomgit, gitcode, cnb, gitea, forgejo, bitbucket, repository, multi-account, agent]
 ---
 
 # aiti-codehub（研发平台）
@@ -30,8 +30,8 @@ ext:
 
 ## 两个面
 
-- **工作项**：云效项目 / 工作项（搜索、筛选、详情、评论、自定义字段）；GitHub / Gitee / GitLab issues（仓库维度，列表 / 详情 / 评论）。富文本与 Markdown 描述正常渲染，云效工作项里的图片与附件经扩展代理，PAT 不进浏览器。
-- **代码库**：代码组 / 组织 → 仓库 → 分支；收藏、克隆地址；从「获取工作区」直接克隆（走 `aiti-quickstart` 的 clone 引擎）；云效可创建合并请求。
+- **工作项**：云效项目 / 工作项（搜索、筛选、详情、评论、自定义字段）；CODING 项目协同（需求 / 缺陷 / 任务 / 史诗，项目维度）；GitHub / Gitee / AtomGit｜GitCode / CNB / Gitea｜Forgejo / Bitbucket issues（仓库维度，列表 / 详情 / 评论）。富文本与 Markdown 描述正常渲染，云效工作项里的图片与附件经扩展代理，PAT 不进浏览器。
+- **代码库**：代码组 / 组织 → 仓库 → 分支；收藏、克隆地址；从「获取工作区」直接克隆（走 `aiti-quickstart` 的 clone 引擎）；云效 / CODING 可创建合并请求。
 
 两个面默认停右栏，可浮窗或移到左栏；「最近」跟随工作项面，「设置」共享。
 
@@ -53,8 +53,13 @@ ext:
 | GitHub | PAT + device code + 本机 `gh` | issues | 组织 / 仓库 / 分支 | 只读 |
 | Gitee | PAT | issues | 组织 / 仓库 / 分支 | 只读 |
 | GitLab | PAT + device code（17.1+） | issues | 组 / 仓库 / 分支 | 只读 |
+| CODING | PAT | 项目 / 需求 / 缺陷 / 任务 / 史诗 | 项目 / 仓库 / 分支 | 创建 |
+| AtomGit｜GitCode | PAT | issues | 组织 / 仓库 / 分支 | 只读 |
+| CNB | PAT | issues | 组织 / 仓库 / 分支 | 只读 |
+| Gitea / Forgejo | PAT（自建实例） | issues | 组织 / 仓库 / 分支 | 只读 |
+| Bitbucket | PAT（账号 + API token） | issues | 工作区 / 仓库 / 分支 | 只读 |
 
-自建 GitLab / GitHub Enterprise 可配 `baseUrl`。
+自建 GitLab / GitHub Enterprise / Gitea / Forgejo 可配 `baseUrl`；AtomGit 与 GitCode 共用一套 API（2025 年底合并，账号互通，默认 api.atomgit.com，可切 api.gitcode.com）。
 
 ## 安装
 

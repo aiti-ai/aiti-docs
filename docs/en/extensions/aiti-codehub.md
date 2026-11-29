@@ -1,7 +1,7 @@
 ---
 title: aiti-codehub (R&D hub)
 icon: 🗂️
-description: One hub for work items and repositories across Yunxiao, GitHub, Gitee and GitLab — work item search/detail/comments, repositories and branches, clone into a workspace, merge requests; multiple accounts; AI tools and skills.
+description: One hub for work items and repositories across Yunxiao, GitHub, Gitee, GitLab, CODING, AtomGit|GitCode, CNB, Gitea/Forgejo and Bitbucket — work item search/detail/comments, repositories and branches, clone into a workspace, merge requests; multiple accounts; AI tools and skills.
 ---
 
 # aiti-codehub (R&D hub)
@@ -12,8 +12,8 @@ Brings work items and repositories from your R&D platforms into the workbench, s
 
 ## Two surfaces
 
-- **Work items**: Yunxiao projects / work items (search, filters, detail, comments, custom fields); GitHub / Gitee / GitLab issues (repo-scoped list / detail / comments). Rich text and Markdown descriptions render properly; images and attachments inside Yunxiao work items are proxied by the extension, and the PAT never reaches the browser.
-- **Repositories**: namespace / group → repository → branches; favorites and clone URLs; clone straight from *Get a workspace* (through the `aiti-quickstart` clone engine); create merge requests on Yunxiao.
+- **Work items**: Yunxiao projects / work items (search, filters, detail, comments, custom fields); CODING project collaboration (requirements / defects / tasks / epics, project-scoped); GitHub / Gitee / AtomGit|GitCode / CNB / Gitea|Forgejo / Bitbucket issues (repo-scoped list / detail / comments). Rich text and Markdown descriptions render properly; images and attachments inside Yunxiao work items are proxied by the extension, and the PAT never reaches the browser.
+- **Repositories**: namespace / group → repository → branches; favorites and clone URLs; clone straight from *Get a workspace* (through the `aiti-quickstart` clone engine); create merge requests on Yunxiao and CODING.
 
 Both surfaces dock in the right panel by default and can float or move to the left sidebar; *Recent* belongs to the work-items surface and *Settings* is shared.
 
@@ -35,8 +35,13 @@ A platform can hold several accounts (personal + work + bot): the default accoun
 | GitHub | PAT + device code + local `gh` | issues | orgs / repositories / branches | read-only |
 | Gitee | PAT | issues | orgs / repositories / branches | read-only |
 | GitLab | PAT + device code (17.1+) | issues | groups / repositories / branches | read-only |
+| CODING | PAT | projects / requirements / defects / tasks / epics | projects / repositories / branches | create |
+| AtomGit\|GitCode | PAT | issues | orgs / repositories / branches | read-only |
+| CNB | PAT | issues | orgs / repositories / branches | read-only |
+| Gitea / Forgejo | PAT (self-hosted) | issues | orgs / repositories / branches | read-only |
+| Bitbucket | PAT (account + API token) | issues | workspaces / repositories / branches | read-only |
 
-Self-hosted GitLab and GitHub Enterprise are supported through `baseUrl`.
+Self-hosted GitLab, GitHub Enterprise, Gitea and Forgejo are supported through `baseUrl`; AtomGit and GitCode share one API (merged in late 2025, accounts carry over — api.atomgit.com by default, api.gitcode.com as an override).
 
 ## Install
 

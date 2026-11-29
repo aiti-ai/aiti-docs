@@ -29,7 +29,7 @@ AI 助手读我：本站是 aiti 生态官方文档。扩展注册表含 83+ 个
 - [aiti-claude-code-agent](https://aiti.pw/extensions/aiti-claude-code-agent.html): 驱动 Claude Code CLI 会话 —— 从 All Sessions 恢复历史行（agentKey: claude）；claude 2.1.318+ keyring 凭据三级裁决登录态
 - [aiti-cmd](https://aiti.pw/extensions/aiti-cmd.html): 命令管理器 —— 真 PTY 终端 + 常用命令 + 消息识别执行 + agent 命令实时观察 + 跨扩展统一执行出口
 - [aiti-codebuddy-agent](https://aiti.pw/extensions/aiti-codebuddy-agent.html): 腾讯 CodeBuddy Code CLI（cbc）驱动 —— stream 长连接（默认）+ exec 兜底双模式 + --resume 接入 All Sessions，control_request 三通道，API-key env 登录
-- [aiti-codehub](https://aiti.pw/extensions/aiti-codehub.html): 云效 / GitHub / Gitee / GitLab 的工作项与代码库统一入口——工作项搜索 / 详情 / 评论、仓库与分支、克隆到工作区、建合并请求；多账号；AI 工具 + skills
+- [aiti-codehub](https://aiti.pw/extensions/aiti-codehub.html): 云效 / GitHub / Gitee / GitLab / CODING / AtomGit｜GitCode / CNB / Gitea / Bitbucket 的工作项与代码库统一入口——工作项搜索 / 详情 / 评论、仓库与分支、克隆到工作区、建合并请求；多账号；AI 工具 + skills
 - [aiti-codex-agent](https://aiti.pw/extensions/aiti-codex-agent.html): OpenAI Codex CLI driver —— exec --json + resume 接入 All Sessions；认证双轨（auth.json OAuth / openrouter env），直播与冷回放同形原生工具卡
 - [aiti-configs](https://aiti.pw/extensions/aiti-configs.html): 配置的安全网 —— AI/人改配置、改扩展改坏了，有锅可回、有 diff 可看、一键恢复；系统崩了，命令行哨兵不依赖出问题系统本身兜底恢复
 - [aiti-containers](https://aiti.pw/extensions/aiti-containers.html): 把 VS Code Container Tools 的核心体验搬进 AI 窗——容器 / 镜像 / 卷 / 网络 / compose 项目一个面板管完，同一套动作也以 agent 工具交给 AI，危险操作有统一确认协议
