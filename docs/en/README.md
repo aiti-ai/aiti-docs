@@ -1,10 +1,10 @@
 ---
 home: true
 title: Self-Hosted AI Dev Workbench · Enhanced pi-web
-description: A self-hosted AI development workbench built on the open-source pi-web — pi / Claude Code / Codex / Qoder agents managed in one panel, 60+ built-in extensions out of the box, AI secret masking (paste-safe by default), multi-key model rotation & aggregation, terminal/VNC/RDP, remote-control AI from IM. One command to install, browser-first.
+description: A self-hosted AI development workbench built on the open-source pi-web — pi / Claude Code / Codex / Qoder agents managed in one panel, 70+ built-in extensions out of the box, AI secret masking (paste-safe by default), multi-key model rotation & aggregation, terminal/VNC/RDP, remote-control AI from IM. One command to install, browser-first.
 heroImage: /logo.svg
 heroText: Self-hosted AI dev workbench
-tagline: "aiti (pronounced /aiti/) — enhanced pi-web: all your agents in one panel, 60+ built-in extensions, one command to install"
+tagline: "aiti (pronounced /aiti/) — enhanced pi-web: all your agents in one panel, 70+ built-in extensions, one command to install"
 keywords: self-hosted, AI workbench, aiti-agent, pi-web, pi web ui, multi-agent, model aggregation, multi-key rotation, IM remote control, terminal, VNC, RDP, AI debugging, page injection, MCP bridge, Claude Code, AI agent
 actions:
   - text: Quick install
@@ -16,7 +16,7 @@ actions:
 
 features:
   - title: aiti-agent · Web workbench
-    details: Self-hosted (built on pi-web), one command to install, browser-first; 60+ built-in extensions out of the box, pi CLI / IDE extensions operate the same sessions
+    details: Self-hosted (built on pi-web), one command to install, browser-first; 70+ built-in extensions out of the box, pi CLI / IDE extensions operate the same sessions
     link: /en/products/aiti-agent.md
   - title: Multi-agent, one panel
     icon: 🤖🤖
@@ -32,7 +32,7 @@ features:
     link: /en/guide/install.md
   - title: Extension registry
     icon: 🧩
-    details: 71 extensions browsable by category, auto-discovered by aiti-agent; every feature grows an "AI help point" — one sentence to draft config, AI fills the form, you review and commit
+    details: 90+ extensions browsable by category, auto-discovered by aiti-agent; every feature grows an "AI help point" — one sentence to draft config, AI fills the form, you review and commit
     link: /en/extensions/
   - title: Terminal · VNC · RDP
     icon: 🖥️
@@ -69,7 +69,7 @@ footer: MIT Licensed | Copyright © 2026 aiti-ai
 npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web && pi-web
 ```
 
-On first launch, sign in or fill an API key in the **Models** panel and start chatting — the 60+ built-in extensions are already in place. No global install? `npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest` runs it directly; other methods (curl / PowerShell / Docker) in the **[install guide](/en/guide/install.md)**.
+On first launch, sign in or fill an API key in the **Models** panel and start chatting — the 70+ built-in extensions are already in place. No global install? `npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest` runs it directly; other methods (curl / PowerShell / Docker) in the **[install guide](/en/guide/install.md)**.
 
 Want to look around first? Online demo (mock data): **[demo.aiti.pw](https://demo.aiti.pw/)**.
 
@@ -81,7 +81,7 @@ Want to look around first? Online demo (mock data): **[demo.aiti.pw](https://dem
 | --- | :---: | :---: |
 | Web UI · sessions / projects / worktrees | ✅ | ✅ same lineage |
 | **All agents in one panel** | — | ✅ pi / Claude Code / Codex / Qoder / any ACP agent |
-| **60+ built-in extensions** | plugin mechanism | ✅ out of the box: terminal / VNC / RDP / IM / tunnels … |
+| **70+ built-in extensions** | plugin mechanism | ✅ out of the box: terminal / VNC / RDP / IM / tunnels … |
 | **Model management, end to end** | — | ✅ wizard + multi-key sticky rotation + aggregation + probing |
 | **AI secret masking** (paste-safe by default) | — | ✅ keys pasted into prompts become placeholders before the model sees them, restored for tool execution |
 | **Page-debug injection** (AI in the page) | — | ✅ aiti-devtools: Vite / webpack / Nuxt / Astro plugins |
@@ -108,17 +108,17 @@ Want to look around first? Online demo (mock data): **[demo.aiti.pw](https://dem
 | 🛡️ **Config safety net** | AI or human breaks a config: there's a diff to inspect and one-click rollback; if the system crashes, the CLI watchdog recovers without depending on the broken system itself | [aiti-configs](/en/extensions/aiti-configs.md) |
 | 🛡️ **AI secret masking (Paste-safe by default)** | keys/tokens pasted into prompts become placeholders before the model sees them and are restored for tool execution — CJK keywords supported, per-send wire evidence available | first-party pi plugin [pi-secret-mask](/en/guide/install.md) (pre-installed) |
 | 📤 **Share it out** | The workbench lives on your own machine, unreachable from outside — pick a session / message / file and send it through a share target (Gitee / image hosts / OSS / note archives, 161 built in) to get a public URL, with automatic redaction and a QR code | [aiti-msg-share](/en/extensions/aiti-msg-share.md) · [content-share](/en/extensions/content-share.md) |
-| 🧩 **And more** | Message navigation, token usage dashboard, in-place code editing, draft protection, prompt bookmarks … see all 71 extensions in one place | [Extension registry](/en/extensions/) |
+| 🧩 **And more** | Message navigation, token usage dashboard, in-place code editing, draft protection, prompt bookmarks … see all 90+ extensions in one place | [Extension registry](/en/extensions/) |
 | 🛠️ **Page-debugging toolchain (aiti-devtools)** | The AI moves into the web page, face-to-face debugging — sees it, clicks it, changes it; adapted to DSH / OpenClaw / OpenCode across hosts | [aiti-devtools overview →](/en/devtools/) |
 
-> The full item-by-item breakdown — upstream vs in-house attribution, composer key reference, 60+ extensions in detail → [Features at a Glance](/en/guide/features.md).
+> The full item-by-item breakdown — upstream vs in-house attribution, composer key reference, 70+ extensions in detail → [Features at a Glance](/en/guide/features.md).
 
 ## What is aiti?
 
 **aiti** (pronounced `/aiti/`, echoing a sneeze — "AI development as natural as a sneeze") is an **AI development tool ecosystem** powered by **pi**:
 
 - **Main product · web workbench**: `aiti-agent` is a self-hosted personal AI development workbench (npm package [`@aiti-ai/pi-web`](/en/guide/install.md), built on the open-source pi-web project, see [project origin](/en/guide/origin.md)) —
-  browser-first with **60+ built-in extensions** out of the box: multi-agent session management, model management, IM integration, terminal / virtual display / remote desktop, service tunnels, development lineage, config safety net …
+  browser-first with **70+ built-in extensions** out of the box: multi-agent session management, model management, IM integration, terminal / virtual display / remote desktop, service tunnels, development lineage, config safety net …
   Because it shares pi's lineage, pi CLI and pi IDE extensions operate the same sessions; one command to install, one-command Docker start.
 - **Page-debugging toolchain**: `aiti-devtools` injects into Vite / Vue / Next / Svelte and other mainstream dev tools, and `aiti-bridge` retrofits any AI agent as an MCP bridge —
   bringing the AI to the page development front line, where the page itself becomes debuggable, interactive, and answerable. See **[/devtools/](/en/devtools/)**.
@@ -187,7 +187,7 @@ See [Local development and one-command start](/en/guide/local-dev.md).
 
 | Layer | Product | Package / form | Role |
 |---|---|---|---|
-| Entry | aiti-agent | `@aiti-ai/pi-web` · Web + Docker | Self-hosted AI dev workbench (based on pi-web), 60+ built-in extensions |
+| Entry | aiti-agent | `@aiti-ai/pi-web` · Web + Docker | Self-hosted AI dev workbench (based on pi-web), 70+ built-in extensions |
 | Injection | aiti-devtools family | `@aiti-ai/aiti-devtools-*` · plugins/SDK | Embeds into mainstream dev tools, local injection |
 | Bridge | aiti-bridge | `@aiti-ai/aiti-bridge` · local service | Configures devtools, retrofits AI agents |
 | Agent | Any AI agent | Claude Code / Cursor / IDE AI | Operates pages via MCP, straight into the IDE window |

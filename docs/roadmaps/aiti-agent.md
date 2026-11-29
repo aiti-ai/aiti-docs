@@ -25,7 +25,7 @@ tags: [roadmap, aiti-agent]
 ## 能力五层（现状）
 
 ```
-UI 层：会话/服务/终端/桌面/调试 统一界面                        ← ✅（60+ 扩展生态）
+UI 层：会话/服务/终端/桌面/调试 统一界面                        ← ✅（70+ 扩展生态）
 调试可视化层：CDP(Chrome) · VNC(桌面) · PTY(终端)              ← ✅ 主干（MCP 通道 + aiti-cmd）
 暴露层：service-tunnels（HTTP vhost + TCP 隧道 + TOTP）         ← ✅（已独立开源仓）
 执行层：多 agent 后端（pi + 12 家 CLI + ACP）+ 真实工作区/Docker ← ✅

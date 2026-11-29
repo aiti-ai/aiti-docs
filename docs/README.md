@@ -1,10 +1,10 @@
 ---
 home: true
 title: 自托管 AI 开发工作台 · pi-web 增强发行版
-description: 基于开源 pi-web 打造的自托管 AI 开发工作台：pi / Claude Code / Codex / Qoder 多 agent 一个面板全看管，60+ 内置扩展开箱即用，AI 脱敏（随手贴，不泄密），模型多 key 轮转与聚合，终端/VNC/RDP 远程无忧，IM 里遥控 AI——一条命令安装，浏览器即用。
+description: 基于开源 pi-web 打造的自托管 AI 开发工作台：pi / Claude Code / Codex / Qoder 多 agent 一个面板全看管，70+ 内置扩展开箱即用，AI 脱敏（随手贴，不泄密），模型多 key 轮转与聚合，终端/VNC/RDP 远程无忧，IM 里遥控 AI——一条命令安装，浏览器即用。
 heroImage: /logo.svg
 heroText: 自托管 AI 开发工作台
-tagline: "aiti（发音 /aiti/）—— 基于 pi-web 增强：多 agent 同堂 · 60+ 内置扩展 · 一条命令安装、浏览器即用"
+tagline: "aiti（发音 /aiti/）—— 基于 pi-web 增强：多 agent 同堂 · 70+ 内置扩展 · 一条命令安装、浏览器即用"
 keywords: 自托管, AI 工作台, aiti-agent, pi-web, pi web ui, 多 agent, AI 脱敏, 密钥脱敏, API key 保护, 模型聚合, 多 key 轮转, IM 遥控, 终端, VNC, RDP, AI 调试, 页面注入, MCP 桥, Claude Code, AI agent
 actions:
   - text: 快速安装
@@ -16,7 +16,7 @@ actions:
 
 features:
   - title: aiti-agent · Web 工作台
-    details: 自托管（基于 pi-web 构建），一条命令安装、浏览器即用；60+ 内置扩展开箱即用，兼容 pi CLI / IDE 扩展操作同一批会话
+    details: 自托管（基于 pi-web 构建），一条命令安装、浏览器即用；70+ 内置扩展开箱即用，兼容 pi CLI / IDE 扩展操作同一批会话
     link: /products/aiti-agent.md
   - title: 多 agent 同堂
     icon: 🤖🤖
@@ -32,7 +32,7 @@ features:
     link: /guide/install.md
   - title: 扩展注册表
     icon: 🧩
-    details: 71 个扩展按分类浏览，aiti-agent 自动发现；每个功能都长着「AI 帮助点」——一句话生成配置、AI 回填表单、审核后落地
+    details: 90+ 个扩展按分类浏览，aiti-agent 自动发现；每个功能都长着「AI 帮助点」——一句话生成配置、AI 回填表单、审核后落地
     link: /extensions/
   - title: 终端 · VNC · RDP
     icon: 🖥️
@@ -69,7 +69,7 @@ footer: MIT Licensed | Copyright © 2026 aiti-ai
 npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web && pi-web
 ```
 
-首启后在 **Models** 面板登录或填 API key 即可开聊——60+ 内置扩展已就位，无需逐个安装。不想全局安装？`npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest` 可免安装直跑；其余方式（curl / PowerShell / Docker）见 **[安装指南](/guide/install.md)**。
+首启后在 **Models** 面板登录或填 API key 即可开聊——70+ 内置扩展已就位，无需逐个安装。不想全局安装？`npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest` 可免安装直跑；其余方式（curl / PowerShell / Docker）见 **[安装指南](/guide/install.md)**。
 
 想先看看效果？在线 demo（mock 数据）：**[demo.aiti.pw](https://demo.aiti.pw/)**。
 
@@ -81,7 +81,7 @@ npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web && pi-web
 | --- | :---: | :---: |
 | Web UI · 会话 / 项目 / worktree 管理 | ✅ | ✅ 同源兼容 |
 | **多 agent 同堂**（一个面板全看管） | — | ✅ pi / Claude Code / Codex / Qoder / 任意 ACP agent |
-| **60+ 内置扩展** | 插件机制 | ✅ 开箱即用：终端 / VNC / RDP / IM 接入 / 隧道…… |
+| **70+ 内置扩展** | 插件机制 | ✅ 开箱即用：终端 / VNC / RDP / IM 接入 / 隧道…… |
 | **模型管理一条龙** | — | ✅ 添加向导 + 多 key 粘性轮转 + 聚合 + 可用性探测 |
 | **AI 脱敏**（随手贴，不泄密） | — | ✅ 贴进 prompt 的密钥发送模型前变占位符、工具执行时还原真值 |
 | **页面调试注入**（AI 进驻网页） | — | ✅ aiti-devtools：Vite / webpack / Nuxt / Astro 插件 |
@@ -109,17 +109,17 @@ npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web && pi-web
 | 🛡️ **配置安全网** | AI/人改坏配置：有 diff 可看、一键回滚；系统崩了，命令行 watchdog 不依赖出问题的系统本身兜底恢复 | [aiti-configs](/extensions/aiti-configs.md) |
 | 🛡️ **AI 脱敏（Paste-safe by default）** | 贴进 prompt 的 token、密钥发送模型前自动变占位符，工具执行时自动还原真值——随手贴，不泄密；中文关键词原生支持，每次发送可出线上证据 | 第一方 pi 插件 [pi-secret-mask](/guide/install.md)（默认预装） |
 | 📤 **分享到公网** | 工作台在自己机器上、外网进不来——选一段会话/消息/文件，经分享目标（Gitee/图床/OSS/笔记库，161 个内置）换回公网 URL，上传前自动脱敏，结果附二维码 | [aiti-msg-share](/extensions/aiti-msg-share.md) · [content-share](/extensions/content-share.md) |
-| 🧩 **还有更多** | 消息导航、Token 用量看板、编辑器当场改码、草稿保护、prompt 收藏…… 71 个扩展一次看全 | [扩展注册表](/extensions/) |
+| 🧩 **还有更多** | 消息导航、Token 用量看板、编辑器当场改码、草稿保护、prompt 收藏…… 90+ 个扩展一次看全 | [扩展注册表](/extensions/) |
 | 🛠️ **页面调试工具链（aiti-devtools）** | AI 进驻网页，面对面调试——看得见、点得着、改得了；已适配 DSH / OpenClaw / OpenCode 跨宿主 | [aiti-devtools 总览 →](/devtools/) |
 
-> 逐项拆解全部能力（含上游 / 自研来源标注、输入框按键速查、60+ 扩展细节）→ [特色功能全览（features）](/guide/features.md)。
+> 逐项拆解全部能力（含上游 / 自研来源标注、输入框按键速查、70+ 扩展细节）→ [特色功能全览（features）](/guide/features.md)。
 
 ## 什么是 aiti？
 
 **aiti**（发音 `/aiti/`，谐音「阿嚏」——「AI 开发像打喷嚏一样简单自然」）是一个以 **pi** 为引擎的 **AI 开发工具生态**：
 
 - **主产品 · Web 工作台**：`aiti-agent` 是自托管的个人 AI 开发工作台（npm 包 [`@aiti-ai/pi-web`](/guide/install.md)，基于开源项目 pi-web 构建，来历见[项目起源](/guide/origin.md)）——
-  浏览器为主操作面，**60+ 内置扩展**开箱即用：多 agent 会话管理、模型管理、IM 接入、终端/虚拟屏/远程桌面、服务隧道、开发血缘、配置安全网……
+  浏览器为主操作面，**70+ 内置扩展**开箱即用：多 agent 会话管理、模型管理、IM 接入、终端/虚拟屏/远程桌面、服务隧道、开发血缘、配置安全网……
   与 pi 同源兼容，pi CLI 与 pi IDE 扩展可操作同一批会话；一条命令安装，Docker 一键启动。
 - **页面调试工具链**：`aiti-devtools` 注入到 Vite / Vue / Next / Svelte 等主流开发工具，`aiti-bridge` 作为 MCP 桥改造任意 AI agent——
   把 AI 请到页面开发现场，页面就是可调试、可交互、可回答 AI 问题的对象。详见 **[/devtools/](/devtools/)**。
@@ -188,7 +188,7 @@ npm run local -- --prod  # 编译运行（next build + next start）
 
 | 层 | 产品 | 包名 / 形态 | 定位 |
 |---|---|---|---|
-| 入口层 | aiti-agent | `@aiti-ai/pi-web` · Web + Docker | 自托管 AI 开发工作台（基于 pi-web），60+ 内置扩展 |
+| 入口层 | aiti-agent | `@aiti-ai/pi-web` · Web + Docker | 自托管 AI 开发工作台（基于 pi-web），70+ 内置扩展 |
 | 注入层 | aiti-devtools 系列 | `@aiti-ai/aiti-devtools-*` · 插件/SDK | 嵌入主流开发工具，本地注入 |
 | 桥接层 | aiti-bridge | `@aiti-ai/aiti-bridge` · 本地服务 | 配置 devtools、改造 AI agent |
 | Agent 层 | 任意 AI agent | Claude Code / Cursor / IDE AI | 经 MCP 操作页面、直达 IDE 窗口 |
