@@ -43,7 +43,8 @@ When creating a new session on an external agent backend, the model picker gains
 | codex (native + ACP) | ✅ end to end over the OpenAI Responses protocol (isolated `CODEX_HOME`; tool calls verified with the CLI) |
 | omp | ⛔ adapter does not pass the injection through yet (recipe in place, enable after verification) |
 | pi-acp | — not needed: pi-acp uses pi's own `models.json` + credentials, the same configuration we run |
-| gemini / cursor / qwen / kimi / goose / droid … | not wired: no base-URL override, per-CLI work needed |
+| gemini / qwen / iflow / cline / copilot / cursor / codebuddy and 10 more | not wired: the binaries expose no base-URL override at all (own endpoints or hosted services) |
+| droid / goose / kimi / devin / auggie | measured, not viable: droid needs Factory auth, goose needs config.yaml, kimi's base URL is for its own cloud, devin answers through its hosted backend, auggie's shape is undocumented |
 
 **Option 2: three environment variables**
 

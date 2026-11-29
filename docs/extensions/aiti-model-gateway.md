@@ -60,7 +60,8 @@ pi-web 里配好的模型（provider、API key、组合模型，全在 `models.j
 | codex（原生 + ACP） | ✅ 端到端（OpenAI Responses 协议，`CODEX_HOME` 隔离配置；CLI 直测含工具调用） |
 | omp | ⛔ 适配器暂不透传注入（配方已写好，验证后再开） |
 | pi-acp | — 不需要：pi-acp 用 pi 自己的 `models.json` + 凭据，与我们同配置 |
-| gemini / cursor / qwen / kimi / goose / droid 等 | 未接：无 base-url 覆盖入口，需各自适配 |
+| gemini / qwen / iflow / cline / copilot / cursor / codebuddy 等 16 家 | 未接：二进制里没有 base-url 覆盖入口（自家端点或托管服务） |
+| droid / goose / kimi / devin / auggie | 实测不成立：droid 需 Factory 鉴权、goose 要 config.yaml、kimi 的 base-url 是给自家云、devin 走自家托管后端、auggie 的形状未文档化 |
 
 **方式二：手写三行环境变量**
 
