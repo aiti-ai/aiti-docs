@@ -48,7 +48,17 @@ pi-web 里配好的模型（provider、API key、组合模型，全在 `models.j
 
 **方式一：模型选择器里选「pi 模型」**（推荐）
 
-新建会话选外部 agent 后端（25 家 ACP 后端、Claude Code / Codex / omp 等）时，模型选择器多出一个「pi: 模型」分组；选中即让该 agent 的 LLM 请求接到网关——不用手写任何配置文件。运行中还能换 pi 模型，支持的后端热切换（claude 类每轮请求自带模型），只认启动期 env 的后端会提示「重启生效」。
+新建会话选外部 agent 后端时，模型选择器多出一个「pi: 模型」分组；选中即让该 agent 的 LLM 请求接到网关——不用手写任何配置文件。运行中还能换 pi 模型：每轮请求自带模型的后端热切换，只认启动期配置的后端会提示「重启生效」。
+
+**已实测接通的只有真正能读 OpenAI/Anthropic base-url 的那批**（给接不上的后端出 pi 模型只会让用户选完报错，所以这类后端不出条目）：
+
+| 后端 | 状态 |
+|---|---|
+| Claude Code（原生 + ACP） | ✅ 端到端，含工具调用与运行中换模型（热切换） |
+| opencode（ACP） | ✅ 端到端（内联 `OPENCODE_CONFIG_CONTENT`），切模型需重启会话 |
+| codex（原生 + ACP） | ⛔ 新版已移除 `wire_api="chat"`，只认 Responses API → 等 `/v1/responses` |
+| omp / pi-acp | ⛔ 适配器暂不透传注入（配方已写好，验证后再开） |
+| gemini / cursor / qwen / kimi / goose / droid 等 | 未接：无 base-url 覆盖入口，需各自适配 |
 
 **方式二：手写三行环境变量**
 

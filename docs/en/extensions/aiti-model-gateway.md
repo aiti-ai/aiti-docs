@@ -31,7 +31,17 @@ Model names accept three forms: `provider/modelId` (exact), a bare model id (sam
 
 **Option 1: pick a "pi model" in the model picker** (recommended)
 
-When creating a new session on an external agent backend (25 ACP backends, Claude Code / Codex / omp …), the model picker gains a "pi: model" group; selecting one routes that agent's LLM traffic through the gateway — no config file to write. A pi model can also be switched mid-session: hot switch where the backend carries the model per request, with a "restart to apply" hint for env-only backends.
+When creating a new session on an external agent backend, the model picker gains a "pi: model" group; selecting one routes that agent's LLM traffic through the gateway — no config file to write. A pi model can also be switched mid-session: hot switch where the backend carries the model per request, with a "restart to apply" hint for backends that only read config at startup.
+
+**Only backends that really honour an OpenAI/Anthropic base URL are offered** (offering a model a CLI cannot consume would just fail on selection):
+
+| Backend | Status |
+|---|---|
+| Claude Code (native + ACP) | ✅ end to end, tool calls included, mid-session model switch (hot) |
+| opencode (ACP) | ✅ end to end (inline `OPENCODE_CONFIG_CONTENT`); model switch needs a session restart |
+| codex (native + ACP) | ⛔ current CLI dropped `wire_api="chat"` — Responses API only, waiting on `/v1/responses` |
+| omp / pi-acp | ⛔ adapters do not pass the injection through yet (recipe in place, enable after verification) |
+| gemini / cursor / qwen / kimi / goose / droid … | not wired: no base-URL override, per-CLI work needed |
 
 **Option 2: three environment variables**
 
