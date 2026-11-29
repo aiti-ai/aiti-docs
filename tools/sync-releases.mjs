@@ -50,8 +50,8 @@ for (const r of releases) {
   if (existsSync(file) && FORCE) updated++; else added++;
   console.log(`+ ${tag} (${date})`);
 }
-// Prune: a release deleted upstream (e.g. a withdrawn/unsanitized build) must not
-// linger in the docs timeline — delete the local file the remote no longer has.
+// Prune: a release deleted upstream must not linger in the docs timeline —
+// delete the local file the remote no longer has.
 for (const name of readdirSync(OUT)) {
   const m = name.match(/^(v.+)\.md$/);
   if (!m || remoteTags.has(m[1])) continue;
