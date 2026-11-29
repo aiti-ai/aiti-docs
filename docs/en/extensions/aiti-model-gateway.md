@@ -49,7 +49,7 @@ OPENAI_BASE_URL=https://<host>/api/extensions/aiti-model-gateway/v1
 OPENAI_API_KEY=<gateway token>
 ```
 
-> Two measured caveats: Claude Code reads the `env` block of `~/.claude/settings.json` and **overrides process env** (give it an isolated `CLAUDE_CONFIG_DIR` when needed), and its base URL must not include `/v1` (the SDK appends `/v1/messages` itself).
+> Three measured caveats: ① Claude Code reads the `env` block of `~/.claude/settings.json` and **overrides process env** (give it an isolated `CLAUDE_CONFIG_DIR` when needed); ② its base URL must not include `/v1` (the SDK appends `/v1/messages` itself); ③ **the window and output cap must be declared explicitly** — `CLAUDE_CODE_AUTO_COMPACT_WINDOW` plus `CLAUDE_CODE_MAX_OUTPUT_TOKENS` is the only correct path (otherwise the CLI assumes 200k/8k and silently degrades). Picking a "pi model" in the picker injects both automatically; with hand-written env, add them yourself.
 
 ## Tokens and usage
 

@@ -66,7 +66,7 @@ OPENAI_BASE_URL=https://<host>/api/extensions/aiti-model-gateway/v1
 OPENAI_API_KEY=<网关 token>
 ```
 
-> 注意两点实测结论：Claude Code 会读 `~/.claude/settings.json` 的 `env` 块并**覆盖进程 env**，需要隔离时给 `CLAUDE_CONFIG_DIR`；它的 base URL 不要带 `/v1`（SDK 自己追加 `/v1/messages`）。
+> 三条实测结论：① Claude Code 会读 `~/.claude/settings.json` 的 `env` 块并**覆盖进程 env**，需要隔离时给 `CLAUDE_CONFIG_DIR`；② base URL 不要带 `/v1`（SDK 自己追加 `/v1/messages`）；③ **窗口/输出上限必须显式声明**——`CLAUDE_CODE_AUTO_COMPACT_WINDOW` + `CLAUDE_CODE_MAX_OUTPUT_TOKENS` 是唯一正确路径（否则 CLI 按 200k/8k 假设，静默降级）。选「pi 模型」时这两项由扩展自动注入；手写 env 时请自己带上。
 
 ## Token 与用量
 
