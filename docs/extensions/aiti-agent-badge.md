@@ -12,11 +12,12 @@ ext:
   soulEn: "Who is running, where it lives, whether it is alive — one badge says it all."
   type: aiti-ext
   category: 聊天增强
-  version: "0.1.3"
+  version: "0.1.4"
   status: active
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
+  npm: "@aiti-ai/aiti-agent-badge"
   license: MIT
   tags: [agent, badge, hosting, subprocess, composer, session]
 ---

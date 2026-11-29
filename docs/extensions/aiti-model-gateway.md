@@ -12,11 +12,12 @@ ext:
   soulEn: "Configure the model once, use it everywhere."
   type: extension
   category: 模型与用量
-  version: "0.1.0"
+  version: "0.1.1"
   status: beta
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
+  npm: "@aiti-ai/aiti-model-gateway"
   license: MIT
   tags: [gateway, openai-compatible, anthropic, messages-api, model-export, token, usage, agent]
 ---

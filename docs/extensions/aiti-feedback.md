@@ -17,6 +17,7 @@ ext:
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
+  npm: "@aiti-ai/aiti-feedback"
   license: MIT
   tags: [feedback, issue, github, privacy, sanitize]
 ---

@@ -12,11 +12,12 @@ ext:
   soulEn: "An upgrade should be a tire change, not a pit stop."
   type: aiti-ext
   category: 系统与管理
-  version: "0.1.0"
+  version: "0.1.1"
   status: beta
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
+  npm: "@aiti-ai/aiti-updater"
   license: MIT
   tags: [upgrade, updater, version, service, systemd, prefetch]
 ---

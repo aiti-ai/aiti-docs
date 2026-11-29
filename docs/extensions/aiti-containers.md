@@ -17,6 +17,7 @@ ext:
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
+  npm: "@aiti-ai/aiti-containers"
   license: MIT
   tags: [docker, podman, nerdctl, compose, containers, images, volumes]
 ---

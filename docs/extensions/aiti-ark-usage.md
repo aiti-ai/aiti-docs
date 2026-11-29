@@ -12,11 +12,12 @@ ext:
   soulEn: "How much plan is left, without going to look it up."
   type: aiti-ext
   category: 模型与用量
-  version: "0.1.0"
+  version: "0.1.1"
   status: beta
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
+  npm: "@aiti-ai/aiti-ark-usage"
   license: MIT
   tags: [usage, quota, ark, volcengine, coding-plan, agent-plan, adapter]
 ---

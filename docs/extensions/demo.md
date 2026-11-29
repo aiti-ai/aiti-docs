@@ -12,7 +12,7 @@ ext:
   soul: 框架先有例子，人才有样子。
   type: aiti-ext
   category: 示例
-  version: "0.2.5"
+  version: "0.2.6"
   status: experimental
   author: aiti-ai
   publisher: aiti-ai
