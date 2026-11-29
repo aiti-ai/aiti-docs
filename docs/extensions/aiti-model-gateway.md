@@ -64,6 +64,8 @@ pi-web 里配好的模型（provider、API key、组合模型，全在 `models.j
 | pi-acp | — 不需要：pi-acp 用 pi 自己的 `models.json` + 凭据，与我们同配置 |
 | gemini / qwen / iflow / cline / copilot / cursor / codebuddy 等 16 家 | 未接：二进制里没有 base-url 覆盖入口（自家端点或托管服务） |
 | droid / goose / iflow / kimi / devin / auggie | 实测不成立：droid 需 Factory 鉴权、goose 要 config.yaml、kimi / iflow 的 base-url 是给自家云、devin 走自家托管后端、auggie 的形状未文档化 |
+| cline / codebuddy | **支持自定义 provider，但卡自家账号**：cline 可用 `CLINE_PROVIDER_SETTINGS_PATH`、codebuddy 可用 `customModels` + `CODEBUDDY_CONFIG_DIR`；实测均返回 401 要求登录自有账号。登录后我们生成的配置即生效 |
+| gemini / cursor-agent | 无 provider 配置入口（gemini 只有泛化 baseUrl；cursor 的 `CURSOR_API_URL` 是自家 controller） |
 
 **方式二：手写三行环境变量**
 

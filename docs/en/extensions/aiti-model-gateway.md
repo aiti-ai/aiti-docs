@@ -46,7 +46,9 @@ When creating a new session on an external agent backend, the model picker gains
 | omp (Oh My Pi) | ✅ end to end (isolated `PI_CODING_AGENT_DIR` plus a gateway models.json; the fork only reads that dir and caches the catalog) |
 | pi-acp | — not needed: pi-acp uses pi's own `models.json` + credentials, the same configuration we run |
 | gemini / qwen / iflow / cline / copilot / cursor / codebuddy and 10 more | not wired: the binaries expose no base-URL override at all (own endpoints or hosted services) |
-| droid / goose / iflow / kimi / devin / auggie | measured, not viable: droid needs Factory auth, goose needs config.yaml, kimi's base URL is for its own cloud, devin answers through its hosted backend, auggie's shape is undocumented |
+| droid / goose / iflow / kimi / devin / auggie | measured, not viable: droid needs Factory auth, goose needs config.yaml, kimi/iflow base URLs are for their own cloud, devin answers through its hosted backend, auggie's shape is undocumented |
+| cline / codebuddy | **support custom providers but gate on their own account**: cline via `CLINE_PROVIDER_SETTINGS_PATH`, codebuddy via `customModels` + `CODEBUDDY_CONFIG_DIR`; both answered 401 asking to sign in. Once signed in, the generated provider config applies |
+| gemini / cursor-agent | no provider-config entry (gemini only has a generic baseUrl; cursor's `CURSOR_API_URL` is its own controller) |
 
 **Option 2: three environment variables**
 
