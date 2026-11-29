@@ -40,11 +40,12 @@ When creating a new session on an external agent backend, the model picker gains
 |---|---|
 | Claude Code (native + ACP) | ✅ end to end, tool calls included, mid-session model switch (hot) |
 | opencode (ACP) | ✅ end to end (inline `OPENCODE_CONFIG_CONTENT`); model switch needs a session restart |
+| qwen (ACP) | ✅ end to end (`--auth-type openai` + `OPENAI_*`; it names its own provider, the gateway routes it via `fallbackModel`) |
 | codex (native + ACP) | ✅ end to end over the OpenAI Responses protocol (isolated `CODEX_HOME`; tool calls verified with the CLI) |
 | omp (Oh My Pi) | ✅ end to end (isolated `PI_CODING_AGENT_DIR` plus a gateway models.json; the fork only reads that dir and caches the catalog) |
 | pi-acp | — not needed: pi-acp uses pi's own `models.json` + credentials, the same configuration we run |
 | gemini / qwen / iflow / cline / copilot / cursor / codebuddy and 10 more | not wired: the binaries expose no base-URL override at all (own endpoints or hosted services) |
-| droid / goose / kimi / devin / auggie | measured, not viable: droid needs Factory auth, goose needs config.yaml, kimi's base URL is for its own cloud, devin answers through its hosted backend, auggie's shape is undocumented |
+| droid / goose / iflow / kimi / devin / auggie | measured, not viable: droid needs Factory auth, goose needs config.yaml, kimi's base URL is for its own cloud, devin answers through its hosted backend, auggie's shape is undocumented |
 
 **Option 2: three environment variables**
 
