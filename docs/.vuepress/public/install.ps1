@@ -168,7 +168,7 @@
     # ---- resolve + download + verify (first source that fully works wins) ----
     $rel = $null
     $assetName = $null
-    $zip = $null
+    $archive = $null
     $verified = $false
     foreach ($src in $sources) {
         $label = if ($src -eq "gh") { "GitHub ($ghRepo)" } else { "Gitee ($geRepo)" }
@@ -176,9 +176,19 @@
         $rel = ResolveRelease $src
         if (-not $rel) { Say "  source unavailable, trying next ..."; continue }
         $tag = [string]$rel.tag_name
-        $assetName = "aiti-web-$tag-win-x64.zip"
-        $zip = Join-Path $tmp $assetName
-        if (-not (DownloadAsset $rel $assetName $zip) -or -not (Test-Path $zip)) {
+        # Universal assets: prefer the smaller .tar.xz (Windows 10 1803+'s
+        # built-in bsdtar has liblzma), fall back to the classic .zip.
+        $hasTar = $null -ne (Get-Command tar -ErrorAction SilentlyContinue)
+        # (PowerShell 5.1 has no if-as-expression: build the list in two steps.)
+        $candidates = @("aiti-web-$tag-universal.tar.xz", "aiti-web-$tag-universal.zip")
+        if (-not $hasTar) { $candidates = @("aiti-web-$tag-universal.zip") }
+        $assetName = $null
+        $archive = $null
+        foreach ($cand in $candidates) {
+            $dest = Join-Path $tmp $cand
+            if ((DownloadAsset $rel $cand $dest) -and (Test-Path $dest)) { $assetName = $cand; $archive = $dest; break }
+        }
+        if (-not $assetName) {
             Say "  download failed on $label, trying next ..."
             continue
         }
@@ -187,7 +197,7 @@
             $csum = Join-Path $tmp "checksums.txt"
             if (Fetch $checksumUrl $csum) {
                 $want = ((Get-Content $csum) -match [regex]::Escape($assetName) | Select-Object -First 1) -split '\s+' | Select-Object -First 1
-                $got = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+                $got = (Get-FileHash $archive -Algorithm SHA256).Hash.ToLower()
                 if ($want -and $got -eq $want.ToLower()) {
                     Good "sha256 verified  ($label, release $tag)"
                     $verified = $true
@@ -204,7 +214,7 @@
         $verified = $true
         break
     }
-    if (-not $verified -or -not (Test-Path $zip)) {
+    if (-not $verified -or -not (Test-Path $archive)) {
         Bad "all release sources failed. check:"
         Say "  https://github.com/$ghRepo/releases"
         Say "  https://gitee.com/$geRepo/releases"
@@ -218,7 +228,14 @@
     Say "Installing to $(Join-Path $installRoot "aiti-web-$tag") ..."
     $tmpExtract = Join-Path $tmp "extract"
     try {
-        Expand-Archive -Path $zip -DestinationPath $tmpExtract -Force
+        if ($assetName.EndsWith(".zip")) {
+            Expand-Archive -Path $archive -DestinationPath $tmpExtract -Force
+        } else {
+            # .tar.xz through the built-in bsdtar (Windows 10 1803+): no 7-Zip needed.
+            New-Item -ItemType Directory -Path $tmpExtract -Force | Out-Null
+            & tar -xf $archive -C $tmpExtract
+            if ($LASTEXITCODE -ne 0) { throw "tar exited with $LASTEXITCODE" }
+        }
     } catch {
         Bad "extract failed: $($_.Exception.Message)"
         Remove-Item -Recurse -Force $tmp

@@ -203,8 +203,22 @@ for SRC in $SOURCES; do
   if [ "$SRC" = gh ]; then SRC_LABEL="GitHub (${GH_REPO})"; else SRC_LABEL="Gitee (${GE_REPO})"; fi
   say "Querying release from ${SRC_LABEL} ..."
   resolve_release "$SRC" || { say "${Y}  source unavailable, trying next ...${N}"; continue; }
-  ASSET="aiti-web-${TAG}-${OS_NAME}-${ARCH_NAME}.tar.gz"
-  if ! download_asset "$SRC" "$ASSET" "$TMP/$ASSET" || [ ! -s "$TMP/$ASSET" ]; then
+  # Assets are universal now (one package for every platform): prefer the
+  # smaller .tar.xz, fall back to .tar.gz and to the old per-platform name.
+  # GNU tar shells out to the xz command for .tar.xz, bsdtar (macOS) has
+  # liblzma built in — where neither helps, skip the .xz candidate.
+  ASSETS="aiti-web-${TAG}-universal.tar.xz aiti-web-${TAG}-universal.tar.gz aiti-web-${TAG}-${OS_NAME}-${ARCH_NAME}.tar.gz"
+  if ! { command -v tar >/dev/null 2>&1 && tar --version 2>/dev/null | grep -q bsdtar; } && ! command -v xz >/dev/null 2>&1; then
+    ASSETS="aiti-web-${TAG}-universal.tar.gz aiti-web-${TAG}-${OS_NAME}-${ARCH_NAME}.tar.gz"
+  fi
+  ASSET=""
+  for CAND in $ASSETS; do
+    if download_asset "$SRC" "$CAND" "$TMP/$CAND" && [ -s "$TMP/$CAND" ]; then
+      ASSET="$CAND"
+      break
+    fi
+  done
+  if [ -z "$ASSET" ]; then
     say "${Y}  download failed on ${SRC_LABEL}, trying next ...${N}"
     continue
   fi
@@ -241,7 +255,7 @@ say "Installing to ${D}${INSTALL_ROOT}/aiti-web-${TAG}${N} ..."
 mkdir -p "$INSTALL_ROOT"
 rm -rf "${INSTALL_ROOT}/aiti-web-${TAG}.tmp"
 mkdir -p "${INSTALL_ROOT}/aiti-web-${TAG}.tmp"
-tar xzf "$TMP/$ASSET" -C "${INSTALL_ROOT}/aiti-web-${TAG}.tmp" || { bad "extract failed."; exit 1; }
+tar xf "$TMP/$ASSET" -C "${INSTALL_ROOT}/aiti-web-${TAG}.tmp" || { bad "extract failed."; exit 1; }
 rm -rf "${INSTALL_ROOT}/aiti-web-${TAG}"
 mv "${INSTALL_ROOT}/aiti-web-${TAG}.tmp/aiti-web" "${INSTALL_ROOT}/aiti-web-${TAG}"
 rm -rf "${INSTALL_ROOT}/aiti-web-${TAG}.tmp"

@@ -62,7 +62,7 @@ pi-web          # 启动服务并打开浏览器（默认 http://127.0.0.1:30141
 curl -fsSL https://aiti.pw/install.sh | sh
 ```
 
-**不需要 npm**：脚本从 [GitHub Releases](https://github.com/aiti-ai/aiti-ai/releases) 下载预构建产物（含全部依赖，~180MB）→ 安装到 `~/.aiti/aiti-web-<版本>` → 在 `~/.local/bin` 创建 `pi-web` 启动器。下载经 sha256 校验；安装到用户目录，不 sudo、不碰系统文件，[脚本源码](https://aiti.pw/install.sh)可先审再跑。
+**不需要 npm**：脚本从 [GitHub Releases](https://github.com/aiti-ai/aiti-ai/releases) 下载预构建产物（含全部依赖）→ 安装到 `~/.aiti/aiti-web-<版本>` → 在 `~/.local/bin` 创建 `pi-web` 启动器。默认优先下载体积更小的 `.tar.xz`（约 58MB，解压后约 430MB；老版本自动回退 `.tar.gz`），下载经 sha256 校验；安装到用户目录，不 sudo、不碰系统文件，[脚本源码](https://aiti.pw/install.sh)可先审再跑。
 
 固定版本：
 
@@ -103,7 +103,7 @@ docker run -d --name aiti --init -p 30142:30142 \
 irm https://aiti.pw/install.ps1 | iex
 ```
 
-需要 PowerShell 5.1+（Windows 10/11 自带）。等价写法 `iwr -useb https://aiti.pw/install.ps1 | iex`。**不需要 npm**：脚本从 [GitHub Releases](https://github.com/aiti-ai/aiti-ai/releases) 下载预构建 zip（含全部依赖）→ 安装到 `%LOCALAPPDATA%\aiti\aiti-web-<版本>` → 写入 `pi-web.cmd` 启动器，下载经 sha256 校验，[脚本源码](https://aiti.pw/install.ps1)。
+需要 PowerShell 5.1+（Windows 10/11 自带）。等价写法 `iwr -useb https://aiti.pw/install.ps1 | iex`。**不需要 npm**：脚本从 [GitHub Releases](https://github.com/aiti-ai/aiti-ai/releases) 下载预构建 `.tar.xz`（约 58MB；Windows 10 1803+ 自带 `tar`，无需 7-Zip）→ 安装到 `%LOCALAPPDATA%\aiti\aiti-web-<版本>` → 写入 `pi-web.cmd` 启动器，下载经 sha256 校验（无 `tar` 的旧系统自动回退 `.zip`），[脚本源码](https://aiti.pw/install.ps1)。
 
 固定版本与环境变量覆盖：
 
