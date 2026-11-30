@@ -12,7 +12,7 @@ ext:
   soulEn: "Configure the model once, use it everywhere."
   type: extension
   category: 模型与用量
-  version: "0.1.1"
+  version: "0.1.2"
   status: beta
   author: aiti-ai
   publisher: aiti-ai
