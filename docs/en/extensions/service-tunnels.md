@@ -35,24 +35,32 @@ Service port discovery and tunnels (**the full implementation ships self-contain
 - **TOTP two-factor**: enroll / activate / status / disable / default-label (prod sites enforce the two_factor policy)
 - Unauthenticated requests get 401/302 to login (Authelia or built-in users)
 
-### 5. Injection linkage (Inject)
+### 5. Mobile access (Open on phone)
+
+- **Sidebar-footer "Phone" button** (right of Models / Skills / Settings / Extensions, `sidebarFooter` slot) opens the mobile card: it probes usable exposure options (`GET self-reco`: vhost domain / cloudflared tunnel / LAN TCP probe; portmap and IPv6 are only probed when the list expands), takes a username+password on first use (three login tiers: password only / password + face / password + TOTP on https candidates) and renders a large QR code that opens the workbench on the phone
+- **fail-closed**: no QR when there is no safe candidate; unauthenticated direct links always ask first and are never recommended; an already-exposed service is reused rather than opened twice; a remembered choice that stopped working falls back to the recommendation with a toast
+- **QR source switch (v3)**: **Service entry / Current page / Exposed** — service entry keeps the full exposure flow above; current page renders the address-bar URL as-is (loopback/private addresses carry a reachability hint); exposed lists every exposed service from the ports tab (`GET status?exposes-only=1`; `noAuth` rows carry a ⚠ badge and must be picked explicitly; `loginUrl` never gets a QR). The last choice is remembered in localStorage
+- **Parametrized service `service-tunnels.mobile`**: other extensions call `getExtService("service-tunnels.mobile")` to open the card bare, or with `{ url, title? }` (QR for an arbitrary http/https link) or `{ query, title? }` (deep link that appends a query onto the current page URL). Consumers must null-check — this is a lazy extension
+- **Bot Channels column (aiti-channels linkage)**: the card's right column lists the bound bots (platform / name / bound state) plus a chip per platform; clicking a platform opens the aiti-channels panel on its Bots tab with that platform preselected. It reads aiti-channels' `/bots` + `/bot-meta`; when the extension is missing or the instance is stopped the whole column hides and the card stays single-column
+
+### 6. Injection linkage (Inject)
 
 - The middleware injects the aiti-devtools launcher into HTML responses after the auth decision (injection port allowlist determined by `globalThis.__aitiInject`)
 - Injected pages are same-origin with the tunnels; injection/debug bridge/tunnels share the same vhost gating
 
-### 6. Router portmap / IPv6 direct / DDNS (0.4.0)
+### 7. Router portmap / IPv6 direct / DDNS (0.4.0)
 
 - **portmap mode**: UPnP/NAT-PMP/PCP/ssh-router router mapping; form "probe router" adjudication (CGNAT→suggest tunnel, public direct→no mapping needed); details include external ip:port and remaining lease
 - **ipv6 mode**: direct exposure (candidate address dropdown + public egress annotation + manual input)
 - **DDNS tab**: three layers of provider credentials (120-provider dropdown) / profile / registered entries — portmap/tunnel exposures auto-update A/AAAA/CNAME/TXT; the same registry file is shared and cross-checked with the library CLI/own UI running side by side
 
-### 7. Experience and governance (0.4.0)
+### 8. Experience and governance (0.4.0)
 
 - capabilities negotiation: library-version capability probing gates tabs/form items, auto-hiding those missing capability (0.3.66 deployment-side graceful degradation)
 - Service identification: port card main row favicon/probed title/user-defined name (label > title single-source rule) + ✎ rename
 - Public exposure plans (encrypted storage + last-used backfill + one-click actions), injection source checkboxes, Base Path port attribute
 
-### 8. Security and records
+### 9. Security and records
 
 - **DNS-rebinding gate** (host proxy.ts): all API requests pass the gate first (fail-closed)
 - **allow-tool-download**: tool download permission switch

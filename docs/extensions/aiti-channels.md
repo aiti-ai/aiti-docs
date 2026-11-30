@@ -44,6 +44,7 @@ IM 渠道接入扩展：托管 cc-connect 进程，给 cc-connect 一个大前�
 
 - **机器人向导**：唯一创建主线。扫码直建（微信/飞书/Lark，走 cc-connect 官方 device flow，凭证不代保存）或 token 表单（schema 动态渲染）；新建/生效/验证一气呵成
 - **渠道健康**：平台连接状态、白名单 allow_from、心跳，经 management API 实时读取
+- **手机卡联动（service-tunnels）**：手机访问卡右栏读取本扩展的 `/bots` + `/bot-meta`，列出已绑定机器人与全部平台 chip；点 chip 经 `aiti-channels.ui` 服务直接打开本面板的机器人 tab 并预选该平台（懒扩展会先物化再跳）。本扩展没装或实例未运行 → 该列整栏隐藏，卡片退回单列
 
 ## agent 后端（ACP）
 

@@ -18,6 +18,7 @@ Modelled on `microsoft/vscode-containers`: runtime probing, resource aggregation
 - **Images**: list (dangling marked), pull / remove / prune.
 - **Volumes / networks**: list, create / remove / prune.
 - **System**: `system df` usage plus `system prune`.
+- **Narrow screens (<=640px)**: row actions collapse behind a `⋯` toggle and expand onto a wrapped second line (the name keeps its width); the filter input fills the row and the subtitle hides.
 - **Exec inside containers**: from the panel or a tool.
 - **Agent tools**: `aiti_containers_state` / `aiti_containers_logs` / `aiti_containers_action` / `aiti_containers_exec`, with a `containers-ops` troubleshooting skill — the AI has something to follow when a container will not start.
 

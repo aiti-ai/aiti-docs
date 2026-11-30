@@ -36,6 +36,7 @@ ext:
 - **镜像**：列表（dangling 标记）、pull / remove / prune。
 - **卷 / 网络**：列表、create / remove / prune。
 - **系统**：`system df` 占用概览 + `system prune`。
+- **窄屏（≤640px）**：行内动作收进 `⋯`，展开后在行内第二行铺开（标题不再被按钮挤成省略号）；筛选框占满整行，副标题隐藏。
 - **容器内执行**：面板或工具均可发起。
 - **AI 工具**：`aiti_containers_state` / `aiti_containers_logs` / `aiti_containers_action` / `aiti_containers_exec`，配套 `containers-ops` 排障手册——AI 排查"容器起不来"有据可依。
 
