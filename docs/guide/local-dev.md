@@ -64,8 +64,12 @@ npm run local -- --prod
 | 扩展服务端 TS（`index.ts` 等） | `POST /api/extensions/reload` |
 | 扩展前端（`client/**`） | `npm run local:build -- --only <id>` → 刷新页面 |
 | `aiti-devtools-inject`（注入层包） | `npm run local:build -- --only aiti-devtools`（会连带构建注入产物与 assets） |
-| `pi-plugins/**` | 重启 `npm run local`（插件进程内加载） |
+| `pi-plugins/**` | 重启 `npm run local`（插件进程内加载，**无编译步骤**） |
 | 宿主 env / 端口 | 重启 `npm run local` |
+
+> 编译只发生在扩展前端：`npm run local:build -- --only <id>` 构建的是 `extensions/<id>` 声明的
+> client 产物（`<id>` = 扩展目录名）。pi 插件不需要编译——原位模式只把 `pi-plugins/*` 本地路径
+> 写进 settings.json，pi 运行时直接加载源码，改完重启即可。
 
 ## 6. 目录与数据
 

@@ -65,8 +65,13 @@ Build output lives in `.next-local/`, isolated from any existing `.next` / `.nex
 | Extension server TS (`index.ts` etc.) | `POST /api/extensions/reload` |
 | Extension client (`client/**`) | `npm run local:build -- --only <id>` → refresh |
 | the `aiti-devtools-inject` package | `npm run local:build -- --only aiti-devtools` (also builds inject assets) |
-| `pi-plugins/**` | restart `npm run local` (plugins load in-process) |
+| `pi-plugins/**` | restart `npm run local` (plugins load in-process, **no build step**) |
 | Host env / port | restart `npm run local` |
+
+> Builds only apply to extension clients: `npm run local:build -- --only <id>` builds the client
+> product declared by `extensions/<id>` (`<id>` = the extension directory name). pi plugins need no
+> build — in-place mode only writes `pi-plugins/*` local paths into settings.json and the pi runtime
+> loads them from source, so a restart is all it takes.
 
 ## 6. Directories and data
 
