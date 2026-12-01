@@ -52,6 +52,21 @@ ai:
 
 接入 ai-helper 后：结果回填走「API 直写」或「CDP 回填扩展弹窗表单」两条通道，后者即经本扩展的 AI 窗自桥接（见 [aiti-helper](/extensions/aiti-helper.html)）。
 
+## 桥 MCP 工具面（扩展贡献与治理）
+
+桥 MCP（`/api/extensions/aiti-devtools/mcp/mcp`）的工具面分两层，统一治理：
+
+- **桥本体工具**：页面调试/用户交互/pair 设备等 `aiti_*` 工具族（本页上方所列）
+- **扩展贡献工具**：其它扩展经跨扩展服务（`services.provide("<extId>.<name>", { tools(), call(name,args) })`）向桥面贡献工具，每次 tools/list / tools/call 现取——贡献扩展可晚启动/reload，缺席即工具缺席（优雅降级）。现状：**aiti-video-studio** 贡献 `aiti_video_transcribe`（音视频转写，写类）与 `aiti_transcribe_status`（只读）——任何连接桥的 agent（pi 子进程 / ACP / CLI / 外部 Claude·Cursor）可调
+
+**G1 分级与白名单**（每个工具带 `risk: readonly | write` 标签）：
+
+- **缺省全量注入**（2026-12-01 起策略放开）：omp 子进程注入 / attach 转发缺省含全部桥工具，含 `page_exec` / `form_fill` 等写类——连接桥的 agent 环境自行把握暴露面
+- **收紧**：`<消费方>.hostToolsAllow`（omp / attach 各自覆盖）→ 未设读 **`aiti-devtools.hostToolsAllow`（桥级统一）**——一处配置全消费方生效。取值：`readonly` = 只读子集（页面读/消息/用户交互类 ∪ 声明 readonly 的贡献工具，write 类剔除）；逗号分隔名单 = 精确集合
+- **`bridge.extras`**（bool 默认开）：扩展贡献面总开关，关掉后贡献工具从桥面消失（桥本体工具不受影响）
+
+语义注解：`risk` 标签保留（`readonly` 收紧档用它圈定只读集：旧名单 ∪ 声明 readonly 的贡献工具）；每个工具的 risk 也随 tools/list 输出，供 agent 侧自行判断。
+
 ## 大主题导航
 
 | 想了解 | 去哪 |
