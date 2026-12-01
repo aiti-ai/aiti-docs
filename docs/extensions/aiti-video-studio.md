@@ -18,7 +18,7 @@ ext:
   publisher: aiti-ai
   website: https://aiti.pw
   license: MIT
-  tags: [video, demo, recording, playwright, tts, desktop, overlay, ffmpeg]
+  tags: [video, demo, recording, playwright, tts, desktop, overlay, ffmpeg, transcribe, asr, subtitles, speech]
 ---
 
 # aiti-video-studio（视频工作室）
@@ -209,6 +209,21 @@ AI 回答后 runner 会校验目标状态；不满足则把失败原因 + 重读
 ```
 
 桌面录制依赖 X11/Wayland 会话；Windows 需要登录的交互会话，macOS 需要屏幕录制权限。
+
+## 外部音视频转写与字幕（P2）
+
+> 🟡 随本扩展内测。项目内生成素材（`ai-gen-video` 等）的字幕能力同样走这条 ASR 链路——本节覆盖其向「任意本地文件」的延伸。
+
+任意本地音频/视频文件 → 带时间戳字幕与文本：视频自动抽音轨（无音轨明确报错），文件上限 500MB / 2h；产物为源文件旁的四件套——`<stem>.transcript.md`（全文 + 时间戳 cue 表）/ `.srt` / `.vtt` / `.segments.json`。
+
+- **引擎链**（时间戳始终由本地 ffmpeg 锚定，引擎只出文本）：aiti-ai-input 的 ASR 门面（自建 8767 / 讯飞 / 百度 / 硅基流动 / Azure / OpenAI 兼容，见 [aiti-ai-input](/extensions/aiti-ai-input.html)）→ 本地离线 venv（SenseVoiceSmall + fsmn-vad）→ 云端 glm-asr 兜底；`mock` 仅显式指定（测试用）
+- **chat 附件自动兜底**：📎 拖入音频/视频附件（落 `.pi-attachments/`，以 `@` 引用进消息）后**自动后台预转写**（composer 监听 + 发送时兜底，零轮询），完成 toast 提示；旁车 transcript 文件让**任何模型**（含纯文本模型）都能读到内容——pi 协议无音频/视频内容块，转文字是唯一通路
+- **AI 工具 `video_transcribe`**：转写并返回全文（agent 的 read 读不了音视频，工具描述已引导）；配套 skill `media-transcribe`
+- **HTTP API**：`POST transcribe/start`（后台任务，产物缓存秒回）/ `GET transcribe/task?id=` / `transcribe/tasks` / `transcribe/probe`
+- **路径白名单**：仅 `.pi-attachments/` 目录与视频工作室工作区内；放开需 feature `transcribe.allowAnyPath`
+- **桥 MCP 工具**：`aiti_video_transcribe` / `aiti_transcribe_status` 经 aiti-devtools 桥面暴露给所有连接桥的 agent（见 [aiti-devtools](/extensions/aiti-devtools.html)）
+- **ffmpeg 自举**：PATH 无 ffmpeg 时经 justget 多源竞速自动下载 portable 套件（Linux/Windows；macOS 走平台原生路径）
+- 开关：`transcribe.notify`（完成 toast，默认开）· `transcribe.allowAnyPath`（默认关）
 
 ## 生成式素材
 

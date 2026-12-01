@@ -83,10 +83,18 @@ AI 聊天输入框的输入增强扩展（长期保留，非临时测试）。
 
 **③ ASR 引擎可插拔（asr-config.json）**
 
-- **自建 8767**（FunASR / Qwen3 / GLM）：真流式 + 模型级热词
-- **讯飞**：本地桥 8768 真流式
-- **百度 / 硅基流动 / Azure / OpenAI 兼容端点**
-- 面板切引擎；key 脱敏只回尾 4 位
+| 引擎 | 流式 | 热词 | 2-pass 精修 | 配置要点 |
+|---|---|---|---|---|
+| **自建 8767**（FunASR / Qwen3 / GLM） | ✅ 真 WS 流式 | ✅ 模型级 | ✅ | 无需 key；`/asr/ensure` 自动拉起 + 自愈 |
+| **讯飞**（听写 iat） | ✅ 真流式（本地桥 8768；spec 接口为一次性提交兜底） | — | — | appId / apiKey / apiSecret |
+| **百度**（短语音 REST） | — | — | — | apiKey + secretKey（控制台创建） |
+| **硅基流动**（SenseVoiceSmall 云） | — | — | — | API Key（sk-…） |
+| **Azure**（短语音） | — | — | — | subscriptionKey + region（F0 每月 5 小时免费额度） |
+| **OpenAI 兼容端点** | — | — | — | baseUrl（…/v1 或完整 /audio/transcriptions）+ 可选 key（本地服务可留空） |
+
+- **切引擎 / 填 key**：🎤 面板（右栏 dock「语音识别」）或 `POST /asr/config`；key 只回尾 4 位，落盘 `asr-config.json`（configDir 根）
+- **探测 / 自检**：`GET /asr/info`（当前引擎/能力/就绪）· `POST /asr/test`（一段音频实测）· `GET /asr/usage`（用量）
+- **跨扩展服务门面 `aiti-ai-input.asr`**：其它扩展经宿主 `services.get("aiti-ai-input.asr")` 消费 `provider()`（当前引擎/能力/就绪）与 `transcribe({audio, language, hotwords})`（一段音频 → 文本，引擎/热词/用量记账统一走本扩展配置）——视频工作室的外部音视频转写即消费此门面（见 [aiti-video-studio](/extensions/aiti-video-studio.html)）
 
 ### 热词 / 统计 / 自愈
 
