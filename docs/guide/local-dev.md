@@ -47,6 +47,7 @@ npm run local -- --prod
 | 参数 | 说明 |
 | --- | --- |
 | `--prod` | 编译运行（build + start） |
+| `--turbopack` | prod 构建改走 turbopack（比 webpack 轻很多，≤16GB 内存机器建议用） |
 | `--port <n>` | 端口，默认 30141 |
 | `--build-only` | 只做依赖 + 构建，不启动（`npm run local:build`） |
 | `--only a,b` | 只构建指定扩展 |
@@ -88,6 +89,10 @@ npm run local -- --prod
 
 **构建失败提示找不到 vite/esbuild**
 执行 `npm install`（根 devDependencies 已包含 `vite` 与 `esbuild`）。
+
+**`--prod` 时 next build 内存耗尽（JavaScript heap out of memory）**
+webpack 构建需要大堆；脚本已按物理内存自动调 `--max-old-space-size`。小内存机器仍溢出时改用
+`npm run local -- --prod --turbopack`（构建更快、内存占用小一个量级）。
 
 **日志出现 `extension dependency reconcile failed`，或部分扩展未加载**
 某个扩展依赖的版本可能尚未发布到 npm registry。脚本会跳过该包、以降级方式安装其余依赖，并让 `@aiti-ai/ext-shared` 直接使用仓库源码（源码优先）。若仍有扩展缺失，`cd extensions/<id> && npm install` 后重启。
