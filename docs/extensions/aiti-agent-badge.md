@@ -12,7 +12,7 @@ ext:
   soulEn: "Who is running, where it lives, whether it is alive — one badge says it all."
   type: aiti-ext
   category: 聊天增强
-  version: "0.1.5"
+  version: "0.1.8"
   status: active
   author: aiti-ai
   publisher: aiti-ai
