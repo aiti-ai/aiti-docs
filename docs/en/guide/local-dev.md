@@ -47,8 +47,8 @@ Build output lives in `.next-local/`, isolated from any existing `.next` / `.nex
 
 | Option | Description |
 | --- | --- |
-| `--prod` | compiled mode (build + start) |
-| `--turbopack` | prod build via turbopack (much lighter than webpack; recommended on ≤16 GB machines) |
+| `--prod` | compiled mode (build + start, turbopack by default) |
+| `--webpack` | prod build via webpack (release-parity engine; needs a big heap, may OOM on small machines) |
 | `--port <n>` | port (default 30141) |
 | `--build-only` | dependencies + builds, no server (`npm run local:build`) |
 | `--only a,b` | build only the listed extension ids |
@@ -92,10 +92,11 @@ Run `npm run local:build -- --only <id> --force-build`; if the build fails, foll
 **Build cannot find vite/esbuild**
 Run `npm install` (the root devDependencies include `vite` and `esbuild`).
 
-**next build runs out of memory in `--prod` (JavaScript heap out of memory)**
+**next build runs out of memory with `--prod --webpack` (JavaScript heap out of memory)**
 The webpack build needs a large heap; the script sizes `--max-old-space-size` from physical memory
-automatically. On small-memory machines that still overflows, use `npm run local -- --prod --turbopack`
-(faster build, an order of magnitude less memory).
+automatically. If it still overflows, drop `--webpack` and use the default turbopack (faster build,
+an order of magnitude less memory). The default engine differs from release builds — pass `--webpack`
+only when verifying release-parity output.
 
 **`extension dependency reconcile failed` in the log, or some extensions missing**
 A dependency version may not be published to the npm registry yet. The script skips that package, installs the rest in degraded mode, and points `@aiti-ai/ext-shared` at the repository source (source wins). If an extension is still missing, run `cd extensions/<id> && npm install` and restart.
