@@ -10,7 +10,7 @@ ext:
   type: integration
   installable: false  # 独立桌面壳/CLI，不是 pi-web 扩展：extman 不列出，extensions.json 归 integrations
   category: 桌面与系统
-  version: "0.2.0"
+  version: "0.3.0"
   status: active
   author: aiti-ai
   publisher: aiti-ai
