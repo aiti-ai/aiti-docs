@@ -12,7 +12,7 @@ ext:
   soulEn: "Notes are todos; todos belong on the board."
   type: extension
   category: 研发协作
-  version: "0.1.0"
+  version: "0.1.1"
   status: active
   author: aiti-ai
   publisher: aiti-ai
