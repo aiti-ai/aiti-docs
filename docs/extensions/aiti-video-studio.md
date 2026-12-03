@@ -12,7 +12,7 @@ ext:
   soulEn: "Write the script, get the film in one click."
   type: extension
   category: 媒体
-  version: "0.14.0"
+  version: "0.15.0"
   status: beta
   author: aiti-ai
   publisher: aiti-ai
@@ -234,6 +234,15 @@ AI 回答后 runner 会校验目标状态；不满足则把失败原因 + 重读
 - **章节**：`output.chapters`（默认开）把每段旁白写为 QuickTime chapter track，ffprobe 可读。
 - sidecar `final.srt` / `final.vtt` 照常交付，与软轨互为备份；`output.embedSubtitles: false` 整体关闭软轨。
 - CLI `doctor` 报告 `mov_text` 编码器可用性（缺失时自动降级为纯 sidecar 并记 warning）。
+
+## 旁白多音字消歧（pronounce）
+
+中文多音字（「一行代码」的行 = háng vs「一行人」的行 = xíng）在支持的 TTS 引擎里都没有读音标记通道，旁白合成前统一经 [@aiti-ai/tts-polyphone](https://www.npmjs.com/package/@aiti-ai/tts-polyphone) 改写为**同音同调替身字**：`一行代码` 读「一航代码」、`中标` 读 zhòng、`第3行` 读 háng——而屏幕文字、字幕、SRT/VTT、timeline 全部保持原文。
+
+- **默认表已内置**（社区纠错词表转换 + 人工审核）：常见词无需逐条配置；`"useDefaults": false` 可整体关闭。
+- 工程级 `scene.pronounce.rules` 全步骤生效，步级 `step.pronounce.rules` 追加其后；专有名词/领域词用 literal `{from,to}`，语境区分用 `{regex:true}`。
+- 规则改了不影响旧音频：TTS 缓存 key 含替换后文本，改规则自动重新合成、不污染旧缓存。
+- 保存时校验：坏规则报错；无效果规则、`to` 含句读符号（会干扰 tts-mode 字幕分段）给 warning。
 
 ## 生成式素材
 
