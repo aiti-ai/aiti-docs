@@ -10,7 +10,7 @@ The pi-web "follow-read mode" extension: reads AI output text aloud with speech.
 
 - **Dual engines**: browser Web Speech by default (zero dependencies); optional edge-tts server-side synthesis (more natural voices).
 - **Playback controls**: pause/resume/skip/stop; reading progress anchored to messages.
-- **Polyphone disambiguation**: narration text is pre-processed with [@aiti-ai/tts-polyphone](https://www.npmjs.com/package/@aiti-ai/tts-polyphone) — error-prone polyphones are rewritten to same-sound stand-ins (`一行代码` reads háng, not xíng) while the on-screen text keeps the original wording; a settings toggle (on by default) turns it off for comparison.
+- **Polyphone disambiguation**: narration text is pre-processed with [@aiti-ai/tts-polyphone](../../extensions/tts-polyphone.md) — error-prone polyphones are rewritten to same-sound stand-ins (`一行代码` reads háng, not xíng) while the on-screen text keeps the original wording; a settings toggle (on by default) turns it off for comparison.
 - **ASR hotword integration**: hotword extraction goes through the `session-manager.hotwords` service (consuming the [session-manager](session-manager.md) outlet).
 
 ## Recent Changes (2026-09)

@@ -17,7 +17,7 @@ narration and composes a final video; runtime recording and composing do not cal
 
 Chinese polyphones (行 = háng "row" / xíng "walk") have no pronunciation-markup channel in the
 supported TTS engines, so narration is rewritten to **same-sound, same-tone stand-ins** before
-synthesis via [@aiti-ai/tts-polyphone](https://www.npmjs.com/package/@aiti-ai/tts-polyphone):
+synthesis via [@aiti-ai/tts-polyphone](../../extensions/tts-polyphone.md):
 `一行代码` reads háng, `中标` reads zhòng, `第3行` (and 第一百行/三千行…) read háng — while the
 on-screen text, subtitles, SRT/VTT and timeline keep the original wording.
 

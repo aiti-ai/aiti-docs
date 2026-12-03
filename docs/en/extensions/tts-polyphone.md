@@ -27,9 +27,21 @@ lib:
 
 任何 TTS 引擎（edge-tts / Azure / HoJo / Qwen3 / Web Speech）都没有可靠的读音标记通道——本库用改字法在引擎之前解决，引擎无感知。
 
-## 在线试听
+## 在线试听与演示视频
 
-打开 [交互式演示页](https://aiti.pw/demo/tts-polyphone/)，点击 🔊 按钮即可听到改写后的正确发音（浏览器 Web Speech API，免费）。
+- **Interactive playground**: [aiti.pw/demo/tts-polyphone](https://aiti.pw/demo/tts-polyphone/) — click 🔊 to hear the rewritten pronunciation (browser Web Speech API, free).
+- **Demo video (81s)**: [aiti.pw/demo/tts-polyphone/demo.mp4](https://aiti.pw/demo/tts-polyphone/demo.mp4) — the Chinese narration is disambiguated live by the default table (`一行代码` reads háng, `行数` reads hángshù, `第一百行` reads bǎiháng) while subtitles keep the original text.
+
+### How the demo video was made
+
+The demo video was recorded automatically by [aiti-video-studio](../../extensions/aiti-video-studio.md) using these two files:
+
+| File | Purpose |
+|---|---|
+| [scene.json](https://aiti.pw/demo/tts-polyphone/scene.json) | video-studio recording script: `setup` auto-hosts the demo page, 8 narration steps with scrolling + overlays, `pronounce` disambiguation config |
+| [index.html](https://aiti.pw/demo/tts-polyphone/) | the demo page itself (the recording surface) |
+
+During recording, narration text is rewritten by the tts-polyphone default table before hitting edge-tts — the pronunciation in the video is the library's real output (dogfooding).
 
 ## 安装
 

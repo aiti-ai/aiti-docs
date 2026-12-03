@@ -27,9 +27,21 @@ lib:
 
 任何 TTS 引擎（edge-tts / Azure / HoJo / Qwen3 / Web Speech）都没有可靠的读音标记通道——本库用改字法在引擎之前解决，引擎无感知。
 
-## 在线试听
+## 在线试听与演示视频
 
-打开 [交互式演示页](https://aiti.pw/demo/tts-polyphone/)，点击 🔊 按钮即可听到改写后的正确发音（浏览器 Web Speech API，免费）。
+- **交互式演示页**：[aiti.pw/demo/tts-polyphone](https://aiti.pw/demo/tts-polyphone/)——点击 🔊 按钮即可听到改写后的正确发音（浏览器 Web Speech API，免费）。
+- **演示视频（81 秒）**：[aiti.pw/demo/tts-polyphone/demo.mp4](https://aiti.pw/demo/tts-polyphone/demo.mp4)——中文旁白的读音全部经默认表实时消歧（`一行代码` 读一航、`行数` 读航数、`第一百行` 读一百航），字幕保持原文。
+
+### 演示视频是怎么做的
+
+演示视频由 [aiti-video-studio（视频工作室）](../extensions/aiti-video-studio.md) 使用以下两个文件自动录制合成：
+
+| 文件 | 说明 |
+|---|---|
+| [scene.json](https://aiti.pw/demo/tts-polyphone/scene.json) | video-studio 录制脚本：`setup` 自动起本地静态服务托管演示页、8 步旁白 + 逐屏滚动 + 覆盖层，`pronounce` 配置消歧规则 |
+| [index.html](https://aiti.pw/demo/tts-polyphone/) | 演示页面（即录制画面源） |
+
+录制时旁白文本经 tts-polyphone 默认表改写后送 edge-tts 合成——视频里的朗读效果就是本库的真实效果（dogfooding）。
 
 ## 安装
 
