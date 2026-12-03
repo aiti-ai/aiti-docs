@@ -27,7 +27,16 @@ lib:
 
 任何 TTS 引擎（edge-tts / Azure / HoJo / Qwen3 / Web Speech）都没有可靠的读音标记通道——本库用改字法在引擎之前解决，引擎无感知。
 
-## 在线试听与演示视频
+## 
+
+**skills.sh 单装**：本扩展的 agent skill（`chinese-tts-spoken-text`，交稿 TTS 前先转口播文本）可独立安装到任意编码 agent：
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill chinese-tts-spoken-text -a claude-code
+```
+
+免安装直接用：`npx skills use aiti-ai/aiti-ai@chinese-tts-spoken-text`。
+在线试听与演示视频
 
 - **交互式演示页**：[aiti.pw/demo/tts-polyphone](https://aiti.pw/demo/tts-polyphone/)——点击 🔊 按钮即可听到改写后的正确发音（浏览器 Web Speech API，免费）。
 - **演示视频（81 秒）**：[aiti.pw/demo/tts-polyphone/demo.mp4](https://aiti.pw/demo/tts-polyphone/demo.mp4)——中文旁白的读音全部经默认表实时消歧（`一行代码` 读一航、`行数` 读航数、`第一百行` 读一百航），字幕保持原文。

@@ -28,7 +28,16 @@ ext:
 
 对标 `microsoft/vscode-containers`：运行时探测、资源聚合、白名单动作，再把同一套能力以 agent 工具暴露给 AI——人点面板，AI 走工具，动作与安全口径一致。
 
-## 能力
+## 
+
+**skills.sh 单装**：本扩展的 agent skill（`containers-ops`，定位容器、读日志、进容器验证，给出可执行修复动作）可独立安装到任意编码 agent：
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill containers-ops -a claude-code
+```
+
+免安装直接用：`npx skills use aiti-ai/aiti-ai@containers-ops`。
+能力
 
 - **运行时自动探测**：docker / podman / nerdctl（含 compose 子命令）；feature `cli` 可指定可执行文件。探测失败给出可操作提示（无权限 / daemon 未启动 / 未安装）。
 - **容器**：运行态、端口、compose 归属一目了然；start / stop / restart / remove、日志查看。

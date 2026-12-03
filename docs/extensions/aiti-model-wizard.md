@@ -58,7 +58,16 @@ ext:
 - **参数查看/编辑弹窗**：任意位置的 👁 打开——显示名/能力勾选/contextWindow/maxTokens/cost 四项/thinkingLevelMap 七级/DeepSeek 思考兼容/developer 角色/模型级 headers/API 覆盖；纯 key 条目与 OAuth·目录型 provider 也能看（后者只读 + 「目录反填」徽标）
 - **品牌图标**：@lobehub/icons 按需引入（订阅服务/浏览目录/推荐卡/已配置卡），未命中回退首字母方块
 
-## agent 工具
+## 
+
+**skills.sh 单装**：本扩展的 agent skill（`model-wizard`，搜提供商目录 → 填 token → 测连通 → 写 models.json（多 key 轮转））可独立安装到任意编码 agent：
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill model-wizard -a claude-code
+```
+
+免安装直接用：`npx skills use aiti-ai/aiti-ai@model-wizard`。
+agent 工具
 
 ```
 aiti_model_wizard_status    # 已配置 providers（token 打码）

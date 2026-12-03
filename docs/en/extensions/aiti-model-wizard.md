@@ -110,3 +110,11 @@ Combines multiple real models into **one virtual model** exposed to pi (routing 
 
 - Refresh catalog snapshot + push the Gitee mirror: `node tools/fetch-catalog.mjs --sync-gitee`
 - Deploy: `node tools/deploy.mjs` + `POST /api/extensions/reload`
+
+**Install the agent skill individually** (skills.sh ecosystem, works with any coding agent):
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill model-wizard -a claude-code
+```
+
+Use without installing: `npx skills use aiti-ai/aiti-ai@model-wizard`.

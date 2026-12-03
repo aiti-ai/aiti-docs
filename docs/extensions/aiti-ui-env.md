@@ -39,7 +39,16 @@ ext:
 - 完整方案：内部设计文档（含模式状态机、生效链路、Linux/Windows 服务化、安装矩阵）
 - 前置参照：无头 AT-SPI 实测与容器 VNC 蓝图（内部调研文档）
 
-## 四种模式（随时切换，对新启动生效）
+## 
+
+**skills.sh 单装**：本扩展的 agent skill（`ui-env-setup`，按场景选显示模式（桌面/无头/虚拟屏））可独立安装到任意编码 agent：
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill ui-env-setup -a claude-code
+```
+
+免安装直接用：`npx skills use aiti-ai/aiti-ai@ui-env-setup`。
+四种模式（随时切换，对新启动生效）
 
 | # | 模式 | 语义 |
 |---|---|---|

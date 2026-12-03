@@ -54,3 +54,11 @@ Modelled on `microsoft/vscode-containers`: runtime probing, resource aggregation
 ## Boundaries
 
 Kept: resource browsing, actions, logs, compose grouping and danger confirmation. Not built: Dockerfile / compose language services, scaffolding, in-container debugging, registry / ACR or Azure. The server uses Node built-ins only; the client has zero runtime dependencies.
+
+**Install the agent skill individually** (skills.sh ecosystem, works with any coding agent):
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill containers-ops -a claude-code
+```
+
+Use without installing: `npx skills use aiti-ai/aiti-ai@containers-ops`.

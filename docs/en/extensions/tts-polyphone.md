@@ -136,3 +136,11 @@ rewrite("一行代码快速演示"); // "一航代码快速演示"
 ## License
 
 MIT。
+
+**Install the agent skill individually** (skills.sh ecosystem, works with any coding agent):
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill chinese-tts-spoken-text -a claude-code
+```
+
+Use without installing: `npx skills use aiti-ai/aiti-ai@chinese-tts-spoken-text`.

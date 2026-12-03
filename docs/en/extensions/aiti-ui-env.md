@@ -110,3 +110,11 @@ Declared in the `ai` section of `index.ts` (pi skills standard: `skills/index.js
 ## Documentation
 
 - Plan document: internal design document
+
+**Install the agent skill individually** (skills.sh ecosystem, works with any coding agent):
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill ui-env-setup -a claude-code
+```
+
+Use without installing: `npx skills use aiti-ai/aiti-ai@ui-env-setup`.

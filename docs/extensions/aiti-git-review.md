@@ -43,7 +43,16 @@ Git 代码审核扩展：默认审「未提交的全部变更」（`git diff HEA
 - **懒加载两段式转换**（M3批②，[懒加载契约](/guide/ext-lazy-loading.html)）；跨扩展拉起 editor/folder 首例（ensureMaterialized + 跨扩展注册时序修复）
 - **services 出口**：`aiti-git-review.aiReview`——groupReview（提交分组 AI 精修，aiti-git-ops M4 消费）+ commitMessage（AI 生成提交信息，folder CommitDialog 消费）；spawn prompt 会话 + `agent.onAgentSettled` 事件驱动取回答（单 180s deadline，非轮询），缺席时消费方按钮隐藏
 
-## agent 工具（仅评审任务会话）
+## 
+
+**skills.sh 单装**：本扩展的 agent skill（`pre-review`，AI 预审员：逐条核对真实代码、补充标注、输出终审建议）可独立安装到任意编码 agent：
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill pre-review -a claude-code
+```
+
+免安装直接用：`npx skills use aiti-ai/aiti-ai@pre-review`。
+agent 工具（仅评审任务会话）
 
 ```
 aiti_review_status           # 变更集摸底（文件+状态）

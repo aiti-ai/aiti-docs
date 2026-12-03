@@ -38,3 +38,11 @@ aiti_review_summarize        # summary final-review checklist
 `skills/pre-review/SKILL.md` — the AI pre-reviewer handbook (verify against the real code, annotate item by item, produce final-review recommendations; iron rule: never modify code).
 
 > Full design: internal plan document
+
+**Install the agent skill individually** (skills.sh ecosystem, works with any coding agent):
+
+```sh
+npx skills add aiti-ai/aiti-ai --skill pre-review -a claude-code
+```
+
+Use without installing: `npx skills use aiti-ai/aiti-ai@pre-review`.
