@@ -39,7 +39,8 @@ npm run local
 npm run local -- --prod
 ```
 
-流程：扩展前端构建 → `next build --webpack` → `next start`（同一端口）。
+流程：扩展前端构建 → `next build`（默认 turbopack）→ `next start`（同一端口）。
+构建堆按物理内存自动调；`--webpack` 切回与发版同款引擎。
 构建产物在 `.next-local/`，与已有的 `.next` / `.next-dev` 隔离。
 
 ## 4. 常用参数
@@ -54,6 +55,7 @@ npm run local -- --prod
 | `--skip-build` | 跳过扩展前端构建 |
 | `--force-build` | 强制重建全部扩展前端 |
 | `--no-install` | 跳过根依赖安装与扩展依赖 reconcile |
+| `--local-shared` | 把 `@aiti-ai/ext-shared` 从一开始就解析到仓库源码（源码里有未发版的新 export 时用） |
 | `--no-plugins` | 不写 pi 插件本地路径 |
 | `--restore-plugins` | 移除本脚本写入的插件条目并退出 |
 
@@ -98,8 +100,14 @@ webpack 构建需要大堆；脚本已按物理内存自动调 `--max-old-space-
 **日志出现 `extension dependency reconcile failed`，或部分扩展未加载**
 某个扩展依赖的版本可能尚未发布到 npm registry。脚本会跳过该包、以降级方式安装其余依赖，并让 `@aiti-ai/ext-shared` 直接使用仓库源码（源码优先）。若仍有扩展缺失，`cd extensions/<id> && npm install` 后重启。
 
+**构建报 `Missing "./x" specifier in "@aiti-ai/ext-shared"`**
+仓库源码用到了尚未发版的新 export，registry 里的副本还没有。脚本会自动识别这类失败：把三层解析位置（根 `node_modules`、共享构建根 `~/.pi/web-dev/node_modules`、各扩展自带的 `node_modules`）里的 `@aiti-ai/ext-shared` 重连到仓库源码后重建，无需手动处理；`--local-shared` 可从一开始就走仓库源码。被顶掉的 registry 副本会挪到一旁留底，不会直接删除。
+
 **日志提示 `deployed extension(s) ... shadow the in-place sources`**
 user 扩展层（dev：`~/.pi/web-dev/extensions`；prod：`~/.pi/web/extensions`）里有同名部署副本，会盖住仓库源码。把该目录下对应扩展移走即可（原位不需要部署副本）。
+
+**Windows 上链接相关的报错**
+目录链接用 junction（无需管理员或开发者模式）；个别杀软拦截时删掉 `extensions/node_modules` 后重跑即可。脚本派生的子进程不弹控制台黑窗。
 
 **改了 pi 插件没生效**
 插件在实例启动时加载；重启实例（TUI 里同样需要重启会话/进程）。

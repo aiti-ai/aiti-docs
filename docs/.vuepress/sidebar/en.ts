@@ -208,6 +208,7 @@ export const enSidebar = sidebar({
         // Debugging & observability
         "aiti-git-review.md",
         "aiti-git-ops.md",
+        "aiti-git-history.md",
         "aiti-git-trace.md",
         "aiti-testagent.md",
         "aiti-testagent-native.md",

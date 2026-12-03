@@ -61,6 +61,13 @@ ext:
 - **Bot Channels 右栏（aiti-channels 联动，2026-11-30）**：卡右栏列出已绑定机器人（平台 / 名称 / 绑定态）与全部平台 chip——点平台直接打开 aiti-channels 面板的机器人 tab 并预选该平台。它读 `aiti-channels` 的 `/bots` + `/bot-meta`；扩展缺失或实例未运行 → 整栏隐藏，卡片仍为原来的单列出码布局
 - 端口页结果块 / 暴露详情弹窗每条链接配迷你二维码（点击才生成；登录中间页不出码）
 
+### 3.6 Bot Channels（cc-connect 引导与绑定，2026-12-03）
+
+- **面板右栏 v2（原位闭环）**：相位机（absent / disabled / failed / needBin / needConfig / stopped / ready）不再跳面板——needBin 原位安装受管二进制（GitHub+Gitee 双源）；needConfig 一键 bootstrap（bin 版本门控，微信占位需 ≥ v1.5.4-aiti.3；当前 pi-web 工作区作为项目 work_dir、目录名作项目名）；stopped 启动（服务端确认存活后才回 ok）；ready 出项目卡（改名 / 换工作区 / 重启）+ 渠道凭据管理（config 脱敏读、platform-save 合并写）+ 微信扫码绑定（独立 setup 命令轮询）+ 解绑危险区；原位调用失败自动回落面板跳转
+- **IM 输出显示设置**：quiet/compact/full + 工具/思考消息开关（全局 display-save；保存经 aiti-channels 实例 mgmt reload 热生效，实例未运行时默认自动拉起、容错可关）
+- **平台 picker**：按 cc-connect config.example 区分扫码/表单——仅微信是扫码；QQ 填 NapCat ws_url 等表单字段（字段与文档链接已对齐官方示例）
+- **入口**：卡片 ⋯ 菜单直达 aiti-channels 面板（IM Channels 管理）；平台 chip 点击直接打开 aiti-channels 项目 tab 并预选该平台
+
 ### 4. 认证（Users / TOTP）
 
 - **用户管理**：user-add / remove / list / set-password / managers / summary（Basic 认证）

@@ -209,6 +209,7 @@ export const zhSidebar = sidebar({
         // 调试与观测
         "aiti-git-review.md",
         "aiti-git-ops.md",
+        "aiti-git-history.md",
         "aiti-git-trace.md",
         "aiti-testagent.md",
         "aiti-testagent-native.md",
