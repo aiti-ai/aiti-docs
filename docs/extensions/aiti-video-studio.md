@@ -231,6 +231,9 @@ AI 回答后 runner 会校验目标状态；不满足则把失败原因 + 重读
   运行覆盖（`POST /record` 的 `setupCleanup` 或 CLI `--setup-cleanup`）。`never` = 录完什么都不杀不删，
   自己打开浏览器接着看。
 - 信任面与 `script` 动作同门（项目 scripts trust）；日志落 `<runDir>/setup/`，report.md 附 Environment 节。
+- `envFile`（dotenv 风格 KEY=VALUE，相对工程根）可给服务注入环境变量；显式 `env` 优先。
+- 面板场景页提供「⚙ 环境准备 setup」结构化编辑区，步骤检查器有 verify 断言行编辑器。
+- 遗留服务可用 `aiti-video-studio setup-stop <project>` 一键停止（含 docker 容器）。
 
 ## 桌面捕获
 
