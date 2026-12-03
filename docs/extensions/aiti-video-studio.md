@@ -12,7 +12,7 @@ ext:
   soulEn: "Write the script, get the film in one click."
   type: extension
   category: 媒体
-  version: "0.15.0"
+  version: "0.16.0"
   status: beta
   author: aiti-ai
   publisher: aiti-ai
@@ -195,6 +195,42 @@ AI 回答后 runner 会校验目标状态；不满足则把失败原因 + 重读
 
 模型提出的 patch 在**应用前**先用 `page.assert` 验证（`selector` 与 `fx[].selector` 是否存在），
 不存在就回灌「patch rejected」+ 重读 DOM 让它在同一轮改——不会白耗一次 `heal.maxFixes`。
+
+## 环境准备与 Playwright 验证（`scene.setup`）
+
+很多演示的目标是一个**还没启动的本地应用**。语法参照 VS Code `launch.json`：`scene.setup` 让扩展
+在开录前自己把环境准备好（起服务 → 等就绪 → Playwright 预检），录制结束后再自动清理：
+
+```jsonc
+"setup": {
+  "cleanup": "default",
+  "launch": [
+    { "name": "app", "type": "npx", "package": "serve", "args": ["-l", "3000", "site/"],
+      "cwd": "${projectDir}", "ready": { "url": "http://127.0.0.1:3000/", "status": 200 } },
+    { "name": "db", "type": "docker", "image": "postgres:16-alpine",
+      "ports": ["55432:5432"], "env": { "POSTGRES_PASSWORD": "demo" },
+      "ready": { "port": 55432 }, "cleanPaths": ["${projectDir}/.pgdata"] }
+  ],
+  "clean": ["${projectDir}/.demo-tmp"],
+  "postComplete": { "module": "scripts/cleanup.mjs", "entry": "cleanup" },
+  "verify": [ { "name": "home", "url": "http://127.0.0.1:3000/",
+               "asserts": [ { "kind": "title", "value": "Demo" }, { "kind": "visible", "selector": "#app" } ] } ]
+}
+```
+
+- **启动器**：`npx`（package+args）/ `docker`（image+ports+env）/ `node`（program）/ `command`；无 shell，
+  Windows `npx.cmd` 已处理。就绪探测：`{port}` TCP / `{url, status}` HTTP / `{pattern}` stdout 正则。
+- **复用**：就绪探测已通过则直接复用现有服务（`reused`），不重复启动、永不误杀——`never` 策略录完
+  保留服务供人工检查，下次 dryrun/record 自动复用不撞端口。
+- **`setup.verify[]` 预检**：开录前在废弃 context 里断言（不进成片），失败即中止并列出全部断言结果。
+- **`verify` 步骤动作**：同一断言引擎进 steps（title/url/visible/hidden/text/count/attribute/status），
+  可配旁白/覆盖层，进时间轴与成片。
+- **清理阶段固定顺序**：① `postComplete` 脚本（`postDebugTask` 对应物，服务仍在运行时先跑，可优雅关停）
+  → ② 停进程 → ③ 删垃圾文件（`cleanPaths` + `clean`；仅限工程/运行目录内，结构性路径拒删）。
+- **清理策略三层**：scene `setup.cleanup`（default/always/never）→ 逐服务 `stop`（auto/keep）→
+  运行覆盖（`POST /record` 的 `setupCleanup` 或 CLI `--setup-cleanup`）。`never` = 录完什么都不杀不删，
+  自己打开浏览器接着看。
+- 信任面与 `script` 动作同门（项目 scripts trust）；日志落 `<runDir>/setup/`，report.md 附 Environment 节。
 
 ## 桌面捕获
 
