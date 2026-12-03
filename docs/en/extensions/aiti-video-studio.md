@@ -8,6 +8,8 @@ description: Deterministic scene.json replay to demo video — browser/desktop c
 
 > Write the scene once, replay it forever.
 
+**Chinese narration with polyphone disambiguation**: before synthesis, narration text is rewritten by [tts-polyphone](../../extensions/tts-polyphone.md) to same-sound stand-ins (`一行代码` reads háng, `行数` reads háng) while subtitles and on-screen text keep the original wording — see [Pronunciation disambiguation](#pronunciation-disambiguation-pronounce).
+
 > 🟡 **Internal beta**: not distributed with releases and not on npm; currently deployed from the experimental source only (dev instance recommended). Interfaces and behavior may change — wait for an official release before production use.
 
 Scenes are deterministic `scene.json` scripts. Video Studio records them, adds TTS
