@@ -5,8 +5,8 @@ ext:
   id: aiti-video-studio
   name: aiti-video-studio 视频工作室
   nameEn: "Video Studio"
-  description: 把 scene.json 脚本确定性回放成演示视频——浏览器/桌面录制、TTS 旁白、光标与覆盖层、转场、字幕、多格式导出
-  descriptionEn: "Video Studio — deterministic replay recording (CDP jpeg-stitch), cursor/overlays/effects/camera/transitions/speed-ramp/frame polish, edge-tts or OpenAI-compatible narration, ffmpeg subtitles/chapters/formats, generative media with dependency scheduling, subtitle review; produces demo videos (mp4/srt/vtt/report)"
+  description: 把 scene.json 脚本确定性回放成演示视频——浏览器/桌面录制、TTS 旁白、光标与覆盖层、转场、字幕、软字幕轨与元数据内嵌、多格式导出
+  descriptionEn: "Video Studio — deterministic replay recording (CDP jpeg-stitch), cursor/overlays/effects/camera/transitions/speed-ramp/frame polish, edge-tts or OpenAI-compatible narration, ffmpeg subtitles/chapters/formats, embedded soft-subtitle tracks (mov_text) and MP4 metadata atoms, generative media with dependency scheduling, subtitle review; produces demo videos (mp4/srt/vtt/report)"
   soul: 写好脚本，一键出片。
   iconUrl: "/ext-icons/aiti-video-studio.svg"
   soulEn: "Write the script, get the film in one click."
@@ -224,6 +224,16 @@ AI 回答后 runner 会校验目标状态；不满足则把失败原因 + 重读
 - **桥 MCP 工具**：`aiti_video_transcribe` / `aiti_transcribe_status` 经 aiti-devtools 桥面暴露给所有连接桥的 agent（见 [aiti-devtools](/extensions/aiti-devtools.html)）
 - **ffmpeg 自举**：PATH 无 ffmpeg 时经 justget 多源竞速自动下载 portable 套件（Linux/Windows；macOS 走平台原生路径）
 - 开关：`transcribe.notify`（完成 toast，默认开）· `transcribe.allowAnyPath`（默认关）
+
+## 成片内嵌字幕轨与元数据
+
+成片不只是画面烧录：`final.mp4` 默认携带容器级元数据，后续工具（播放器 CC、剪辑软件、上传转码、AI 工具链）无需 sidecar 文件即可消费：
+
+- **软字幕轨（mov_text）**：`final.srt` 的干净 cue 自动 mux 进 MP4（`output.embedSubtitles`，默认开），带 ISO 639-2 语言标签；QuickTime/VLC/mpv 显示为可开关 CC，与烧录字幕互不干扰（播放器 CC 默认关闭）。多语言：`narrationI18n` / `subtitle.segments[].textI18n` 覆盖的每个语言各嵌一条轨，播放器可切换字幕语言（旁白音频仍为录制语言；timeline 文本与 scene 原文对不上的 cue 自动跳过并记 warning）。9:16 / 1:1 派生成片同样嵌主语言轨。
+- **描述性元数据**：`output.metadata` 显式配置才写（`title` / `artist` / `description` / `comment` / `copyright`，各 ≤512 字符，写入 MP4 iTunes-style atoms），无自动兑底。
+- **章节**：`output.chapters`（默认开）把每段旁白写为 QuickTime chapter track，ffprobe 可读。
+- sidecar `final.srt` / `final.vtt` 照常交付，与软轨互为备份；`output.embedSubtitles: false` 整体关闭软轨。
+- CLI `doctor` 报告 `mov_text` 编码器可用性（缺失时自动降级为纯 sidecar 并记 warning）。
 
 ## 生成式素材
 
