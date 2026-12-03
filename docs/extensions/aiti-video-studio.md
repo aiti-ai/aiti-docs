@@ -282,6 +282,7 @@ AI 回答后 runner 会校验目标状态；不满足则把失败原因 + 重读
 - 工程级 `scene.pronounce.rules` 全步骤生效，步级 `step.pronounce.rules` 追加其后；专有名词/领域词用 literal `{from,to}`，语境区分用 `{regex:true}`。
 - 规则改了不影响旧音频：TTS 缓存 key 含替换后文本，改规则自动重新合成、不污染旧缓存。
 - 保存时校验：坏规则报错；无效果规则、`to` 含句读符号（会干扰 tts-mode 字幕分段）给 warning。
+- **演示**：[在线演示页](https://aiti.pw/demo/tts-polyphone/) · [演示视频（81s）](https://aiti.pw/demo/tts-polyphone/demo.mp4)——页面即录制用的演示稿，视频里的中文旁白朗读全部经默认表实时消歧。
 
 ## 生成式素材
 

@@ -38,6 +38,7 @@ on-screen text, subtitles, SRT/VTT and timeline keep the original wording.
   affected sentences and never serve stale audio.
 - Validated at save time: malformed rules are errors; no-op rules or sentence punctuation
   inside `to` are warnings.
+- **Demo**: [live demo page](https://aiti.pw/demo/tts-polyphone/) · [demo video (81s)](https://aiti.pw/demo/tts-polyphone/demo.mp4) — the page is the recording set itself; the Chinese narration in the video is disambiguated live by the default table.
 
 ## System audio
 
