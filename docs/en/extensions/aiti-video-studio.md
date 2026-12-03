@@ -13,6 +13,32 @@ description: Deterministic scene.json replay to demo video — browser/desktop c
 Scenes are deterministic `scene.json` scripts. Video Studio records them, adds TTS
 narration and composes a final video; runtime recording and composing do not call AI.
 
+## Pronunciation disambiguation (pronounce)
+
+Chinese polyphones (行 = háng "row" / xíng "walk") have no pronunciation-markup channel in the
+supported TTS engines, so narration is rewritten to **same-sound, same-tone stand-ins** before
+synthesis via [@aiti-ai/tts-polyphone](https://www.npmjs.com/package/@aiti-ai/tts-polyphone):
+`一行代码` reads háng, `中标` reads zhòng, `第3行` (and 第一百行/三千行…) read háng — while the
+on-screen text, subtitles, SRT/VTT and timeline keep the original wording.
+
+```jsonc
+"pronounce": {
+  "useDefaults": true,                  // built-in table (on by default)
+  "rules": [
+    { "from": "杉山系统", "to": "山山系统", "note": "shan1 shan1" },
+    { "from": "杉山(?!银行)", "to": "山山", "regex": true }
+  ]
+}
+```
+
+- Project-level `scene.pronounce.rules` applies to every step; `step.pronounce.rules` appends
+  after them. A **cross-project user mapping file** (edited in aiti-ai-speek settings →
+  "Polyphone mappings") is read as a global rule layer between the defaults and scene rules.
+- Synthesis cache keys include the rewritten text: rule changes re-synthesize only the
+  affected sentences and never serve stale audio.
+- Validated at save time: malformed rules are errors; no-op rules or sentence punctuation
+  inside `to` are warnings.
+
 ## System audio
 
 Default: `system.audio.system: false` (no loopback device needed).
