@@ -42,6 +42,10 @@ features:
     icon: 💬
     details: DingTalk / Feishu / WeCom plugged into the workbench — away from your desk, one group message and the AI still delivers
     link: /en/extensions/aiti-channels.md
+  - title: Read-aloud + polyphone fix
+    icon: 🔊
+    details: AI replies are queued and read aloud sentence by sentence (audiobook-style highlight follow); Chinese polyphones are auto-rewritten to same-sound stand-ins — "一行代码" reads háng, on-screen text untouched
+    link: /en/extensions/aiti-ai-speek.md
   - title: Page debugging · aiti-devtools
     icon: 🛠️
     details: Bring the AI to the page development front line (Vite / webpack / Nuxt / Astro plugins + MCP bridge + cross-host adapters DSH / OpenClaw / OpenCode)
@@ -101,6 +105,8 @@ Want to look around first? Online demo (mock data): **[demo.aiti.pw](https://dem
 | 🖥️ **Terminal · VNC · RDP, remote without worry** | Real PTY command terminal; headless virtual display + browser VNC; RDP remote desktop right in the browser — no monitor, still a stage | [aiti-cmd](/en/extensions/aiti-cmd.md) · [aiti-ui-env](/en/extensions/aiti-ui-env.md) |
 | 💬 **Remote-control AI from IM** | DingTalk / Feishu / WeCom plugged into the workbench — away from your desk, one group message and the AI still delivers | [aiti-channels](/en/extensions/aiti-channels.md) |
 | 🌐 **Port mapping · external access** | Service ports auto-discovered; one click to expose http/https/tcp tunnels (TOTP auth); remote debugger injected in one click | [service-tunnels](/en/extensions/service-tunnels.md) · [aiti-debug-inject](/en/extensions/aiti-debug-inject.md) |
+| 🔊 **Read-aloud + polyphone disambiguation** | AI replies queued and read sentence by sentence with audiobook-style highlight; Chinese polyphones (the 行 in "一行代码" = háng) are auto-rewritten to same-sound stand-ins before TTS — correct pronunciation, on-screen text untouched | [aiti-ai-speek](/en/extensions/aiti-ai-speek.md) · [tts-polyphone](/en/extensions/tts-polyphone.md) |
+| 🎬 **Video Studio** | Write `scene.json` once, AI renders: deterministic replay + TTS narration (with built-in polyphone disambiguation) + subtitles/chapters/multi-format export — demo videos become repeatable engineering | [aiti-video-studio](/en/extensions/aiti-video-studio.md) |
 | 📱 **Full small-screen support** | Dialog drag/resize/persistence, auto fullscreen on small screens; chat and panels fully mobile-optimized — development from your phone is no longer a dream; voice input is fast and smooth, just battery-hungry, keep a power bank handy 🔋 | [aiti-float](/en/extensions/aiti-float.md) · [aiti-ai-input](/en/extensions/aiti-ai-input.md) |
 | 🤖 **AI Helper everywhere** | Every extension, every feature grows an "AI help point": one sentence to draft config, AI fills the form, you review and commit — any feature can be AI-assisted | [aiti-helper](/en/extensions/aiti-helper.md) |
 | 🕹️ **Java backends, directly debugged** | Arthas++ for AI: arbitrary in-JVM changes, Mock/SQL interception, hot controller updates, diagnostic sampling, multi-endpoint bridge management, 57 reversible tools — Spring Boot / Solon debugging without restarts | [aiti-testagent](/en/extensions/aiti-testagent.md) |

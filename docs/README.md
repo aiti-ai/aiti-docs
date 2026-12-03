@@ -42,6 +42,10 @@ features:
     icon: 💬
     details: 钉钉/飞书/微信接入工作台——人不在电脑前，群里发句话 AI 照样干活交差
     link: /extensions/aiti-channels.md
+  - title: 听书跟读 · 多音字消歧
+    icon: 🔊
+    details: AI 回复按句入队朗读（听书式高亮跟随）；中文多音字自动改写为同音同调替身字——一行代码读 háng 不读 xíng，屏幕文字不变
+    link: /extensions/aiti-ai-speek.md
   - title: 页面调试 · aiti-devtools
     icon: 🛠️
     details: 把 AI 请到页面开发现场（Vite / webpack / Nuxt / Astro 插件 + MCP 桥 + 跨宿主适配 DSH / OpenClaw / OpenCode）
@@ -102,6 +106,8 @@ npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web && pi-web
 | 🖥️ **终端 · VNC · RDP，远程无忧** | 真 PTY 命令终端；无头服务器虚拟屏 + 浏览器 VNC；浏览器直连 RDP 远程桌面——没有显示器，也有舞台 | [aiti-cmd](/extensions/aiti-cmd.md) · [aiti-ui-env](/extensions/aiti-ui-env.md) |
 | 💬 **IM 里遥控 AI** | 钉钉/飞书/微信接入工作台——人不在电脑前，群里发句话 AI 照样干活交差 | [aiti-channels](/extensions/aiti-channels.md) |
 | 🌐 **端口映射 · 外部访问** | 服务端口自动发现，一键暴露 http/https/tcp 隧道（TOTP 认证）；远程调试器一键注入 | [service-tunnels](/extensions/service-tunnels.md) · [aiti-debug-inject](/extensions/aiti-debug-inject.md) |
+| 🔊 **听书跟读 + 多音字消歧** | AI 回复按句入队朗读、当前句高亮跟随；中文多音字（`一行代码` 的行 = háng）自动改写为同音同调替身字再送 TTS——读音对，屏幕文字不变 | [aiti-ai-speek](/extensions/aiti-ai-speek.md) · [tts-polyphone](/extensions/tts-polyphone.md) |
+| 🎬 **视频工作室** | 写一次 `scene.json`，AI 出片：确定性回放 + TTS 旁白（自带多音字消歧）+ 字幕/章节/多格式导出——演示视频变成可重复工程 | [aiti-video-studio](/extensions/aiti-video-studio.md) |
 | 📱 **全功能小屏适配** | 弹窗拖拽/缩放/持久化，小屏自动全屏；聊天与面板全面小屏优化——手机上开发从此不是梦；语音输入又快又顺，就是费电，记得配充电宝 🔋 | [aiti-float](/extensions/aiti-float.md) · [aiti-ai-input](/extensions/aiti-ai-input.md) |
 | 🤖 **全程 AI Helper** | 每个扩展、每个功能都长着「AI 帮助点」：一句话生成配置、AI 回填表单、审核后落地——哪个功能都能 AI 辅助完成 | [aiti-helper](/extensions/aiti-helper.md) |
 | 🕹️ **Java 后端直接调** | 给 AI 用的 Arthas++：JVM 内任意修改、Mock/SQL 拦截模拟、热更新 controller、诊断采样、Tunnel 桥多端点纳管，57 工具全可逆——Spring Boot / Solon 调试不必重启 | [aiti-testagent](/extensions/aiti-testagent.md) |
