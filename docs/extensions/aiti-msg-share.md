@@ -12,7 +12,7 @@ ext:
   soul: 分享出去，是为了让对话继续。
   type: aiti-ext
   category: 聊天增强
-  version: 0.1.16
+  version: 0.1.17
   status: experimental
   author: aiti-ai
   publisher: aiti-ai
