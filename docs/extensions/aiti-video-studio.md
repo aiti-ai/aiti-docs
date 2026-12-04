@@ -12,7 +12,7 @@ ext:
   soulEn: "Write the script, get the film in one click."
   type: extension
   category: 媒体
-  version: "0.16.0"
+  version: "0.17.0"
   status: beta
   author: aiti-ai
   publisher: aiti-ai
@@ -234,6 +234,13 @@ AI 回答后 runner 会校验目标状态；不满足则把失败原因 + 重读
   自己打开浏览器接着看。
 - 信任面与 `script` 动作同门（项目 scripts trust）；日志落 `<runDir>/setup/`，report.md 附 Environment 节。
 - `envFile`（dotenv 风格 KEY=VALUE，相对工程根）可给服务注入环境变量；显式 `env` 优先。
+- **浏览器与桌面录制都支持**（`surface` 不设 = 浏览器；`surface: "desktop"` = 桌面）：
+  launch/clean/postComplete/清理策略在两端语义完全一致，桌面录制会在开录前（以及等待 `capture.window` 之前）
+  把服务拉起，所以 `os-launch` 与窗口锁定录制可以直接依赖它。差异只在验证入口：桌面上没有 DOM，
+  `setup.verify[]` 的 title/visible/text/count/attribute 等页面断言跑在**临时无头浏览器**里（不进成片），
+  因此必须写绝对 `url`；纯 `status` 断言直接 node fetch，不启浏览器。
+  `verify` 步骤动作在桌面场景里断言 **hybrid 可见浏览器窗口**，需配 `scene.browser` 或绝对 `url`，
+  且不支持 `{{模板}}`（桌面 runner 不做变量插值）。
 - 面板场景页提供「⚙ 环境准备 setup」结构化编辑区，步骤检查器有 verify 断言行编辑器。
 - 遗留服务可用 `aiti-video-studio setup-stop <project>` 一键停止（含 docker 容器）。
 
