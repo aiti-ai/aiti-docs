@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T01:22:58.911Z",
+  "channels": {
+    "stable": {
+      "tag": "v0.20.0-aiti.3",
+      "version": "0.20.0-aiti.3"
+    },
+    "next": null
+  },
+  "count": 10,
+  "releases": [
+    {
+      "tag": "v0.20.0-aiti.3",
+      "version": "0.20.0-aiti.3",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.20.0-aiti.3",
+      "compareUrl": null,
+      "highlights": [
+        "**新扩展 `aiti-toolbox`（🧰 工具箱）**：输入框旁一键打开会话可用的全部能力——内部工具、MCP 工具、skills、帮助点、仓库与功能六个页签合一；全局搜索一棵树带「命中/总数」徽章；仓库页签支持多源安装（GitHub 仓库 / npm 包 / 任意 URL）与安装前手册预览，并可搜索官方 MCP registry 一键接入新 server；每类条目带场景化「调用」动作，prompt 组装后插入输入框（不自动发送，补全后再发）",
+        "**新扩展 `aiti-codehub-joplin`**：aiti-codehub 接入 Joplin——笔记与笔记本作为工作项浏览、搜索与时间线查看",
+        "**桌面端壳 `pi-web-desktop`（Linux/macOS）**：aiti-desktop-widget 0.3.0 桌面应用档案——窗口/任务栏图标、系统托盘（显示/隐藏/退出，左键切换）、按窗口标题持久化尺寸位置（显示器校验、居中回退）；应用配置目录 `default.json` 零参数用户默认；页面在内嵌 shell 里自动挂托盘（普通浏览器严格 no-op）；含 Linux deb 打包",
+        "**语音输入大改版**：浏览器原生引擎升级为优先选项（实测识别可用才放行，失败记忆 1 小时）；全设备统一的点按/长按触发与上滑取消手势；录音状态条、波形与候选面板合并为单一浮窗，附取消/设置按钮，右键麦克风直达语音配置；引擎切换与录音完全互斥隔离；新增讯飞免费包引导卡片",
+        "**会话冷启动与托管**：「唤醒中」提示居中浮于输入框上方并随界面语言本地化，冷启动一开始 composer 即刻可用不再整段锁定；后端重启后自动恢复会话加载；托管面板新增 agent 进程 PID 行与停止按钮，可从网页直接停掉空闲会话的进程",
+        "**桥工具风险分级**：内置桥工具按风险等级打标展示；G1 注入开关改为默认放开（两级白名单仍可收紧）；扩展可贡献 MCP 工具，经独立子进程桥面接入宿主",
+        "**Windows 体验修复**：子进程控制台窗口全链路隐藏（运行时/扩展/脚本，含剪贴板 `clip`）；shell 引号与 junction 符号链接修正；脱敏 env 主机的 npm 解析保持可用；updater 在 npm 全局安装形态下正确发现 st CLI；service-tunnels 并入 0.3.84 的 Windows 服务上下文交接修复",
+        "**性能与构建**：会话列表统一共享网络层（各触发点合并请求）、扩展清单共享访问器加快启动、模型目录 stale-while-revalidate 先展示后刷新；生产构建默认 turbopack 并按物理内存自动定堆",
+        "**修复精选**：extman 扩展更新视图打开即崩（TDZ）修复；会话复合 id 在 SSE 回显与分离-附着边界的折叠归一；渠道管理状态 0 不再误报 502；model-wizard 小屏编辑表单全面可导航；文件面板拖放提示归位；侧栏最近列表保留已完成的运行行"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**New extension `aiti-toolbox` (🧰)**: one click next to the composer opens every capability the session can use — internal tools, MCP tools, skills, helper points, registry and functions in six tabs; a single global search tree with hit/total badges; the registry tab installs from any source (GitHub repo / npm package / arbitrary URL) with an on-demand manual preview, and searches the official MCP registry for one-click server onboarding; every entry carries scenario-aware invoke actions that assemble a prompt into the input box without sending it",
+          "**New extension `aiti-codehub-joplin`**: aiti-codehub gains a Joplin provider — notebooks and notes browsable, searchable and timeline-viewed as work items",
+          "**Desktop shell `pi-web-desktop` (Linux/macOS)**: aiti-desktop-widget 0.3.0 desktop-app profile — window/taskbar icon, a system tray (Show/Hide/Quit, left-click toggles the window), per-title geometry persistence with monitor-validated restore and a center fallback, and a zero-argument `default.json` in the app config dir; the page mounts its own tray when running inside the shell (a strict no-op in ordinary browsers); Linux deb packaging is included",
+          "**Voice input overhaul**: the browser-native engine becomes a prioritized toggle (enabled only after a live recognition probe passes, failures remembered for an hour); unified tap/long-press triggers and slide-up-cancel gestures on every device; the recording pill, waveform and candidates panel merge into one floating window with cancel/settings buttons and a right-click shortcut to the voice config; engine switching is fully isolated from an active recording; a xfyun free-package guidance card is included",
+          "**Cold start and hosting**: the \"waking up\" chip floats centered over the composer, localized, and the composer unlocks the moment a cold start begins; session loads recover automatically after a backend restart; the hosting panel shows the agent process PID with a stop button so an idle session's process can be stopped from the web",
+          "**Risk-tagged bridge tools**: built-in bridge tools carry a risk level; the G1 injection gate now defaults to open (a two-level allowlist can still tighten it); extensions can contribute MCP tools through a dedicated subprocess bridge face",
+          "**Windows fixes**: child_process console windows are hidden across runtime, extensions and scripts (including the `clip` clipboard call); shell quoting and junction symlinks corrected; npm resolution keeps working on scrubbed-env hosts; the updater discovers the st CLI under npm-global installs; service-tunnels bundles the 0.3.84 Windows service-context handoff fixes",
+          "**Performance and build**: one shared session-list network layer for all trigger points, a shared extension-manifest accessor for faster boot, stale-while-revalidate model catalogs, and a prod build that defaults to turbopack with the heap sized from physical memory",
+          "**Fix picks**: extman's extension update view no longer crashes on open (TDZ); composite session ids collapse consistently in the SSE echo and at the detached-attach boundary; a channels management status of 0 is an empty state, not a 502; the model wizard edit form is fully navigable on small screens; the files drop hint stays at the bottom; the sidebar recent list keeps a finished run's row in place"
+        ],
+        "sections": []
+      }
+    },
+    {
+      "tag": "v0.20.0-aiti.2",
+      "version": "0.20.0-aiti.2",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.20.0-aiti.2",
+      "compareUrl": null,
+      "highlights": [
+        "**新扩展 `aiti-toolbox`（🧰 工具箱）**：输入框旁一键打开会话可用的全部能力——内部工具、MCP 工具、skills、帮助点、仓库与功能六个页签合一；全局搜索一棵树带「命中/总数」徽章；仓库页签支持多源安装（GitHub 仓库 / npm 包 / 任意 URL）与安装前手册预览，并可搜索官方 MCP registry 一键接入新 server；每类条目带场景化「调用」动作，prompt 组装后插入输入框（不自动发送，补全后再发）",
+        "**新扩展 `aiti-codehub-joplin`**：aiti-codehub 接入 Joplin——笔记与笔记本作为工作项浏览、搜索与时间线查看",
+        "**桌面端壳 `pi-web-desktop`（Linux/macOS）**：aiti-desktop-widget 0.3.0 桌面应用档案——窗口/任务栏图标、系统托盘（显示/隐藏/退出，左键切换）、按窗口标题持久化尺寸位置（显示器校验、居中回退）；应用配置目录 `default.json` 零参数用户默认；页面在内嵌 shell 里自动挂托盘（普通浏览器严格 no-op）；含 Linux deb 打包",
+        "**语音输入大改版**：浏览器原生引擎升级为优先选项（实测识别可用才放行，失败记忆 1 小时）；全设备统一的点按/长按触发与上滑取消手势；录音状态条、波形与候选面板合并为单一浮窗，附取消/设置按钮，右键麦克风直达语音配置；引擎切换与录音完全互斥隔离；新增讯飞免费包引导卡片",
+        "**会话冷启动与托管**：「唤醒中」提示居中浮于输入框上方并随界面语言本地化，冷启动一开始 composer 即刻可用不再整段锁定；后端重启后自动恢复会话加载；托管面板新增 agent 进程 PID 行与停止按钮，可从网页直接停掉空闲会话的进程",
+        "**桥工具风险分级**：内置桥工具按风险等级打标展示；G1 注入开关改为默认放开（两级白名单仍可收紧）；扩展可贡献 MCP 工具，经独立子进程桥面接入宿主",
+        "**Windows 体验修复**：子进程控制台窗口全链路隐藏（运行时/扩展/脚本，含剪贴板 `clip`）；shell 引号与 junction 符号链接修正；脱敏 env 主机的 npm 解析保持可用；updater 在 npm 全局安装形态下正确发现 st CLI；service-tunnels 并入 0.3.84 的 Windows 服务上下文交接修复",
+        "**性能与构建**：会话列表统一共享网络层（各触发点合并请求）、扩展清单共享访问器加快启动、模型目录 stale-while-revalidate 先展示后刷新；生产构建默认 turbopack 并按物理内存自动定堆",
+        "**修复精选**：extman 扩展更新视图打开即崩（TDZ）修复；会话复合 id 在 SSE 回显与分离-附着边界的折叠归一；渠道管理状态 0 不再误报 502；model-wizard 小屏编辑表单全面可导航；文件面板拖放提示归位；侧栏最近列表保留已完成的运行行"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**New extension `aiti-toolbox` (🧰)**: one click next to the composer opens every capability the session can use — internal tools, MCP tools, skills, helper points, registry and functions in six tabs; a single global search tree with hit/total badges; the registry tab installs from any source (GitHub repo / npm package / arbitrary URL) with an on-demand manual preview, and searches the official MCP registry for one-click server onboarding; every entry carries scenario-aware invoke actions that assemble a prompt into the input box without sending it",
+          "**New extension `aiti-codehub-joplin`**: aiti-codehub gains a Joplin provider — notebooks and notes browsable, searchable and timeline-viewed as work items",
+          "**Desktop shell `pi-web-desktop` (Linux/macOS)**: aiti-desktop-widget 0.3.0 desktop-app profile — window/taskbar icon, a system tray (Show/Hide/Quit, left-click toggles the window), per-title geometry persistence with monitor-validated restore and a center fallback, and a zero-argument `default.json` in the app config dir; the page mounts its own tray when running inside the shell (a strict no-op in ordinary browsers); Linux deb packaging is included",
+          "**Voice input overhaul**: the browser-native engine becomes a prioritized toggle (enabled only after a live recognition probe passes, failures remembered for an hour); unified tap/long-press triggers and slide-up-cancel gestures on every device; the recording pill, waveform and candidates panel merge into one floating window with cancel/settings buttons and a right-click shortcut to the voice config; engine switching is fully isolated from an active recording; a xfyun free-package guidance card is included",
+          "**Cold start and hosting**: the \"waking up\" chip floats centered over the composer, localized, and the composer unlocks the moment a cold start begins; session loads recover automatically after a backend restart; the hosting panel shows the agent process PID with a stop button so an idle session's process can be stopped from the web",
+          "**Risk-tagged bridge tools**: built-in bridge tools carry a risk level; the G1 injection gate now defaults to open (a two-level allowlist can still tighten it); extensions can contribute MCP tools through a dedicated subprocess bridge face",
+          "**Windows fixes**: child_process console windows are hidden across runtime, extensions and scripts (including the `clip` clipboard call); shell quoting and junction symlinks corrected; npm resolution keeps working on scrubbed-env hosts; the updater discovers the st CLI under npm-global installs; service-tunnels bundles the 0.3.84 Windows service-context handoff fixes",
+          "**Performance and build**: one shared session-list network layer for all trigger points, a shared extension-manifest accessor for faster boot, stale-while-revalidate model catalogs, and a prod build that defaults to turbopack with the heap sized from physical memory",
+          "**Fix picks**: extman's extension update view no longer crashes on open (TDZ); composite session ids collapse consistently in the SSE echo and at the detached-attach boundary; a channels management status of 0 is an empty state, not a 502; the model wizard edit form is fully navigable on small screens; the files drop hint stays at the bottom; the sidebar recent list keeps a finished run's row in place"
+        ],
+        "sections": []
+      }
+    },
+    {
+      "tag": "v0.20.0-aiti.1",
+      "version": "0.20.0-aiti.1",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.20.0-aiti.1",
+      "compareUrl": null,
+      "highlights": [
+        "**外接 agent 会话冷读与无感唤醒**：打开休眠中的外部 agent 会话不再拉起后端——只读历史/上下文时零进程、零 wrapper，历史 10–20 ms 返回；点击或按键静默启动，composer 外观完全不变，启动中只在占位符处显示暗色小圆点与「Waking up…」，失败才升级为可见信息（重试 / 导入为 pi / 导出 / 继续查看）；支持跨后端导入导出与会话动作重映射，空闲回收按 provider/handle 粒度判定",
+        "**输入框 Fork 全托管**：Send 左侧 Fork 在有草稿时对 pi in-process / spawn-subprocess / detached / TUI 桥接会话一律可用；点击直接做宿主文件层 fork（不启动、不 attach、不唤醒源 runtime），草稿在副本自动发送",
+        "**运行状态跟随真实边界**：侧栏与聊天不再在运行中途翻成空闲——运行标记由 `agent_start` 开、`agent_settled` 关，并对丢失的 settled 帧设 30 分钟上限；视图过早结算时由服务端 running-set 帧驱动接管，空闲期零轮询",
+        "**`pi-models-combo` 跨进程共享决策与用量**：pi CLI 与 pi-web 各自进程的冷却/降权决策合并到同一份 key-request 流，真正参与双方选槽；用量统计跨进程聚合，面板显示 `⇄ cross-proc` 徽标",
+        "**`aiti-codehub` 纯工作项平台**：新增 Jira / Azure Boards / TAPD / Linear / 飞书项目 / YouTrack 六家 provider（工作项、评论、字段 delta），并把工作项评论区与操作记录统一为混排时间线（三档筛选、逐源部分失败、200 条上限）",
+        "**session-manager 推理过程全覆盖**：Zed / Cursor composer / kimi / gemini / Trae / grok / Devin 等来源的 thinking 与推理行持久化进索引并可搜索，已索引历史自动回填；新增 Trae CN 适配与跨平台路径",
+        "**草稿与工具链**：`aiti-draft-keeper` 仅图片草稿在重启/恢复后不再丢失；`aiti-containers` 新增系统清理面板（分类勾选）与构建缓存按时效分桶清理、移动端操作收纳；AI 助手与模型参数面板可停靠右栏；文件面板支持最近文件/文件夹",
+        "**合入上游 0.20.0**：文件夹上传（含子目录）、文件树新建/重命名/移动/删除、按 provider 批量选择与删除模型，以及分页会话窗口、会话引用属性、代理 frame 策略等修复；上游的斜杠命令参数补全未随 fork 的 composer v4 采纳（保留自有命令名补全）"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**Cold-read external agent sessions, wake without a veil**: opening a dormant external agent",
+          "**Composer Fork, fully hosted**: the Fork button next to Send works for pi in-process,",
+          "**Run state follows the real boundary**: the sidebar and chat no longer flip to idle mid-run —",
+          "**`pi-models-combo` shares decisions and usage across processes**: cooldown and penalty decisions",
+          "**`aiti-codehub` work-item-only platforms**: six new providers — Jira, Azure Boards, TAPD,",
+          "**session-manager reasoning everywhere**: thinking and reasoning rows from Zed, Cursor composer,",
+          "**Drafts and tooling**: `aiti-draft-keeper` keeps image-only drafts across restarts; `aiti-containers`",
+          "**Upstream 0.20.0 merged**: folder upload with subfolders, new-folder/rename/move/delete in the file"
+        ],
+        "sections": []
+      }
+    },
+    {
+      "tag": "v0.19.0-aiti.3",
+      "version": "0.19.0-aiti.3",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.19.0-aiti.3",
+      "compareUrl": null,
+      "highlights": [
+        "**新扩展 `aiti-model-gateway`**：把 pi-web 已配置的模型以 OpenAI 兼容 API 导出——chat completions / Anthropic messages / OpenAI responses / Gemini generateContent（流式 + 工具调用），外加模型列表与图像生成；网关令牌鉴权，外部 agent 无需接触真实 provider 或其凭据",
+        "**13 家外部 agent CLI 改走网关**：codex / gemini-cli / zcode / cline / qoder / kimi-code / goose / omp / hermes / qwen / cbc / dsh / iflow 的模型流量统一经网关收发——高级模型配置（reasoning / maxTokens / 温度）随请求穿透，每后端专属适配器",
+        "**新扩展 `aiti-updater`**：pi-web 升级面板——版本状态对比、两阶段升级（阶段 A 后台下载构建不停服，阶段 B 亚秒级停机切换，全程保留回滚资本）、服务注册与停止/重启协助，停机窗口由独立升级助手页面承载",
+        "**`aiti-codehub` 新增 7 家平台**：腾讯 CODING（工作项 + 代码托管全链路）、AtomGit | GitCode（合并为同一 provider）、CNB、Gitea / Forgejo / Codeberg、Bitbucket Cloud、极狐 GitLab——工作项 / 仓库浏览 / 分支 / 提交 / MR 能力与既有平台对齐，多账号与 agent 工具同规则",
+        "**重新实现上游 0.19.0 的这些能力**：输入 `#` 引用其他会话、全局 HTTP 代理设置、steering / follow-up 队列模式、会话列表按日期分组排序、会话消息一键插入输入框——在本产品自有界面（输入框 / 会话栏 / 设置面板）中原生实现并接上入口",
+        "**`aiti-channels`**：会话列表 / 转写 / 模型目录 / 队列查询改走 ACP 协议；cc-connect 安装源切到维护中的 fork 发布线（定制不再被上游更新冲掉）；面板改报真实配置与运行时问题，不再误报「未安装」",
+        "**session-manager**：输入框工具条一键归档（运行中转「待归档」，结束数分钟后自动归档）；归档/删除不再被卡死的空闲会话阻塞；会话按文件恢复，杜绝空上下文壳",
+        "**性能与降噪**：修掉 attach「超时」误报日志与 event-bus 重复订阅请求；会话删除不再全库扫描搜索索引；`aiti-cmd` 新增打开 pi 会话命令与会话信息卡；ai-usage / proc-tree / secret-vault / aiti-editor 窄屏适配",
+        "**CLI 两阶段更新**：npm / git 安装的升级先全量预取再切换，不再出现半更新状态"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**New extension `aiti-model-gateway`**: exports the models already configured in pi-web as an",
+          "**13 external agent CLIs route through the gateway**: codex, gemini-cli, zcode, cline, qoder,",
+          "**New extension `aiti-updater`**: the pi-web upgrade panel — version state, two-phase upgrades",
+          "**`aiti-codehub` adds 7 platforms**: Tencent CODING (the full work-item + code-hosting chain),",
+          "**Re-implemented the upstream 0.19.0 capabilities in our own UI**: referencing other sessions",
+          "**`aiti-channels`**: session list, transcript, model catalogue and queue queries answer over ACP;",
+          "**session-manager**: one-click archive from the composer toolbar (running sessions become",
+          "**Performance & noise**: the attach \"timeout\" false-alarm log and duplicate event-bus subscribe",
+          "**Two-phase CLI updates**: npm and git installs prefetch the new payload fully before switching"
+        ],
+        "sections": []
+      }
+    },
+    {
+      "tag": "v0.19.0-aiti.2",
+      "version": "0.19.0-aiti.2",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.19.0-aiti.2",
+      "compareUrl": null,
+      "highlights": [
+        "**新扩展 `aiti-codehub`**：云效 / GitHub / Gitee / GitLab 的 work items 与仓库统一枢纽（PAT + OAuth 多账号），内置 agent 工具与 workspace-hub 克隆源；`aiti-folder` 提交对话框新增 work-item 选择器，并可把工作项暂存进新会话输入框",
+        "**新扩展 `aiti-proc-tree`**：生态进程树（终端、隧道、subagent、外部 agent），逐进程监听端口、Node 内存拆解、终止/清理内存操作，并从进程跳回其背后的会话——侧栏 dock 面与浮窗双形态",
+        "**分阶段发布渠道 + promote**：发布管线不再抢 `latest`，先落 `next`；本地验证后由 promote 工作流晋升 latest（npm dist-tags、Docker 标签、GitHub Release、Gitee 镜像），更新链路从 aiti.pw/releases.json 解析归档 tag",
+        "**zcode 脱离宿主 + 实时配额**：zcode agent 跨 pi-web 重启存活，登录与用量面显示实时 coding-plan 配额；新增 Ark plan 用量适配器并开放 usage-adapter registry；ai-usage 接入 model-gateway 流量",
+        "**编辑器与文件夹**：`aiti-editor` 预览静默刷新（原地 patch、最小化 buffer 编辑、保留阅读位置）；`aiti-folder` 让嵌套 git 仓库拥有独立 chip、行内变更与逐行刷新",
+        "**共享层打包**：所有扩展改走 `@aiti-ai/ext-shared`（声明依赖 + reconcile 安装），发布树自包含、约轻 5.5MB，UI 图标库新增宿主回落解析",
+        "**合入上游 0.19.0**：流式过程中切换模型、用 `#` 引用其他会话、全局 HTTP 代理设置、steering / follow-up 模式选择、会话列表按日期排序，以及上游本版其余内容",
+        "**Devin CLI 后端**：`aiti-acp-agent` 新增 `devin acp` 后端，session-manager 的 All Sessions 可直接读取 Devin CLI 本地会话"
+      ],
+      "sections": [],
+      "substantive": true
+    },
+    {
+      "tag": "v0.18.0-aiti.3",
+      "version": "0.18.0-aiti.3",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.18.0-aiti.3",
+      "compareUrl": null,
+      "highlights": [
+        "**Cursor 会话跑在常驻 ACP 后端**：新建与接管会话走常驻 `cursor-agent acp` 进程，不再每轮重付 5-8 秒 CLI 预热；旧 print 后端保留为回落",
+        "**工具栏拖拽排序**：工具栏自定义面板支持拖动重排按钮",
+        "**会话 JSON 导出**：在 session-manager 查看器与行菜单里把任意 pi 或外部（claude/codex/opencode/…）会话导出为 JSON",
+        "**编辑器与 extman 升级**：大文件信息卡 + 分块只读查看器、`loadMonaco` 开放给第三方 provider、扩展管理内置逐扩展设置",
+        "**更丰富的用量**：provider 用量在每个重置时间旁显示剩余时间比与独立 credits 维度；agent-badge 增加账户配额行"
+      ],
+      "sections": [],
+      "substantive": true
+    },
+    {
+      "tag": "v0.18.0-aiti.2",
+      "version": "0.18.0-aiti.2",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.18.0-aiti.2",
+      "compareUrl": null,
+      "highlights": [
+        "**打开会话不再拉起进程**：读会话不会启动 agent 进程（懒加载），托管会话获得快照视图、切换 API 与 UI 上的 agent 徽标",
+        "**新 `aiti-interaction` MCP 工具集**：桌面交互守护进程，支持对话框/遮罩窗口、表单输入模式、自定义页面与异步 MCP 工具——AI 可以端到端驱动真实 GUI 对话框",
+        "**可信任的扩展更新**：`aiti-extman` 从两个来源检查更新并持久化结论，扩展元数据（名称、标语、功能分组）完成本地化",
+        "**桥重复注册自检**：TUI 桥与 `aiti_*` bundle 启动时检测双份加载并自动让位，消除“Tool conflicts”类报错",
+        "**全局观感更利落**：`aiti-msg-smart` 每个气泡操作都有语义图标、扩展列表统一线图体系、`aiti-ui-env` 两列紧凑面板 + 重启不丢的 helper 托管、子路径部署下 provider 图标修复"
+      ],
+      "sections": [],
+      "substantive": true
+    },
+    {
+      "tag": "v0.18.0-aiti.1",
+      "version": "0.18.0-aiti.1",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.18.0-aiti.1",
+      "compareUrl": null,
+      "highlights": [
+        "**新扩展 `aiti-feedback`**：应用内反馈表单，一键打开预填的 GitHub issue——凭据与机器相关路径在离开浏览器前都会被屏蔽",
+        "**Secret stack v2 端到端落地**：加密保险库 + 输入框发送前凭据闸门、基于形状/上下文的密钥检测（`secret-mask-core` 0.4），DSH 端口对齐同一内核",
+        "**更宽的扩展面**：`aiti-sysmon` CPU/内存徽标、`aiti-ai-schedule` 事件触发（fs-watch / process-exit / webhook）、`aiti-editor` 与 `aiti-sheet-univer` 应用内编辑、`aiti-folder` 实时目录监听、`aiti-ai-speek` 本地 TTS、`aiti-subagents` 分层集群视图",
+        "**刷新不丢的聊天**：繁忙的 compact 请求在服务端驻留、fork 会话保留 live id、IME 组合输入不再提前提交、会话提示 toast 支持点按/滑动/按钮关闭",
+        "**顶栏与侧栏密度**：`sessionStatsInline` 插槽把统计行收成一条流，侧栏 dock 契约覆盖 channels、folder 与其余 dock 面板"
+      ],
+      "sections": [],
+      "substantive": true
+    },
+    {
+      "tag": "v0.17.0-aiti.1",
+      "version": "0.17.0-aiti.1",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.17.0-aiti.1",
+      "compareUrl": null,
+      "highlights": [
+        "**上游基线 0.17.0**：宿主应用合入上游 0.17.0，并重切为单源仓库——宿主应用、60+ 扩展、packages、integrations 与发布工具现在都在一棵树里",
+        "**重启存活托管**端到端落地：可分离的 agent 进程在宿主重启后继续运行，UI 提供 detach / 进程内启动往返操作，按会话记住托管偏好跨冷启动生效，并新增 Windows runner（命名管道端点）",
+        "**新扩展 `aiti-containers`**：面向 AI 窗口的容器管理面板（containers/images/volumes/networks、compose 项目分组、实时统计）",
+        "**Secret stack v2**：脱敏引擎重写、带 Web UI 的加密保险库，DSH 构建对齐 0.2.0",
+        "**25 家 ACP 家族可分离托管**——外部 agent（qoder、codebuddy 等）可放进跨重启存活的 wrapper"
+      ],
+      "sections": [],
+      "substantive": true
+    },
+    {
+      "tag": "v0.15.15-aiti.10",
+      "version": "0.15.15-aiti.10",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.15.15-aiti.10",
+      "compareUrl": null,
+      "highlights": [
+        "新扩展 **aiti-msg-share**：把会话和消息分享到可插拔的目标",
+        "又一批新扩展：**pi-secret-mask**（确定性密钥脱敏）、**aiti-testagent**（Java 后端调试）、**aiti-git-ops**（白名单 git 写引擎）、**aiti-backup**（大状态数据快照备份）",
+        "**aiti-editor**：选中卡片现在同源与跨源预览都能用",
+        "大规模中英双语（en/zh）i18n 清理：20+ 扩展迁到 keyed 表，并新增跨扩展标签翻译基础设施",
+        "基于文件的 release notes 管线（草稿落在 `releases/`，并作为打 tag 的门禁）"
+      ],
+      "sections": [],
+      "substantive": true
+    }
+  ]
+}
