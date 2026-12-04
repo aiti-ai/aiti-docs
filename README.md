@@ -28,3 +28,16 @@ pnpm docs:build    # 产物在 docs/.vuepress/dist
 ## 配置说明
 
 核心配置参照 `justdb/justdb-docs` 的 VuePress 结构（`docs/.vuepress/config.ts` + `theme.ts` + navbar/sidebar 拆分），使用 `vuepress-theme-hope`，含 Mermaid、代码高亮、全文搜索（slimsearch）、SEO 插件。
+
+## 部署
+
+推送到 `main` 后由 `.github/workflows/deploy.yml` 自动构建并发布到两个目标（同一份构建）：
+
+| 目标 | 入口 | 说明 |
+|---|---|---|
+| EdgeOne Makers | `https://aiti.pw` | 中国大陆 CDN，主入口；项目 `aiti-docs-cn`（直传型） |
+| GitHub Pages | `gh-pages` 分支 | 海外/回滚通道（`aiti-ai.github.io/aiti-docs`） |
+
+- EdgeOne 发布用 `edgeone makers deploy`，需要仓库 secret `EDGEONE_API_TOKEN`（Makers API Token）。secret 缺失时该 job 自动跳过，Pages 通道不受影响。
+- `edgeone.json`（缓存头与 MIME 规则）必须随上传树一起上传：workflow 在构建后把它拷进 `docs/.vuepress/dist/`，否则 EdgeOne 会把 `.mjs` 当作 `application/octet-stream` 拒绝执行。
+- 直传项目不接受 Git 集成项目的同名部署，仓库里用 `aiti-docs-cn` 作为项目名。

@@ -1,6 +1,10 @@
 # Build the VuePress site and publish it to the gh-pages branch on every push
 # to main. GitHub Pages serves the site at https://aiti.pw from that branch
 # (custom domain configured in the Pages settings and a CNAME in the output).
+#
+# The same build is mirrored to EdgeOne Makers (mainland CDN) by the `edgeone`
+# job when the EDGEONE_API_TOKEN secret is present. Without the secret that job
+# is a no-op, so the Pages path never depends on it.
 name: deploy
 
 on:
@@ -43,6 +47,19 @@ jobs:
       - name: Build site
         run: pnpm docs:build
 
+      # Direct-upload projects read edgeone.json from the uploaded tree, not
+      # from the repo, so it has to travel inside the artifact. Without it
+      # EdgeOne serves .mjs as application/octet-stream and browsers refuse to
+      # execute it as an ES module.
+      - name: Add edgeone.json to the uploaded tree
+        run: cp edgeone.json docs/.vuepress/dist/edgeone.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edgeone-site
+          path: docs/.vuepress/dist
+          retention-days: 3
+
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -50,3 +67,36 @@ jobs:
           publish_dir: docs/.vuepress/dist
           force_orphan: true
           cname: aiti.pw
+
+  # Mirror the same build to EdgeOne Makers so the docs are also served from a
+  # mainland CDN. Requires a Makers project of the "direct upload" type and an
+  # API token in secrets; without the secret this job is a no-op, so the Pages
+  # pipeline keeps working unchanged.
+  edgeone:
+    needs: build-deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: edgeone-site
+          path: site
+      - name: Deploy to EdgeOne Makers
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+        run: |
+          if [ -z "$EDGEONE_API_TOKEN" ]; then
+            echo "EDGEONE_API_TOKEN not set - skipping EdgeOne deploy"
+            exit 0
+          fi
+          # upload/download-artifact may or may not keep the top-level folder.
+          SITE=site
+          [ -d site/out ] && SITE=site/out
+          if [ ! -f "$SITE/index.html" ]; then
+            echo "::error::no index.html under $SITE"; ls -la site | head -20; exit 1
+          fi
+          npm install --global edgeone@1.7.7
+          # Must be a direct-upload project: a Git-integrated project with the same
+          # name rejects folder/zip deploys ("Provider 'Github'"), so keep this
+          # name distinct from any console-created Git project.
+          edgeone makers deploy "./$SITE" -n aiti-docs-cn -t "$EDGEONE_API_TOKEN" -e production --json
