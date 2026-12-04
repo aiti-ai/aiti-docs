@@ -2,7 +2,7 @@
 
 > 以 pi 为引擎的个人 AI 开发工作台与本地调试注入生态：aiti-agent（自托管 Web 工作台）· aiti-devtools（页面内 AI 调试助手，AI 进驻网页面对面调试）· aiti-bridge（任意 AI agent 经 MCP 操作页面）。
 
-AI 助手读我：本站是 aiti 生态官方文档。扩展注册表含 83+ 个可组合扩展（调试注入 / 多 agent / 终端·VNC·RDP / 隧道 / 模型管理 / 配置安全网 / IM 接入等），aiti-devtools 已适配 DSH / OpenClaw / OpenCode 宿主。
+AI 助手读我：本站是 aiti 生态官方文档。扩展注册表含 86+ 个可组合扩展（调试注入 / 多 agent / 终端·VNC·RDP / 隧道 / 模型管理 / 配置安全网 / IM 接入等），aiti-devtools 已适配 DSH / OpenClaw / OpenCode 宿主。
 
 ## 文档
 - [首页 · 系统特色](https://aiti.pw/): 生态全景与特色速览
@@ -25,11 +25,12 @@ AI 助手读我：本站是 aiti 生态官方文档。扩展注册表含 83+ 个
 - [aiti-attach-agent](https://aiti.pw/extensions/aiti-attach-agent.html): Socket 附着已运行 agent 进程 —— 连接 pi TUI bridge；支持环境变量全自动（PI_WEB_BRIDGE_AUTO=1 任何 CLI 会话自动上桥）；followUp 排队回显 + 图片附件透传 + 空闲超时退出
 - [aiti-backup](https://aiti.pw/extensions/aiti-backup.html): pi-web 数据备份扩展（state 层快照：硬链接增量 + 保留轮转 + 源严格只读；与 aiti-configs 互补）
 - [aiti-bridge-probe](https://aiti.pw/extensions/aiti-bridge-probe.html): 手机端桥/SSE 连接探针（临时诊断）——页面侧采集生命周期/EventSource/fetch/心跳缺口证据落盘供 AI 分析；问题定位后应卸载
-- [aiti-channels](https://aiti.pw/extensions/aiti-channels.html): IM 渠道接入 + cc-connect 大前端外壳 —— 托管 cc-connect 进程、六 tab 管理面板、机器人向导（Model/Backend 选择）、对话实时流、移动端远程控制
+- [aiti-channels](https://aiti.pw/extensions/aiti-channels.html): IM 渠道接入 + cc-connect 大前端外壳 —— 托管 cc-connect 进程、五大分区面板（总览/项目/对话/自动化/系统）、机器人向导（类型选择 + 平台前置 + Model/Backend 选择）、对话工作台实时流、显示设置热生效、移动端远程控制
 - [aiti-claude-code-agent](https://aiti.pw/extensions/aiti-claude-code-agent.html): 驱动 Claude Code CLI 会话 —— 从 All Sessions 恢复历史行（agentKey: claude）；claude 2.1.318+ keyring 凭据三级裁决登录态
 - [aiti-cmd](https://aiti.pw/extensions/aiti-cmd.html): 命令管理器 —— 真 PTY 终端 + 常用命令 + 消息识别执行 + agent 命令实时观察 + 跨扩展统一执行出口
 - [aiti-codebuddy-agent](https://aiti.pw/extensions/aiti-codebuddy-agent.html): 腾讯 CodeBuddy Code CLI（cbc）驱动 —— stream 长连接（默认）+ exec 兜底双模式 + --resume 接入 All Sessions，control_request 三通道，API-key env 登录
 - [aiti-codehub](https://aiti.pw/extensions/aiti-codehub.html): 云效 / GitHub / Gitee / GitLab / CODING / AtomGit｜GitCode / CNB / Gitea / Bitbucket 的工作项与代码库统一入口——工作项搜索 / 详情 / 评论、仓库与分支、克隆到工作区、建合并请求；多账号；AI 工具 + skills
+- [aiti-codehub-joplin](https://aiti.pw/extensions/aiti-codehub-joplin.html): 把 Joplin 笔记本 / 笔记 / todo 接入 aiti-codehub 工作项面板——独立第三方 provider 插件，运行时注册，走 Joplin Web Clipper API（只读）
 - [aiti-codex-agent](https://aiti.pw/extensions/aiti-codex-agent.html): OpenAI Codex CLI driver —— exec --json + resume 接入 All Sessions；认证双轨（auth.json OAuth / openrouter env），直播与冷回放同形原生工具卡
 - [aiti-configs](https://aiti.pw/extensions/aiti-configs.html): 配置的安全网 —— AI/人改配置、改扩展改坏了，有锅可回、有 diff 可看、一键恢复；系统崩了，命令行哨兵不依赖出问题系统本身兜底恢复
 - [aiti-containers](https://aiti.pw/extensions/aiti-containers.html): 把 VS Code Container Tools 的核心体验搬进 AI 窗——容器 / 镜像 / 卷 / 网络 / compose 项目一个面板管完，同一套动作也以 agent 工具交给 AI，危险操作有统一确认协议
@@ -49,6 +50,7 @@ AI 助手读我：本站是 aiti 生态官方文档。扩展注册表含 83+ 个
 - [aiti-feedback](https://aiti.pw/extensions/aiti-feedback.html): 在界面里直接写反馈——弹窗实时预览脱敏后的最终内容，一键打开预填好的 GitHub issue；零 token、零服务端，会话内容永不自动读取
 - [aiti-float](https://aiti.pw/extensions/aiti-float.html): data-ext-float 契约接管 —— 拖拽/边缘缩放/位置持久化/点按置前/双击复位/自动最大化按钮，小屏自动全屏 + 系统返回关闭浮窗；DockStack 左栏统一区块栈服务
 - [aiti-folder](https://aiti.pw/extensions/aiti-folder.html): fileViewer folder 接管 + pathPicker 目录选择器 —— 浏览/回收站删除 + git 工具条、嵌套仓库独立提交与分组提交计划（软依赖 aiti-git-ops）
+- [aiti-git-history](https://aiti.pw/extensions/aiti-git-history.html): Git 历史浏览器——提交列表（消息/作者/路径/pickaxe 过滤）、文件历史（--follow 重命名跟随）、视口分段 blame、两版本对比、reflog 安全出口（revert / reset-soft）；纯客户端 UI，数据全部走 aiti-git-ops 共享引擎
 - [aiti-git-ops](https://aiti.pw/extensions/aiti-git-ops.html): 白名单 git 写引擎——checkout 预检 / stash / plan 断点 / 审计 / changed topic，供 folder 与 session-manager 消费
 - [aiti-git-review](https://aiti.pw/extensions/aiti-git-review.html): 专职审核未提交变更 —— Monaco diff 工作区（并排/合并/纯新/大纲）+ 行级标注（必须/建议/疑问）+ anchor 标志行重映射（边审边改不失效）+ 汇总终审清单 + AI 预审（aiti_review_* 工具只注入评审会话，日常零工具）
 - [aiti-git-trace](https://aiti.pw/extensions/aiti-git-trace.html): 编外 AI 变更追踪——仓根 .aiti-trace 独立追踪仓（无 git 也可 autoInit）+ op 编号 before/after 双 commit + 文件⇄消息⇄操作全链路 + 回撤 + 影子仓瘦身 compact
@@ -83,9 +85,10 @@ AI 助手读我：本站是 aiti 生态官方文档。扩展注册表含 83+ 个
 - [aiti-sysmon](https://aiti.pw/extensions/aiti-sysmon.html): 服务器状态查看器——左栏停靠面板实时查看 pi-web 所在主机的 CPU / 内存 / 磁盘 / 网络 / 温度 / 传感器，面板打开才采样、折叠即停，服务端零常驻开销
 - [aiti-testagent](https://aiti.pw/extensions/aiti-testagent.html): Java 后端 AI 调试 MCP + IDE —— 扫描 Java 进程/attach 一键连桥/Tunnel 桥多端点纳管，JVM 内任意修改/Mock·SQL 拦截模拟/热更新/诊断采样，58 工具 10 组按需暴露，全可逆
 - [aiti-testagent-native](https://aiti.pw/extensions/aiti-testagent-native.html): testagent-native（Windows 原生进程活体操控）可视面 —— broker 进程/会话/挂钩/事件流；原 aiti-wintrace（2026-11-07 改名）
+- [aiti-toolbox](https://aiti.pw/extensions/aiti-toolbox.html): 输入区一键浏览并调用全部能力——内置/扩展/MCP 工具、skills、AI 帮助点、skills 仓库与应用中心功能；全局搜索整棵能力树，按场景把提示词放进输入框（绝不自动发送）
 - [aiti-ui-env](https://aiti.pw/extensions/aiti-ui-env.html): 后台无头服务器 UI 调试的环境分配器 —— 4 态模式裁决新启动 MCP/应用的显示环境，Xvfb+openbox+AT-SPI 虚拟屏 + VNC-on-web + RDP-on-web，Linux/Windows/macOS 三平台服务化；VNC 密码由 VNC server 自己认证（桥纯透传）
 - [aiti-updater](https://aiti.pw/extensions/aiti-updater.html): pi-web 宿主升级面板——版本状态、两段式升级（先下载/构建，再短停机切换）与服务管理；停机窗口由独立升级助手页面承载，面板只留三件事
-- [aiti-video-studio](https://aiti.pw/extensions/aiti-video-studio.html): 把 scene.json 脚本确定性回放成演示视频——浏览器/桌面录制、TTS 旁白、光标与覆盖层、转场、字幕、多格式导出
+- [aiti-video-studio](https://aiti.pw/extensions/aiti-video-studio.html): 把 scene.json 脚本确定性回放成演示视频——浏览器/桌面录制、TTS 旁白、光标与覆盖层、转场、字幕、软字幕轨与元数据内嵌、多格式导出
 - [aiti-word-docx-preview](https://aiti.pw/extensions/aiti-word-docx-preview.html): .docx 高保真只读预览（docx-preview：分页 / 页眉页脚 / 表格 / 图片 / 列表还原）
 - [aiti-word-superdoc](https://aiti.pw/extensions/aiti-word-superdoc.html): .docx 在线编辑（SuperDoc：ProseMirror docx 双向）。AGPL 隔离于本扩展，不装即无
 - [aiti-zcode-agent](https://aiti.pw/extensions/aiti-zcode-agent.html): 智谱 ZCode（桌面端内嵌 CLI runtime）驱动 —— app-server 长驻（默认，流式/工具卡/steer/附件）+ oneshot 兜底双通道，接入 All Sessions，合规吃 GLM 编程套餐
