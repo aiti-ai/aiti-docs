@@ -12,13 +12,13 @@ ext:
   soulEn: "Write the script, get the film in one click."
   type: extension
   category: 媒体
-  version: "0.17.0"
+  version: "0.18.0"
   status: beta
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
   license: MIT
-  tags: [video, demo, recording, playwright, tts, desktop, overlay, ffmpeg, transcribe, asr, subtitles, speech]
+  tags: [video, demo, recording, playwright, tts, desktop, overlay, ffmpeg, transcribe, asr, subtitles, speech, ai]
 ---
 
 # aiti-video-studio（视频工作室）
@@ -27,8 +27,14 @@ ext:
 
 > 🟡 **内测中**：尚未随发行版分发、未上架 npm；当前仅在实验区源码部署（建议 dev 实例），接口与行为可能变化，生产使用请等正式发布。
 
-用 `scene.json` 描述操作 → 确定性录制 → TTS 旁白 → 合成 `final.mp4`。AI 只参与创作期；
-录制和合成阶段零 AI，可重复回放。
+用 `scene.json` 描述操作 → 确定性录制 → TTS 旁白 → 合成 `final.mp4`。AI 参与创作期与运行时的两个显式触发点（ai-decide / ai-fix）；
+录制和合成阶段本身零 AI，可重复回放。
+
+**AI 集成（@ 场景直发）**：面板三档 `@ AI` 入口（顶部动作条 = 整个工程、Step Inspector = 单个步骤、
+编辑器选区 = 精确行）把场景上下文（工程名、scene.json 绝对路径、磁盘行号、播放状态）+ 你的说明
+发送到**按工程钉住的 AI 会话**——首用弹会话选择器（可搜索、可新建、可一键沿用同 workspace 的
+钉住会话），钉住跨刷新持久，会话失效自动标 stale 重选。消息末尾固定附带相关 skills 的绝对路径；
+agent 改完 `scene.json`，面板通过场景监听自动平滑跟随。详见 [AI 集成](#ai-集成场景直发--钉住会话--场景跟随)。
 
 **中文旁白自带多音字消歧**：旁白合成前经 [tts-polyphone](tts-polyphone.md) 改写为同音同调替身字（`一行代码` 读 háng、`行数` 读 háng、`第一百行` 读 háng），字幕与屏幕文字保持原文——详见[旁白多音字消歧](#旁白多音字消歧-pronounce)。
 
@@ -299,6 +305,31 @@ AI 回答后 runner 会校验目标状态；不满足则把失败原因 + 重读
 - `generation.provider`：`mock` / `zhipu` / `pollinations` / `cloudflare` / `openai`
 - `generation.fallback` 可配置降级链
 - provider key 支持 `generation.apiKeyVault` / `tts.apiKeyVault`（aiti-secret-vault alias，不落 scene）
+
+## AI 集成（@ 场景直发 · 钉住会话 · 场景跟随）
+
+面板三档 `@ AI` 入口层层递进，把「场景上下文 + 你的说明」直发到**按工程钉住的 AI 会话**：
+
+| 入口 | 引用范围 |
+|---|---|
+| 顶部动作条行尾 `@ AI` | 整个工程（文件级） |
+| Step Inspector 头部 `@ AI` | 当前选中步骤（带磁盘行号） |
+| 编辑器头部 `@ AI` + 选区 `@ L42` chip | 编辑器选中行（带原文摘录） |
+| 产物播放条 / live 控制卡 / user-confirm 卡 | 附加 run id 与播放/live 状态 |
+
+- **钉住会话**：首用弹会话选择器——可按名字/首条消息搜索（含宿主全文搜索命中），可从列表
+  选择，或「新建会话并发送」（在当前 workspace 新建并附首条消息）；同 workspace 其它工程的
+  钉住会话会以「沿用」卡建议。pin 按工程持久化（跨刷新/重启）；钉住的会话被删后自动标
+  stale 并引导重选；chip 上可换钉/解钉/在主界面打开。
+- **发送行为**：经宿主 `POST /api/agent/<id>` 通道——冷会话自动拉起，忙时排队
+  （`ai.sceneAsk.steer` 开启后改为立即打断注入，默认关）。
+- **消息结构**：引用头（工程、scene.json 绝对路径、步骤/选区磁盘行号 + 摘录、run/live 状态）
+  + 用户说明 + **固定的 Related skills 段**（三个 skill 的绝对路径，agent 可按需 read）。
+- **场景跟随（scene watch）**：AI（`video_scene_save` / ai-fix 自愈写回）、CLI 或外部编辑器改了
+  `scene.json`，打开中的编辑器事件驱动平滑跟随（保光标/滚动/步骤高亮，无整页刷新）；本地有
+  未保存修改时不覆盖，出非阻塞提示条（加载新版 / 保留我的）。
+- 开关：`ai.sceneAsk.pinned`（默认开；关 = 回退到发送到当前打开的会话）、`ai.sceneAsk.mode`
+  (`send` / `draft` 填框不发送)、`ai.sceneAsk.steer`（默认关）。
 
 ## CLI
 
