@@ -35,8 +35,8 @@ pnpm docs:build    # 产物在 docs/.vuepress/dist
 
 | 目标 | 入口 | 说明 |
 |---|---|---|
-| EdgeOne Makers | `https://aiti.pw/` | 中国大陆 CDN，主入口；项目 `aiti-docs-cn`（直传型） |
-| GitHub Pages | `www-gh.aiti.pw/` | 海外/回滚通道（`www-gh.aiti.pw/`） |
+| EdgeOne Makers | <https://aiti.pw> | 中国大陆 CDN，主入口；项目 `aiti-docs-cn`（直传型） |
+| GitHub Pages | <https://www-gh.aiti.pw> | 海外/回滚通道（<https://www-gh.aiti.pw> ） |
 
 - EdgeOne 发布用 `edgeone makers deploy`，需要仓库 secret `EDGEONE_API_TOKEN`（Makers API Token）。secret 缺失时该 job 自动跳过，Pages 通道不受影响。
 - `edgeone.json`（缓存头与 MIME 规则）必须随上传树一起上传：workflow 在构建后把它拷进 `docs/.vuepress/dist/`，否则 EdgeOne 会把 `.mjs` 当作 `application/octet-stream` 拒绝执行。

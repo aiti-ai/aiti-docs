@@ -66,7 +66,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: docs/.vuepress/dist
           force_orphan: true
-          cname: aiti.pw
+          cname: www-gh.aiti.pw
 
   # Mirror the same build to EdgeOne Makers so the docs are also served from a
   # mainland CDN. Requires a Makers project of the "direct upload" type and an

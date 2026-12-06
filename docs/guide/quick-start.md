@@ -60,6 +60,7 @@ docker run -d --name aiti --init -p 30142:30142 \
 
 ```bash
 git clone https://github.com/aiti-ai/aiti-ai.git
+# 或：git clone https://gitee.com/aiti-ai/aiti-ai.git  (Gitee 镜像)
 cd aiti-ai
 npm run local            # 开发模式（http://127.0.0.1:30141）
 npm run local -- --prod  # 编译运行（next build + next start）

@@ -180,6 +180,7 @@ For development: clone the repository and run it with one command — extensions
 
 ```bash
 git clone https://github.com/aiti-ai/aiti-ai.git
+# Or: git clone https://gitee.com/aiti-ai/aiti-ai.git  (Gitee mirror)
 cd aiti-ai
 npm run local            # dev mode (http://127.0.0.1:30141)
 npm run local -- --prod  # compiled mode (next build + next start)
