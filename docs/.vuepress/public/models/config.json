@@ -25,30 +25,33 @@
     "pi-freeflow": {
       "npm": "npm:pi-freeflow",
       "name": "Freeflow",
-      "desc": "28 个精选免费模型（8 OpenCode Zen + 20 KiloCode 网关），最高 1M 上下文 / 512K 输出；BYO 中继池轮询破限流",
-      "note": "本地代理 127.0.0.1:28180；429/504 自动冷却；/freeflow 命令行管理（status/list/use…）；本团队自维护扩展",
-      "url": "https://www.npmjs.com/package/pi-freeflow",
+      "desc": "上游 30 个免费模型（12 OpenCode Zen + 16 KiloCode 网关 + 1 Cline + 8 OVHcloud），最高 1M 上下文；BYO 中继池轮询破限流",
+      "note": "本地代理 127.0.0.1:28180；429/504 自动冷却，Zen→Kilo 兜底需显式开 PI_FREEFLOW_ZEN_KILO_FAILOVER；/freeflow status|list|use 管理；第三方扩展（上游 trefeon），非本团队维护",
+      "url": "https://github.com/trefeon/pi-freeflow",
       "models": [
-        "muse-spark-1.2-contributor-free · Meta · 1M / 131K / 视觉",
-        "mimo-v2.5-free · 小米 MiMo · 1M / 131K / 视觉",
-        "nemotron-3.5-lightning-free · NVIDIA · 1M / 262K",
-        "nemotron-3-ultra-free · NVIDIA · 1M / 128K",
-        "dots-3-note-preview · Dots Studio · 512K / 512K / 视觉",
-        "step-3.7-flash · 阶跃 · 262K / 262K / 视觉",
-        "hy3-free · 腾讯混元 · 262K / 128K",
-        "…共 28 个（8 Zen + 20 KiloCode），装后 /freeflow list 查看全量"
+        "crouton-alpha-free · Zen · 1M / 270K / 视觉",
+        "inkling-2-small-free · Zen · 1M / 131K / 视觉",
+        "iceman-free · Zen · 262K / 131K",
+        "mimo-v2.6-flash-free · Zen · 1M / 131K",
+        "deepseek-v4.1-flash-free · Zen · 1M / 393K / 视觉",
+        "nemotron-3.5-super-vl-free · Zen · 1M / 236K / 视觉",
+        "nvidia/nemotron-3-ultra-550b-a55b:free · Kilo · 1M / 183K",
+        "liquid/lfm-3-1.7b:free · Kilo · 262K / 8K",
+        "cline/nemotron-3.5-super-vl · Cline",
+        "ovh-free/Qwen3.8-27B · OVH · 免费端点",
+        "…共 30 个（12 Zen + 16 Kilo + 1 Cline + 8 OVH），装后 /freeflow list 查看全量"
       ]
     },
     "pi-free": {
       "npm": "npm:pi-free",
       "name": "Free",
-      "desc": "多网关免费模型聚合：Kilo、Cline、LLM7、FastRouter、Ollama Cloud、StepFun、Qoder + Pi 原生 OpenCode/OpenRouter 集成",
+      "desc": "多网关免费模型聚合（Kilo / Cline / LLM7 / FastRouter / Ollama Cloud / StepFun…），OpenCode 免费档以 opencode-free 注册，另带 OpenRouter 免费视图",
       "note": "默认只显示免费模型（/toggle-<provider> 切全量目录）；当前模型报错自动切换其他免费模型；/pi-free-health 诊断",
       "url": "https://github.com/apmantza/pi-free",
       "models": [
         "Kilo / Cline / LLM7 / FastRouter 多网关免费档",
-        "Ollama Cloud · StepFun · Qoder",
-        "OpenCode / OpenCode Go / OpenRouter（Pi 原生集成）",
+        "Ollama Cloud · StepFun 等",
+        "opencode-free（OpenCode 免费档）· /toggle-openrouter 免费视图",
         "自带 Coding Index 评分与不可用模型自动探测"
       ]
     },
@@ -79,9 +82,8 @@
       "note": "有 Bun 就直接跑包内 relay.mjs（无需额外下载）；没 Bun 才从 release 取约 110MB 单文件 relay，在菜单里装/更新；/free-bridge-doctor 修模型列表",
       "url": "https://github.com/Deury08/pi-free-bridge",
       "models": [
-        "oc-sdk-zen/deepseek-v4.1-flash-free（示例）",
-        "mimo-v2.6-flash-free · 200K / 32K / 视觉",
-        "iceman-free · 262K / 131K",
+        "oc-sdk-zen/<模型>（前缀固定，目录随上游免费榜变动）",
+        "常见项：deepseek-v4.1-flash-free / iceman-free / big-pickle",
         "…上游发布即自动进选择器，退役自动消失"
       ]
     },
