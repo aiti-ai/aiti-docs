@@ -12,7 +12,7 @@ ext:
   soulEn: "Wherever the containers are, the panel is there."
   type: aiti-ext
   category: 系统与管理
-  version: "0.1.6"
+  version: "0.1.7"
   status: active
   author: aiti-ai
   publisher: aiti-ai

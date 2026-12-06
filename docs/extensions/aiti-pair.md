@@ -12,7 +12,7 @@ ext:
   soulEn: "Different devices, one bridge — as if everyone sat in the same room."
   type: aiti-ext
   category: 聊天增强
-  version: "0.1.10"
+  version: "0.1.11"
   status: active
   author: aiti-ai
   publisher: aiti-ai
