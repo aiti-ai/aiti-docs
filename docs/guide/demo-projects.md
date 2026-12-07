@@ -14,7 +14,7 @@ tags: [guide, demo, quickstart, aiti-devtools, extension, gomoku]
 | Linux / macOS | `~/Documents/aiti-projects/`（Linux 遵循 XDG 本地化文档目录） |
 | Windows | `%USERPROFILE%\Documents\aiti-projects\`（OneDrive 重定向时用 `%OneDrive%\Documents`） |
 
-也可以直接下载 zip 手动解压：
+释放后每个 demo 目录和根目录都带**中英两份说明**（`README.md` 英文 / `README.zh-CN.md` 中文）。也可以直接下载 zip 手动解压：
 
 | demo | 下载 | 演示什么 |
 |---|---|---|

@@ -14,7 +14,7 @@ Quickstart step 6 finds or releases two demos into your Documents folder (existi
 | Linux / macOS | `~/Documents/aiti-projects/` (Linux follows the localized XDG documents dir) |
 | Windows | `%USERPROFILE%\Documents\aiti-projects\` (OneDrive redirect: `%OneDrive%\Documents`) |
 
-You can also download the zips directly:
+Each demo folder and the root carry **two readmes** (`README.md` English / `README.zh-CN.md` Chinese). You can also download the zips directly:
 
 | Demo | Download | What it shows |
 |---|---|---|
