@@ -25,6 +25,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Demo project sources (the two zips are generated, never committed).
+      - uses: actions/checkout@v4
+        with:
+          repository: aiti-ai/aiti-ai
+          path: aiti-ai-src
+          fetch-depth: 1
+
       - name: Sanitize check — no internal values in the public source
         run: |
           if grep -rnE 'alot\.pw|/home/wind|192\.168\.[0-9]|Rolling · liyong|01a095d2-6994-7345|packages/pi-web-ext|packages/aiti-bridge|packages/aiti-devtools|dsh-web-ext|openclaw-web-ext' docs --include='*.md' --include='*.ts' --include='*.mjs' --include='*.json'; then
@@ -44,7 +51,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Build demo project zips
+        env:
+          AITI_AI_DIR: ${{ github.workspace }}/aiti-ai-src
+        run: node tools/build-demo-zips.mjs
+
       - name: Build site
+        env:
+          AITI_AI_DIR: ${{ github.workspace }}/aiti-ai-src
         run: pnpm docs:build
 
       # Direct-upload projects read edgeone.json from the uploaded tree, not

@@ -102,6 +102,12 @@ CLI 在服务就绪后自动打开浏览器（默认 [http://127.0.0.1:30141](ht
 
 装了对应 CLI 的 agent（Claude Code / Codex / Cursor / ZCode / Qoder / 任意 ACP…）会**自动出现**在新建会话的后端列表里；受控登录统一在 [Agent 管理](/extensions/aiti-agent-manager.md) 面板发起。IM（钉钉/飞书/微信）经 [aiti-channels](/extensions/aiti-channels.md) 接入后群里也能派活。
 
+## 6. 试试内置 demo 项目
+
+「快速上手」第 6 项会把两套 demo 释放到 `~/Documents/aiti-projects/`：**五子棋**（Vue + aiti-devtools，可让 AI 代表你和页面对弈）与**扩展样板间**（aiti-ai 扩展体系）。已有目录直接复用，缺的才下载，永不覆盖。
+
+完整说明、运行与安装步骤见 [内置 demo 项目](/guide/demo-projects.md)。
+
 ## 下一步
 
 - [aiti-agent · 产品总览](/products/aiti-agent.md) —— 能力全景与定位

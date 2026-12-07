@@ -38,6 +38,7 @@ export const zhSidebar = sidebar({
         "ext-services.md",
         "ext-data.md",
         "ext-lazy-loading.md",
+        "demo-projects.md",
         "origin.md",
       ],
     },

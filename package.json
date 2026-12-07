@@ -11,9 +11,10 @@
   "description": "aiti 官方文档站 — 以 pi 为引擎的个人 AI 开发工作台与本地调试注入生态（aiti-agent / aiti-devtools / aiti-mcp-bridge）",
   "scripts": {
     "dev": "vuepress dev docs",
-    "docs:dev": "NODE_ENV=development vuepress dev docs",
-    "docs:build": "NODE_ENV=production vuepress build docs",
-    "docs:deploy": "NODE_ENV=production vuepress build docs && gh-pages -d docs/.vuepress/dist"
+    "docs:dev": "node tools/build-demo-zips.mjs --optional && NODE_ENV=development vuepress dev docs",
+    "docs:build": "node tools/build-demo-zips.mjs --optional && NODE_ENV=production vuepress build docs",
+    "docs:deploy": "node tools/build-demo-zips.mjs --optional && NODE_ENV=production vuepress build docs && gh-pages -d docs/.vuepress/dist",
+    "demos:build": "node tools/build-demo-zips.mjs"
   },
   "devDependencies": {
     "@vuepress/bundler-vite": "2.0.0-rc.26",
@@ -30,7 +31,8 @@
     "sass": "^1.97.3",
     "vue": "^3.5.27",
     "vuepress": "2.0.0-rc.26",
-    "vuepress-theme-hope": "2.0.0-rc.102"
+    "vuepress-theme-hope": "2.0.0-rc.102",
+    "yazl": "^3.3.1"
   },
   "dependencies": {
     "js-yaml": "^5.2.3"

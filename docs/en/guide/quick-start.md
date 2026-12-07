@@ -102,6 +102,12 @@ The full list and docs live in the [extension registry](/en/extensions/).
 
 Agents whose CLIs are installed (Claude Code / Codex / Cursor / ZCode / Qoder / any ACP…) **appear automatically** in the new-session backend list; controlled logins start from the [Agent Management](/en/extensions/aiti-agent-manager.md) panel. IM (DingTalk / Feishu / WeCom) connects via [aiti-channels](/en/extensions/aiti-channels.md) so group messages can delegate work too.
 
+## 6. Try the built-in demo projects
+
+Quickstart step 6 releases two demos into `~/Documents/aiti-projects/`: **gomoku** (Vue + aiti-devtools — let the AI play the page for you) and the **extension showcase** (aiti-ai extensions). Existing folders are reused, only missing ones are downloaded, never overwritten.
+
+Full guide, run and install steps: [Built-in demo projects](/en/guide/demo-projects.md).
+
 ## Next steps
 
 - [aiti-agent · product overview](/en/products/aiti-agent.md) — capabilities and positioning
