@@ -176,6 +176,61 @@ Details: declarations persist before install (a failed install self-heals on the
 
 Update: see [Update](update.md). Uninstall: `npm uninstall -g @aiti-ai/pi-web`.
 
+## Isolated runs (trial versions / side-by-side instances)
+
+To keep a trial instance away from your daily data, point home or the data directories somewhere temporary before starting. Default locations:
+
+| Location | Contents |
+| --- | --- |
+| `~/.pi/web` | deployed extension layer plus host/extension data (`extensions/`, `data/`) |
+| `~/.pi/agent` | pi agent data: session history, credentials, settings |
+| `%LOCALAPPDATA%\aiti` | installed version directory (Windows one-liner installer) |
+
+**Full home isolation**: all path resolution goes through `os.homedir()`, and **on Windows Node's `os.homedir()` prefers `USERPROFILE` over `HOME`** — setting only `HOME` often has no effect, so set both. Create the directories first:
+
+```bat
+mkdir D:\tmp\pi-home
+set "HOME=D:\tmp\pi-home"
+set "USERPROFILE=D:\tmp\pi-home"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```powershell
+New-Item -ItemType Directory -Force D:\tmp\pi-home | Out-Null
+$env:HOME="D:\tmp\pi-home"; $env:USERPROFILE="D:\tmp\pi-home"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bash
+mkdir -p /tmp/pi-home
+HOME=/tmp/pi-home npx -y @aiti-ai/pi-web --port 12345
+```
+
+**Data-directory isolation only** (more precise; other tools keep using your real home):
+
+```powershell
+$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
+$env:PI_WEB_DATA_DIR="D:\tmp\pi-web-data"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bat
+set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
+set "PI_WEB_DATA_DIR=D:\tmp\pi-web-data"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bash
+PI_CODING_AGENT_DIR=/tmp/pi-agent PI_WEB_DATA_DIR=/tmp/pi-web-data \
+  npx -y @aiti-ai/pi-web --port 12345
+```
+
+`PI_CODING_AGENT_DIR` isolates the pi agent directory (sessions/credentials/settings, default `~/.pi/agent`); `PI_WEB_DATA_DIR` isolates host and extension data (default `~/.pi/web/data`); `PI_WEB_EXTENSIONS_DIR` isolates the deployed extension layer (default `~/.pi/web/extensions`).
+
+`npx -y @aiti-ai/pi-web --port 12345` runs without a global install (the first run downloads the package; append `@next` to try a preview build); with a global install, use `pi-web --port 12345` directly. The examples use `12345` so the instance can coexist with a resident one (default 30141) — but still prefer a single instance per data directory.
+
+Note: after changing `USERPROFILE`, npm looks for its user config at `D:\tmp\pi-home\.npmrc` (falls back to defaults when absent) — usually harmless for isolated testing.
+
 ## Script transparency
 
 Both scripts do one thing: query the GitHub API → download the release asset → verify sha256 → extract + create a launcher:

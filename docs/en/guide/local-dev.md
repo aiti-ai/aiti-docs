@@ -115,3 +115,51 @@ Next adds `.next-local/types` to `include`; this is a one-time, normal change �
 - `npm run local` is for development: extensions load from source, no `deploy-all`.
 - Releases/production still use deployed artifacts (`~/.pi/web/extensions`); the two do not interfere.
 - Prefer running only one instance against the same `~/.pi/web/data` at a time.
+
+## 9. Running in an isolated environment
+
+To keep a development instance away from your daily data (real session history, extension config, credentials), point home or the data directories somewhere temporary before starting.
+
+All path resolution goes through `os.homedir()`, and **on Windows Node's `os.homedir()` prefers `USERPROFILE` over `HOME`** — setting only `HOME` often has no effect, so set both.
+
+**Full home isolation** (the most thorough option; npm and other tools follow the temporary home too):
+
+```bat
+mkdir D:\tmp\pi-home
+set "HOME=D:\tmp\pi-home"
+set "USERPROFILE=D:\tmp\pi-home"
+npm run local -- --port 12345
+```
+
+```powershell
+New-Item -ItemType Directory -Force D:\tmp\pi-home | Out-Null
+$env:HOME="D:\tmp\pi-home"; $env:USERPROFILE="D:\tmp\pi-home"
+npm run local -- --port 12345
+```
+
+```bash
+mkdir -p /tmp/pi-home
+HOME=/tmp/pi-home npm run local -- --port 12345
+```
+
+**pi-data isolation only** (more precise; other tools keep using your real home):
+
+```powershell
+$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
+npm run local -- --port 12345
+```
+
+```bat
+set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
+npm run local -- --port 12345
+```
+
+```bash
+PI_CODING_AGENT_DIR=/tmp/pi-agent npm run local -- --port 12345
+```
+
+`PI_CODING_AGENT_DIR` is the pi agent directory (default `~/.pi/agent`: sessions, credentials, settings; the plugin entries `npm run local` writes also land here).
+
+Note: `npm run local` clears and resets `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR` — the data directory is pinned to `~/.pi/web/data` (the dev extension layer is `~/.pi/web-dev/extensions`), so **those two variables have no effect under `npm run local`**. To isolate host/extension data as well, use full home isolation above, or start the server directly (`npx -y @aiti-ai/pi-web --port 12345` with those variables set; see [Install](./install.md)).
+
+Notes: after changing `USERPROFILE`, npm looks for its user config at `D:\tmp\pi-home\.npmrc` (falls back to defaults when absent) — usually harmless for isolated testing; create the directories first. The examples deliberately use a different port (`12345`) so the instance can coexist with a resident one — but still prefer a single instance per data directory.

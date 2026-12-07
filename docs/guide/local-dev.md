@@ -120,3 +120,51 @@ Next 会把 `.next-local/types` 加入 `include`，属于一次性正常行为�
 - `npm run local` 面向开发：扩展从源码加载，不需要 `deploy-all`。
 - 发布/生产仍使用部署模式（`~/.pi/web/extensions` 的部署产物），两者互不影响。
 - 同一份 `~/.pi/web/data` 建议同一时间只跑一个实例。
+
+## 9. 隔离环境运行
+
+想让开发实例不碰日常在用的数据（真实会话历史、扩展配置、凭据），启动前把 home 或数据目录指到临时位置即可。
+
+项目的路径解析都走 `os.homedir()`，而 **Windows 上 Node 的 `os.homedir()` 优先读 `USERPROFILE`（不是 `HOME`）**——只设 `HOME` 往往不生效，两个都设最稳妥。
+
+**全 home 隔离**（最彻底，npm 等工具也会跟着用临时 home）：
+
+```bat
+mkdir D:\tmp\pi-home
+set "HOME=D:\tmp\pi-home"
+set "USERPROFILE=D:\tmp\pi-home"
+npm run local -- --port 12345
+```
+
+```powershell
+New-Item -ItemType Directory -Force D:\tmp\pi-home | Out-Null
+$env:HOME="D:\tmp\pi-home"; $env:USERPROFILE="D:\tmp\pi-home"
+npm run local -- --port 12345
+```
+
+```bash
+mkdir -p /tmp/pi-home
+HOME=/tmp/pi-home npm run local -- --port 12345
+```
+
+**只隔离 pi 数据**（更精准，不影响 npm 等其它工具找 home）：
+
+```powershell
+$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
+npm run local -- --port 12345
+```
+
+```bat
+set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
+npm run local -- --port 12345
+```
+
+```bash
+PI_CODING_AGENT_DIR=/tmp/pi-agent npm run local -- --port 12345
+```
+
+`PI_CODING_AGENT_DIR` 对应 pi agent 目录（默认 `~/.pi/agent`：会话、凭据、settings；`npm run local` 写入的插件条目也落这里）。
+
+注意：`npm run local` 会清空并重设 `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR`——数据目录固定为 `~/.pi/web/data`（dev 扩展层为 `~/.pi/web-dev/extensions`），**这两个变量在 `npm run local` 下不生效**。连宿主/扩展数据一起隔离就用上面的全 home 隔离，或绕开脚本直接起服务（`npx -y @aiti-ai/pi-web --port 12345` 并设这两个变量，见[安装](./install.md)）。
+
+注意：`USERPROFILE` 被改后，npm 也会去 `D:\tmp\pi-home\.npmrc` 找用户配置（读不到就用默认值），对隔离测试通常无害；目录需先创建。示例刻意错开端口（`12345`）以便与常驻实例并存——但同一份数据目录仍建议只跑一个实例。

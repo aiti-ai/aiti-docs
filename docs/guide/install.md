@@ -173,6 +173,61 @@ aiti Web 启动时自动把**第一方 pi 插件**预配进你的 pi 设置（�
 
 更新步骤详见[更新](./update.md)。卸载：`npm uninstall -g @aiti-ai/pi-web`。
 
+## 隔离环境运行（试跑 / 多实例并存）
+
+不想让试跑的实例动到日常数据时，换个 home 或数据目录再启动即可。默认落盘位置：
+
+| 位置 | 内容 |
+| --- | --- |
+| `~/.pi/web` | 部署扩展层与宿主/扩展数据（`extensions/`、`data/`） |
+| `~/.pi/agent` | pi agent 数据：会话历史、凭据、settings |
+| `%LOCALAPPDATA%\aiti` | Windows 一键脚本安装的版本目录 |
+
+**全 home 隔离**：路径解析都走 `os.homedir()`，而 **Windows 上 Node 的 `os.homedir()` 优先读 `USERPROFILE`（不是 `HOME`）**——只设 `HOME` 往往不生效，两个都设最稳妥。目录需先创建：
+
+```bat
+mkdir D:\tmp\pi-home
+set "HOME=D:\tmp\pi-home"
+set "USERPROFILE=D:\tmp\pi-home"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```powershell
+New-Item -ItemType Directory -Force D:\tmp\pi-home | Out-Null
+$env:HOME="D:\tmp\pi-home"; $env:USERPROFILE="D:\tmp\pi-home"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bash
+mkdir -p /tmp/pi-home
+HOME=/tmp/pi-home npx -y @aiti-ai/pi-web --port 12345
+```
+
+**只隔离数据目录**（更精准，不影响 npm 等其它工具找 home）：
+
+```powershell
+$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
+$env:PI_WEB_DATA_DIR="D:\tmp\pi-web-data"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bat
+set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
+set "PI_WEB_DATA_DIR=D:\tmp\pi-web-data"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bash
+PI_CODING_AGENT_DIR=/tmp/pi-agent PI_WEB_DATA_DIR=/tmp/pi-web-data \
+  npx -y @aiti-ai/pi-web --port 12345
+```
+
+`PI_CODING_AGENT_DIR` 隔离 pi agent 目录（会话/凭据/settings，默认 `~/.pi/agent`）；`PI_WEB_DATA_DIR` 隔离宿主与扩展数据（默认 `~/.pi/web/data`）；`PI_WEB_EXTENSIONS_DIR` 可再隔离部署扩展层（默认 `~/.pi/web/extensions`）。
+
+`npx -y @aiti-ai/pi-web --port 12345` 免全局安装直接跑（首次会下载包，也可写 `@next` 试新版本）；已装过全局则直接 `pi-web --port 12345`。示例用 `12345` 是为了与常驻实例（默认 30141）并存——同一份数据目录仍建议只跑一个实例。
+
+注意：`USERPROFILE` 被改后，npm 也会去 `D:\tmp\pi-home\.npmrc` 找用户配置（读不到就用默认值），对隔离测试通常无害。
+
 ## 脚本透明性
 
 一键脚本没有任何隐藏动作——核心只是「查 GitHub API → 下载 release 产物 → sha256 校验 → 解压 + 创建启动器」：
