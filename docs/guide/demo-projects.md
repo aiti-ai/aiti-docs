@@ -14,7 +14,11 @@ tags: [guide, demo, quickstart, aiti-devtools, extension, gomoku]
 | Linux / macOS | `~/Documents/aiti-projects/`（Linux 遵循 XDG 本地化文档目录） |
 | Windows | `%USERPROFILE%\Documents\aiti-projects\`（OneDrive 重定向时用 `%OneDrive%\Documents`） |
 
-释放后每个 demo 目录和根目录都带**中英两份说明**（`README.md` 英文 / `README.zh-CN.md` 中文）。也可以直接下载 zip 手动解压：
+释放后每个 demo 目录和根目录都带**中英两份说明**（`README.md` 英文 / `README.zh-CN.md` 中文）。
+
+再次点第 6 项会检查更新：没改动过的 demo 目录自动替换为新版（旧版留在同级 `.prev-<name>`）；如果你改过那个目录，会显示「有更新 · 未替换」并给出**强制替换**按钮（覆盖改动，但仍保留 `.prev-<name>`）。
+
+也可以直接下载 zip 手动解压：
 
 | demo | 下载 | 演示什么 |
 |---|---|---|

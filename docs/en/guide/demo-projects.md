@@ -14,7 +14,11 @@ Quickstart step 6 finds or releases two demos into your Documents folder (existi
 | Linux / macOS | `~/Documents/aiti-projects/` (Linux follows the localized XDG documents dir) |
 | Windows | `%USERPROFILE%\Documents\aiti-projects\` (OneDrive redirect: `%OneDrive%\Documents`) |
 
-Each demo folder and the root carry **two readmes** (`README.md` English / `README.zh-CN.md` Chinese). You can also download the zips directly:
+Each demo folder and the root carry **two readmes** (`README.md` English / `README.zh-CN.md` Chinese).
+
+Clicking step 6 again checks for updates: untouched demo folders are replaced with the new release (the old copy stays next to it as `.prev-<name>`); a folder you edited shows an "update · not replaced" badge with a **Replace anyway** button (overwrites your edits, still keeps `.prev-<name>`).
+
+You can also download the zips directly:
 
 | Demo | Download | What it shows |
 |---|---|---|
