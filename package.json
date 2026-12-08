@@ -20,7 +20,7 @@
     "@vuepress/bundler-vite": "2.0.0-rc.26",
     "@vuepress/plugin-back-to-top": "2.0.0-rc.112",
     "@vuepress/plugin-external-link-icon": "2.0.0-rc.28",
-    "@vuepress/plugin-markdown-hint": "2.0.0-rc.112",
+    "@vuepress/plugin-markdown-hint": "2.0.0-rc.143",
     "@vuepress/plugin-markdown-tab": "2.0.0-rc.112",
     "@vuepress/plugin-medium-zoom": "2.0.0-rc.112",
     "@vuepress/plugin-redirect": "2.0.0-rc.121",
