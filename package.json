@@ -35,6 +35,6 @@
     "yazl": "^3.3.1"
   },
   "dependencies": {
-    "js-yaml": "^5.2.3"
+    "js-yaml": "^5.4.1"
   }
 }
