@@ -118,7 +118,7 @@ Next adds `.next-local/types` to `include`; this is a one-time, normal change â€
 
 ## 9. Running in an isolated environment
 
-To keep a development instance away from your daily data (real session history, extension config, credentials), point the data directory somewhere temporary before starting.
+To keep a development instance away from your daily data (real session history, extension config, credentials), point the data directory somewhere temporary before starting. The full variable table is in [Environment variables: directories and paths](./env-vars.md).
 
 **pi-agent-directory isolation only (recommended)**: affects only this `npm run local` run â€” npm, git and any other CLI agents you use alongside keep your real home.
 

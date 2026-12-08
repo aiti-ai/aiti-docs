@@ -35,6 +35,7 @@ export const zhSidebar = sidebar({
         "architecture.md",
         "quick-start.md",
         "local-dev.md",
+        "env-vars.md",
         "ext-services.md",
         "ext-data.md",
         "ext-lazy-loading.md",
