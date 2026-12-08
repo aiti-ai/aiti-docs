@@ -5,8 +5,8 @@ ext:
   id: aiti-word-superdoc
   name: Word 文档编辑器
   nameEn: "Word Editor"
-  description: .docx 在线编辑（SuperDoc：ProseMirror docx 双向）。AGPL 隔离于本扩展，不装即无
-  descriptionEn: "Online .docx editing (SuperDoc: ProseMirror bidirectional docx). The AGPL is isolated within this extension — don't install it and it's simply not there"
+  description: .docx 在线编辑（SuperDoc：ProseMirror docx 双向）。AGPL 留在本扩展内，不进产品分发物，按需安装
+  descriptionEn: "Online .docx editing (SuperDoc: ProseMirror bidirectional docx). AGPL-3.0 stays inside this extension, which is excluded from the product packages — install it on demand"
   iconUrl: "/ext-icons/aiti-word-superdoc.svg"
   soul: ProseMirror 双向——打开即 docx 结构，导出即 docx 文件。
   type: aiti-ext
@@ -19,10 +19,11 @@ ext:
   repo: ""
   npm: "@aiti-ai/aiti-word-superdoc"
   install: |
+    # 本包不随 pi-web 的 npm 包 / Docker 镜像 / 发行归档分发（内含 AGPL 的 SuperDoc）
     # 部署到 ~/.pi/web/extensions/aiti-word-superdoc/ 后 reload
     # 依赖：aiti-editor（多编辑器仲裁宿主）
-    # 注意：SuperDoc 为 AGPL-3.0——不安装本扩展即 pi-web 全局零 AGPL 前端组件
-  license: AGPL-3.0（整包分发许可；SuperDoc 及依赖隔离于本扩展目录——不装即无）
+    # 注意：SuperDoc 为 AGPL-3.0——基础产品不含 AGPL 代码，安装本扩展即按 SuperDoc 自身条款引入
+  license: AGPL-3.0（本包单独分发许可；不进 pi-web 的 npm 包 / 镜像 / 归档）
   tags: [word, docx, editor, superdoc, prosemirror]
 ---
 
@@ -45,10 +46,10 @@ ext:
 
 ## AGPL 策略红利
 
-SuperDoc 的 AGPL-3.0 义务**隔离在此单扩展**——不安装它即 pi-web 全局零 AGPL 前端组件：
-docx 预览走 `aiti-word-docx-preview`（Apache），深度编辑走 `aiti-onlyoffice`（可选 Docker 档）。
+SuperDoc 的 AGPL-3.0 义务**隔离在此单扩展**，且该扩展**不进产品分发物**——npm 包、Docker 镜像、发行归档一律排除，按需安装：
+docx 预览走 `aiti-word-docx-preview`（Apache），深度编辑走 `aiti-onlyoffice`（可选 Docker 档，进程/HTTP 边界）。
 
-> 许可注记：整包按 AGPL-3.0 分发——目录 LICENSE 文件与 package.json 一致；SuperDoc 依赖隔离于本扩展目录，不安装即全局零 AGPL 前端组件。
+> 许可注记：本包按 AGPL-3.0 单独分发（目录 LICENSE 与 package.json 一致，上游与源码见文末「上游与许可」）；基础产品 pi-web 不含 AGPL 代码。门禁 `agpl-boundary` 守住这条边界。
 
 ## 技术要点
 

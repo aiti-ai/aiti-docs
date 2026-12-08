@@ -1,7 +1,7 @@
 ---
 title: Word Editing (aiti-word-superdoc)
 icon: ✍️
-description: "Online .docx editing (SuperDoc: ProseMirror bidirectional docx). The AGPL is isolated within this extension — don't install it and it's simply not there"
+description: "Online .docx editing (SuperDoc: ProseMirror bidirectional docx). AGPL-3.0 stays inside this extension, which is excluded from the product packages — install it on demand"
 ---
 
 # aiti-word-superdoc
@@ -23,10 +23,10 @@ The Word editing implementation extension (M1b) of the multi-editor mechanism (a
 
 ## AGPL policy dividend
 
-SuperDoc's AGPL-3.0 obligations are **isolated within this single extension** — without installing it, pi-web globally has zero AGPL frontend components:
-docx preview goes through `aiti-word-docx-preview` (Apache), deep editing goes through `aiti-onlyoffice` (optional Docker tier).
+SuperDoc's AGPL-3.0 obligations are **isolated within this single extension**, and that extension is **kept out of every product package** — the npm package, the Docker images and the release archives all exclude it; install it on demand:
+docx preview goes through `aiti-word-docx-preview` (Apache), deep editing goes through `aiti-onlyoffice` (optional Docker tier, process/HTTP boundary).
 
-> License note: the whole package ships under AGPL-3.0 — the directory LICENSE file and package.json now agree; SuperDoc's dependencies stay isolated inside this extension directory, so not installing it keeps the rest of pi-web free of AGPL front-end components.
+> License note: this package is distributed on its own under AGPL-3.0 (the directory LICENSE file and package.json agree; upstream and source are listed under "Upstream and licenses" below); the base product pi-web ships no AGPL code. The `agpl-boundary` gate enforces that boundary.
 
 ## Technical notes
 

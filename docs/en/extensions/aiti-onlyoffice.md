@@ -1,7 +1,7 @@
 ---
 title: "OnlyOffice Editing (aiti-onlyoffice)"
 icon: 📚
-description: Full-fidelity preview + editing for .docx/.xlsx/.pptx (OnlyOffice DocumentServer Docker backend). AGPL community edition, feature off by default
+description: Full-fidelity preview + editing for .docx/.xlsx/.pptx (OnlyOffice DocumentServer Docker backend; the DS is AGPL community edition, hosted as a separate container). Feature off by default
 ---
 
 # aiti-onlyoffice

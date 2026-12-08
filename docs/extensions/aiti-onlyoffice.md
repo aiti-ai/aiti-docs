@@ -5,8 +5,8 @@ ext:
   id: aiti-onlyoffice
   name: OnlyOffice 深度保真编辑
   nameEn: "OnlyOffice Editor"
-  description: .docx/.xlsx/.pptx 完整保真预览+编辑（OnlyOffice DocumentServer Docker 后端）。AGPL 社区版，feature 默认关
-  descriptionEn: "Full-fidelity preview + editing for .docx/.xlsx/.pptx (OnlyOffice DocumentServer Docker backend). AGPL community edition, feature off by default"
+  description: .docx/.xlsx/.pptx 完整保真预览+编辑（OnlyOffice DocumentServer Docker 后端；DS 为 AGPL 社区版，独立容器自行托管）。feature 默认关
+  descriptionEn: "Full-fidelity preview + editing for .docx/.xlsx/.pptx (OnlyOffice DocumentServer Docker backend; the DS is AGPL community edition, hosted as a separate container). Feature off by default"
   iconUrl: "/ext-icons/aiti-onlyoffice.svg"
   soul: 深度保真档——与桌面 Office 同引擎，复杂排版编辑不将就。
   type: aiti-ext
@@ -23,7 +23,7 @@ ext:
     # 2) 启动 DocumentServer：scripts/onlyoffice-up.sh（Docker，常态 ~2G 内存）
     # 3) 扩展管理器 → aiti-onlyoffice → 功能 → 勾选「启用 OnlyOffice」并刷新页面
     # 依赖：aiti-editor（多编辑器仲裁宿主）+ Docker
-  license: AGPL-3.0（OnlyOffice DocumentServer 社区版，可选 Docker 档不装即无）
+  license: MIT（本扩展；OnlyOffice DocumentServer 为 AGPL-3.0，独立容器由用户自行拉取托管，不在分发物内）
   tags: [word, excel, powerpoint, onlyoffice, editor, docker]
 ---
 
