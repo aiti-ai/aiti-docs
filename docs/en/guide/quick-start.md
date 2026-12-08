@@ -81,7 +81,7 @@ The CLI opens the browser automatically once the service is ready (default [http
 ## 3. First-run configuration
 
 - **Models**: sign in or fill an API key in the **Models** panel; or use the 🧙 wizard's "import from other agents" (auto-scans existing codex / zcode / opencode configs)
-- **Session engine**: bundled out of the box — the default local engine runs in-process via the SDK. Optionally install the global [pi coding agent](https://github.com/earendil-works/pi) CLI (for the TUI, attach/spawn backends, or sharing config with terminal use: `npm install -g @earendil-works/pi-coding-agent`)
+- **Session engine**: bundled out of the box — the default local engine runs in-process via the SDK. For a terminal TUI use `pi-web pi` (bundled, the same version the web app drives — see [Install: local TUI](./install.md#local-tui-pi-web-pi)). A global [pi coding agent](https://github.com/earendil-works/pi) CLI is only needed for attach/spawn backends or sharing config with another terminal pi: `npm install -g @earendil-works/pi-coding-agent`
 
 ## 4. Out of the box (70+ built-in extensions)
 

@@ -140,7 +140,7 @@ See [Local development and one-command start](/en/guide/local-dev.md).
 |---|---|
 | OS | macOS / Linux / Windows |
 | Node.js | ≥ 22.19.0 |
-| Session engine | Bundled out of the box — the default local engine runs in-process via the SDK, no separate install needed. Optional: the global [pi coding agent](https://github.com/earendil-works/pi) CLI, only for the TUI, attach/spawn backends, or sharing config with terminal use (`npm install -g @earendil-works/pi-coding-agent`) |
+| Session engine | Bundled out of the box — the default local engine runs in-process via the SDK, no separate install needed. For a terminal TUI use `pi-web pi` — it runs the pi bundled here, the same version the web app drives (see [Local TUI](#local-tui-pi-web-pi)). A global [pi coding agent](https://github.com/earendil-works/pi) CLI (`npm install -g @earendil-works/pi-coding-agent`) is only needed for attach/spawn backends or sharing config with another terminal pi |
 | Models | sign in or add an API key in the **Models** panel on first run |
 
 ## Start
@@ -164,11 +164,27 @@ On startup aiti Web auto-provisions **first-party pi plugins** into your pi sett
 
 Details: declarations persist before install (a failed install self-heals on the next pi startup via pi's own reconcile); maintainer machines manage local copies manually and skip this path; set `AITI_SKIP_PI_PLUGINS=1` to opt out entirely.
 
+## Local TUI (`pi-web pi`)
+
+For a terminal pi TUI, run the one bundled with this installation instead of a separate global pi:
+
+```bash
+pi-web pi                    # open the TUI in the current directory
+pi-web pi -c                 # resume the last session (arguments go to pi untouched)
+pi-web pi --model opus "explain this repository"
+```
+
+- **Same version**: it runs the pi that pi-web depends on (the SDK the web app's in-process sessions use), so an older global `pi` on the machine cannot make the two drift — engine, pi plugins and session format stay aligned with the web app.
+- **Pass-through**: everything after `pi` (including `--help` and `pi install …` style subcommands) is handed to pi as-is.
+- **Override**: `PI_WEB_PI_CLI=/path/to/pi` picks another pi executable; if the installation carries no bundled pi, it falls back to `pi` on PATH with a warning.
+- **Clean environment**: `PI_WEB_*` host markers are stripped, so the TUI is not mistaken for an in-process web agent (`/web` bridging keeps working).
+
 ## Commands
 
 | Command | Purpose |
 |---|---|
 | `pi-web` | start the server (`--help` for all options) |
+| `pi-web pi [args…]` | run the pi CLI bundled with this installation (TUI; arguments pass through) |
 | `pi-web status` | list running servers |
 | `pi-web stop [--port N]` | stop a running server |
 | `pi-web open [--port N]` | open a running server in the browser |
@@ -178,7 +194,7 @@ Update: see [Update](update.md). Uninstall: `npm uninstall -g @aiti-ai/pi-web`.
 
 ## Isolated runs (trial versions / side-by-side instances)
 
-To keep a trial instance away from your daily data, point home or the data directories somewhere temporary before starting. Default locations:
+To keep a trial instance away from your daily data, point home or the data directories somewhere temporary before starting. The full variable table (and what leaks when one is missing) is in [Environment variables: directories and paths](./env-vars.md). Default locations:
 
 | Location | Contents |
 | --- | --- |

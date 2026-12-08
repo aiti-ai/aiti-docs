@@ -81,7 +81,7 @@ CLI 在服务就绪后自动打开浏览器（默认 [http://127.0.0.1:30141](ht
 ## 3. 首启配置
 
 - **模型**：左侧 **Models** 面板登录订阅或填 API key；也可以在 🧙 向导里用「从其他 agent 导入」（自动扫描 codex / zcode / opencode 的现有配置）
-- **会话引擎**：默认本地引擎随包内置（SDK 进程内运行），开箱即用；可选装全局 [pi coding agent](https://github.com/earendil-works/pi) CLI（TUI / attach/spawn 后端 / 终端共用配置，`npm install -g @earendil-works/pi-coding-agent`）
+- **会话引擎**：默认本地引擎随包内置（SDK 进程内运行），开箱即用；终端 TUI 用 `pi-web pi`（随包内置、与 Web 同版本，见[安装：本地 TUI](./install.md#本地-tui-pi-web-pi)）。只有 attach/spawn 后端或与终端其它 pi 共享配置时才需另装全局 [pi coding agent](https://github.com/earendil-works/pi) CLI（`npm install -g @earendil-works/pi-coding-agent`）
 
 ## 4. 开箱即用（70+ 内置扩展）
 

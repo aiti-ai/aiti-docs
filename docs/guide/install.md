@@ -137,7 +137,7 @@ npm run local -- --prod  # 编译运行（next build + next start）
 |---|---|
 | 操作系统 | macOS / Linux / Windows |
 | Node.js | ≥ 22.19.0（`node --version`） |
-| 会话引擎 | 随包内置，开箱即用（默认本地引擎经 SDK 进程内运行，无需单独安装）。可选装全局 [pi coding agent](https://github.com/earendil-works/pi) CLI——仅在需要 TUI、attach/spawn 后端或终端共用配置时安装（`npm install -g @earendil-works/pi-coding-agent`） |
+| 会话引擎 | 随包内置，开箱即用（默认本地引擎经 SDK 进程内运行，无需单独安装）。终端 TUI 用 `pi-web pi`（跑的就是随包这份 pi，与 Web 同一版本，见[本地 TUI](#本地-tui-pi-web-pi)）；只有 attach/spawn 后端或与终端其它 pi 共享配置时才需要全局 [pi coding agent](https://github.com/earendil-works/pi) CLI（`npm install -g @earendil-works/pi-coding-agent`） |
 | 模型 | 首启后在 **Models** 面板登录或填 API key |
 
 ## 启动
@@ -161,11 +161,27 @@ aiti Web 启动时自动把**第一方 pi 插件**预配进你的 pi 设置（�
 
 细节：声明先行（安装失败时声明保留，pi 自身启动对账自动重试，离线自愈）；维护者机器手工管理本地副本、不经此流程；`AITI_SKIP_PI_PLUGINS=1` 可整体跳过。
 
+## 本地 TUI（`pi-web pi`）
+
+想在终端里跑 pi TUI 时，用随包内置的这份，而不是系统里另装的那份：
+
+```bash
+pi-web pi                    # 在当前目录打开 TUI
+pi-web pi -c                 # 接续上次会话（参数原样传给 pi）
+pi-web pi --model opus "解释一下这个仓库"
+```
+
+- **版本一致**：跑的是 pi-web 依赖里那个 pi（与 Web 进程内会话同一个 SDK 版本），机器上装过旧 `pi` 也不会行为分叉——引擎、pi 插件、会话格式都与 Web 端对齐。
+- **参数透传**：`pi-web pi` 之后的所有参数（包括 `--help`、`pi install …` 这类子命令）都原样交给 pi。
+- **覆盖**：`PI_WEB_PI_CLI=/path/to/pi` 指定其它 pi 可执行文件；安装里没有内置 pi 时退回 PATH 上的 `pi` 并打印提示。
+- **环境隔离**：启动时清掉 `PI_WEB_*` 宿主标记变量，TUI 不会被误判成「Web 进程内 agent」（`/web` 桥接照常可用）。
+
 ## 常用命令
 
 | 命令 | 作用 |
 |---|---|
 | `pi-web` | 启动服务（`--help` 看全部选项） |
+| `pi-web pi [args…]` | 用随包内置的 pi 打开终端 TUI（参数原样传给 pi） |
 | `pi-web status` | 列出运行中的服务 |
 | `pi-web stop [--port N]` | 停止服务 |
 | `pi-web open [--port N]` | 在浏览器打开运行中的服务 |
@@ -175,7 +191,7 @@ aiti Web 启动时自动把**第一方 pi 插件**预配进你的 pi 设置（�
 
 ## 隔离环境运行（试跑 / 多实例并存）
 
-不想让试跑的实例动到日常数据时，换个数据目录（推荐）或 home 再启动即可。默认落盘位置：
+不想让试跑的实例动到日常数据时，换个数据目录（推荐）或 home 再启动即可。完整变量清单与「漏设会漏到哪」对照见[环境变量：目录与路径](./env-vars.md)。默认落盘位置：
 
 | 位置 | 内容 |
 | --- | --- |
