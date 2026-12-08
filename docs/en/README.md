@@ -203,4 +203,4 @@ See [Local development and one-command start](/en/guide/local-dev.md).
 
 ### Acknowledgements
 
-Built on [pi](https://pi.dev) and [pi-web](https://github.com/agegr/pi-web).
+Built on [pi](https://pi.dev), [pi-web](https://github.com/agegr/pi-web), [pi-subagents](https://github.com/nicobailon/pi-subagents) and [cc-connect](https://github.com/chenhg5/cc-connect).

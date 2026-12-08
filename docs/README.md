@@ -204,4 +204,4 @@ npm run local -- --prod  # 编译运行（next build + next start）
 
 ### 致谢
 
-构建于 [pi](https://pi.dev) 与 [pi-web](https://github.com/agegr/pi-web) 之上。
+构建于 [pi](https://pi.dev)、[pi-web](https://github.com/agegr/pi-web)、[pi-subagents](https://github.com/nicobailon/pi-subagents) 与 [cc-connect](https://github.com/chenhg5/cc-connect) 之上。
