@@ -453,6 +453,15 @@ Presents AI plan approvals, AskUser questions, OAuth authorization, tool authori
 #### Floating panels (`aiti-float`)
 The `data-ext-float` contract takeover: drag, edge resize, position persistence, click-to-front, double-click reset, an automatic maximize button, full screen on small screens with system-back to close; it also provides the DockStack left-sidebar block-stack service — the base that makes "every dialog equally usable".
 
+#### Full support for an extension's own TUI (render / input / recovery)
+What an extension draws with `ctx.ui.custom` — a `Component`'s `render()` line array — becomes a **real terminal** in the page: panels are rendered by xterm.js, so character cells and their backgrounds (the selection highlight *is* three background-coloured spaces), box drawing and CJK wide characters at one advance, reverse video, erase-in-line, 256-colour and 24-bit colour all behave; keystrokes come back as terminal bytes (`ESC [ A` for an arrow), not through a hand-written key table. The extension ships no client bundle for any of this.
+
+- **Floating panel**: the panel joins [`aiti-float`](/en/extensions/aiti-float.md) automatically — drag by the title bar, resize at the edges, remembered geometry, an injected ⛶ maximize button, click-to-front; small screens go full-bleed and take over the system back gesture.
+- **One request, two renderers**: the same panel can also be drawn by a **web card** (ADR 0008's claim); cards are clickable and fillable, and a card that fails to load or exceeds 2MB falls back to the ANSI panel — the extension only has to keep the panel usable.
+- **Recoverable**: requests carry an id and a replay — after a page refresh, with several instances open, or after the host restarts, the same panel can still be answered (the child's parked request is replayed by the wrapper).
+
+![An extension's own TUI panel: a tic-tac-toe board rendered by xterm, human and agent alternating moves; the maximize button sits in the title bar](/images/ext-tui-panel.png)
+
 #### Quick start (`aiti-quickstart`)
 The new-session welcome page offers getting-started steps, shortcuts, task runtime and example prompts; the workspace Hub supports git clone / zip upload / local directory / new directory; there are also a fully collapsed left-sidebar guide card and static sidebar entries.
 
