@@ -25,8 +25,8 @@ importers:
         specifier: 2.0.0-rc.143
         version: 2.0.0-rc.143(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(markdown-it@14.3.3)(vue@3.5.41)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       '@vuepress/plugin-markdown-tab':
-        specifier: 2.0.0-rc.112
-        version: 2.0.0-rc.112(markdown-it@14.3.3)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
+        specifier: 2.0.0-rc.143
+        version: 2.0.0-rc.143(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(markdown-it@14.3.3)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       '@vuepress/plugin-medium-zoom':
         specifier: 2.0.0-rc.112
         version: 2.0.0-rc.112(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
@@ -374,15 +374,6 @@ packages:
     resolution: {integrity: sha512-c8YYON97dW2WIE5zPwH5noB8a9JYsvktEZLy8G3nLcsDJTlnzVJ0Ux9VRNqkv8yEHN+iTLP53wuB+Vd79ntICw==}
     engines: {node: '>=20.19.0'}
 
-  '@mdit/helper@0.22.1':
-    resolution: {integrity: sha512-lDpajcdAk84aYCNAM/Mi3djw38DJq7ocLw5VOSMu/u2YKX3/OD37a6Qb59in8Uyp4SiAbQoSHa8px6hgHEpB5g==}
-    engines: {node: '>= 18'}
-    peerDependencies:
-      markdown-it: ^14.1.0
-    peerDependenciesMeta:
-      markdown-it:
-        optional: true
-
   '@mdit/helper@0.22.2':
     resolution: {integrity: sha512-i0mmN0S/BwR7zAKs9TnT9knmMVq3WGDJ3wO9PiETs0vUAwtcXIq5J0k8GAtGgKKTb7WTQuc19yt8uVQGVYfr2Q==}
     engines: {node: '>= 18'}
@@ -615,18 +606,19 @@ packages:
       markdown-it:
         optional: true
 
-  '@mdit/plugin-tab@0.22.3':
-    resolution: {integrity: sha512-TPMHgVEsqvsCPVwt1KZGhJsVW/6XNyp9VXy2X2nNXvaklfK2+l6DJBWLeN+lPwzXvASnE5CkEFvaY4627zDt9A==}
+  '@mdit/plugin-tab@0.23.1':
+    resolution: {integrity: sha512-Ln771SlMvTrecU0o15X5w2Tuyas2EkvFMaMxLJVAw3o5xa4AX7yp6DvaqqZMAkP2h9dzc/flRWLPBtgirVM2jg==}
     peerDependencies:
       markdown-it: ^14.1.0
     peerDependenciesMeta:
       markdown-it:
         optional: true
 
-  '@mdit/plugin-tab@0.23.1':
-    resolution: {integrity: sha512-Ln771SlMvTrecU0o15X5w2Tuyas2EkvFMaMxLJVAw3o5xa4AX7yp6DvaqqZMAkP2h9dzc/flRWLPBtgirVM2jg==}
+  '@mdit/plugin-tab@2.1.1':
+    resolution: {integrity: sha512-5Ra7ZzNWn2quVqmXP8NuRKD9MU4qiOhDQrU/ha9/DkkuPDawE/twsLxz81cGzkjJCCR7P6UvqNyJVazKeMv/uA==}
+    engines: {node: '>=22'}
     peerDependencies:
-      markdown-it: ^14.1.0
+      markdown-it: ^15.0.3
     peerDependenciesMeta:
       markdown-it:
         optional: true
@@ -1469,15 +1461,15 @@ packages:
     peerDependencies:
       vuepress: 2.0.0-rc.26
 
-  '@vuepress/plugin-markdown-tab@2.0.0-rc.112':
-    resolution: {integrity: sha512-Dnyn6ezrbl8KP7XD+8duPVAQL/E0TZTb3O4bRO/SLJSnbrbwSlNfm/ra5Vv2SgYQV9CnpFo6I+y7dETNK49t7A==}
-    peerDependencies:
-      vuepress: 2.0.0-rc.24
-
   '@vuepress/plugin-markdown-tab@2.0.0-rc.121':
     resolution: {integrity: sha512-igcBp21EWWC8f6NwNtM/nhnphhjE2H8dxmnyO5pUgxwG6F7DRlGNLvkJB43D0w1McqHPfC1mdOa7I+n8ouYnKQ==}
     peerDependencies:
       vuepress: 2.0.0-rc.26
+
+  '@vuepress/plugin-markdown-tab@2.0.0-rc.143':
+    resolution: {integrity: sha512-ujabgdauO5Pja+7qLuv1XqPtJVjVHVqHd/Mg81kHjAbbh7DKIX7Dmc4d13KvTxvAJL1R9+qD5jTkDJAUYOKSkA==}
+    peerDependencies:
+      vuepress: 2.0.0-rc.33
 
   '@vuepress/plugin-medium-zoom@2.0.0-rc.112':
     resolution: {integrity: sha512-28dwjxZIo/2KPTcW6ZsXaghYUFf1tFU3P4bQ1fpv99jtAXTn0cKS2gthvY4v9nfJP4yZB/oG2iG8gFIJYxzscA==}
@@ -3497,12 +3489,6 @@ snapshots:
     dependencies:
       markdown-it: 15.0.3
 
-  '@mdit/helper@0.22.1(markdown-it@14.3.3)':
-    dependencies:
-      '@types/markdown-it': 14.1.2
-    optionalDependencies:
-      markdown-it: 14.3.3
-
   '@mdit/helper@0.22.2(markdown-it@14.3.3)':
     dependencies:
       '@types/markdown-it': 14.1.2
@@ -3672,17 +3658,16 @@ snapshots:
     optionalDependencies:
       markdown-it: 14.3.3
 
-  '@mdit/plugin-tab@0.22.3(markdown-it@14.3.3)':
-    dependencies:
-      '@mdit/helper': 0.22.1(markdown-it@14.3.3)
-      '@types/markdown-it': 14.1.2
-    optionalDependencies:
-      markdown-it: 14.3.3
-
   '@mdit/plugin-tab@0.23.1(markdown-it@14.3.3)':
     dependencies:
       '@mdit/helper': 0.22.2(markdown-it@14.3.3)
       '@types/markdown-it': 14.1.2
+    optionalDependencies:
+      markdown-it: 14.3.3
+
+  '@mdit/plugin-tab@2.1.1(markdown-it@14.3.3)':
+    dependencies:
+      '@mdit/helper': 1.2.1(markdown-it@14.3.3)
     optionalDependencies:
       markdown-it: 14.3.3
 
@@ -4749,18 +4734,6 @@ snapshots:
       - markdown-it
       - typescript
 
-  '@vuepress/plugin-markdown-tab@2.0.0-rc.112(markdown-it@14.3.3)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
-    dependencies:
-      '@mdit/plugin-tab': 0.22.3(markdown-it@14.3.3)
-      '@types/markdown-it': 14.1.2
-      '@vuepress/helper': 2.0.0-rc.112(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
-      '@vueuse/core': 13.9.0(vue@3.5.41)
-      vue: 3.5.41
-      vuepress: 2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)
-    transitivePeerDependencies:
-      - markdown-it
-      - typescript
-
   '@vuepress/plugin-markdown-tab@2.0.0-rc.121(markdown-it@14.3.3)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
     dependencies:
       '@mdit/plugin-tab': 0.23.1(markdown-it@14.3.3)
@@ -4770,6 +4743,21 @@ snapshots:
       vue: 3.5.41
       vuepress: 2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)
     transitivePeerDependencies:
+      - markdown-it
+      - typescript
+
+  '@vuepress/plugin-markdown-tab@2.0.0-rc.143(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(markdown-it@14.3.3)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
+    dependencies:
+      '@mdit/helper': 1.2.1(markdown-it@14.3.3)
+      '@mdit/plugin-tab': 2.1.1(markdown-it@14.3.3)
+      '@vuepress/helper': 2.0.0-rc.143(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
+      '@vueuse/core': 15.1.0(vue@3.5.47)
+      vue: 3.5.47
+      vuepress: 2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)
+    transitivePeerDependencies:
+      - '@vuepress/bundler-rspack'
+      - '@vuepress/bundler-vite'
+      - '@vuepress/bundler-webpack'
       - markdown-it
       - typescript
 
