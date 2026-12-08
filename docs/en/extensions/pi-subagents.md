@@ -8,7 +8,7 @@ description: Sub-agent delegation plugin for the pi coding agent (aiti fork) —
 
 > ❝ **When one pair of hands isn't enough, dispatch a few focused pairs of eyes.** ❞
 
-A sub-agent delegation plugin for the pi coding agent ([aiti fork](https://github.com/nicobailon/pi-subagents) of nicobailon/pi-subagents, merge-style sync based on v0.86.0). pi is the parent
+A sub-agent delegation plugin for the pi coding agent ([aiti fork](https://github.com/aiti-ai/pi-subagents) of nicobailon/pi-subagents, merge-style sync based on v0.90.0). pi is the parent
 session; a subagent is a focused child pi session with its own job — foreground children stream
 inside the parent process, background children run in a detached runner process and keep working
 until checked.

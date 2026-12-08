@@ -28,8 +28,8 @@ ext:
 
 > ❝ **一双手忙不过来时，派几双专注的眼睛。** ❞
 
-pi 编码代理的子 agent 委派插件（[aiti fork](https://github.com/nicobailon/pi-subagents)——上游
-nicobailon/pi-subagents 的 aiti 维护版，基于 v0.86.0 跟随式同步）。pi 是父会话，子 agent 是有自己
+pi 编码代理的子 agent 委派插件（[aiti fork](https://github.com/aiti-ai/pi-subagents)——上游
+nicobailon/pi-subagents 的 aiti 维护版，基于 v0.90.0 跟随式同步）。pi 是父会话，子 agent 是有自己
 任务的专注子 pi 会话：前台子会话在父进程内流式进对话，后台子会话跑在分离 runner 进程里持续工作、
 随时可查。
 
