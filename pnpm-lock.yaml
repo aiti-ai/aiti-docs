@@ -31,8 +31,8 @@ importers:
         specifier: 2.0.0-rc.112
         version: 2.0.0-rc.112(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       '@vuepress/plugin-redirect':
-        specifier: 2.0.0-rc.121
-        version: 2.0.0-rc.121(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
+        specifier: 2.0.0-rc.143
+        version: 2.0.0-rc.143(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       '@vuepress/plugin-seo':
         specifier: 2.0.0-rc.112
         version: 2.0.0-rc.112(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
@@ -1510,6 +1510,12 @@ packages:
     peerDependencies:
       vuepress: 2.0.0-rc.26
 
+  '@vuepress/plugin-redirect@2.0.0-rc.143':
+    resolution: {integrity: sha512-bVX4qt7W1VhDejsS4X9r/9wlC+rEdySv2dUGsj9P9ul1hVTKuBSjeUYN12KWtvmCmuyqnTE/gk9Uwmqpkl+iwg==}
+    hasBin: true
+    peerDependencies:
+      vuepress: 2.0.0-rc.33
+
   '@vuepress/plugin-rtl@2.0.0-rc.121':
     resolution: {integrity: sha512-EeNyX8GnTQR00ubowSlWLdSGbUaKvy8Ul7mYTUuRTAVWvqN7LkwRCquhlb3/9WtnTsRO2L0UZ+KMsVGYaoPOMQ==}
     peerDependencies:
@@ -1782,6 +1788,10 @@ packages:
   commander@14.0.3:
     resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
     engines: {node: '>=20'}
+
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
+    engines: {node: '>=22.12.0'}
 
   commander@7.2.0:
     resolution: {integrity: sha512-QrWXB+ZQSVPmIWIhtEO9H+gwHaMGYiF5ChvoJ+K9ZGHG/sVsa6yiesAD1GC/x46sET00Xlwo1u49RVVVzvcSkw==}
@@ -4818,6 +4828,19 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
+  '@vuepress/plugin-redirect@2.0.0-rc.143(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
+    dependencies:
+      '@vuepress/helper': 2.0.0-rc.143(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
+      '@vueuse/core': 15.1.0(vue@3.5.47)
+      commander: 15.1.0
+      vue: 3.5.47
+      vuepress: 2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)
+    transitivePeerDependencies:
+      - '@vuepress/bundler-rspack'
+      - '@vuepress/bundler-vite'
+      - '@vuepress/bundler-webpack'
+      - typescript
+
   '@vuepress/plugin-rtl@2.0.0-rc.121(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
     dependencies:
       '@vuepress/helper': 2.0.0-rc.121(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
@@ -5136,6 +5159,8 @@ snapshots:
   commander@13.1.0: {}
 
   commander@14.0.3: {}
+
+  commander@15.1.0: {}
 
   commander@7.2.0: {}
 
