@@ -17,7 +17,7 @@
     "demos:build": "node tools/build-demo-zips.mjs"
   },
   "devDependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.26",
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
     "@vuepress/plugin-back-to-top": "2.0.0-rc.112",
     "@vuepress/plugin-external-link-icon": "2.0.0-rc.28",
     "@vuepress/plugin-markdown-hint": "2.0.0-rc.143",
