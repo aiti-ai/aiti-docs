@@ -456,6 +456,16 @@ The `data-ext-float` contract takeover: drag, edge resize, position persistence,
 #### Full support for an extension's own TUI (render / input / recovery)
 What an extension draws with `ctx.ui.custom` — a `Component`'s `render()` line array — becomes a **real terminal** in the page: panels are rendered by xterm.js, so character cells and their backgrounds (the selection highlight *is* three background-coloured spaces), box drawing and CJK wide characters at one advance, reverse video, erase-in-line, 256-colour and 24-bit colour all behave; keystrokes come back as terminal bytes (`ESC [ A` for an arrow), not through a hand-written key table. The extension ships no client bundle for any of this.
 
+**All three backends support it**, and an extension writes its UI once — no branching on where it runs:
+
+| Backend | Panel (`ctx.ui.custom`) | Widget (`setWidget`) | Notes |
+|---|---|---|---|
+| **pi in-process** (hosting mode: in-process) | ✅ | ✅ (factory components included) | The host renders the component on a headless TUI and sends the keys back verbatim |
+| **pi subprocess** (hosting mode: subprocess / detached) | ✅ | ✅ (factory components included) | Same UI layer; when detached, the wrapper carries the frames, so a host restart loses nothing |
+| **TUI attach** (attaches to the pi running in your terminal) | ✅ | ✅ (factory components included) | The terminal's pi and this page share one UI layer: panel and widget lines travel over the bridge and either side can answer |
+
+Colours match too: an extension writes its theme's colours, a subprocess emits 24-bit truecolor, an in-process session reads your theme directly, and the panel paints the same palette — no "fine in the terminal, washed out in the browser".
+
 - **Floating panel**: the panel joins [`aiti-float`](/en/extensions/aiti-float.md) automatically — drag by the title bar, resize at the edges, remembered geometry, an injected ⛶ maximize button, click-to-front; small screens go full-bleed and take over the system back gesture.
 - **One request, two renderers**: the same panel can also be drawn by a **web card** (ADR 0008's claim); cards are clickable and fillable, and a card that fails to load or exceeds 2MB falls back to the ANSI panel — the extension only has to keep the panel usable.
 - **Recoverable**: requests carry an id and a replay — after a page refresh, with several instances open, or after the host restarts, the same panel can still be answered (the child's parked request is replayed by the wrapper).
