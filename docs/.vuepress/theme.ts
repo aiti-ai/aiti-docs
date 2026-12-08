@@ -69,6 +69,11 @@ export default hopeTheme({
     // 顶层 mdEnhance.tabs 是旧版键，会被静默忽略（安装页 tab 失效根因）
     tabs: true,
 
+    // 启用 GFM alert（> [!WARNING] / [!TIP] / [!IMPORTANT] ...）——主题默认关；
+    // 用于「危险操作 / 仅限临时使用」这类需要视觉拦截的严重性说明。
+    // hint（::: warning 容器）主题默认已开，两者可共存
+    alert: true,
+
     // 启用 Mermaid
     mermaid: true,
   },

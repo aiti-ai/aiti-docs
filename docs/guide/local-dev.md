@@ -123,11 +123,33 @@ Next 会把 `.next-local/types` 加入 `include`，属于一次性正常行为�
 
 ## 9. 隔离环境运行
 
-想让开发实例不碰日常在用的数据（真实会话历史、扩展配置、凭据），启动前把 home 或数据目录指到临时位置即可。
+想让开发实例不碰日常在用的数据（真实会话历史、扩展配置、凭据），启动前把数据目录指到临时位置即可。
 
-项目的路径解析都走 `os.homedir()`，而 **Windows 上 Node 的 `os.homedir()` 优先读 `USERPROFILE`（不是 `HOME`）**——只设 `HOME` 往往不生效，两个都设最稳妥。
+**只隔离 pi agent 目录（推荐）**：只影响这一次 `npm run local`——npm、git 和你同时使用的其它命令行 agent 都照常用真实 home。
 
-**全 home 隔离**（最彻底，npm 等工具也会跟着用临时 home）：
+```powershell
+$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
+npm run local -- --port 12345
+```
+
+```bat
+set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
+npm run local -- --port 12345
+```
+
+```bash
+PI_CODING_AGENT_DIR=/tmp/pi-agent npm run local -- --port 12345
+```
+
+`PI_CODING_AGENT_DIR` 对应 pi agent 目录（默认 `~/.pi/agent`：会话、凭据、settings；`npm run local` 写入的插件条目也落这里）。
+
+::: warning ⚠️ 仅限临时测试，不建议长期使用
+**全 home 隔离改的是当前终端会话的环境变量**：此后在这个终端里启动的其它命令行 agent（pi、claude、codex、opencode …）也会以新 home 运行，读不到原 home 的 settings、凭据与会话历史——看起来像「配置全丢了」。数据仍在原 home，但隔离期间产生的登录与改动也不会写回原 home。
+
+Windows 的 `set` / `$env:` 是会话级，用完关掉该终端即恢复，别写进启动脚本或快捷方式长期生效；Linux / macOS 的 `HOME=... <cmd>` 前缀形式只影响这一条命令，无此问题。要连宿主/扩展数据一起隔离，优先加 `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR`，而不是换 home。
+:::
+
+**全 home 隔离（最后手段）**：项目的路径解析都走 `os.homedir()`，而 **Windows 上 Node 的 `os.homedir()` 优先读 `USERPROFILE`（不是 `HOME`）**——只设 `HOME` 往往不生效，两个都设最稳妥。目录需先创建：
 
 ```bat
 mkdir D:\tmp\pi-home
@@ -147,24 +169,6 @@ mkdir -p /tmp/pi-home
 HOME=/tmp/pi-home npm run local -- --port 12345
 ```
 
-**只隔离 pi 数据**（更精准，不影响 npm 等其它工具找 home）：
+注意：`npm run local` 会清空并重设 `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR`——数据目录固定为 `~/.pi/web/data`（dev 扩展层为 `~/.pi/web-dev/extensions`），**这两个变量在 `npm run local` 下不生效**。真要把宿主/扩展数据也隔开，**别靠换 home**：绕开脚本直接起服务，显式设这两个变量（`npx -y @aiti-ai/pi-web --port 12345`，见[安装](./install.md)）。
 
-```powershell
-$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
-npm run local -- --port 12345
-```
-
-```bat
-set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
-npm run local -- --port 12345
-```
-
-```bash
-PI_CODING_AGENT_DIR=/tmp/pi-agent npm run local -- --port 12345
-```
-
-`PI_CODING_AGENT_DIR` 对应 pi agent 目录（默认 `~/.pi/agent`：会话、凭据、settings；`npm run local` 写入的插件条目也落这里）。
-
-注意：`npm run local` 会清空并重设 `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR`——数据目录固定为 `~/.pi/web/data`（dev 扩展层为 `~/.pi/web-dev/extensions`），**这两个变量在 `npm run local` 下不生效**。连宿主/扩展数据一起隔离就用上面的全 home 隔离，或绕开脚本直接起服务（`npx -y @aiti-ai/pi-web --port 12345` 并设这两个变量，见[安装](./install.md)）。
-
-注意：`USERPROFILE` 被改后，npm 也会去 `D:\tmp\pi-home\.npmrc` 找用户配置（读不到就用默认值），对隔离测试通常无害；目录需先创建。示例刻意错开端口（`12345`）以便与常驻实例并存——但同一份数据目录仍建议只跑一个实例。
+注意：`USERPROFILE` 被改后，npm、git 与其它命令行工具都会去 `D:\tmp\pi-home` 读用户配置——这正是全 home 隔离会连带影响其它 agent 的原因。示例刻意错开端口（`12345`）以便与常驻实例并存——但同一份数据目录仍建议只跑一个实例。

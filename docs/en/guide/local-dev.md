@@ -118,11 +118,33 @@ Next adds `.next-local/types` to `include`; this is a one-time, normal change �
 
 ## 9. Running in an isolated environment
 
-To keep a development instance away from your daily data (real session history, extension config, credentials), point home or the data directories somewhere temporary before starting.
+To keep a development instance away from your daily data (real session history, extension config, credentials), point the data directory somewhere temporary before starting.
 
-All path resolution goes through `os.homedir()`, and **on Windows Node's `os.homedir()` prefers `USERPROFILE` over `HOME`** — setting only `HOME` often has no effect, so set both.
+**pi-agent-directory isolation only (recommended)**: affects only this `npm run local` run — npm, git and any other CLI agents you use alongside keep your real home.
 
-**Full home isolation** (the most thorough option; npm and other tools follow the temporary home too):
+```powershell
+$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
+npm run local -- --port 12345
+```
+
+```bat
+set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
+npm run local -- --port 12345
+```
+
+```bash
+PI_CODING_AGENT_DIR=/tmp/pi-agent npm run local -- --port 12345
+```
+
+`PI_CODING_AGENT_DIR` is the pi agent directory (default `~/.pi/agent`: sessions, credentials, settings; the plugin entries `npm run local` writes also land here).
+
+::: warning ⚠️ Temporary testing only — do not use it long-term
+**Full home isolation rewrites the environment of the current terminal session**: every other command-line agent started from that terminal (pi, claude, codex, opencode, …) will also run against the new home and will not see the original settings, credentials or session history — it looks like "all my config is gone". The data is still in your real home, but logins and changes made during the isolated session never make it back either.
+
+On Windows, `set` / `$env:` are session-scoped: close that terminal to restore, and never bake them into a launcher script or shortcut. On Linux/macOS the `HOME=... <cmd>` prefix form only affects that single command. To isolate host/extension data as well, add `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR` rather than swapping the whole home.
+:::
+
+**Full home isolation (last resort)**: all path resolution goes through `os.homedir()`, and **on Windows Node's `os.homedir()` prefers `USERPROFILE` over `HOME`** — setting only `HOME` often has no effect, so set both. Create the directories first:
 
 ```bat
 mkdir D:\tmp\pi-home
@@ -142,24 +164,6 @@ mkdir -p /tmp/pi-home
 HOME=/tmp/pi-home npm run local -- --port 12345
 ```
 
-**pi-data isolation only** (more precise; other tools keep using your real home):
+Note: `npm run local` clears and resets `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR` — the data directory is pinned to `~/.pi/web/data` (the dev extension layer is `~/.pi/web-dev/extensions`), so **those two variables have no effect under `npm run local`**. If you really need host/extension data isolated too, **don't swap the home** — start the server directly instead, setting those variables explicitly (`npx -y @aiti-ai/pi-web --port 12345`; see [Install](./install.md)).
 
-```powershell
-$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
-npm run local -- --port 12345
-```
-
-```bat
-set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
-npm run local -- --port 12345
-```
-
-```bash
-PI_CODING_AGENT_DIR=/tmp/pi-agent npm run local -- --port 12345
-```
-
-`PI_CODING_AGENT_DIR` is the pi agent directory (default `~/.pi/agent`: sessions, credentials, settings; the plugin entries `npm run local` writes also land here).
-
-Note: `npm run local` clears and resets `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR` — the data directory is pinned to `~/.pi/web/data` (the dev extension layer is `~/.pi/web-dev/extensions`), so **those two variables have no effect under `npm run local`**. To isolate host/extension data as well, use full home isolation above, or start the server directly (`npx -y @aiti-ai/pi-web --port 12345` with those variables set; see [Install](./install.md)).
-
-Notes: after changing `USERPROFILE`, npm looks for its user config at `D:\tmp\pi-home\.npmrc` (falls back to defaults when absent) — usually harmless for isolated testing; create the directories first. The examples deliberately use a different port (`12345`) so the instance can coexist with a resident one — but still prefer a single instance per data directory.
+Notes: after changing `USERPROFILE`, npm, git and other CLI tools all read their user config from `D:\tmp\pi-home` — which is exactly why full home isolation also affects every other agent launched from that terminal. The examples deliberately use a different port (`12345`) so the instance can coexist with a resident one — but still prefer a single instance per data directory.
