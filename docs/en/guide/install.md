@@ -140,7 +140,7 @@ See [Local development and one-command start](/en/guide/local-dev.md).
 |---|---|
 | OS | macOS / Linux / Windows |
 | Node.js | ≥ 22.19.0 |
-| Session engine | Bundled out of the box — the default local engine runs in-process via the SDK, no separate install needed. For a terminal TUI use `pi-web pi` — it runs the pi bundled here, the same version the web app drives (see [Local TUI](#local-tui-pi-web-pi)). A global [pi coding agent](https://github.com/earendil-works/pi) CLI (`npm install -g @earendil-works/pi-coding-agent`) is only needed for attach/spawn backends or sharing config with another terminal pi |
+| Session engine | Bundled out of the box — the default local engine runs in-process via the SDK, no separate install needed. For a terminal TUI use `pi-web pi` — it runs the pi bundled here, the same version the web app drives (see [Local TUI](#local-tui-pi-web-pi)). The attach / spawn backends use that same bundled pi too, so **no global pi is needed**; install a [pi coding agent](https://github.com/earendil-works/pi) CLI (`npm install -g @earendil-works/pi-coding-agent`) only if you want a standalone `pi` command for other scripts and tools |
 | Models | sign in or add an API key in the **Models** panel on first run |
 
 ## Start
@@ -176,8 +176,9 @@ pi-web pi --model opus "explain this repository"
 
 - **Same version**: it runs the pi that pi-web depends on (the SDK the web app's in-process sessions use), so an older global `pi` on the machine cannot make the two drift — engine, pi plugins and session format stay aligned with the web app.
 - **Pass-through**: everything after `pi` (including `--help` and `pi install …` style subcommands) is handed to pi as-is.
+- **Automatic `/web` bridging**: the TUI starts with `PI_WEB_BRIDGE_AUTO=1` (equivalent to `/web --attach --no-spawn --no-open`), and a **running pi-web** is passed as `PI_WEB_BRIDGE_BASE` (the instance whose version matches this installation; the only instance when just one is running). The session lands in the bridge registry, so opening it from the web file list takes over both sides at once. `PI_WEB_BRIDGE_AUTO=0` turns it off, `PI_WEB_BRIDGE_BASE` / `PI_WEB_BRIDGE_PORT` pick an instance — **any preset value is never overridden**. Without `@aiti-ai/pi-web-bridge` in the pi settings this step is silently skipped (plain TUI).
 - **Override**: `PI_WEB_PI_CLI=/path/to/pi` picks another pi executable; if the installation carries no bundled pi, it falls back to `pi` on PATH with a warning.
-- **Clean environment**: `PI_WEB_*` host markers are stripped, so the TUI is not mistaken for an in-process web agent (`/web` bridging keeps working).
+- **Clean environment**: `PI_WEB_*` host markers are stripped (`PI_WEB_BRIDGE_*` is the bridge's user namespace and survives), so the TUI is never mistaken for an in-process web agent.
 
 ## Commands
 

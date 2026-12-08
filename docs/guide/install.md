@@ -137,7 +137,7 @@ npm run local -- --prod  # 编译运行（next build + next start）
 |---|---|
 | 操作系统 | macOS / Linux / Windows |
 | Node.js | ≥ 22.19.0（`node --version`） |
-| 会话引擎 | 随包内置，开箱即用（默认本地引擎经 SDK 进程内运行，无需单独安装）。终端 TUI 用 `pi-web pi`（跑的就是随包这份 pi，与 Web 同一版本，见[本地 TUI](#本地-tui-pi-web-pi)）；只有 attach/spawn 后端或与终端其它 pi 共享配置时才需要全局 [pi coding agent](https://github.com/earendil-works/pi) CLI（`npm install -g @earendil-works/pi-coding-agent`） |
+| 会话引擎 | 随包内置，开箱即用（默认本地引擎经 SDK 进程内运行，无需单独安装）。终端 TUI 用 `pi-web pi`（跑的就是随包这份 pi，与 Web 同一版本，见[本地 TUI](#本地-tui-pi-web-pi)）；Web 的 attach / spawn 后端也都用这份内置 pi，**不需要**另装全局 pi。[pi coding agent](https://github.com/earendil-works/pi) CLI 只在你想给别的脚本/工具一个独立的 `pi` 命令时才装（`npm install -g @earendil-works/pi-coding-agent`） |
 | 模型 | 首启后在 **Models** 面板登录或填 API key |
 
 ## 启动
@@ -173,8 +173,9 @@ pi-web pi --model opus "解释一下这个仓库"
 
 - **版本一致**：跑的是 pi-web 依赖里那个 pi（与 Web 进程内会话同一个 SDK 版本），机器上装过旧 `pi` 也不会行为分叉——引擎、pi 插件、会话格式都与 Web 端对齐。
 - **参数透传**：`pi-web pi` 之后的所有参数（包括 `--help`、`pi install …` 这类子命令）都原样交给 pi。
+- **自动上桥（`/web`）**：启动时注入 `PI_WEB_BRIDGE_AUTO=1`（等价于在 TUI 里执行 `/web --attach --no-spawn --no-open`），并自动把**正在运行的 pi-web** 作为 `PI_WEB_BRIDGE_BASE` 交给桥接插件（运行记录里版本与本安装相同的那一个；只有一个实例时直接用它）——会话会登记进桥接表，Web 侧文件列表点开即接管，终端与浏览器同时可用。`PI_WEB_BRIDGE_AUTO=0` 关闭自动上桥；`PI_WEB_BRIDGE_BASE` / `PI_WEB_BRIDGE_PORT` 指定实例；**只要预置了其中任一变量就完全不覆盖**。`@aiti-ai/pi-web-bridge` 不在 pi 设置里时这条静默跳过（照常是普通 TUI）。
 - **覆盖**：`PI_WEB_PI_CLI=/path/to/pi` 指定其它 pi 可执行文件；安装里没有内置 pi 时退回 PATH 上的 `pi` 并打印提示。
-- **环境隔离**：启动时清掉 `PI_WEB_*` 宿主标记变量，TUI 不会被误判成「Web 进程内 agent」（`/web` 桥接照常可用）。
+- **环境隔离**：启动时剥掉 `PI_WEB_*` 宿主标记变量（`PI_WEB_BRIDGE_*` 属于用户命名空间，保留），TUI 不会被误判成「Web 进程内 agent」。
 
 ## 常用命令
 
