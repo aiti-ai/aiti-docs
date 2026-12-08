@@ -11,7 +11,7 @@ ext:
   soul: 文档不检索，等于没写。
   type: aiti-ext
   category: 知识管理
-  version: "0.1.19"
+  version: "0.1.20"
   status: active
   author: aiti-ai
   publisher: aiti-ai
