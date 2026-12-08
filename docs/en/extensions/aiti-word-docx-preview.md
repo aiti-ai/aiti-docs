@@ -6,7 +6,7 @@ description: "High-fidelity read-only .docx preview (docx-preview: pagination / 
 
 # aiti-word-docx-preview
 
-> ❝ Read-only tier with zero dependencies — view Word on the Apache path, leave editing to SuperDoc / OnlyOffice. ❞
+> ❝ Read-only tier with zero dependencies — an MIT extension plus the Apache-licensed docx-preview; leave editing to SuperDoc / OnlyOffice. ❞
 
 The Word pure-preview implementation extension of the multi-editor mechanism (aiti-editor M0), following the naming convention `aiti-<filetype>-<impl>`.
 
@@ -22,7 +22,7 @@ The Word pure-preview implementation extension of the multi-editor mechanism (ai
 - vendor UMD lazy loading (docx-preview 75K + jszip 97K); fetched only when a .docx is opened
 - With only this extension installed, clicking "Edit" → capability-linked prompt/routing (aiti-word-superdoc / aiti-onlyoffice take over editing)
 - Disabling this extension → docx preview falls back to core mammoth (zero regression)
-- License note: the extension's package.json declares Apache-2.0 while the directory LICENSE file is MIT — inconsistent on the source side, pending unification
+- License note: this extension is MIT (package.json and LICENSE now agree); the vendored docx-preview is Apache-2.0 and JSZip is MIT/GPLv3 dual-licensed — see "Upstream and licenses" below
 
 ## Upstream and licenses
 

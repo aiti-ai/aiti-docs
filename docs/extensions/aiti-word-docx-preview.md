@@ -8,7 +8,7 @@ ext:
   description: .docx 高保真只读预览（docx-preview：分页 / 页眉页脚 / 表格 / 图片 / 列表还原）
   descriptionEn: "High-fidelity read-only .docx preview (docx-preview: pagination / headers & footers / tables / images / lists restoration)"
   iconUrl: "/ext-icons/aiti-word-docx-preview.svg"
-  soul: 只读档零依赖——Apache 链路看 Word，编辑交给 SuperDoc / OnlyOffice。
+  soul: 只读档零依赖——MIT 本扩展 + Apache 的 docx-preview，编辑交给 SuperDoc / OnlyOffice。
   type: aiti-ext
   category: 开发工具
   version: "0.1.17"
@@ -21,13 +21,13 @@ ext:
   install: |
     # 部署到 ~/.pi/web/extensions/aiti-word-docx-preview/ 后 reload
     # 依赖：aiti-editor（多编辑器仲裁宿主）
-  license: Apache-2.0（本扩展；源码侧 package.json 与 LICENSE 文件不一致——LICENSE 为 MIT，待统一）/ docx-preview Apache-2.0 + JSZip MIT/GPLv3 双许可
+  license: MIT（本扩展；vendor 内含 docx-preview Apache-2.0 + JSZip MIT/GPLv3 双许可）
   tags: [word, docx, preview, docx-preview, file-viewer]
 ---
 
 # aiti-word-docx-preview
 
-> ❝ 只读档零依赖——Apache 链路看 Word，编辑交给 SuperDoc / OnlyOffice。 ❞
+> ❝ 只读档零依赖——MIT 本扩展 + Apache 的 docx-preview，编辑交给 SuperDoc / OnlyOffice。 ❞
 
 多编辑器机制（aiti-editor M0）的 Word 纯预览实现扩展，命名规范 `aiti-<filetype>-<impl>`。
 
@@ -43,7 +43,7 @@ ext:
 - vendor UMD 懒加载（docx-preview 75K + jszip 97K），打开 .docx 才拉取
 - 只装本扩展时点「编辑」→ 能力联动提示/路由（aiti-word-superdoc / aiti-onlyoffice 承接编辑）
 - 停用本扩展 → docx 预览回核心 mammoth（零回归）
-- 许可注记：package.json 声明 Apache-2.0，但目录 LICENSE 文件为 MIT——源码侧不一致，待统一
+- 许可注记：本扩展为 MIT（package.json 与 LICENSE 一致）；vendor 内的 docx-preview 为 Apache-2.0、JSZip 为 MIT/GPLv3 双许可，见文末「上游与许可」
 
 ## 上游与许可
 
