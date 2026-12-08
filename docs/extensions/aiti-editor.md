@@ -41,3 +41,7 @@ pi-web 文件编辑器扩展（可扩展编辑器架构）：
 - **编辑器周边**：文件重命名/移动（`/rename` `/move`）；未保存编辑缓存（cache-write/read/delete，重开不丢）；git 变更标记（git-changes/git-base）；session-files 会话文件聚合；`GET/PUT /prefs` 偏好（editor-prefs.json 入 aiti-configs 备份）
 
 依赖 js-yaml / sql-formatter / tar-stream / yauzl / exifr / @aiti-ai/ext-shared。
+
+## 上游与许可
+
+- [Monaco Editor](https://github.com/microsoft/monaco-editor)（MIT）——编辑视图；`monaco/vs` AMD 资产随包分发，许可文本（`monaco/LICENSE`、`monaco/ThirdPartyNotices.txt`）随资产保留

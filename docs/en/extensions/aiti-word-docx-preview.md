@@ -23,3 +23,7 @@ The Word pure-preview implementation extension of the multi-editor mechanism (ai
 - With only this extension installed, clicking "Edit" → capability-linked prompt/routing (aiti-word-superdoc / aiti-onlyoffice take over editing)
 - Disabling this extension → docx preview falls back to core mammoth (zero regression)
 - License note: the extension's package.json declares Apache-2.0 while the directory LICENSE file is MIT — inconsistent on the source side, pending unification
+
+## Upstream and licenses
+
+- [docx-preview](https://github.com/VolodymyrBaydalka/docxjs) (Apache-2.0) — docx rendering; [JSZip](https://github.com/Stuk/jszip) (MIT / GPLv3 dual) — unpacking

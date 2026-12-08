@@ -24,3 +24,8 @@ The pi-web "follow-read mode" extension: reads AI output text aloud with speech.
 - The extension is lazy-loaded (`clientImmediately:false`).
 
 
+
+## Upstream and licenses
+
+- [Hojo-TTS-Light 40M/80M](https://huggingface.co/HojoAI) (HojoAI) — the local TTS model weights, downloaded on first use (~240MB) and not shipped with the package
+- Chinese polyphone correction comes from [@aiti-ai/tts-polyphone](https://www.npmjs.com/package/@aiti-ai/tts-polyphone) (its rule tables credit azure-tts-lexicon-cn and PaddleSpeech); edge-tts is an optional external free endpoint

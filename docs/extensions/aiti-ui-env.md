@@ -142,3 +142,7 @@ open https://<站点地址>/<basePath>/aiti-ui-env/vnc/vnc.html  # 面板点「�
 ## 文档
 
 - 方案文档：内部设计文档
+## 上游与许可
+
+- [noVNC](https://github.com/novnc/noVNC)（MPL-2.0）——浏览器 VNC 客户端，`lib/vendor/novnc` 随包分发且许可文本随资产保留；[simple-keyboard](https://github.com/hodgef/simple-keyboard)（MIT）——触屏键盘
+- VNC server（x11vnc / TigerVNC / TightVNC）与 QEMU 是外部系统工具，不随包分发

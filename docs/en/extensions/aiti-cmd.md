@@ -69,3 +69,7 @@ Declared in `index.ts` under `ai.helpers`, aggregated proactively by ai-helper (
 ### suggest ⚡ one-click run (aiti-ai-input integration, off by default)
 
 The ⚡ next to a command-suggestion candidate: clicking it directly issues the frontend `POST /run` (`source="suggest"`, two-stage confirmation) — the command is already in the frontend, no detour through the server. Takes effect when feature `ai-input.suggestRun` is enabled (extman → AI input → suggest group); supported in both the desktop suggestion popup and the small-screen suggestion bar. On success it auto-switches to the ⚡Commands panel terminal view.
+
+## Upstream and licenses
+
+- [xterm.js](https://github.com/xtermjs/xterm.js) (MIT) — the terminal front end; [node-pty](https://github.com/microsoft/node-pty) (MIT) — the server-side PTY

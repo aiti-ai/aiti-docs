@@ -22,7 +22,7 @@ ext:
     # 部署到 ~/.pi/web/extensions/aiti-word-superdoc/ 后 reload
     # 依赖：aiti-editor（多编辑器仲裁宿主）
     # 注意：SuperDoc 为 AGPL-3.0——不安装本扩展即 pi-web 全局零 AGPL 前端组件
-  license: AGPL-3.0（SuperDoc，隔离于本扩展）+ 本扩展包装层 Apache-2.0（整包随 npm 按 AGPL-3.0 声明发布；源码侧 LICENSE 文件与 package.json 不一致——MIT vs AGPL-3.0，待统一）
+  license: AGPL-3.0（整包分发许可；SuperDoc 及依赖隔离于本扩展目录——不装即无）
   tags: [word, docx, editor, superdoc, prosemirror]
 ---
 
@@ -48,7 +48,7 @@ ext:
 SuperDoc 的 AGPL-3.0 义务**隔离在此单扩展**——不安装它即 pi-web 全局零 AGPL 前端组件：
 docx 预览走 `aiti-word-docx-preview`（Apache），深度编辑走 `aiti-onlyoffice`（可选 Docker 档）。
 
-> 许可注记：整包随 npm 按 AGPL-3.0 声明发布、SuperDoc 依赖隔离于本扩展目录；目录 LICENSE 文件（MIT）与 package.json（AGPL-3.0）不一致，待统一。
+> 许可注记：整包按 AGPL-3.0 分发——目录 LICENSE 文件与 package.json 一致；SuperDoc 依赖隔离于本扩展目录，不安装即全局零 AGPL 前端组件。
 
 ## 技术要点
 
@@ -56,3 +56,8 @@ docx 预览走 `aiti-word-docx-preview`（Apache），深度编辑走 `aiti-only
   Univer 同款结论：node_modules 全家收进单一 chunk），打开 .docx 且切到本 provider 才拉取（gzip ~3.5MB）
 - worker entry（browser/review-index/collaboration）随 chunk 落 `client/assets/`，部署脚本递归拷贝
 - 保存链：`sd.export({ exportType: ["docx"] })` → host.save(ArrayBuffer) → save-blob 原子写
+
+## 上游与许可
+
+- [SuperDoc](https://github.com/superdoc/docx-editor)（AGPL-3.0）——docx 双向编辑引擎；AGPL 义务隔离于本扩展目录
+- [ProseMirror](https://github.com/ProseMirror/prosemirror)（MIT）、[Vue](https://github.com/vuejs/core)（MIT）、[Yjs](https://github.com/yjs/yjs)（MIT）——编辑底座与协作数据结构

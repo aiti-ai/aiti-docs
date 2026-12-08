@@ -26,7 +26,7 @@ The Word editing implementation extension (M1b) of the multi-editor mechanism (a
 SuperDoc's AGPL-3.0 obligations are **isolated within this single extension** — without installing it, pi-web globally has zero AGPL frontend components:
 docx preview goes through `aiti-word-docx-preview` (Apache), deep editing goes through `aiti-onlyoffice` (optional Docker tier).
 
-> License note: the whole package ships via npm declaring AGPL-3.0, with SuperDoc's dependencies isolated inside this extension directory; the directory LICENSE file (MIT) and package.json (AGPL-3.0) are inconsistent, pending unification.
+> License note: the whole package ships under AGPL-3.0 — the directory LICENSE file and package.json now agree; SuperDoc's dependencies stay isolated inside this extension directory, so not installing it keeps the rest of pi-web free of AGPL front-end components.
 
 ## Technical notes
 
@@ -34,3 +34,8 @@ docx preview goes through `aiti-word-docx-preview` (Apache), deep editing goes t
   same conclusion as Univer: the whole node_modules family is folded into a single chunk); fetched only when a .docx is opened and this provider is selected (gzip ~3.5MB)
 - worker entries (browser/review-index/collaboration) land in `client/assets/` along with the chunk; the deploy script copies them recursively
 - Save chain: `sd.export({ exportType: ["docx"] })` → host.save(ArrayBuffer) → save-blob atomic write
+
+## Upstream and licenses
+
+- [SuperDoc](https://github.com/superdoc/docx-editor) (AGPL-3.0) — the bidirectional docx engine; its AGPL obligations are isolated inside this extension directory
+- [ProseMirror](https://github.com/ProseMirror/prosemirror) (MIT), [Vue](https://github.com/vuejs/core) (MIT), [Yjs](https://github.com/yjs/yjs) (MIT) — editing foundation and collaborative data structure

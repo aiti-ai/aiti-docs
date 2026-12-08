@@ -47,3 +47,8 @@ ext:
 - 图表 / 透视表 / 条件格式 / 数据验证不支持（保存剥离）；富文本并纯文本；超链接留文本
 - 保存经 exceljs 重写整个工作簿：.xlsm 宏保留不保证
 - 大表截断：5 万行 / 2000 列
+
+## 上游与许可
+
+- [Univer](https://github.com/dream-num/univer)（Apache-2.0）——表格视图层
+- [exceljs](https://github.com/exceljs/exceljs)（MIT）——读写数据面；[@e965/xlsx](https://github.com/SheetJS/sheetjs)（Apache-2.0）——`.xls` / `.ods` 只读解析

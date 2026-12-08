@@ -68,3 +68,7 @@ aiti_review_summarize        # 汇总终审清单
 `skills/pre-review/SKILL.md` —— AI 预审员手册（核对真实代码、逐条标注、输出终审建议；铁律不修改代码）。
 
 > 设计全文：内部方案文档
+
+## 上游与许可
+
+- [Monaco Editor](https://github.com/microsoft/monaco-editor)（MIT）——diff 工作区的编辑器与差异视图；与 aiti-editor 共用同一套 AMD 资产，不重复分发

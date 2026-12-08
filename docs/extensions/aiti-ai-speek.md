@@ -42,3 +42,8 @@ pi-web「跟读模式」扩展：把 AI 输出的文本用语音朗读出来。
 - 扩展已懒加载化（`clientImmediately:false`）。
 
 
+
+## 上游与许可
+
+- [Hojo-TTS-Light 40M/80M](https://huggingface.co/HojoAI)（HojoAI）——本地 TTS 模型权重，首次选用时自动下载（~240MB），不随包分发
+- 中文多音字纠正来自 [@aiti-ai/tts-polyphone](https://www.npmjs.com/package/@aiti-ai/tts-polyphone)（规则表致谢 azure-tts-lexicon-cn 与 PaddleSpeech）；可选 edge-tts 走外部免费端点

@@ -26,3 +26,8 @@ The Excel implementation extension of the multi-editor mechanism (aiti-editor M0
 - Charts / pivot tables / conditional formatting / data validation unsupported (stripped on save); rich text flattened to plain text; hyperlinks keep their text
 - Saving rewrites the whole workbook via exceljs: .xlsm macro preservation is not guaranteed
 - Large-sheet truncation: 50,000 rows / 2,000 columns
+
+## Upstream and licenses
+
+- [Univer](https://github.com/dream-num/univer) (Apache-2.0) — the spreadsheet view layer
+- [exceljs](https://github.com/exceljs/exceljs) (MIT) — the read/write data layer; [@e965/xlsx](https://github.com/SheetJS/sheetjs) (Apache-2.0) — read-only `.xls` / `.ods` parsing

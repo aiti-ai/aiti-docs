@@ -44,3 +44,7 @@ ext:
 - 只装本扩展时点「编辑」→ 能力联动提示/路由（aiti-word-superdoc / aiti-onlyoffice 承接编辑）
 - 停用本扩展 → docx 预览回核心 mammoth（零回归）
 - 许可注记：package.json 声明 Apache-2.0，但目录 LICENSE 文件为 MIT——源码侧不一致，待统一
+
+## 上游与许可
+
+- [docx-preview](https://github.com/VolodymyrBaydalka/docxjs)（Apache-2.0）——docx 渲染；[JSZip](https://github.com/Stuk/jszip)（MIT / GPLv3 双许可）——解包

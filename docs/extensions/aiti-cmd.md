@@ -90,3 +90,7 @@ ai:
 ### suggest ⚡ 一键执行（aiti-ai-input 联动，默认关）
 
 命令联想候选项旁的 ⚡：点击直接前端 `POST /run`（`source="suggest"`，两段式确认）——命令已在前端不绕服务端。feature `ai-input.suggestRun`（extman → AI input → suggest 组）开启后生效；桌面联想弹窗与小屏建议条均支持。执行成功自动切到 ⚡命令 面板终端视图。
+
+## 上游与许可
+
+- [xterm.js](https://github.com/xtermjs/xterm.js)（MIT）——终端前端；[node-pty](https://github.com/microsoft/node-pty)（MIT）——服务端 PTY

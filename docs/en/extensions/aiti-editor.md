@@ -20,3 +20,7 @@ pi-web file editor extension (extensible editor architecture):
 - **Editor surroundings**: file rename/move (`/rename` `/move`); unsaved edit cache (cache-write/read/delete, survives reopen); git change markers (git-changes/git-base); session-files session file aggregation; `GET/PUT /prefs` preferences (editor-prefs.json covered by the aiti-configs backup)
 
 Depends on js-yaml / sql-formatter / tar-stream / yauzl / exifr / @aiti-ai/ext-shared.
+
+## Upstream and licenses
+
+- [Monaco Editor](https://github.com/microsoft/monaco-editor) (MIT) — the editing view; the `monaco/vs` AMD assets ship with the package and the license text (`monaco/LICENSE`, `monaco/ThirdPartyNotices.txt`) travels with them
