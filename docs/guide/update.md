@@ -13,14 +13,14 @@ aiti Web 的更新统一遵循一个节奏：**停止服务 → 更新 → 启�
 
 ## 版本号方案
 
-版本号形如 `0.21.0` 或 `0.21.0-aiti.3`（Debian/Ubuntu 风格）：
+版本号形如 `0.21.0` 或 `0.21.0-aiti.4`（Debian/Ubuntu 风格）：
 
 | 形态 | 含义 |
 |---|---|
 | `X.Y.Z` | 上游核心版本（pi-web 基线） |
 | `X.Y.Z-aiti.N` | 基于上游 `X.Y.Z` 的 aiti 发行构建；同一基线重构建递增 `N`（`-aiti.2`、`-aiti.3` …） |
 
-排序遵循 dpkg 语义而非严格 semver：上游 `X.Y.Z` 主导比较，fork 后缀只在同基线内分先后——`0.21.0-aiti.3` > `0.21.0`（严格 semver 会把后缀当预发布版排到前面，这里不是）。git tag 为 `v<版本>`。
+排序遵循 dpkg 语义而非严格 semver：上游 `X.Y.Z` 主导比较，fork 后缀只在同基线内分先后——`0.21.0-aiti.4` > `0.21.0`（严格 semver 会把后缀当预发布版排到前面，这里不是）。git tag 为 `v<版本>`。
 
 发布分步化：新版本先发到 **next** 通道（npm dist-tag / docker tag / GitHub release 均不占 latest），实测通过后 promote 才把 `latest` 指向它——所以 `npm dist-tags.latest`、Docker `latest`、GitHub「Latest release」始终等于已验证的 stable 版，与 [aiti.pw/releases.json](https://aiti.pw/releases.json) 的 `channels.stable` 一致。
 

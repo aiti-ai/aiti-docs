@@ -70,7 +70,7 @@ curl -fsSL https://aiti.pw/install.sh | sh
 Pin a version:
 
 ```bash
-curl -fsSL https://aiti.pw/install.sh | sh -s -- --ref v0.21.0-aiti.3
+curl -fsSL https://aiti.pw/install.sh | sh -s -- --ref v0.21.0-aiti.4
 ```
 
 Env overrides: `AITI_RELEASE_REPO` (mirror repo), `AITI_INSTALL_DIR`, `AITI_BIN_DIR`:
@@ -94,7 +94,7 @@ docker run -d --name aiti --init -p 30142:30142 \
 - `core` (~2.1 GB): fork of pi-web + all extensions + node/git + the justget tool market;
 - `full` (~7.8 GB): adds GUI / voice (funasr) / Chrome / tunnels — needs ≥8 GB RAM;
 - version tags: `aitiai/pi-web:v<version>-{core,full}`, rolling `core`/`full`/`latest`;
-- GHCR source: `ghcr.io/aiti-ai/aiti-ai` — same versions and content as Docker Hub (core/full variants), identical tags (e.g. `v0.21.0-aiti.3-core` / `core` / `latest`);
+- GHCR source: `ghcr.io/aiti-ai/aiti-ai` — same versions and content as Docker Hub (core/full variants), identical tags (e.g. `v0.21.0-aiti.4-core` / `core` / `latest`);
 - ⚠ mount only sub-paths of `/opt/aiti`, never the root itself (a root mount shadows the new image on upgrade — extensions would never refresh);
 - all three image channels (Docker Hub / ACR / GHCR) currently ship linux/amd64 only; on ARM hosts add `--platform linux/amd64` to run under emulation (with a performance cost);
 - slow pulls in China? swap the image for `registry.cn-hangzhou.aliyuncs.com/aiti-ai/pi-web:core` (Aliyun ACR, same tags as Docker Hub);
@@ -111,7 +111,7 @@ Requires PowerShell 5.1+ (built into Windows 10/11). Equivalent: `iwr -useb http
 Pin a version:
 
 ```powershell
-$env:AITI_RELEASE_TAG = "v0.21.0-aiti.3"; irm https://aiti.pw/install.ps1 | iex
+$env:AITI_RELEASE_TAG = "v0.21.0-aiti.4"; irm https://aiti.pw/install.ps1 | iex
 ```
 
 `AITI_RELEASE_REPO` and `AITI_INSTALL_DIR` work the same way.
@@ -186,7 +186,32 @@ To keep a trial instance away from your daily data, point home or the data direc
 | `~/.pi/agent` | pi agent data: session history, credentials, settings |
 | `%LOCALAPPDATA%\aiti` | installed version directory (Windows one-liner installer) |
 
-**Full home isolation**: all path resolution goes through `os.homedir()`, and **on Windows Node's `os.homedir()` prefers `USERPROFILE` over `HOME`** — setting only `HOME` often has no effect, so set both. Create the directories first:
+**Data-directory isolation only (recommended)**: affects only the pi-web process started by that command — npm, git and any other CLI agents you use alongside keep your real home.
+
+```powershell
+$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
+$env:PI_WEB_DATA_DIR="D:\tmp\pi-web-data"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bat
+set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
+set "PI_WEB_DATA_DIR=D:\tmp\pi-web-data"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bash
+PI_CODING_AGENT_DIR=/tmp/pi-agent PI_WEB_DATA_DIR=/tmp/pi-web-data \
+  npx -y @aiti-ai/pi-web --port 12345
+```
+
+::: warning ⚠️ Temporary testing only — do not use it long-term
+**Full home isolation rewrites the environment of the current terminal session**: every other command-line agent started from that terminal (pi, claude, codex, opencode, …) will also run against the new home and will not see the original settings, credentials or session history — it looks like "all my config is gone". The data is still in your real home, but logins and changes made during the isolated session never make it back either.
+
+On Windows, `set` / `$env:` are session-scoped: close that terminal to restore, and never bake them into a launcher script or shortcut. On Linux/macOS the `HOME=... <cmd>` prefix form only affects that single command. To isolate host/extension data as well, add `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR` rather than swapping the whole home.
+:::
+
+**Full home isolation (last resort)**: all path resolution goes through `os.homedir()`, and **on Windows Node's `os.homedir()` prefers `USERPROFILE` over `HOME`** — setting only `HOME` often has no effect, so set both. Create the directories first:
 
 ```bat
 mkdir D:\tmp\pi-home
@@ -206,30 +231,11 @@ mkdir -p /tmp/pi-home
 HOME=/tmp/pi-home npx -y @aiti-ai/pi-web --port 12345
 ```
 
-**Data-directory isolation only** (more precise; other tools keep using your real home):
-
-```powershell
-$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
-$env:PI_WEB_DATA_DIR="D:\tmp\pi-web-data"
-npx -y @aiti-ai/pi-web --port 12345
-```
-
-```bat
-set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
-set "PI_WEB_DATA_DIR=D:\tmp\pi-web-data"
-npx -y @aiti-ai/pi-web --port 12345
-```
-
-```bash
-PI_CODING_AGENT_DIR=/tmp/pi-agent PI_WEB_DATA_DIR=/tmp/pi-web-data \
-  npx -y @aiti-ai/pi-web --port 12345
-```
-
 `PI_CODING_AGENT_DIR` isolates the pi agent directory (sessions/credentials/settings, default `~/.pi/agent`); `PI_WEB_DATA_DIR` isolates host and extension data (default `~/.pi/web/data`); `PI_WEB_EXTENSIONS_DIR` isolates the deployed extension layer (default `~/.pi/web/extensions`).
 
 `npx -y @aiti-ai/pi-web --port 12345` runs without a global install (the first run downloads the package; append `@next` to try a preview build); with a global install, use `pi-web --port 12345` directly. The examples use `12345` so the instance can coexist with a resident one (default 30141) — but still prefer a single instance per data directory.
 
-Note: after changing `USERPROFILE`, npm looks for its user config at `D:\tmp\pi-home\.npmrc` (falls back to defaults when absent) — usually harmless for isolated testing.
+Note: after changing `USERPROFILE`, npm, git and other CLI tools all read their user config from `D:\tmp\pi-home` — which is exactly why full home isolation also affects every other agent launched from that terminal.
 
 ## Script transparency
 

@@ -67,7 +67,7 @@ curl -fsSL https://aiti.pw/install.sh | sh
 固定版本：
 
 ```bash
-curl -fsSL https://aiti.pw/install.sh | sh -s -- --ref v0.21.0-aiti.3
+curl -fsSL https://aiti.pw/install.sh | sh -s -- --ref v0.21.0-aiti.4
 ```
 
 环境变量覆盖：`AITI_RELEASE_REPO`（镜像仓）、`AITI_INSTALL_DIR`、`AITI_BIN_DIR`：
@@ -91,7 +91,7 @@ docker run -d --name aiti --init -p 30142:30142 \
 - `core`（约 2.1GB）：fork pi-web + 全部扩展 + node/git + justget 工具市场；
 - `full`（约 7.8GB）：加 GUI/语音（funasr）/Chrome/隧道等全功能（需 ≥8GB 内存）；
 - 版本 tag：`aitiai/pi-web:v<版本>-{core,full}`，滚动 `core`/`full`/`latest`；
-- GHCR 源：`ghcr.io/aiti-ai/aiti-ai`——与 Docker Hub 同版本同内容（core/full 双变体），tag 完全一致（如 `v0.21.0-aiti.3-core` / `core` / `latest`）；
+- GHCR 源：`ghcr.io/aiti-ai/aiti-ai`——与 Docker Hub 同版本同内容（core/full 双变体），tag 完全一致（如 `v0.21.0-aiti.4-core` / `core` / `latest`）；
 - ⚠ 卷只挂 `/opt/aiti` 子路径，勿挂整个 `/opt/aiti` 根（挂根会让镜像升级后扩展永不更新）；
 - 三个镜像渠道（Docker Hub / ACR / GHCR）当前均为 linux/amd64 单架构；ARM 主机加 `--platform linux/amd64` 模拟运行（性能有折损）；
 - 国内拉取慢？镜像名换 `registry.cn-hangzhou.aliyuncs.com/aiti-ai/pi-web:core`（阿里云 ACR，tag 与 Docker Hub 一致）；
@@ -108,7 +108,7 @@ irm https://aiti.pw/install.ps1 | iex
 固定版本与环境变量覆盖：
 
 ```powershell
-$env:AITI_RELEASE_TAG = "v0.21.0-aiti.3"; irm https://aiti.pw/install.ps1 | iex
+$env:AITI_RELEASE_TAG = "v0.21.0-aiti.4"; irm https://aiti.pw/install.ps1 | iex
 ```
 
 `AITI_RELEASE_REPO`（镜像仓）、`AITI_INSTALL_DIR` 同理可覆盖。
@@ -175,7 +175,7 @@ aiti Web 启动时自动把**第一方 pi 插件**预配进你的 pi 设置（�
 
 ## 隔离环境运行（试跑 / 多实例并存）
 
-不想让试跑的实例动到日常数据时，换个 home 或数据目录再启动即可。默认落盘位置：
+不想让试跑的实例动到日常数据时，换个数据目录（推荐）或 home 再启动即可。默认落盘位置：
 
 | 位置 | 内容 |
 | --- | --- |
@@ -183,7 +183,32 @@ aiti Web 启动时自动把**第一方 pi 插件**预配进你的 pi 设置（�
 | `~/.pi/agent` | pi agent 数据：会话历史、凭据、settings |
 | `%LOCALAPPDATA%\aiti` | Windows 一键脚本安装的版本目录 |
 
-**全 home 隔离**：路径解析都走 `os.homedir()`，而 **Windows 上 Node 的 `os.homedir()` 优先读 `USERPROFILE`（不是 `HOME`）**——只设 `HOME` 往往不生效，两个都设最稳妥。目录需先创建：
+**只隔离 pi 数据目录（推荐）**：只影响这一条命令启动的 pi-web——npm、git 和你同时使用的其它命令行 agent 都照常用真实 home。
+
+```powershell
+$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
+$env:PI_WEB_DATA_DIR="D:\tmp\pi-web-data"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bat
+set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
+set "PI_WEB_DATA_DIR=D:\tmp\pi-web-data"
+npx -y @aiti-ai/pi-web --port 12345
+```
+
+```bash
+PI_CODING_AGENT_DIR=/tmp/pi-agent PI_WEB_DATA_DIR=/tmp/pi-web-data \
+  npx -y @aiti-ai/pi-web --port 12345
+```
+
+::: warning ⚠️ 仅限临时测试，不建议长期使用
+**全 home 隔离改的是当前终端会话的环境变量**：此后在这个终端里启动的其它命令行 agent（pi、claude、codex、opencode …）也会以新 home 运行，读不到原 home 的 settings、凭据与会话历史——看起来像「配置全丢了」。数据仍在原 home，但隔离期间产生的登录与改动也不会写回原 home。
+
+Windows 的 `set` / `$env:` 是会话级，用完关掉该终端即恢复，别写进启动脚本或快捷方式长期生效；Linux / macOS 的 `HOME=... <cmd>` 前缀形式只影响这一条命令，无此问题。要连宿主/扩展数据一起隔离，优先加 `PI_WEB_DATA_DIR` / `PI_WEB_EXTENSIONS_DIR`，而不是换 home。
+:::
+
+**全 home 隔离（最后手段）**：路径解析都走 `os.homedir()`，而 **Windows 上 Node 的 `os.homedir()` 优先读 `USERPROFILE`（不是 `HOME`）**——只设 `HOME` 往往不生效，两个都设最稳妥。目录需先创建：
 
 ```bat
 mkdir D:\tmp\pi-home
@@ -203,30 +228,11 @@ mkdir -p /tmp/pi-home
 HOME=/tmp/pi-home npx -y @aiti-ai/pi-web --port 12345
 ```
 
-**只隔离数据目录**（更精准，不影响 npm 等其它工具找 home）：
-
-```powershell
-$env:PI_CODING_AGENT_DIR="D:\tmp\pi-agent"
-$env:PI_WEB_DATA_DIR="D:\tmp\pi-web-data"
-npx -y @aiti-ai/pi-web --port 12345
-```
-
-```bat
-set "PI_CODING_AGENT_DIR=D:\tmp\pi-agent"
-set "PI_WEB_DATA_DIR=D:\tmp\pi-web-data"
-npx -y @aiti-ai/pi-web --port 12345
-```
-
-```bash
-PI_CODING_AGENT_DIR=/tmp/pi-agent PI_WEB_DATA_DIR=/tmp/pi-web-data \
-  npx -y @aiti-ai/pi-web --port 12345
-```
-
 `PI_CODING_AGENT_DIR` 隔离 pi agent 目录（会话/凭据/settings，默认 `~/.pi/agent`）；`PI_WEB_DATA_DIR` 隔离宿主与扩展数据（默认 `~/.pi/web/data`）；`PI_WEB_EXTENSIONS_DIR` 可再隔离部署扩展层（默认 `~/.pi/web/extensions`）。
 
 `npx -y @aiti-ai/pi-web --port 12345` 免全局安装直接跑（首次会下载包，也可写 `@next` 试新版本）；已装过全局则直接 `pi-web --port 12345`。示例用 `12345` 是为了与常驻实例（默认 30141）并存——同一份数据目录仍建议只跑一个实例。
 
-注意：`USERPROFILE` 被改后，npm 也会去 `D:\tmp\pi-home\.npmrc` 找用户配置（读不到就用默认值），对隔离测试通常无害。
+注意：`USERPROFILE` 被改后，npm、git 与其它命令行工具都会去 `D:\tmp\pi-home` 读用户配置——这正是全 home 隔离会连带影响其它 agent 的原因。
 
 ## 脚本透明性
 
