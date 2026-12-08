@@ -25,6 +25,7 @@
 | `EXT_MODEL_STATE_DIR` | `<agentDir>/ext-agents` | Temporary model state of external agent sessions |
 | `AITI_CMD_HOST_DIR` | `<agentDir>/aiti-cmd-host` | aiti-cmd detached host directory |
 | `PI_SESSION_SEARCH_DB` | auto-detected | Session-search index database (`off`/`0`/`false` disables it) |
+| `PI_DIR` | unset | pi's legacy data root (deprecated): when set, `<PI_DIR>/agent` is the agent root; `PI_CODING_AGENT_DIR` wins over it |
 
 ### 2.2 pi-web host and extensions
 
@@ -42,6 +43,7 @@
 | `PI_WEB_DEV_DIST` | unset | `=1` switches webRoot to the dev layer (`~/.pi/web-dev`) |
 | `PI_WEB_DEV_DIR` | unset | Custom dev directory suffix: `~/.pi/web-<value>` (several dev instances side by side) |
 | `PI_WEB_DIST_DIR` | `.next` | Next.js build output directory (`.next-dev` etc.) |
+| `PI_WEB_DEV_WEBROOT` | `<devWebRoot>` | Root override for a few deploy tools (e.g. the jiti cache sweep in aiti-devtools) |
 
 > `webRoot` = `~/.pi/web` (production) or `~/.pi/web-dev` (`PI_WEB_DEV_DIST=1`). `PI_WEB_DEV_DIR` only renames the dev layer; it never changes the production layer.
 
@@ -131,6 +133,18 @@ find ~/.pi -newer /tmp/pi-home-mark -type f | head
 3. Read-only check (no start needed): with the variables set, `pi-web status` shows the instance port and data directory.
 
 > Upstream pi itself also writes a few files under `~/.pi` (agent-level logs, for example). Seeing those is expected; what must not appear in the real home is sessions, credentials and extension data.
+
+4. Automated check (one command, no manual inspection): run it in the source checkout
+
+```bash
+node scripts/audit-isolated-dirs.mjs                    # audit this checkout
+node scripts/audit-isolated-dirs.mjs --app <app-dir>    # audit an installed artifact
+```
+
+It starts a real instance with a throwaway HOME and a throwaway `PI_*` root, then asserts the
+throwaway HOME saw **zero writes**; any path that bypasses the variables shows up there as a
+file and fails the command. The release container smoke already runs it as step 7 (see
+`pi-work`'s `scripts/docker/piweb-test`).
 
 ## 8. Related
 

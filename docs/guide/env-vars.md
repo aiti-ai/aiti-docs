@@ -25,6 +25,7 @@
 | `EXT_MODEL_STATE_DIR` | `<agentDir>/ext-agents` | 外部 agent 会话的临时模型状态 |
 | `AITI_CMD_HOST_DIR` | `<agentDir>/aiti-cmd-host` | aiti-cmd 分离宿主目录 |
 | `PI_SESSION_SEARCH_DB` | 自动探测 | 会话检索索引库（`off`/`0`/`false` 可禁用） |
+| `PI_DIR` | 未设 | pi 的旧版数据根（已弃用）：设了就把 `<PI_DIR>/agent` 当 agent 根，优先级低于 `PI_CODING_AGENT_DIR` |
 
 ### 2.2 pi-web 宿主与扩展
 
@@ -42,6 +43,7 @@
 | `PI_WEB_DEV_DIST` | 未设 | `=1` 时 webRoot 切到 dev 层（`~/.pi/web-dev`） |
 | `PI_WEB_DEV_DIR` | 未设 | 自定义 dev 目录后缀：`~/.pi/web-<值>`（多 dev 实例并存） |
 | `PI_WEB_DIST_DIR` | `.next` | Next.js 构建产物目录（`.next-dev` 等） |
+| `PI_WEB_DEV_WEBROOT` | `<devWebRoot>` | 部分部署工具（如 aiti-devtools 的 jiti 缓存清理）覆盖 dev 层的根 |
 
 > `webRoot` = `~/.pi/web`（生产）或 `~/.pi/web-dev`（`PI_WEB_DEV_DIST=1`）。`PI_WEB_DEV_DIR` 只影响 dev 层目录名，不改变生产层。
 
@@ -131,6 +133,17 @@ find ~/.pi -newer /tmp/pi-home-mark -type f | head
 3. 只读校验（无需启动）：把变量设好后运行 `pi-web status`，确认实例端口与数据目录符合预期。
 
 > 上游 pi 自身也会写 `~/.pi` 下的少量文件（例如 agent 级日志）。上面的检查若出现这类文件，属于预期；关键是会话、凭据、扩展数据不应出现在真实 home。
+
+4. 自动化校验（一条命令，无需人工观察）：在代码仓里跑
+
+```bash
+node scripts/audit-isolated-dirs.mjs            # 审当前检出
+node scripts/audit-isolated-dirs.mjs --app <产物目录>   # 审已安装的产物
+```
+
+它用一次性 HOME + 一次性 `PI_*` 根起一个真实实例，然后断言一次性 HOME 下**零写入**；
+任何绕过变量的路径都会以文件形式出现在那里并让命令失败。发布用的容器冒烟里已作为
+第 7 步执行（见 `pi-work` 的 `scripts/docker/piweb-test`）。
 
 ## 8. 相关
 
