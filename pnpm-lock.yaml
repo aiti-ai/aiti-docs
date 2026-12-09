@@ -37,8 +37,8 @@ importers:
         specifier: 2.0.0-rc.112
         version: 2.0.0-rc.112(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       '@vuepress/plugin-slimsearch':
-        specifier: 2.0.0-rc.142
-        version: 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
+        specifier: 2.0.0-rc.144
+        version: 2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       gh-pages:
         specifier: ^6.3.0
         version: 6.3.0
@@ -56,7 +56,7 @@ importers:
         version: 2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)
       vuepress-theme-hope:
         specifier: 2.0.0-rc.102
-        version: 2.0.0-rc.102(@vuepress/plugin-slimsearch@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)))(katex@0.16.47)(markdown-it@14.3.3)(mermaid@11.16.1)(sass@1.102.0)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
+        version: 2.0.0-rc.102(@vuepress/plugin-slimsearch@2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)))(katex@0.16.47)(markdown-it@14.3.3)(mermaid@11.16.1)(sass@1.102.0)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       yazl:
         specifier: ^3.3.1
         version: 3.3.1
@@ -1282,8 +1282,8 @@ packages:
     peerDependencies:
       vuepress: 2.0.0-rc.26
 
-  '@vuepress/helper@2.0.0-rc.142':
-    resolution: {integrity: sha512-6u334Btb6LSJBtnnEjYsluzT34GSnmvJefLu0O1SMOzqICvUyoGGj1kGQPhR13/xA00OjBbTvkqjWT+h/YgP1g==}
+  '@vuepress/helper@2.0.0-rc.143':
+    resolution: {integrity: sha512-s1zeRUyKX3+W/JyikdLojuAf/Pmqh9Nkq+QET8tt1wnEPiwhhdbbA0c90qGpGugD+g8H+RRLyIcTnKh9gmT/eA==}
     peerDependencies:
       '@vuepress/bundler-rspack': 2.0.0-rc.33
       '@vuepress/bundler-vite': 2.0.0-rc.33
@@ -1297,8 +1297,8 @@ packages:
       '@vuepress/bundler-webpack':
         optional: true
 
-  '@vuepress/helper@2.0.0-rc.143':
-    resolution: {integrity: sha512-s1zeRUyKX3+W/JyikdLojuAf/Pmqh9Nkq+QET8tt1wnEPiwhhdbbA0c90qGpGugD+g8H+RRLyIcTnKh9gmT/eA==}
+  '@vuepress/helper@2.0.0-rc.144':
+    resolution: {integrity: sha512-SmyYFbDtzZB/TRLfvbob0SDclYy4sDWQ4FxdgeW1eZIUuJVa3hJGDNeaxpmkwyt2ecCUtyIRbDVRIMBQOH6MFw==}
     peerDependencies:
       '@vuepress/bundler-rspack': 2.0.0-rc.33
       '@vuepress/bundler-vite': 2.0.0-rc.33
@@ -1562,8 +1562,8 @@ packages:
     peerDependencies:
       vuepress: 2.0.0-rc.26
 
-  '@vuepress/plugin-slimsearch@2.0.0-rc.142':
-    resolution: {integrity: sha512-sbvRyxuZPxkOYfPP2sQejy3YU4P8I5Q80t8ycLn/pSVIg54KKgcaoFFiof8OjLeCKMfnX98uaHYy9zLZ4nux4Q==}
+  '@vuepress/plugin-slimsearch@2.0.0-rc.144':
+    resolution: {integrity: sha512-CHJ0NtW5H96gocsLHoeVcv4f6tmOfEfXP8cgCF5WjibD8/jvzRf9C0JEkjpIwMMOBFnxHx7vXDcMKTXK0WxVRA==}
     peerDependencies:
       vuepress: 2.0.0-rc.33
 
@@ -1572,8 +1572,8 @@ packages:
     peerDependencies:
       vuepress: 2.0.0-rc.26
 
-  '@vuepress/search-helper@2.0.0-rc.142':
-    resolution: {integrity: sha512-X6/rpqSq45ha3X1cyVJ41ZnHwnPb8ToCaYhheq6ID3I4SWRcHz79KjJ6dtMyY3GtEnCB44k4MGl1cjE6TFyuvg==}
+  '@vuepress/search-helper@2.0.0-rc.144':
+    resolution: {integrity: sha512-VjySdJiU8mIwNTLOYNCjoeYhD+ZF8jaZahUjsQKd/V6/6IPOOPX6VZGmQSwEpranooeW6w4gttVJ9sXdtReuMA==}
     peerDependencies:
       vuepress: 2.0.0-rc.33
 
@@ -4446,7 +4446,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vuepress/helper@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
+  '@vuepress/helper@2.0.0-rc.143(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
     dependencies:
       '@vue/shared': 3.5.47
       '@vueuse/core': 15.1.0(vue@3.5.47)
@@ -4460,7 +4460,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vuepress/helper@2.0.0-rc.143(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
+  '@vuepress/helper@2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
     dependencies:
       '@vue/shared': 3.5.47
       '@vueuse/core': 15.1.0(vue@3.5.47)
@@ -4900,12 +4900,10 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vuepress/plugin-slimsearch@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
+  '@vuepress/plugin-slimsearch@2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
-      '@vuepress/search-helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
-      '@vueuse/core': 15.1.0(vue@3.5.47)
-      cheerio: 1.2.0
+      '@vuepress/helper': 2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
+      '@vuepress/search-helper': 2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       slimsearch: 3.0.0
       vue: 3.5.47
       vuepress: 2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)
@@ -4923,9 +4921,9 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@vuepress/search-helper@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
+  '@vuepress/search-helper@2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))':
     dependencies:
-      '@vuepress/helper': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
+      '@vuepress/helper': 2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       '@vueuse/core': 15.1.0(vue@3.5.47)
       cheerio: 1.2.0
       vue: 3.5.47
@@ -6552,7 +6550,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  vuepress-theme-hope@2.0.0-rc.102(@vuepress/plugin-slimsearch@2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)))(katex@0.16.47)(markdown-it@14.3.3)(mermaid@11.16.1)(sass@1.102.0)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)):
+  vuepress-theme-hope@2.0.0-rc.102(@vuepress/plugin-slimsearch@2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)))(katex@0.16.47)(markdown-it@14.3.3)(mermaid@11.16.1)(sass@1.102.0)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41)):
     dependencies:
       '@vuepress/helper': 2.0.0-rc.121(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       '@vuepress/plugin-active-header-links': 2.0.0-rc.118(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
@@ -6595,7 +6593,7 @@ snapshots:
       vuepress-plugin-md-enhance: 2.0.0-rc.102(markdown-it@14.3.3)(sass@1.102.0)(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       vuepress-shared: 2.0.0-rc.99(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
     optionalDependencies:
-      '@vuepress/plugin-slimsearch': 2.0.0-rc.142(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
+      '@vuepress/plugin-slimsearch': 2.0.0-rc.144(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vuepress@2.0.0-rc.26(@vuepress/bundler-vite@2.0.0-rc.33(@types/node@26.2.0)(@vue/compiler-sfc@3.5.47)(sass@1.102.0))(vue@3.5.41))
       sass: 1.102.0
     transitivePeerDependencies:
       - '@mathjax/src'
