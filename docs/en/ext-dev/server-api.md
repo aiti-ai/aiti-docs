@@ -157,6 +157,26 @@ its own by ownership). Consumption: the pi-session get_usage fallback
 (lib/session/provider-quota) checks the local registry first and falls to third-party entries by
 exact id; credentials still resolve generically via the pi runtime/auth.json.
 
+### Console-session providers
+
+Some providers only expose quota behind a browser session (e.g. QwenAI Token Plan: the model key
+authorizes inference only, quota needs the console token). Such adapters cannot ask for an API
+key; aiti-provider-usage ships a `usage-login` registry for them:
+
+1. Register `registerUsageLogin({ id, providerName, status, start, poll })`
+2. Throw `loginRequired(id)` from the usage adapter when no token is usable
+3. Done: the panel renders a login row per `USAGE_LOGIN_REQUIRED:<id>` marker, and the host's
+   `/logins`, `/login/start`, `/login/poll` drive the device-code / consent handshake
+
+`start()` returns `{ verificationUrl, expiresIn, intervalSeconds }`; `poll()` returns
+`{ status: "pending" | "ok" | "none" }`. The UI polls on the server-provided interval with a
+5-minute cap and no persistent timer. Reference implementation:
+`extensions/aiti-provider-usage/lib/server/logins/qianwenai.ts`.
+
+A third-party adapter registered through `ctx.usageAdapters` that needs a login session must also
+register its login provider inside aiti-provider-usage (the registry is owned by that extension);
+the host does not expose a separate slot yet.
+
 ## 8. `invokeAI` (generic AI invocation)
 
 The core's lowest-level model capability: any system+messages → `{ text, usage }`. **Zero business

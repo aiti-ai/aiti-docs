@@ -146,6 +146,23 @@ ctx.usageAdapters.register({
 消费管线：pi 会话 get_usage fallback（lib/session/provider-quota）先查本地注册表，
 miss 时按 exact id 落到第三方条目；凭据仍由调用方经 pi runtime/auth.json 通用解析。
 
+### 登录态 provider（控制台会话）
+
+有的 provider 额度只在浏览器会话之后（例：QwenAI Token Plan 的模型 key 只授权推理，额度必须控制台
+token）。这类 adapter 不能要求 API key，aiti-provider-usage 内置 `usage-login` 注册表承接：
+
+1. 注册 `registerUsageLogin({ id, providerName, status, start, poll })`
+2. 额度 adapter 在凭据不可用时 `throw loginRequired(id)`
+3. 收尾：面板按 `USAGE_LOGIN_REQUIRED:<id>` 标记渲染登录行，宿主 `/logins`、`/login/start`、
+   `/login/poll` 驱动设备码 / 授权码握手
+
+`start()` 返回 `{ verificationUrl, expiresIn, intervalSeconds }`，`poll()` 返回
+`{ status: "pending" | "ok" | "none" }`；UI 按服务端给出的 interval 链式轮询、5 分钟上限，不引入
+常驻定时器。参考实现：`extensions/aiti-provider-usage/lib/server/logins/qianwenai.ts`。
+
+第三方扩展经 `ctx.usageAdapters` 注册的额度 adapter 若需要登录态，目前需要把登录 provider 一并
+注册进 aiti-provider-usage（该注册表由本扩展持有）；宿主侧尚未提供独立槽位。
+
 ## 8. `invokeAI`（通用 AI 调用）
 
 core 最低层的模型能力：任意 system+messages → `{ text, usage }`。**core 零业务逻辑零统计**——
