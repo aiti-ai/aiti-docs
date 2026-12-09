@@ -24,7 +24,7 @@
     "@vuepress/plugin-markdown-tab": "2.0.0-rc.143",
     "@vuepress/plugin-medium-zoom": "2.0.0-rc.112",
     "@vuepress/plugin-redirect": "2.0.0-rc.143",
-    "@vuepress/plugin-seo": "2.0.0-rc.112",
+    "@vuepress/plugin-seo": "2.0.0-rc.144",
     "@vuepress/plugin-slimsearch": "2.0.0-rc.142",
     "gh-pages": "^6.3.0",
     "mermaid": "^11.9.0",
