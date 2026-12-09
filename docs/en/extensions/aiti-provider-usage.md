@@ -52,7 +52,7 @@ registerUsageLogin({
 - **Generic UI**: the panel scans `query-failed` entries for the `USAGE_LOGIN_REQUIRED:<loginId>` marker and renders one login row per id; several providers can wait for login at the same time without interfering
 - **Polling contract**: strictly the `intervalSeconds` returned by `start()`, chained `setTimeout`, 5-minute cap; no persistent polling, no background timers
 - **Any token lifetime**: 30 minutes or 2 days behaves the same — `status()` reporting `login-required` brings the button back, and one click is all the user does
-- **Credential storage**: `<configDir>/qianwenai-auth.json` (0600); the QwenAI implementation also reads the local `qianwen` CLI's encrypted store (AES-256-GCM + PBKDF2 260k rounds, machine-fingerprint derived; **complete on Linux only** — other platforms fall back to the extension's own device-code login), so an existing CLI login needs no re-authorization
+- **Credential storage**: `<configDir>/qianwenai-auth.json` (0600); the QwenAI implementation also reads the local `qianwen` CLI's encrypted store (AES-256-GCM + PBKDF2 260k rounds, machine-fingerprint derived; **verified on Linux, macOS and Windows**, so one CLI login is reused by the extension on every platform), so an existing CLI login needs no re-authorization. Several fingerprints are computed under different PATH environments and tried in turn — service processes run with a thinner PATH than a terminal, and trusting a single environment breaks decryption on some hosts
 - **Fail honest**: missing login → `USAGE_LOGIN_REQUIRED:<id>`; other failures → `query-failed`, the row is hidden (no placeholder, no invented numbers)
 
 ### QwenAI Token Plan implementation notes

@@ -73,7 +73,7 @@ registerUsageLogin({
 - **UI 通用**：面板扫描 `query-failed` 条目里的 `USAGE_LOGIN_REQUIRED:<loginId>` 标记，按 id 逐个渲染登录行；多个 provider 可同时待登录，互不干扰
 - **轮询契约**：严格按 `start()` 返回的 `intervalSeconds` 链式 `setTimeout`，5 分钟上限；无常驻轮询、无后台定时器
 - **token 生命周期任意**：30 分钟或 2 天都一样——`status()` 报 `login-required` 即重新出现登录按钮，用户只需再点一次
-- **凭据存放**：`<configDir>/qianwenai-auth.json`（0600）；QwenAI 实现还兼容读取本机 `qianwen` CLI 的加密凭据（AES-256-GCM + PBKDF2 26 万次，机器指纹派生；**目前仅 Linux 完整实现**，其他平台自动回退到扩展自己的设备码登录），已有 CLI 登录无需重复授权
+- **凭据存放**：`<configDir>/qianwenai-auth.json`（0600）；QwenAI 实现还兼容读取本机 `qianwen` CLI 的加密凭据（AES-256-GCM + PBKDF2 26 万次，机器指纹派生；**Linux / macOS / Windows 均已实测**，同一份登录在 Linux、macOS 10.13+、Windows 上都能被扩展直接复用），已有 CLI 登录无需重复授权。指纹会按几套 PATH 环境各算一次并逐个尝试——服务进程的 PATH 通常比终端瘦，只认一种环境会在部分主机上解不开
 - **失败即诚实**：登录态缺失 → `USAGE_LOGIN_REQUIRED:<id>`；其余查询失败 → `query-failed`，面板静默隐藏该行（不占位、不编造数值）
 
 ### QwenAI Token Plan 的实现要点
