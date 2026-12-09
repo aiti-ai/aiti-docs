@@ -124,3 +124,12 @@ my-ext/
 helper 聚合时遍历各扩展的 skills 目录 → index → 各 SKILL.md frontmatter 组装；
 AI 按需读取 SKILL.md 学会操作你的扩展（AI 只注入一行 skill 路径，用 read 工具阅读）。
 详见 [aiti-helper](/extensions/aiti-helper.md)。
+
+### 3.1 双语与语言选择
+
+- **哪些会收集**：`ai.manage` 只控制「管理本扩展」帮助点；只要 `skills/index.json` 列了名字，帮助点就会被收集（写 `manage: false` 或根本不写 `manage` 都一样）。`index.json` 必须是**名字数组**。
+- **显示用文案跟界面语言**：frontmatter 可写 `title.en` / `summary.en` / `placeholder.en`（基础字段是中文），前端按当前语言取，取不到就回落基础字段。
+- **给 AI 读的正文分语言**：基础正文用中文写；英文版另存同目录 `SKILL.en.md`（**纯正文，不写 frontmatter**）。界面语言为英文且该文件存在时，helper 注入它的路径；不存在则注入 `SKILL.md`，并补一句「手册是中文，请用英文回答」。
+- **helper 的外壳提示词**（人设、发起上下文、帮助点手册、用户请求、回填工作流、失败文案）随界面语言切换（`pi-locale` cookie；调用方可用 `body.lang` 覆盖），扩展不需要自己拼。
+- **自检**：仓库根跑 `node scripts/audit-skill-i18n.mjs` —— 检查每个帮助点是否有 `SKILL.en.md`、英文正文是否残留中文、代码围栏/标题数/工具名是否与源一致。
+

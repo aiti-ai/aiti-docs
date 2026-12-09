@@ -130,3 +130,12 @@ my-ext/
 When aggregating, the helper walks each extension's skills directory → index → each SKILL.md
 frontmatter; the AI reads SKILL.md on demand to learn how to operate your extension (the AI gets
 a one-line skill path and reads it with its read tool). See [aiti-helper](/extensions/aiti-helper.md).
+
+### 3.1 Bilingual manuals
+
+- **What gets collected**: `ai.manage` only adds the "manage this extension" help point; any name listed in `skills/index.json` is collected (`manage: false`, or no `manage` at all, changes nothing). `index.json` must be an **array of names**.
+- **Display copy follows the UI language**: frontmatter may carry `title.en` / `summary.en` / `placeholder.en` (the base fields are Chinese); the client picks the current language and falls back to the base field.
+- **The manual itself is per language**: write the base body in Chinese and put the English version next to it as `SKILL.en.md` (**body only, no frontmatter**). When the UI is English and that file exists, the helper points the agent at it; otherwise it points at `SKILL.md` and adds a note to answer in English.
+- **The helper's wrapper prompt** (persona, invocation context, manual pointer, user request, fill-back workflow, failure texts) follows the UI language — the `pi-locale` cookie, overridable via `body.lang` — so extensions never assemble it themselves.
+- **Check it**: run `node scripts/audit-skill-i18n.mjs` at the repo root — it verifies every help point has a `SKILL.en.md`, that no Chinese is left in the English prose, and that fences, heading counts and tool names still match the source.
+
