@@ -12,7 +12,7 @@ ext:
   soulEn: "An upgrade should be a tire change, not a pit stop."
   type: aiti-ext
   category: 系统与管理
-  version: "0.1.6"
+  version: "0.1.7"
   status: beta
   author: aiti-ai
   publisher: aiti-ai

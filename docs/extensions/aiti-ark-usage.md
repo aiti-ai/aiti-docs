@@ -12,7 +12,7 @@ ext:
   soulEn: "How much plan is left, without going to look it up."
   type: aiti-ext
   category: 模型与用量
-  version: "0.1.2"
+  version: "0.1.3"
   status: beta
   author: aiti-ai
   publisher: aiti-ai

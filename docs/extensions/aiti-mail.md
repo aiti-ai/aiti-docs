@@ -11,7 +11,7 @@ ext:
   soul: 配置一次 SMTP，pi-web 里任何扩展和 AI 都能发邮件。
   type: aiti-ext
   category: 系统工具
-  version: "0.1.16"
+  version: "0.1.17"
   status: active
   author: aiti-ai
   publisher: aiti-ai

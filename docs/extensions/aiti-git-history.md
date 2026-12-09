@@ -12,7 +12,7 @@ ext:
   soul: 历史是安全网不是雷区——放心回看，安全回头。
   type: aiti-ext
   category: Git 工具
-  version: "0.1.0"
+  version: "0.1.1"
   status: active
   author: aiti-ai
   publisher: aiti-ai

@@ -12,7 +12,7 @@ ext:
   soul: 六家 agent 登录态，一屏看尽；多账号轮换，一键切换。
   type: aiti-ext
   category: 多 agent 后端
-  version: "0.2.17"
+  version: "0.2.18"
   status: active
   author: aiti-ai
   publisher: aiti-ai

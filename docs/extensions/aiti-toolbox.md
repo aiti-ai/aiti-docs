@@ -12,7 +12,7 @@ ext:
   soulEn: "Every capability a session can use should be visible and within reach in one drawer."
   type: aiti-ext
   category: 聊天增强
-  version: "0.2.1"
+  version: "0.2.2"
   status: active
   author: aiti-ai
   publisher: aiti-ai

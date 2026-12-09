@@ -12,7 +12,7 @@ ext:
   soulEn: "Reporting a problem should not start with pasting logs and scrubbing them by hand."
   type: aiti-ext
   category: 系统与管理
-  version: "0.1.4"
+  version: "0.1.5"
   status: active
   author: aiti-ai
   publisher: aiti-ai
