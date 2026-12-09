@@ -9,7 +9,7 @@ tags: [guide, ext, data, storage, extension, 方案/已实施]
 
 > ❝ Before writing any data, ask one question: **if it is deleted, what does the user lose?** — the answer decides which tier it lives in. ❞
 
-Every extension has its own data directory `~/.pi/web/data/<extId>/` (override with env `PI_WEB_DATA_DIR`; the dev instance isolates under `~/.pi/web-dev/data`). The host **splits it into three tiers by purpose** (aligned with Linux's XDG / systemd directory conventions; the three directories are symmetric since 2026-09-13):
+Every extension has its own data directory `~/.pi/web/data/<extId>/` (override with env `PI_WEB_DATA_DIR`; the dev instance isolates under `~/.pi/web-dev/data`; every directory variable is listed in [Environment variables: directories and paths](./env-vars.md)). The host **splits it into three tiers by purpose** (aligned with Linux's XDG / systemd directory conventions; the three directories are symmetric since 2026-09-13):
 
 | Tier | API | Location | One-line definition | Touchstone |
 |---|---|---|---|---|

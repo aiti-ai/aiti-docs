@@ -66,7 +66,7 @@ AI 助手读我：本站是 aiti 生态官方文档。扩展注册表含 86+ 个
 - [aiti-msg-share](https://aiti.pw/extensions/aiti-msg-share.html): 把会话、单条消息、划选内容、文件与图片分享出去——工作台跑在自己机器上、外网访问不到，所以经可配置的分享目标（Gitee / 图床 / 对象存储 / 笔记库，内置 161 个）上传换回公网 URL，上传前自动脱敏，结果附二维码
 - [aiti-msg-smart](https://aiti.pw/extensions/aiti-msg-smart.html): 消息点击识别 —— 段落/标题/代码行点击 → 引用/复制/选项弹层 + 子句/行高亮
 - [aiti-omp-agent](https://aiti.pw/extensions/aiti-omp-agent.html): Oh My Pi (omp.sh)——pi 最大 fork 的 RPC spawn 后端（拆分自 aiti-pi-agent 专一 omp）：omp --mode rpc 子进程 + ready 握手 / get_state 能力面 / host tools / login / branch
-- [aiti-onlyoffice](https://aiti.pw/extensions/aiti-onlyoffice.html): .docx/.xlsx/.pptx 完整保真预览+编辑（OnlyOffice DocumentServer Docker 后端）。AGPL 社区版，feature 默认关
+- [aiti-onlyoffice](https://aiti.pw/extensions/aiti-onlyoffice.html): .docx/.xlsx/.pptx 完整保真预览+编辑（OnlyOffice DocumentServer Docker 后端；DS 为 AGPL 社区版，独立容器自行托管）。feature 默认关
 - [aiti-pair](https://aiti.pw/extensions/aiti-pair.html): 连同一个桥的设备（手机浏览器 / 其他电脑 / agent 会话 / 注入页面）互发消息、互传文件——带 peer token 与私网门槛的临时通道，文件 TTL 自清
 - [aiti-pi-agent](https://aiti.pw/extensions/aiti-pi-agent.html): spawn pi --mode rpc 子进程作为会话 —— 多 agent 前端主路径
 - [aiti-plan-first](https://aiti.pw/extensions/aiti-plan-first.html): AI 开发先方案后动手 —— aiti-git-trace 事件感知（推-听架构零扫描）：md 变更弹绑定向导（方案命名优先）、大改未跟方案提醒、领先提醒「先做方案」、tags 闭环（front-matter 事实源 + 手工/自荐标签）、会话列表行前部 📋 绑定标
@@ -90,7 +90,7 @@ AI 助手读我：本站是 aiti 生态官方文档。扩展注册表含 86+ 个
 - [aiti-updater](https://aiti.pw/extensions/aiti-updater.html): pi-web 宿主升级面板——版本状态、两段式升级（先下载/构建，再短停机切换）与服务管理；停机窗口由独立升级助手页面承载，面板只留三件事
 - [aiti-video-studio](https://aiti.pw/extensions/aiti-video-studio.html): 把 scene.json 脚本确定性回放成演示视频——浏览器/桌面录制、TTS 旁白、光标与覆盖层、转场、字幕、软字幕轨与元数据内嵌、多格式导出
 - [aiti-word-docx-preview](https://aiti.pw/extensions/aiti-word-docx-preview.html): .docx 高保真只读预览（docx-preview：分页 / 页眉页脚 / 表格 / 图片 / 列表还原）
-- [aiti-word-superdoc](https://aiti.pw/extensions/aiti-word-superdoc.html): .docx 在线编辑（SuperDoc：ProseMirror docx 双向）。AGPL 隔离于本扩展，不装即无
+- [aiti-word-superdoc](https://aiti.pw/extensions/aiti-word-superdoc.html): .docx 在线编辑（SuperDoc：ProseMirror docx 双向）。AGPL 留在本扩展内，不进产品分发物，按需安装
 - [aiti-zcode-agent](https://aiti.pw/extensions/aiti-zcode-agent.html): 智谱 ZCode（桌面端内嵌 CLI runtime）驱动 —— app-server 长驻（默认，流式/工具卡/steer/附件）+ oneshot 兜底双通道，接入 All Sessions，合规吃 GLM 编程套餐
 - [demo](https://aiti.pw/extensions/demo.html): 扩展体系样板间 —— 一个包两个扩展（demo 全插槽自检 + 能力矩阵 + feature 开关 / demo-lazy 按需加载）
 - [demo-lazy](https://aiti.pw/extensions/demo-lazy.html): 输入字数统计（懒加载演示扩展）

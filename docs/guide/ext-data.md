@@ -9,7 +9,7 @@ tags: [guide, ext, data, storage, extension, 方案/已实施]
 
 > ❝ 写任何数据前先问一句：**删掉它，用户会失去什么？**——答案决定它住哪一层。 ❞
 
-每个扩展都有自己的数据目录 `~/.pi/web/data/<extId>/`（env `PI_WEB_DATA_DIR` 覆盖；dev 实例隔离在 `~/.pi/web-dev/data`）。宿主把它**按用途切成三层**（对齐 Linux 的 XDG / systemd 目录规范；2026-09-13 起三目录对称）：
+每个扩展都有自己的数据目录 `~/.pi/web/data/<extId>/`（env `PI_WEB_DATA_DIR` 覆盖；dev 实例隔离在 `~/.pi/web-dev/data`；全部目录类变量见[环境变量：目录与路径](./env-vars.md)）。宿主把它**按用途切成三层**（对齐 Linux 的 XDG / systemd 目录规范；2026-09-13 起三目录对称）：
 
 | 层 | API | 位置 | 一句话定义 | 试金石 |
 |---|---|---|---|---|

@@ -79,6 +79,8 @@ docker run -d --name aiti --init \
 
 ## 5. 常用环境变量
 
+> 目录与路径类变量的完整清单（含默认值与隔离语义）见[环境变量：目录与路径](./env-vars.md)。
+
 | 变量 | 默认 | 说明 |
 |---|---|---|
 | `AITI_PHASES` | `piweb,bridge` | 逗号分隔：`piweb,bridge,gui,asr,term`。gui/asr/term 仅在 full 实现（core 记日志跳过） |
