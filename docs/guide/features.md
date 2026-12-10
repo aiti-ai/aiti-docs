@@ -40,7 +40,7 @@ aiti-agent 构建于开源项目 [pi-web](https://github.com/agegr/pi-web) 之�
 - **附着模式** `aiti-attach-agent` 用 socket 连上终端里正在跑的 agent 进程，环境变量全自动上桥，排队消息回显、图片附件透传；`aiti-testagent` / `aiti-testagent-native` 则把 Java 进程与 Windows 原生进程的调试会话也接进来。
 - **统一管理面** `session-manager` 内建 **23 家 agent 历史解析**，All Sessions 侧栏提供 tag 树 + 颜色、收藏、FTS5 全文搜索、agent/tag 高级过滤、归档（`.pwarc` 快照）与看板视图——新建会话时还能直接挑分支与 Worktree。
 
-> 结果：终端里用 Claude Code、网页里用 pi、IDE 里用 Cursor、服务器上跑 Qoder——历史会话都在同一个侧栏，不用再记「这条是哪个工具聊的、存哪儿了」。详见 [session-manager](/extensions/session-manager.md) 与 [AI agent 接入](/guide/mcp/ai-agents.md)。
+> 结果：终端里用 Claude Code、网页里用 pi、IDE 里用 Cursor、服务器上跑 Qoder——历史会话都在同一个侧栏，不用再记「这条是哪个工具聊的、存哪儿了」。详见 [session-manager](/extensions/session-manager.md) 与 [AI agent 接入](/guide/mcp/ai-agents.md)。会话托管形态（进程内 / 子进程 / 子进程分离 / 外部 agent）的总览图见[架构 · 会话托管形态](/guide/architecture.md)。
 
 ### 🟢 招牌二：全栈用量与统计体系
 

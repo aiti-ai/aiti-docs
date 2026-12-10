@@ -40,7 +40,7 @@ This is not a simple "import": it parses each agent's **private session storage 
 - **Attach mode**: `aiti-attach-agent` connects over a socket to an agent process already running in a terminal, wires all environment variables automatically, echoes queued messages and passes image attachments through; `aiti-testagent` / `aiti-testagent-native` also bring Java processes and Windows native-process debug sessions in.
 - **One management surface**: `session-manager` has **23 agent history parsers** built in; the All Sessions sidebar provides a tag tree with colors, favorites, FTS5 full-text search, advanced agent/tag filters, archive (`.pwarc` snapshots) and a board view — and new sessions can pick a branch or worktree directly.
 
-> Result: Claude Code in the terminal, pi in the browser, Cursor in the IDE, Qoder on a server — the history all lands in one sidebar, so you no longer have to remember "which tool was this, and where did it store it". See [session-manager](/en/extensions/session-manager.md) and [AI agent integrations](/en/guide/mcp/ai-agents.md).
+> Result: Claude Code in the terminal, pi in the browser, Cursor in the IDE, Qoder on a server — the history all lands in one sidebar, so you no longer have to remember "which tool was this, and where did it store it". See [session-manager](/en/extensions/session-manager.md) and [AI agent integrations](/en/guide/mcp/ai-agents.md). For the hosting shapes (in-process / subprocess / subprocess-detached / external agent), see the diagram in [Architecture · session hosting shapes](/en/guide/architecture.md).
 
 ### 🟢 Signature two: full-stack usage and statistics
 

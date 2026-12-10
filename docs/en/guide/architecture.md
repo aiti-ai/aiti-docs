@@ -122,11 +122,35 @@ aiti-agent (Next.js, built on pi-web)
   │     ├── Dependency & capability model (dependsOn/provides/takeover + extman three-view arbitration)
   │     └── aiti-event-bus (single home of the page event bus, SSE to all frames)
   ├── service-tunnels (HTTP vhost + TCP tunnels + TOTP)
-  ├── pi agent SDK (in-process execution layer)
+  ├── Agent hosting (in-process · subprocess · subprocess-detached · external ACP/CLI/attach, see §7)
   ├── Debug visualization (M2: CDP / M3: noVNC / M1: ttyd)
   └── Tool marketplace (just get: mise → apt → npx/pipx)
 ```
 
 For the extension framework's complete contract (entry fields/slots/features/styles/deployment + common-mistakes list), see [Extension Development Specification](/en/extensions/spec.md), [Extension Data and Storage Specification](/en/guide/ext-data.md), and [Lazy-Loading Contract](/en/guide/ext-lazy-loading.md) (for cross-extension service calls also see [Extension Services and Cross-Extension Call Specification](/en/guide/ext-services.md)).
+
+## 7. Session hosting shapes
+
+Upstream pi-web runs agent sessions inside the service process (SDK in-process execution). This distribution adds a dedicated subprocess, a wrapper process detached from the service, and external agents (ACP / CLI driver / terminal attach) alongside it: same UI, same `~/.pi/agent`. pi sessions switch hosting mode from the composer's agent badge; external agents are picked as the backend when creating a session.
+
+```mermaid
+flowchart TB
+  B["Browser · Pi Web UI"] -- "HTTP + SSE" --> S["Pi Web host<br/>(Next.js)"]
+  S -- "in-process" --> A1["pi session · in-process"]
+  S -- "subprocess" --> A2["pi session · subprocess<br/>pi --mode rpc"]
+  S -- "subprocess-detached" --> A3["pi session · subprocess-detached<br/>wrapper hosting<br/>systemd-run / Win32"]
+  S -- "ACP · CLI · attach" --> A4["external agent<br/>Claude Code · Codex · Cursor …<br/>a pi already running in a terminal"]
+  A1 & A2 & A3 & A4 --> UI["All Sessions sidebar<br/>one chat surface · queues"]
+  S -. "same files as the CLI" .- D[("~/.pi/agent")]
+```
+
+| Shape | Process owner | After a host restart | Notes |
+|---|---|---|---|
+| **In-process** | the pi-web service process | current run stops (session file kept) | upstream behavior; same SDK, same session file |
+| **Subprocess** | a dedicated `pi --mode rpc` process | the child exits with the host | the main path for running pi in the browser, many at once |
+| **Subprocess-detached** | a wrapper process (systemd-run / Win32 pipe endpoint) | reattaches to the same session, agent keeps running | wrapper reaps idle sessions |
+| **External agent** | that backend's own CLI / ACP process | decided by the capability the backend declares | 25 ACP agents · dedicated CLI drivers · terminal pi attach |
+
+Host side implementation: `lib/agent-starter/` (direct / wrapper / registry / runner). For the usage surface see [Features at a Glance · Signature one / four](/en/guide/features.md).
 
 > Related: [Product Matrix](/en/products/README.md) · [MCP Bridge · Sessions](/en/guide/mcp/session.md) · [Developer Tools · Injection Principles](/en/devtools/inject.md)

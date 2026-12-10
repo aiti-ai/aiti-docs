@@ -122,11 +122,35 @@ aiti-agent (Next.js, 基于 pi-web)
   │     ├── 依赖与能力模型（dependsOn/provides/takeover + extman 三视图裁决）
   │     └── aiti-event-bus（页面事件总线归口，全帧 SSE）
   ├── service-tunnels（HTTP vhost + TCP 隧道 + TOTP）
-  ├── pi agent SDK（进程内执行层）
+  ├── Agent 托管（进程内 · 子进程 · 子进程分离 · 外部 ACP/CLI/attach，见 §7）
   ├── 调试可视化（M2: CDP / M3: noVNC / M1: ttyd）
   └── 工具市场（just get: mise → apt → npx/pipx）
 ```
 
 扩展框架的完整契约（entry 字段/插槽/features/样式/部署 + 高频错误清单）见 [扩展开发规范](/extensions/spec.md)、[扩展数据与存储规范](/guide/ext-data.md) 与 [懒加载契约](/guide/ext-lazy-loading.md)（跨扩展服务调用另见 [扩展服务与跨扩展调用规范](/guide/ext-services.md)）。
+
+## 7. 会话托管形态
+
+上游 pi-web 的 agent 会话跑在服务进程内（SDK 进程内执行）。本发行版在这套机制上并列支持独立子进程、脱离服务进程的 wrapper 进程与外部 agent（ACP / CLI 驱动 / 终端 attach）：同一套界面、同一个 `~/.pi/agent`。pi 会话的托管模式在输入框的 agent 徽标里切换；外部 agent 在新建会话时选后端。
+
+```mermaid
+flowchart TB
+  B["浏览器 · Pi Web 界面"] -- "HTTP + SSE" --> S["Pi Web 宿主<br/>(Next.js)"]
+  S -- "进程内" --> A1["pi 会话 · 进程内"]
+  S -- "子进程" --> A2["pi 会话 · 子进程<br/>pi --mode rpc"]
+  S -- "子进程分离" --> A3["pi 会话 · 子进程分离<br/>wrapper 托管<br/>systemd-run / Win32"]
+  S -- "ACP · CLI · attach" --> A4["外部 agent<br/>Claude Code · Codex · Cursor …<br/>终端里已在跑的 pi"]
+  A1 & A2 & A3 & A4 --> UI["All Sessions 侧栏<br/>同一聊天面板 · 队列"]
+  S -. "与命令行共用" .- D[("~/.pi/agent")]
+```
+
+| 形态 | 进程归属 | 宿主服务重启后 | 说明 |
+|---|---|---|---|
+| **进程内** | pi-web 服务进程 | 本轮运行中断（会话文件保留） | 上游行为；同一 SDK、同一会话文件 |
+| **子进程** | 独立 `pi --mode rpc` 子进程 | 子进程随之退出 | 网页端跑 pi 的主路径，多开互不干扰 |
+| **子进程分离** | wrapper 进程（systemd-run / Win32 管道端点） | 重连回原会话，agent 不停 | 空闲超时由 wrapper 回收 |
+| **外部 agent** | 各后端自己的 CLI / ACP 进程 | 由该后端声明的能力决定 | ACP 25 家 · 专业 CLI 驱动 · attach 终端 pi |
+
+宿主侧实现：`lib/agent-starter/`（direct / wrapper / registry / runner）。能力与使用面说明见[特色功能全览 · 招牌一 / 招牌四](/guide/features.md)。
 
 > 相关：[产品矩阵](/products/README.md) · [MCP 桥 · 会话](/guide/mcp/session.md) · [开发者工具 · 注入原理](/devtools/inject.md)
