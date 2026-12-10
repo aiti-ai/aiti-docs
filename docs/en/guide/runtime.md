@@ -45,7 +45,7 @@ Everything below was tested on a build that **includes the Bun native PTY suppor
 
 | Area | Result |
 |---|---|
-| `next dev` startup | ✓ Ready in ~0.15–0.4 s (Node usually takes seconds) |
+| `next dev` startup | ⚠ Needs `--webpack`: Turbopack stalls page requests under Bun (APIs are fine). Ready in 0.15–0.4 s, but the first visit compiles on demand (seconds) |
 | Production build (`next build`) | ✓ Passes, pages and static assets are produced |
 | `next start` (production mode) | ✓ Home page and APIs serve normally |
 | Built-in extensions (server + client) | ✓ All load, extension panels work |
@@ -54,6 +54,21 @@ Everything below was tested on a build that **includes the Bun native PTY suppor
 | **Terminal** | ✓ Bun's native PTY: input, output, resize and exit all work |
 | Native modules (N-API) | ✓ Build toolchain (SWC) and dependencies load |
 | Global install + `postinstall` | ✓ Install scripts run under Bun |
+
+## Development server: stay on Node
+
+`next dev` on Bun only works through **webpack** — with Turbopack, page requests hang with no
+response and no log (API routes keep working). The webpack path runs, but its on-demand compile is
+noticeably slower; only the dev loop favours Node + Turbopack, while production builds are faster
+on Bun.
+
+```bash
+node node_modules/next/dist/bin/next dev   # day-to-day development (recommended)
+bun --bun node_modules/next/dist/bin/next dev --webpack   # developing on Bun when you must
+```
+
+Production has no such limit: `next build --webpack` and `next start` both work on Bun (see
+"What is verified" above).
 
 ## Known differences
 

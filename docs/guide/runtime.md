@@ -45,7 +45,7 @@ bunx --bun @aiti-ai/pi-web@latest
 
 | 能力 | 结果 |
 |---|---|
-| `next dev` 启动 | ✓ Ready 约 0.15–0.4 s（Node 通常数秒） |
+| `next dev` 启动 | ⚠ 需加 `--webpack`：Turbopack 在 Bun 下会卡住页面请求（API 正常）。Ready 0.15–0.4 s，但首次访问要按需编译（秒级） |
 | 生产构建 `next build` | ✓ 通过，页面与静态资源正常产出 |
 | `next start`（生产模式） | ✓ 首页与 API 正常 |
 | 内置扩展（服务端 + 客户端） | ✓ 全部加载，扩展面板可用 |
@@ -54,6 +54,18 @@ bunx --bun @aiti-ai/pi-web@latest
 | **终端** | ✓ 走 Bun 原生 PTY：输入、输出、窗口尺寸（resize）、退出均正常 |
 | 原生模块（N-API） | ✓ 构建链（SWC）与依赖可用 |
 | 全局安装 + `postinstall` | ✓ 安装脚本在 Bun 下执行成功 |
+
+## 开发服务器：建议仍用 Node
+
+`next dev` 在 Bun 上只有 **webpack** 通路可用（Turbopack 会让页面请求一直挂着、不返回、也没有日志；API 路由不受影响）。
+webpack 通路能跑，但按需编译明显更慢：生产构建下 Bun 反而更快，只有开发时的热编译是 Node + Turbopack 更划算。
+
+```bash
+node node_modules/next/dist/bin/next dev   # 日常开发（推荐）
+bun --bun node_modules/next/dist/bin/next dev --webpack   # 想在 Bun 上开发时
+```
+
+生产/自托管没有这个限制：`next build --webpack` 与 `next start` 在 Bun 上都正常（见上面的「已验证范围」）。
 
 ## 已知差异
 
