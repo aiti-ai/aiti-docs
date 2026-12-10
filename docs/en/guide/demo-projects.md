@@ -41,7 +41,7 @@ npm run dev
 
 - Requires Node.js 22+ and a running aiti-agent workbench (default `http://127.0.0.1:30141`).
 - Open the URL printed in the terminal (default `http://localhost:5173`). The debugger button in the page corner means injection works.
-- Workbench on another port: `AITI_AI_URL=http://127.0.0.1:30142 npm run dev`.
+- Workbench on another port: `AITI_AI_URL=http://127.0.0.1:20341 npm run dev` (use your own port and sub-path; this repository's dev instance is `http://127.0.0.1:30142/dev`).
 - The dev server registers its MCP endpoint with installed agents at startup (`~/.pi/agent/mcp.json` etc.). **Start the dev server first, then open a new session** in the workbench.
 
 ### Let the AI play for you
