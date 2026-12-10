@@ -41,7 +41,7 @@ npm run dev
 
 - 需要 Node.js 22+，并先启动 aiti-agent 工作台（默认 `http://127.0.0.1:30141`）。
 - 打开终端里显示的地址（默认 `http://localhost:5173`）。页面角落会出现调试器按钮，说明注入成功。
-- 工作台不在 30141 时：`AITI_AI_URL=http://127.0.0.1:20341 npm run dev`（换成你自己的端口与子路径，例如仓库开发实例是 `http://127.0.0.1:30142/dev`）。
+- 工作台不在 30141 时：`AITI_AI_URL=http://127.0.0.1:20341 npm run dev`（换成你自己的地址与端口）。
 - dev server 启动时会把本页的 MCP 端点注册给已安装的 agent（`~/.pi/agent/mcp.json` 等），因此**先起 dev server，再在工作台开新会话**。
 
 ### 让 AI 代表你下棋
