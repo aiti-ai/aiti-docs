@@ -59,6 +59,21 @@ pi-web          # serves http://127.0.0.1:30141 and opens your browser
 
 Prefer a throwaway run? `npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest` — no global install (the same allow-scripts flag applies, and `--registry` works the same way).
 
+@tab Bun
+
+[Bun](https://bun.sh/) ≥ 1.4 works as the runtime too — same code, faster startup, a smaller
+footprint and roughly double the API throughput:
+
+```bash
+bun install -g --registry https://registry.npmjs.org @aiti-ai/pi-web
+bun pm -g trust --all                              # Bun blocks dependency install scripts by default
+bun --bun "$(command -v pi-web)"                   # start (--bun is what runs it on Bun)
+```
+
+`--bun` is not optional: the `pi-web` launcher starts with a node shebang, so plain `pi-web` runs on
+Node. Capability differences (the terminal uses Bun's native PTY, older Bun fails loudly) and why
+development still prefers Node: [Runtime support](/en/guide/runtime.md).
+
 @tab macOS / Linux
 
 ```bash
@@ -130,6 +145,17 @@ npm run local            # dev mode (http://127.0.0.1:30141)
 npm run local -- --prod  # compiled mode (next build + next start)
 ```
 
+Building and serving can also run on Bun (the artifact is runtime-agnostic — Bun serves an
+existing `.next` too):
+
+```bash
+bun --bun node_modules/next/dist/bin/next build --webpack   # ~20% faster than Node
+bun --bun node_modules/next/dist/bin/next start
+```
+
+Keep development on Node: `next dev` on Bun only works with `--webpack` and compiles noticeably
+slower (see [Runtime support](/en/guide/runtime.md)).
+
 See [Local development and one-command start](/en/guide/local-dev.md).
 
 ::::
@@ -139,7 +165,8 @@ See [Local development and one-command start](/en/guide/local-dev.md).
 | Item | Requirement |
 |---|---|
 | OS | macOS / Linux / Windows |
-| Node.js | ≥ 22.19.0 |
+| Node.js (default runtime) | ≥ 22.19.0 |
+| Bun (optional runtime) | ≥ 1.4 (`bun --version`); install and start commands in the Bun tab above, comparison in [Runtime support](/en/guide/runtime.md) |
 | Session engine | Bundled out of the box — the default local engine runs in-process via the SDK, no separate install needed. For a terminal TUI use `pi-web pi` — it runs the pi bundled here, the same version the web app drives (see [Local TUI](#local-tui-pi-web-pi)). The attach / spawn backends use that same bundled pi too, so **no global pi is needed**; install a [pi coding agent](https://github.com/earendil-works/pi) CLI (`npm install -g @earendil-works/pi-coding-agent`) only if you want a standalone `pi` command for other scripts and tools |
 | Models | sign in or add an API key in the **Models** panel on first run |
 

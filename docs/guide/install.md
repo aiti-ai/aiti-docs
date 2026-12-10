@@ -56,6 +56,18 @@ pi-web          # 启动服务并打开浏览器（默认 http://127.0.0.1:30141
 
 不想全局安装？`npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest` 直接跑（不落盘、每次拉最新，同样需要上面的允许脚本参数，`--registry` 同理可加）。
 
+@tab Bun
+
+[Bun](https://bun.sh/) ≥ 1.4 可以当运行时（同一份代码，启动更快、内存更省、API 吞吐约 2 倍）：
+
+```bash
+bun install -g --registry https://registry.npmjs.org @aiti-ai/pi-web
+bun pm -g trust --all                              # Bun 默认拦截依赖的安装脚本，必须放行
+bun --bun "$(command -v pi-web)"                   # 启动（--bun 才是真的跑在 Bun 上）
+```
+
+`--bun` 不能省：`pi-web` 启动器首行是 node shebang，直接执行会跑回 Node。功能差异（终端走 Bun 原生 PTY、旧版 Bun 会明确报错等）与"开发建议仍用 Node"的原因见 [运行时支持](/guide/runtime.md)。
+
 @tab macOS / Linux
 
 ```bash
@@ -127,6 +139,15 @@ npm run local            # 开发模式（http://127.0.0.1:30141）
 npm run local -- --prod  # 编译运行（next build + next start）
 ```
 
+编译/运行也可以交给 Bun（产物与运行时无关，实测直接用现有 `.next` 起 Bun 也正常）：
+
+```bash
+bun --bun node_modules/next/dist/bin/next build --webpack   # 比 Node 构建快约 20%
+bun --bun node_modules/next/dist/bin/next start
+```
+
+开发服务器建议仍用 Node：Bun 下 `next dev` 只有 `--webpack` 可用，按需编译明显更慢（详见[运行时支持](/guide/runtime.md)）。
+
 详见 [本地开发与一键启动](/guide/local-dev.md)。
 
 ::::
@@ -136,7 +157,8 @@ npm run local -- --prod  # 编译运行（next build + next start）
 | 项 | 要求 |
 |---|---|
 | 操作系统 | macOS / Linux / Windows |
-| Node.js | ≥ 22.19.0（`node --version`） |
+| Node.js（默认运行时） | ≥ 22.19.0（`node --version`） |
+| Bun（可选运行时） | ≥ 1.4（`bun --version`）；安装与启动见上方 Bun 标签，对比见[运行时支持](/guide/runtime.md) |
 | 会话引擎 | 随包内置，开箱即用（默认本地引擎经 SDK 进程内运行，无需单独安装）。终端 TUI 用 `pi-web pi`（跑的就是随包这份 pi，与 Web 同一版本，见[本地 TUI](#本地-tui-pi-web-pi)）；Web 的 attach / spawn 后端也都用这份内置 pi，**不需要**另装全局 pi。[pi coding agent](https://github.com/earendil-works/pi) CLI 只在你想给别的脚本/工具一个独立的 `pi` 命令时才装（`npm install -g @earendil-works/pi-coding-agent`） |
 | 模型 | 首启后在 **Models** 面板登录或填 API key |
 

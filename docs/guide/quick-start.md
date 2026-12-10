@@ -29,6 +29,17 @@ npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web
 npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest
 ```
 
+@tab Bun
+
+```bash
+# Bun ≥ 1.4；--bun 才是真的跑在 Bun 上（启动器 shebang 是 node）
+bun install -g --registry https://registry.npmjs.org @aiti-ai/pi-web
+bun pm -g trust --all
+bun --bun "$(command -v pi-web)"
+```
+
+对比与限制见[运行时支持](/guide/runtime.md)（开发服务器仍建议 Node）。
+
 @tab macOS / Linux
 
 ```bash

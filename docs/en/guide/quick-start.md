@@ -29,6 +29,17 @@ npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web
 npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest
 ```
 
+@tab Bun
+
+```bash
+# Bun >= 1.4; --bun is what actually runs it on Bun (the launcher's shebang is node)
+bun install -g --registry https://registry.npmjs.org @aiti-ai/pi-web
+bun pm -g trust --all
+bun --bun "$(command -v pi-web)"
+```
+
+Comparison and limits: [Runtime support](/en/guide/runtime.md) (development still prefers Node).
+
 @tab macOS / Linux
 
 ```bash
