@@ -50,6 +50,18 @@ interface ReleaseEntry {
 
 declare const __RELEASES_CATALOG__: string | undefined;
 
+/**
+ * Notes are Markdown fragments ("**title**: prose with `code`"). The list renders them with
+ * innerHTML, so a raw span would show the asterisks — translate the two inline forms the
+ * notes actually use, after escaping the text so no HTML in a note can take over the page.
+ */
+function mdInline(text: string): string {
+  const escaped = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return escaped
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+}
+
 function readCatalog(): ReleaseEntry[] {
   const raw = typeof __RELEASES_CATALOG__ !== "undefined" ? __RELEASES_CATALOG__ : "";
   if (!raw) return [];
@@ -96,7 +108,7 @@ export default defineComponent({
     const renderHighlights = (e: ReleaseEntry) => {
       const items = notesOf(e).highlights;
       return items.length
-        ? h("ul", { class: "release-highlights" }, items.map((it) => h("li", { innerHTML: it })))
+        ? h("ul", { class: "release-highlights" }, items.map((it) => h("li", { innerHTML: mdInline(it) })))
         : null;
     };
 
@@ -113,7 +125,7 @@ export default defineComponent({
           ...normal.map((s) =>
             h("div", { class: "release-section", key: s.title }, [
               h("h4", sectionTitle(s.title)),
-              h("ul", s.items.map((it) => h("li", { innerHTML: it }))),
+              h("ul", s.items.map((it) => h("li", { innerHTML: mdInline(it) }))),
             ]),
           ),
           ...(internal
@@ -131,7 +143,7 @@ export default defineComponent({
                       `${open ? "▾" : "▸"} ${sectionTitle(internal.title)} (${internal.items.length})`,
                     ),
                     ...(open
-                      ? [h("ul", internal.items.map((it) => h("li", { innerHTML: it })))]
+                      ? [h("ul", internal.items.map((it) => h("li", { innerHTML: mdInline(it) })))]
                       : []),
                   ],
                 ),
