@@ -9,7 +9,7 @@ tags: [guide, quick-start, pi-web, workbench]
 
 Get **aiti-agent** (the self-hosted web workbench, npm package `@aiti-ai/pi-web`) installed and chatting in 5 minutes.
 
-> Looking for the **page-debugging toolchain** (aiti-devtools: inject → bridge → connect AI)? That's the other main line: the [devtools quick start](/en/devtools/quick-start.md). Full install details (npm / npx / scripts / Docker / source / system requirements / common commands / script transparency) live on [Installation](/en/guide/install.md).
+> Looking for the **page-debugging toolchain** (aiti-devtools: inject → bridge → connect AI)? That's the other main line: the [devtools quick start](/en/devtools/quick-start.md). Full install details (npm / npx / scripts / Docker / source / system requirements / common commands / one-command installer) live on [Installation](/en/guide/install.md).
 
 ## 1. Install (pick one)
 

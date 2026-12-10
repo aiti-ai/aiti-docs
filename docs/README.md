@@ -132,7 +132,7 @@ npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web && pi-web
 
 ### 安装方式（npm / npx / 脚本 / Docker / 源码）
 
-> 多种方式任选，详见 **[安装指南](/guide/install.md)**（系统要求 / 常用命令 / 脚本透明性）。
+> 多种方式任选，详见 **[安装指南](/guide/install.md)**（系统要求 / 常用命令 / 一键脚本）。
 
 :::: tabs#install
 

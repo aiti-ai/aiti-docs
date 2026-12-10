@@ -251,9 +251,7 @@ HOME=/tmp/pi-home npx -y @aiti-ai/pi-web --port 12345
 
 注意：`USERPROFILE` 被改后，npm、git 与其它命令行工具都会去 `D:\tmp\pi-home` 读用户配置——这正是全 home 隔离会连带影响其它 agent 的原因。
 
-## 脚本透明性
-
-一键脚本没有任何隐藏动作——核心只是「查 GitHub API → 下载 release 产物 → sha256 校验 → 解压 + 创建启动器」：
+## 一键安装脚本
 
 | 脚本 | 直链 |
 |---|---|

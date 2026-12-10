@@ -131,7 +131,7 @@ Want to look around first? Online demo (mock data): **[demo.aiti.pw](https://dem
 
 ### Install methods (npm / npx / scripts / Docker / source)
 
-> Pick one — details in the **[install guide](/en/guide/install.md)** (system requirements / common commands / script transparency).
+> Pick one — details in the **[install guide](/en/guide/install.md)** (system requirements / common commands / one-command installer).
 
 :::: tabs#install
 

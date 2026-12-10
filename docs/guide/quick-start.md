@@ -9,7 +9,7 @@ tags: [guide, quick-start, pi-web, workbench]
 
 5 分钟装好 **aiti-agent**（自托管 Web 工作台，npm 包 `@aiti-ai/pi-web`）并开聊。
 
-> 想要的是「AI 操作网页」的**调试工具链**（aiti-devtools：注入 → 起桥 → 接 AI）？那是另一条主线：[devtools 快速开始](/devtools/quick-start.md)。安装方式的完整说明（npm / npx / 脚本 / Docker / 源码 / 系统要求 / 常用命令 / 脚本透明性）见 [安装](/guide/install.md)。
+> 想要的是「AI 操作网页」的**调试工具链**（aiti-devtools：注入 → 起桥 → 接 AI）？那是另一条主线：[devtools 快速开始](/devtools/quick-start.md)。安装方式的完整说明（npm / npx / 脚本 / Docker / 源码 / 系统要求 / 常用命令 / 一键脚本）见 [安装](/guide/install.md)。
 
 ## 1. 安装（选一种）
 

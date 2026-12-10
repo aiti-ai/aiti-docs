@@ -254,9 +254,7 @@ HOME=/tmp/pi-home npx -y @aiti-ai/pi-web --port 12345
 
 Note: after changing `USERPROFILE`, npm, git and other CLI tools all read their user config from `D:\tmp\pi-home` — which is exactly why full home isolation also affects every other agent launched from that terminal.
 
-## Script transparency
-
-Both scripts do one thing: query the GitHub API → download the release asset → verify sha256 → extract + create a launcher:
+## One-command installer
 
 | Script | Direct link |
 |---|---|
