@@ -27,7 +27,7 @@
     "@vuepress/plugin-seo": "2.0.0-rc.144",
     "@vuepress/plugin-slimsearch": "2.0.0-rc.144",
     "gh-pages": "^6.3.0",
-    "mermaid": "^11.9.0",
+    "mermaid": "^12.0.0",
     "sass": "^1.97.3",
     "vue": "^3.5.47",
     "vuepress": "2.0.0-rc.33",
