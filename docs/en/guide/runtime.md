@@ -41,7 +41,7 @@ bunx --bun @aiti-ai/pi-web@latest
 
 ## What is verified
 
-Everything below was tested on Bun 1.4.x (numbers are ballpark, they depend on the machine):
+Everything below was tested on a build that **includes the Bun native PTY support**, on Bun 1.4.x (numbers are ballpark, they depend on the machine):
 
 | Area | Result |
 |---|---|
@@ -59,7 +59,7 @@ Everything below was tested on Bun 1.4.x (numbers are ballpark, they depend on t
 
 | Item | Detail |
 |---|---|
-| **Terminal vs Bun version** | Bun < 1.4 has no native PTY; opening the terminal there fails with an explicit error (upgrade Bun or use Node) instead of a dead shell |
+| **Terminal vs version** | Both sides have to be recent: Bun < 1.4 has no native PTY (the terminal fails with an explicit error telling you to upgrade Bun or use Node), and the app has to be a build that includes the Bun PTY support — older builds show the terminal as exited with no output on Bun. Upgrade the app, or start it with Node |
 | **Test suite** | The project's tests run on Node. Bun's `node:test` compatibility layer does not cover every Node API yet, so `node --test` is not meant to be swapped for `bun test` |
 | **Blocked `postinstall`** | Bun does not run dependency lifecycle scripts by default — after installing, run `bun pm -g trust` (or install with `--trust`), otherwise terminal preparation is skipped |
 | **macOS version** | Bun itself requires macOS 13+; older systems should use Node |
