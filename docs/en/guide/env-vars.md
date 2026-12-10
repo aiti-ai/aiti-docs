@@ -44,6 +44,7 @@
 | `PI_WEB_DEV_DIR` | unset | Custom dev directory suffix: `~/.pi/web-<value>` (several dev instances side by side) |
 | `PI_WEB_DIST_DIR` | `.next` | Next.js build output directory (`.next-dev` etc.) |
 | `PI_WEB_DEV_WEBROOT` | `<devWebRoot>` | Root override for a few deploy tools (e.g. the jiti cache sweep in aiti-devtools) |
+| `PI_WEB_NODE_BIN` | unset (looks for `node` on `PATH`) | When the server runs on Bun: the Node binary used by child processes that need a real Node — the bundled npm/npx lookup, the `npx -y` fallback behind the ACP and codebuddy backends, and aiti-cmd's detached pty-host. Works unset; falls back to the current runtime when no node is found |
 
 > `webRoot` = `~/.pi/web` (production) or `~/.pi/web-dev` (`PI_WEB_DEV_DIST=1`). `PI_WEB_DEV_DIR` only renames the dev layer; it never changes the production layer.
 

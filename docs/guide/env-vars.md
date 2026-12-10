@@ -44,6 +44,7 @@
 | `PI_WEB_DEV_DIR` | 未设 | 自定义 dev 目录后缀：`~/.pi/web-<值>`（多 dev 实例并存） |
 | `PI_WEB_DIST_DIR` | `.next` | Next.js 构建产物目录（`.next-dev` 等） |
 | `PI_WEB_DEV_WEBROOT` | `<devWebRoot>` | 部分部署工具（如 aiti-devtools 的 jiti 缓存清理）覆盖 dev 层的根 |
+| `PI_WEB_NODE_BIN` | 未设（按 `PATH` 找 `node`） | 跑在 Bun 上时，让需要真 Node 的子进程用它：内置 npm/npx 查找、ACP/codebuddy 的 `npx -y` 兜底、aiti-cmd 的分离 pty-host。不设也能工作，找不到 node 时回退到当前运行时 |
 
 > `webRoot` = `~/.pi/web`（生产）或 `~/.pi/web-dev`（`PI_WEB_DEV_DIST=1`）。`PI_WEB_DEV_DIR` 只影响 dev 层目录名，不改变生产层。
 
