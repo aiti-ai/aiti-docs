@@ -1,5 +1,0 @@
-# pnpm 10+ reads build-script allow-lists from this file; the package.json "pnpm"
-# field no longer applies in pnpm 12, which fails installs on ignored builds.
-onlyBuiltDependencies:
-  - "@parcel/watcher"
-  - esbuild
