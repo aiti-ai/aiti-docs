@@ -1,15 +1,44 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T00:30:21.043Z",
+  "generatedAt": "2026-12-10T02:01:26.036Z",
   "channels": {
     "stable": {
-      "tag": "v0.21.0-aiti.4",
-      "version": "0.21.0-aiti.4"
+      "tag": "v0.21.0-aiti.5",
+      "version": "0.21.0-aiti.5"
     },
     "next": null
   },
-  "count": 13,
+  "count": 14,
   "releases": [
+    {
+      "tag": "v0.21.0-aiti.5",
+      "version": "0.21.0-aiti.5",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.21.0-aiti.5",
+      "compareUrl": null,
+      "highlights": [
+        "**扩展 UI 用 xterm.js 绘制**：逐单元格绘制真实背景、宽字符与 SGR，按键原样回传；面板浮动、缩放、记忆位置；truecolor 真实主题，工厂组件在网页与 TUI 桥均可渲染",
+        "**升级助手**：专属卡片带端口、日志、停止与曝光表单，令牌深链定位注册行；各动作先给 argv、前置条件与日志，确认后执行；三类更新检查汇入一个对话框，按插件→扩展→应用更新",
+        "**后端会话与队列**：外部后端会话可 fork，携带队列附件并实时推送快照；图片按文本配对，回收/全部编辑返图；后端会话有回收站与降级报告",
+        "**网络与用量**：连接横幅区分设备离线、服务器与上游断网；provider-usage 支持登录型 provider 与跨平台凭据",
+        "**工作区与文档**：aiti-folder 大树按 200 行窗口渲染，git-trace 选目录、msg-smart 打开文件、编辑器重试票据；doc-center 解释排名并按需加载 snippet；OnlyOffice 一键启动",
+        "**上手与输入**：quickstart 直达免费模型；composer 操作行统一 chips；ai-helper 英文手册与双语 prompt",
+        "**平台与目录**：目录解析统一到 `PI_WEB_DATA_DIR` 等 env；`pi-web pi` 自动桥接；Windows 路径与服务停止修正"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**Extension UIs by xterm.js**: cell-level rendering with real backgrounds, wide characters and SGR, raw key bytes back; panels float, resize and remember geometry; truecolor real themes, and factory components render on the page and TUI bridge",
+          "**Upgrade assistant**: a dedicated card with port, log, stop and the expose form, tokenised deep links into its enrolled row; each action shows argv, preconditions and log before running; three update checks share one dialog, plugins → extensions → app",
+          "**Backend sessions and queues**: fork an external session with queued attachments and live snapshots; images pair with their text and return on recall; backend sessions get a trash list and a degraded report",
+          "**Network and usage**: the banner separates device-offline, server and upstream outages; provider-usage covers login-only providers and cross-platform credentials",
+          "**Workspace and documents**: aiti-folder windows large trees at 200 rows, git-trace picks directories, msg-smart opens files, the editor retries tickets; doc-center explains ranking with on-demand snippets; OnlyOffice starts in one click",
+          "**Onboarding and input**: quickstart links to free models; composer chips and static entries; ai-helper manuals and a bilingual prompt",
+          "**Platform and paths**: resolvers honour `PI_WEB_DATA_DIR`; `pi-web pi` auto-bridges; Windows paths and service stops fixed"
+        ],
+        "sections": []
+      }
+    },
     {
       "tag": "v0.21.0-aiti.4",
       "version": "0.21.0-aiti.4",
