@@ -10,7 +10,7 @@ importers:
     dependencies:
       js-yaml:
         specifier: ^5.4.1
-        version: 5.5.1
+        version: 5.6.0
     devDependencies:
       '@vuepress/bundler-vite':
         specifier: 2.0.0-rc.33
@@ -2085,6 +2085,10 @@ packages:
 
   js-yaml@5.5.1:
     resolution: {integrity: sha512-yGfcrUmqLe9gF2XWYmoS05HHltnn8w+OW/F7EYBUXXTnqTRjOcliEcSQ/K4joI5ioKhwkAemxHAnxMNuwT5JLg==}
+    hasBin: true
+
+  js-yaml@5.6.0:
+    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
     hasBin: true
 
   jsonfile@6.2.1:
@@ -5249,6 +5253,10 @@ snapshots:
       esprima: 4.0.1
 
   js-yaml@5.5.1:
+    dependencies:
+      argparse: 3.0.4
+
+  js-yaml@5.6.0:
     dependencies:
       argparse: 3.0.4
 
