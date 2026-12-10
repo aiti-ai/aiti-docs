@@ -29,7 +29,7 @@ ext:
 
 > ❝ **大脑留给思考，命令交给收藏夹。** ❞
 
-命令管理器扩展：node-pty 真 TTY 终端、常用命令 CRUD（参数化占位符）、消息点击识别执行（PopoverAction 扩展点）、append-only 审计日志、agent 会话运行中命令实时视图（pi-commands：进程内订阅 `tool_execution_*` 事件 → 列表/实时输出/中止，不打断 agent 思考）、**跨扩展统一执行出口（services runner + /shell）**。
+命令管理器扩展：node-pty 真 TTY 终端、常用命令 CRUD（参数化占位符）、消息点击识别执行（PopoverAction 扩展点）、append-only 审计日志、agent 会话运行中命令实时视图（pi-commands：进程内订阅 `tool_execution_*` 与 `bash_execution_*` 事件 → 列表/实时输出/中止，不打断 agent 思考；输入框的 `!` / `!!` 命令同样进入列表，`!!` 标注为「输出不进模型上下文」，终止只停该条命令）、**跨扩展统一执行出口（services runner + /shell）**。
 
 - 面板三页签（📋 总览 / 命令 / 历史）：总览聚合 agent 命令 + 终端会话，点行进详情；历史页含**来源分布**过滤条（按来源审计追责）
 - **终端 dock 接管 / 页签**：终端可停靠 dock、多会话页签化（近期批次 1e7cd696/5f694b68/924ea6b9）
