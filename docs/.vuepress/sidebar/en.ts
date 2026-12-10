@@ -26,6 +26,7 @@ export const enSidebar = sidebar({
       children: [
         "README.md",
         "install.md",
+        "runtime.md",
         "update.md",
         "what-is-aiti.md",
         "why-aiti-agent.md",
