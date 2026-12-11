@@ -37,6 +37,10 @@ after the extension id) / `searchParams` (URLSearchParams).
 2026-09; the decision tree and behavior contract see
 [extension data & storage](/en/guide/ext-data.md).
 
+> Light UI state that should follow the user across browsers (search history, view prefs…) does
+> not need its own directory: use the host's generic KV, `GET/POST /api/kv` (one JSON document per
+> category, optimistic `ifRev`) — see [generic KV state](/en/ext-dev/kv.md).
+
 ## 2. `core` (ExtCoreApi)
 
 The core data contract — extensions must **not implement themselves** session reading / running

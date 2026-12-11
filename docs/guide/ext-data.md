@@ -108,4 +108,5 @@ const stateDir = ctx.stateDir ?? path.join(ctx.configDir, "state");
 
 - **跨扩展调用**：[扩展服务与跨扩展调用规范](/guide/ext-services.md)
 - **懒加载**：[懒加载契约](/guide/ext-lazy-loading.md)
+- **跨浏览器轻量状态**：[通用 KV 状态（`/api/kv`）](/ext-dev/kv.md)——不属于三层目录的 UI 状态（搜索历史、视图偏好），由宿主统一持久化
 - **方案与背景**：config/cache 拆分（已实施）；state 第三层（**已实施**，含三机迁移记录）；数据备份由 aiti-backup 承接（方案已评审）

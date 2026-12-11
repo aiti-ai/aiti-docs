@@ -38,6 +38,8 @@ keywords: extension development, pi-web extensions, aiti extensions, ExtSlot, ct
 | [AI integration](/en/ext-dev/ai.md) | `invokeAI` generic calls / `server.agent` per-session extension point / ai-helper skills | ✅ |
 | [Deployment & hot reload](/en/ext-dev/deploy.md) | Directory layers, dev/prod isolation, reload API, extman install, versioning | ✅ |
 | [i18n & security](/en/ext-dev/i18n-security.md) | `ui.i18n` table + type contract; fail-closed gate / fileAccess / publicApi whitelist | ✅ |
+| [Generic KV state (`/api/kv`)](/en/ext-dev/kv.md) | Host key/value state: category + key + small JSON, optimistic `ifRev`, light UI state that follows the user across browsers (search history etc.) | ✅ |
+| [Shared building blocks](/en/ext-dev/shared.md) | Index of the event bus, host client services, `@aiti-ai/ext-shared` modules and deploy scripts, with doc coverage | ✅ |
 
 ## Topic guides (existing docs, referenced directly)
 
@@ -58,6 +60,7 @@ The host source code is the single source of truth for all contracts (docs may l
 | Extension object / slot names / features / dependency-capability model | `lib/ext/types.ts` (`PiWebExtension` / `ExtSlotName` / `ExtFeature`) |
 | Full client ctx members | `components/ExtSlots.tsx` (`ExtClientContext`) |
 | Directory & data tiering | `lib/ext/data-dir.ts` |
+| Generic KV state | `lib/kv-store.ts` (`app/api/kv/route.ts`) |
 | Loader / entry file names | `lib/ext/loader.ts` |
 
 If docs disagree with the code, the code wins — PRs fixing the docs are welcome.

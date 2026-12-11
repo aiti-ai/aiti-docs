@@ -34,6 +34,8 @@ keywords: 扩展开发, pi-web 扩展, aiti 扩展, extension development, ExtSl
 | [AI 集成](/ext-dev/ai.md) | `invokeAI` 通用调用 / `server.agent` per-session 扩展点 / ai-helper 技能自管理 | ✅ |
 | [部署与热重载](/ext-dev/deploy.md) | 目录分层、dev/prod 隔离、reload API、extman 安装、版本化 | ✅ |
 | [i18n 与安全](/ext-dev/i18n-security.md) | `ui.i18n` 表 + 类型契约；fail-closed 门禁 / fileAccess / publicApi 白名单 | ✅ |
+| [通用 KV 状态（`/api/kv`）](/ext-dev/kv.md) | 宿主通用键值状态：category + key + 小 JSON、`ifRev` 乐观并发、跨浏览器保存轻量 UI 状态（搜索历史等） | ✅ |
+| [公共组件与共享模块](/ext-dev/shared.md) | 事件总线、宿主客户端服务、`@aiti-ai/ext-shared` 模块与部署脚本的索引 + 文档覆盖情况 | ✅ |
 
 ## 专题指南（既有文档，本手册直接引用）
 
@@ -54,6 +56,7 @@ keywords: 扩展开发, pi-web 扩展, aiti 扩展, extension development, ExtSl
 | 扩展对象 / 插槽名 / feature / 依赖能力模型 | `lib/ext/types.ts`（`PiWebExtension` / `ExtSlotName` / `ExtFeature`） |
 | 客户端 ctx 全成员 | `components/ExtSlots.tsx`（`ExtClientContext`） |
 | 目录与数据分层实现 | `lib/ext/data-dir.ts` |
+| 通用 KV 状态 | `lib/kv-store.ts`（`app/api/kv/route.ts`） |
 | 加载器 / 入口文件名 | `lib/ext/loader.ts` |
 
 发现文档与源码不一致时，以源码为准，并欢迎 PR 修文档。

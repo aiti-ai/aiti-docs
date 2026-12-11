@@ -61,6 +61,8 @@ export const zhSidebar = sidebar({
         "ai.md",
         "deploy.md",
         "i18n-security.md",
+        "kv.md",
+        "shared.md",
       ],
     },
     {

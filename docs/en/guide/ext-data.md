@@ -108,4 +108,5 @@ When changing data paths or relocating existing data, check against these one by
 
 - **Cross-extension calls**: [Extension Services and Cross-Extension Call Specification](/en/guide/ext-services.md)
 - **Lazy loading**: [Lazy-Loading Contract](/en/guide/ext-lazy-loading.md)
+- **Cross-browser light state**: [Generic KV state (`/api/kv`)](/en/ext-dev/kv.md) — UI state outside the three-tier directories (search history, view prefs), persisted by the host
 - **Plans and background**: config/cache split (implemented); state as the third tier (**implemented**, incl. the three-machine migration record); data backup handled by aiti-backup (design reviewed)

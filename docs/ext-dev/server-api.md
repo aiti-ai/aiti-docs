@@ -35,6 +35,9 @@ interface ExtServerContext {
 ⚠️ **`ctx.dataDir` 已移除（访问即抛）**——2026-09 起拆为三层；目录判定决策树与行为契约见
 [扩展数据与存储规范](/guide/ext-data.md)。
 
+> 小体量、换浏览器还想看到的 UI 状态（搜索历史、视图偏好…）不写自己的目录，走宿主通用 KV：
+> `GET/POST /api/kv`（一个 category 一个 JSON、`ifRev` 乐观并发）——见 [通用 KV 状态](/ext-dev/kv.md)。
+
 ## 2. `core`（ExtCoreApi）
 
 核心数据契约——扩展**不要自己实现**会话读取/运行态/文件访问：
