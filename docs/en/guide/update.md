@@ -13,14 +13,14 @@ Updating aiti Web always follows the same rhythm: **stop the server → update �
 
 ## Version scheme
 
-Versions look like `0.22.0` or `0.22.0-aiti.1` (Debian/Ubuntu style):
+Versions look like `0.22.0` or `0.22.0-aiti.2` (Debian/Ubuntu style):
 
 | Shape | Meaning |
 |---|---|
 | `X.Y.Z` | Upstream core version (the pi-web baseline) |
 | `X.Y.Z-aiti.N` | aiti distribution build based on upstream `X.Y.Z`; rebuilds of the same baseline increment `N` (`-aiti.2`, `-aiti.3` …) |
 
-Ordering follows dpkg semantics, not strict semver: the upstream `X.Y.Z` core dominates, and the fork suffix only breaks ties within the same baseline — `0.22.0-aiti.1` > `0.22.0` (strict semver would treat the suffix as a prerelease and sort it the other way; here it does not). Git tags are `v<version>`.
+Ordering follows dpkg semantics, not strict semver: the upstream `X.Y.Z` core dominates, and the fork suffix only breaks ties within the same baseline — `0.22.0-aiti.2` > `0.22.0` (strict semver would treat the suffix as a prerelease and sort it the other way; here it does not). Git tags are `v<version>`.
 
 Releases are staged: a new build first ships on the **next** channel (npm dist-tag, docker tag, GitHub release — none of them claim latest), and promote moves `latest` onto it only after live verification. So `npm dist-tags.latest`, the Docker `latest` tag and GitHub's "Latest release" marker always equal the verified stable, in sync with `channels.stable` at [aiti.pw/releases.json](https://aiti.pw/releases.json).
 
