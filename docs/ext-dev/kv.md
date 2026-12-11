@@ -28,7 +28,7 @@ tags: [ext-dev, kv, storage, host-api]
 - **不要存密钥/凭据**。KV 是状态存储，不是权限边界，也不做加密。
 - **不要存大对象**：单值 16 KiB、单 category 256 KiB 是硬上限；大文件走文件接口或 `stateDir`。
 - 值必须可 JSON 序列化；schema 由客户端自己管（见 §6）。
-- 同一台机器的扩展之间**没有 ACL**：category 只是命名空间，不是隔离边界。按 `"<扩展id>.<用途>"` 命名，别写别人的 category。
+- 同一台机器的扩展之间**没有 ACL**：category 只是命名空间，不是隔离边界。用稳定的功能命名空间 `"<域>.<用途>"`（域可以是扩展 id，也可以是一个功能域，如 `folder.`、`session.`），别写别人的 category。
 
 ## 2. 存储与隔离
 
@@ -162,7 +162,7 @@ async function save(ops, merge) {
 
 ## 6. 命名与 schema
 
-- category 用 `"<扩展id>.<用途>"`：`folder.search-history`、`editor.view-prefs`。一个用途一个 category，别把不相关的东西塞进一个文件。
+- category 用稳定的 `"<域>.<用途>"`：`folder.search-history`、`session.search-history`、`editor.view-prefs`。一个用途一个 category，别把不相关的东西塞进一个文件；域名一旦发布就别改（历史数据跟着 category 走）。
 - key 由扩展自己定义（用户 id、项目 root、视图名……）；值里建议带 schema 版本：
 
 ```json

@@ -28,7 +28,7 @@ Red lines:
 - **No secrets/credentials.** The KV is a state store, not a security boundary, and it does not encrypt.
 - **No large objects**: 16 KiB per value and 256 KiB per category are hard caps; big files belong to the file APIs or `stateDir`.
 - Values must be JSON-serializable; the schema is the client's own concern (see §6).
-- **There is no ACL between extensions on the same machine**: a category is a namespace, not an isolation boundary. Name it `"<extension-id>.<purpose>"` and never write another extension's category.
+- **There is no ACL between extensions on the same machine**: a category is a namespace, not an isolation boundary. Name it with a stable feature namespace, `"<domain>.<purpose>"` (the domain is usually an extension id, or a feature domain such as `folder.` / `session.`), and never write another extension's category.
 
 ## 2. Storage and isolation
 
@@ -162,7 +162,7 @@ async function save(ops, merge) {
 
 ## 6. Naming and schema
 
-- Use `"<extension-id>.<purpose>"` for categories: `folder.search-history`, `editor.view-prefs`. One purpose per category; do not pack unrelated data into one file.
+- Use a stable `"<domain>.<purpose>"` for categories: `folder.search-history`, `session.search-history`, `editor.view-prefs`. One purpose per category; do not pack unrelated data into one file. Once shipped, keep the domain stable (the data follows the category).
 - Keys are yours (user id, project root, view name…). Put a schema version inside the value:
 
 ```json
