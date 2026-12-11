@@ -63,7 +63,7 @@ import { DockBody, present } from "@aiti-ai/ext-shared/ext-float-dock";
 | `directory-picker` | 共享目录选择器组件（`DirectoryPicker`） | 🧩 源码 |
 | `ext-lazy` | 懒扩展动态加载视图（`LazyMount` / `lazyExtView`） | 📄 概念见 [懒加载契约](/guide/ext-lazy-loading.md)；API 源码 |
 | `dialog-corner-group` | 弹窗右上角按钮簇（🤖 / 🔧 / ⛶ / ⇱ 统一挤在 ✕ 左侧） | 🧩 源码 |
-| `git-ops-client/*` | 共享 git 菜单 / 分支面板 / 图视图 / 提交卡 | 📄 见 [aiti-git-ops](/extensions/aiti-git-ops.md)、[session-manager](/extensions/session-manager.md)；源码 |
+| `git-ops-client/*` | 共享 git 菜单 / 分支面板 / 图视图 / 提交卡 | 📄 见 [session-manager](/extensions/session-manager.md)、[扩展服务规范](/guide/ext-services.md)；源码 |
 | `path-crumbs` / `menu-row` / `clipboard` / `dedupe-fetch` / `overlay-back-client` / `popup-anchor` | 面包屑、菜单行、剪贴板、请求去重、小屏返回退栈、弹窗锚点 | 🧩 源码 |
 
 ### 3.2 服务端 / 部署模块

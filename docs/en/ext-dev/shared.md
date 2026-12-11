@@ -65,7 +65,7 @@ Two rules learned the hard way:
 | `directory-picker` | Shared directory picker component (`DirectoryPicker`) | 🧩 source |
 | `ext-lazy` | Lazy-extension dynamic views (`LazyMount` / `lazyExtView`) | 📄 concept in [lazy loading](/en/guide/ext-lazy-loading.md); source |
 | `dialog-corner-group` | Dialog corner button cluster (🤖 / 🔧 / ⛶ / ⇱ left of ✕) | 🧩 source |
-| `git-ops-client/*` | Shared git menu / branch panel / graph view / commit card | 📄 see [aiti-git-ops](/extensions/aiti-git-ops.md), [session-manager](/extensions/session-manager.md); source |
+| `git-ops-client/*` | Shared git menu / branch panel / graph view / commit card | 📄 see [session-manager](/extensions/session-manager.md), [extension services](/en/guide/ext-services.md); source |
 | `path-crumbs` / `menu-row` / `clipboard` / `dedupe-fetch` / `overlay-back-client` / `popup-anchor` | Breadcrumbs, menu rows, clipboard, request dedupe, small-screen back stack, popup anchoring | 🧩 source |
 
 ### 3.2 Server / deployment modules
