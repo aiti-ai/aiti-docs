@@ -19,7 +19,7 @@ The pi-web management surface for `@aiti-ai/pi-secret-vault` (toolbar key icon �
 - Add / rotate with a write-only value field (browser → local server → encrypted vault, never logged)
 - Reveal: display + copy in this browser only (`cache-control: no-store`)
 - Delete: two-step confirmation; mounted tokens become invalid (guarded)
-- Lock/unlock; **unlock-mode switch**: keyfile ↔ OS keychain (regenerates the master key and re-encrypts the whole vault, with confirmation)
+- Bottom-left icon bar: lock/unlock, refresh and the unlock-mode switch (keyfile ↔ OS keychain; regenerates the master key and re-encrypts the whole vault, with confirmation). The top of the panel keeps status text only — on a phone the old text buttons ate a full row
 
 **Sessions tab**
 
