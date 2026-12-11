@@ -9,7 +9,7 @@ ext:
   soul: 库在你手，令牌给 AI。
   type: pi-plugin
   category: pi 插件
-  version: 0.3.5
+  version: 0.3.6
   status: active
   author: aiti-ai
   publisher: aiti-ai
