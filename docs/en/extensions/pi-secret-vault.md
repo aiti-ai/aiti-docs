@@ -47,6 +47,14 @@ runtime:   substitutes the real value at tool-execution time
 | `vault_list {tag?}` | Alias, scope, description, tags, version, last use — **never values** |
 | `vault_get {alias}` | The stable token `rsec_<hash8>` plus the usage contract; actionable errors for not-initialized / locked / unknown alias |
 
+## Looking up a masked value
+
+`rsec_<hash8>` in the chat is a placeholder, not the password itself. To get the value back:
+
+- **Search the token in the pi-web vault dialog**: paste the token (or the whole line) into the search box to locate the alias, then **Reveal** — tokens are derived from the alias, so a token search equals an alias search (see [aiti-secret-vault](./aiti-secret-vault.md)). Vault-stable tokens only; purely session-scoped placeholders are not in the vault (use `/secret list` or the next bullet)
+- **Ask the AI to write it to a file, then open the file in your terminal**: tool arguments are restored to the real value, so the file lands with plaintext (masking only rewrites text entering the model); open it in your terminal with an editor or `cat`, and let the AI pick the path. ⚠️ **Delete the file when you are done** (plaintext on disk is another copy of the secret), and do not paste the content back into the chat (it gets masked again)
+- **In the TUI**: `/vault reveal <alias>` shows a dialog + clipboard only, never the transcript
+
 ## Storage, unlock and threat model
 
 ```text
