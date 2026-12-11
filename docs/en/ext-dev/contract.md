@@ -31,6 +31,7 @@ contract. Source of truth: host `lib/ext/types.ts` (`PiWebExtension`).
 | `takeover` | `string[]` | — | Exclusive takeover declaration: multiple declarers of the same capability = conflict; one effective winner is arbitrated (does not block loading; conflicts surface in the extman panel). Distinct from `ui.provides` (EXT_PROVIDES built-in takeovers, a legacy special case) |
 | `startupPriority` | `number` | — | Server startup priority: higher starts earlier (default 0; same priority keeps scan order, stable), shutdown in symmetric reverse. For infrastructure extensions (e.g. event-bus = 100) that must be ready before consumers. Affects start/stop order only, not dependsOn semantics |
 | `publicApi` | `string[]` | — | Cross-origin GET whitelist for API paths: elements are paths after `/api/extensions/<id>/` (joined with `"/"`, e.g. `"cpu-meter.js"`), exact match. For read-only assets injected into arbitrary pages server-side (cross-site `<script src>` is double-blocked by the request-security gate + ORB by default). Security boundary: GET only + exact paths; writes and undeclared paths still go through the default gate |
+| `keybindings` | `ExtKeybindingDeclaration[]` | — | Default shortcuts (also accepted from `package.json` `piWeb.keybindings`; the entry wins): `{ command, key, mac?, win?, linux?, when?, repeat?, title? }`. They travel with the client manifest, so a key is live on the **first frame** without materializing the bundle; disabling the extension removes them → see §7 |
 
 ## 2. `server` hooks
 
@@ -91,3 +92,56 @@ declare module ">dev-repo/ext" {
 Note: this typing only works when developing **inside the host repo** (dev-exts etc.); external
 extension entries are plain objects (loaded directly by jiti, no type-checking pass). Contracts are
 "type-level documentation" with no runtime effect.
+
+## 7. Keyboard shortcuts (keybindings)
+
+The host side is a **registry with a single dispatcher** (`lib/ext/keybindings*.ts`); an extension
+only contributes content:
+
+```json
+"piWeb": {
+  "protocol": "1.0",
+  "extensions": [{ "id": "my-ext", "entry": "./index.ts" }],
+  "keybindings": [
+    { "command": "composer.openModelSelector", "key": "mod+shift+m",
+      "when": "!terminalFocus && !dialogOpen", "title": "i18n:kb.selectModel" }
+  ]
+}
+```
+
+| Field | Semantics |
+|---|---|
+| `command` | A host action (`composer.*` / `core.*`) or the extension's own `ext.<id>.*`; binding another extension's **private** action is refused at dispatch (`canBind`) |
+| `key` / `mac` / `win` / `linux` | `key` applies everywhere, platform fields override it; `mod` is ⌘ on macOS and Ctrl elsewhere; `[KeyM]` names a physical key (layout independent); two strokes separated by a space make a chord (`ctrl+k ctrl+j`) |
+| `when` | Boolean expression over context keys with `== != < > <= >=` (`platform == mac`, `dialogOpen > 0`); an **unknown identifier is false** (fail closed); the editor flags unknown keys |
+| `title` | Display name; `i18n:<key>` resolves against this extension's `ui.i18n` table |
+| `repeat` | First press only by default; `true` allows key repeat |
+
+**At runtime** (client ctx):
+
+| API | Semantics |
+|---|---|
+| `ctx.actions.define({ id, title, category, public?, when?, run })` | Registers an action (the id is forced to `ext.<own id>.`; only `public: true` may be bound by others or the user); returns a disposer |
+| `ctx.keybindings.register({ command, key, when })` | Adds one binding at runtime (dynamic keys, user-shaped cases); returns a disposer; the host unwinds it on hot reload/removal |
+| `ctx.contexts.set(key, value)` | Writes a `when` context key (prefixed `ext.<own id>.` automatically) |
+
+**Read/manage** (client services):
+
+| Service | Fields |
+|---|---|
+| `pi-web.keybindings` | `label(command)` · `active()` (what would fire right now) · `snapshot()` / `subscribe()` · `document()` / `save()` (the user layer) · `defaults(command)` / `removalFor(command, spec)` (the removal a rebind writes) |
+| `pi-web.actions` | `list()` / `run(id)` / `subscribe()` (command catalog, panels and cards) |
+| `pi-web.contexts` | `get()` / `snapshot()` / `subscribe()` (read-only view of the `when` values) |
+
+**Control hints**: any element with `data-aiti-shortkey="<command>"` gets the live chord appended to
+its `title`, updated on a rebind or a disable without a re-render — extension DOM included.
+`aria-keyshortcuts` stays the component's own (W3C spelling, via `useKeybindingLabel` +
+`ariaKeyShortcut()`).
+
+**Semantics**: four layers (core defaults → extension manifests → runtime → user overrides; the later
+layer wins and evaluation stops at the first match). The user layer supports `{command, key}` to
+rebind, `{command: "-x"}` to remove a default, `{command: "", key}` to swallow a chord and
+`enabled: false` to disable without deleting the declaration; it lives in
+`~/.pi/agent/pi-web-bindings.json` (atomic write, lock, corrupt file set aside) and syncs across tabs
+of one browser over a `BroadcastChannel`. **Rebinding moves the action**: the manager also writes a
+removal covering mac, win and linux.

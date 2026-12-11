@@ -181,6 +181,7 @@ export const enSidebar = sidebar({
         "aiti-plan-review.md",
         "aiti-float.md",
         "aiti-app-center.md",
+        "aiti-hotkeys.md",
         "aiti-toolbox.md",
         "aiti-ctx-meter.md",
         "aiti-session-cards.md",

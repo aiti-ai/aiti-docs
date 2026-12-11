@@ -31,6 +31,7 @@ tags: [ext-dev, contract, reference]
 | `takeover` | `string[]` | — | 独占接管声明：同能力多家声明 = 冲突，仲裁单家生效（不阻断加载，冲突进 extman 面板）。注意与 `ui.provides`（EXT_PROVIDES 内置能力接管，历史特例）区分 |
 | `startupPriority` | `number` | — | 服务端启动优先级：大者先启动（默认 0，同优先级按扫描序稳定排序），关停对称反序。用途：基础设施扩展（如 event-bus = 100）先于消费方就绪。只影响启停顺序，不碰 dependsOn 语义 |
 | `publicApi` | `string[]` | — | 允许跨域 GET 的 API 路径白名单：元素为 `/api/extensions/<id>/` 后的路径（`"/"` 连接，如 `"cpu-meter.js"`），精确匹配。用途：服务端注入任意页面的只读资产（跨站 `<script src>` 默认被请求安全门禁 + ORB 双拦）。安全边界：仅 GET + 精确路径，写操作与未声明路径仍走默认门禁 |
+| `keybindings` | `ExtKeybindingDeclaration[]` | — | 默认快捷键（也可写在 `package.json` 的 `piWeb.keybindings`，入口声明优先）：`{ command, key, mac?, win?, linux?, when?, repeat?, title? }`。随客户端清单下发，**首帧生效、不需 bundle 物化**；停用扩展即撤键位 → 见 §7 |
 
 ## 2. `server` 钩子
 
@@ -88,3 +89,46 @@ declare module ">dev-repo/ext" {
 
 注意：这套类型只在**宿主仓内开发**（dev-exts 等）时可用；外部扩展 entry 是裸对象（jiti 直接加载，
 无类型检查环节）。契约本质是「类型级文档」，无运行时效果。
+
+## 7. 快捷键注册（keybindings）
+
+宿主侧是一个**注册表 + 单一分发器**（`lib/ext/keybindings*.ts`），扩展只提供"内容"：
+
+```json
+"piWeb": {
+  "protocol": "1.0",
+  "extensions": [{ "id": "my-ext", "entry": "./index.ts" }],
+  "keybindings": [
+    { "command": "composer.openModelSelector", "key": "mod+shift+m",
+      "when": "!terminalFocus && !dialogOpen", "title": "i18n:kb.selectModel" }
+  ]
+}
+```
+
+| 字段 | 语义 |
+|---|---|
+| `command` | 宿主动作（`composer.*` / `core.*`）或本扩展自己的 `ext.<id>.*`；绑别的扩展的**私有**动作会被运行期拒绝（`canBind`） |
+| `key` / `mac` / `win` / `linux` | `key` 全平台，平台字段覆盖；`mod` = macOS ⌘、其余 Ctrl；`[KeyM]` 是物理键（布局无关）；两段键用空格分隔（`ctrl+k ctrl+j`） |
+| `when` | 上下文布尔表达式，支持 `== != < > <= >=`（`platform == mac`、`dialogOpen > 0`）；**未知标识符 = false**（fail-closed）；编辑器里未知键标黄 |
+| `title` | 展示名；`i18n:<key>` 走本扩展 `ui.i18n` 表 |
+| `repeat` | 默认只响应首次按下；`true` 允许按住连发 |
+
+**运行时**（客户端 ctx）：
+
+| API | 语义 |
+|---|---|
+| `ctx.actions.define({ id, title, category, public?, when?, run })` | 注册动作（id 强制 `ext.<自身 id>.` 前缀；`public: true` 才允许别的扩展/用户绑它）；返回 disposer |
+| `ctx.keybindings.register({ command, key, when })` | 运行时加一条键位（动态键位/用户态场景）；返回 disposer；扩展热重载时宿主自动回收 |
+| `ctx.contexts.set(key, value)` | 写 `when` 用的上下文键（自动前缀 `ext.<自身 id>.`） |
+
+**只读/管理面**（客户端服务）：
+
+| 服务 | 字段 |
+|---|---|
+| `pi-web.keybindings` | `label(command)`（当前键位的显示形式）· `active()`（此刻会触发的条目）· `snapshot()` / `subscribe()` · `document()` / `save()`（用户层读写）· `defaults(command)` / `removalFor(command, spec)`（改键时写撤销条目） |
+| `pi-web.actions` | `list()` / `run(id)` / `subscribe()`（命令目录、面板与卡片共用） |
+| `pi-web.contexts` | `get()` / `snapshot()` / `subscribe()`（`when` 上下文只读视图） |
+
+**控件提示**：给任意元素加 `data-aiti-shortkey="<command>"`，宿主 binder 会把当前键位拼进 `title`，改键/停用后即时更新（不重渲染、扩展 DOM 同样生效）。`aria-keyshortcuts` 仍由组件自己设置（W3C 拼写，可用 `useKeybindingLabel` + `ariaKeyShortcut()`）。
+
+**语义**：四层（核心默认 → 扩展清单 → 运行时 → 用户覆盖，后者赢，命中即止）；用户层支持 `{command, key}` 改键、`{command: "-x"}` 删默认、`{command: "", key}` 吞键、`enabled: false` 停用；用户层存 `~/.pi/agent/pi-web-bindings.json`（原子写 + 锁 + 损坏隔离），同浏览器多标签经 `BroadcastChannel` 同步。**改键 = 移动**：管理器同时写一条覆盖 mac/win/linux 的撤销条目。
