@@ -175,7 +175,9 @@ async function save(ops, merge) {
 ## 7. Reference implementation
 
 - Host: [`lib/kv-store.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/lib/kv-store.ts), [`app/api/kv/route.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/app/api/kv/route.ts)
-- First consumer: the **aiti-folder search history** (category `folder.search-history`, keys `global` + `project:<root>`; `localStorage` stays the instant copy, the server merges by `ifRev`)
+- Consumers: the **aiti-folder search history** (category `folder.search-history`, keys `global` + `project:<root>`; `localStorage` stays the instant copy, the server merges by `ifRev`)
   - [`search-history.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/extensions/aiti-folder/client/src/search-history.ts) (local model + project/global merge)
   - [`search-history-sync.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/extensions/aiti-folder/client/src/search-history-sync.ts) (GET/POST/clear transport + fail-soft)
+- Second consumer: the **session-manager session search** (category `session.search-history`, one global list; shared modules `@aiti-ai/ext-shared/search-history` + `search-history-sync`)
+  - [`use-search-history.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/extensions/session-manager/client/src/sidebar/use-search-history.ts)
 - Tests: [`lib/kv-store.test.mjs`](https://github.com/aiti-ai/aiti-ai/blob/main/lib/kv-store.test.mjs), [`app/api/kv/route.test.mjs`](https://github.com/aiti-ai/aiti-ai/blob/main/app/api/kv/route.test.mjs)

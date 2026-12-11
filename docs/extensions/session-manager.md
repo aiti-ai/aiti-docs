@@ -43,6 +43,7 @@ aiti-agent（pi-web）的跨项目会话管理扩展：tag 树 + 颜色、收藏
 - **外部 agent 行（ext 行）视图层管理**：dock/面板 📦 菜单对 zcode/cursor 等外部源行「从列表移除」——纯视图层收进**归档分组**，源数据不动，归档行可随时 reopen（恢复 + ⚡ 接管），永不丢数据；不提供彻底删除。
 - **tag 数据实时同步**：tag 变更经 aiti-event-bus 帧驱动刷新——跨 tab/实例即时生效，无轮询。
 - **高级搜索**（sider dock）：搜索框旁「高级」toggle——All Sessions 全量下按 agent/tag 过滤，结果行带 agent 徽标。
+- **搜索历史**：All Sessions 搜索框带历史——↑/↓ 快速切换、时钟列表选择、单条删除/清空；本地即时 + 宿主 `/api/kv`（category `session.search-history`）跨浏览器同步。
 - **归档完整性守护**：归档/移动自动释放 idle handle；`.pwarc` 提取完整性校验。
 - **多 agent 水位**：trae 等后台定时刷新以内容级时间戳判「有更新」，不再被 db mtime 误触发。
 - **自愈**：zcode 双行/无标——列表请求驱动自愈 + 站位行注册表兜底 + sync GC 防误删。

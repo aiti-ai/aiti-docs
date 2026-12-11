@@ -175,7 +175,9 @@ async function save(ops, merge) {
 ## 7. 参考实现
 
 - 宿主实现：[`lib/kv-store.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/lib/kv-store.ts)、[`app/api/kv/route.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/app/api/kv/route.ts)
-- 首个消费方：**aiti-folder 搜索历史**（category `folder.search-history`，`global` + `project:<root>` 两类 key；本地 `localStorage` 即时可用，服务端按 `ifRev` 合并）
+- 消费方：**aiti-folder 搜索历史**（category `folder.search-history`，`global` + `project:<root>` 两类 key；本地 `localStorage` 即时可用，服务端按 `ifRev` 合并）
   - [`search-history.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/extensions/aiti-folder/client/src/search-history.ts)（本地模型 + 按项目/全局合并）
   - [`search-history-sync.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/extensions/aiti-folder/client/src/search-history-sync.ts)（GET/POST/clear 传输 + 失败降级）
+- 第二个消费方：**session-manager 会话搜索**（category `session.search-history`，只有全局列表；共享模块 `@aiti-ai/ext-shared/search-history` + `search-history-sync`）
+  - [`use-search-history.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/extensions/session-manager/client/src/sidebar/use-search-history.ts)
 - 测试：[`lib/kv-store.test.mjs`](https://github.com/aiti-ai/aiti-ai/blob/main/lib/kv-store.test.mjs)、[`app/api/kv/route.test.mjs`](https://github.com/aiti-ai/aiti-ai/blob/main/app/api/kv/route.test.mjs)
