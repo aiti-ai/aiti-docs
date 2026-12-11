@@ -172,6 +172,16 @@ async function save(ops, merge) {
 - 需要演进时读旧值做迁移再写回；KV 不理解你的值，也不做迁移。
 - 删除一个 category 只能清空（`clear`）或手动删文件；没有「删 category」接口（保留 rev 可避免其他客户端误判）。
 
+已知 category（搜索历史，代码常量见 `@aiti-ai/ext-shared/search-history-categories`）：
+
+| category | 用在哪 |
+|---|---|
+| `folder.search-history` | aiti-folder 文件/文档/内容搜索（按项目 + 全局） |
+| `session.search-history` | 会话列表搜索共享：侧栏、All Sessions 面板、All Sessions 工具条、会话选择器 |
+| `session-viewer` / `session-tags` / `session-workspaces` | 归档消息查看、tag 管理、workspace 管理 |
+| `doc-center.search-history` | 文档中心 |
+| `app-center` / `extman` / `toolbox` / `prompts` / `codehub` / `channels` / `helper` / `proc-tree` / `git-review` / `plan-first` / `model-wizard` / `ai-usage` | 对应扩展的搜索框（各自独立） |
+
 ## 7. 参考实现
 
 - 宿主实现：[`lib/kv-store.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/lib/kv-store.ts)、[`app/api/kv/route.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/app/api/kv/route.ts)

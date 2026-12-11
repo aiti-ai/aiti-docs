@@ -65,7 +65,7 @@ import { DockBody, present } from "@aiti-ai/ext-shared/ext-float-dock";
 | `dialog-corner-group` | 弹窗右上角按钮簇（🤖 / 🔧 / ⛶ / ⇱ 统一挤在 ✕ 左侧） | 🧩 源码 |
 | `git-ops-client/*` | 共享 git 菜单 / 分支面板 / 图视图 / 提交卡 | 📄 见 [session-manager](/extensions/session-manager.md)、[扩展服务规范](/guide/ext-services.md)；源码 |
 | `path-crumbs` / `menu-row` / `clipboard` / `dedupe-fetch` / `overlay-back-client` / `popup-anchor` | 面包屑、菜单行、剪贴板、请求去重、小屏返回退栈、弹窗锚点 | 🧩 源码 |
-| `search-history` / `search-history-sync` | 搜索框历史：本地即时副本 + 宿主 `/api/kv` 同步（`ifRev` 合并）、按项目/全局列表、↑/↓ 漫游 | 📄 [通用 KV](/ext-dev/kv.md)；API 源码 |
+| `search-history` / `search-history-sync` / `use-search-history` / `search-history-ui` / `search-history-categories` | 搜索框历史全家桶：本地即时副本 + 宿主 `/api/kv` 同步（`ifRev` 合并）、按项目/全局列表、↑/↓ 漫游、时钟/列表/整框组件、category 注册表 | 📄 [通用 KV](/ext-dev/kv.md)；API 源码 |
 
 ### 3.2 服务端 / 部署模块
 

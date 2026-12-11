@@ -67,7 +67,7 @@ Two rules learned the hard way:
 | `dialog-corner-group` | Dialog corner button cluster (🤖 / 🔧 / ⛶ / ⇱ left of ✕) | 🧩 source |
 | `git-ops-client/*` | Shared git menu / branch panel / graph view / commit card | 📄 see [session-manager](/extensions/session-manager.md), [extension services](/en/guide/ext-services.md); source |
 | `path-crumbs` / `menu-row` / `clipboard` / `dedupe-fetch` / `overlay-back-client` / `popup-anchor` | Breadcrumbs, menu rows, clipboard, request dedupe, small-screen back stack, popup anchoring | 🧩 source |
-| `search-history` / `search-history-sync` | Search-box history: instant local copy + host `/api/kv` sync (`ifRev` merge), per-project/global lists, Up/Down walk | 📄 [generic KV](/en/ext-dev/kv.md); API in source |
+| `search-history` / `search-history-sync` / `use-search-history` / `search-history-ui` / `search-history-categories` | The search-history kit: instant local copy + host `/api/kv` sync (`ifRev` merge), per-project/global lists, Up/Down walk, clock/list/field components, category registry | 📄 [generic KV](/en/ext-dev/kv.md); API in source |
 
 ### 3.2 Server / deployment modules
 

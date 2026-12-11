@@ -172,6 +172,16 @@ async function save(ops, merge) {
 - To evolve, read the old value, migrate, write back; the KV does not understand or migrate your values.
 - A category can only be cleared (`clear`) or deleted by hand; there is no "delete category" API (keeping the revision avoids false conflicts on other clients).
 
+Known categories (search histories; the constants live in `@aiti-ai/ext-shared/search-history-categories`):
+
+| category | Used by |
+|---|---|
+| `folder.search-history` | aiti-folder file/docs/content search (per project + global) |
+| `session.search-history` | Session-list searches: sidebar, All Sessions panel, All Sessions toolbar, session pickers |
+| `session-viewer` / `session-tags` / `session-workspaces` | Archived-message viewer, tag manager, workspace manager |
+| `doc-center.search-history` | Doc center |
+| `app-center` / `extman` / `toolbox` / `prompts` / `codehub` / `channels` / `helper` / `proc-tree` / `git-review` / `plan-first` / `model-wizard` / `ai-usage` | The matching extension's search box (independent) |
+
 ## 7. Reference implementation
 
 - Host: [`lib/kv-store.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/lib/kv-store.ts), [`app/api/kv/route.ts`](https://github.com/aiti-ai/aiti-ai/blob/main/app/api/kv/route.ts)
