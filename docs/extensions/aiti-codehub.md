@@ -12,7 +12,7 @@ ext:
   soulEn: "Requirements, branches and sessions in one place."
   type: extension
   category: 研发协作
-  version: "0.1.7"
+  version: "0.1.8"
   status: active
   # Broken published versions, each with its own cause. aiti-extman reads this catalog at startup
   # and replaces a matching install with `fixedIn` (the shared-deps reconcile never upgrades a
