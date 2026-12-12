@@ -1,0 +1,114 @@
+{
+  "affiliate": {
+    "alibaba": {
+      "link": "",
+      "note": "阿里云百炼新客云大使返佣 25-45% 现金；注册即领"
+    },
+    "tencent-hunyuan": {
+      "link": "",
+      "note": "腾讯云混元推广大使 CPS：新客首单返佣 30%，综合最高 35% 现金"
+    },
+    "zhipu": {
+      "link": "",
+      "note": "智谱 GLM：新用户注册送 2000 万 GLM-4.5-Air Tokens（≈58 元）"
+    },
+    "siliconflow": {
+      "link": "",
+      "note": "硅基流动：新用户实名送券；邀请双方各得 16 元；充值消费 10% 代金券返还"
+    },
+    "moonshot": {
+      "link": "",
+      "note": "Kimi（月之暗面）：新用户注册送额度"
+    }
+  },
+  "freeModels": {
+    "pi-freeflow": {
+      "npm": "npm:pi-freeflow",
+      "name": "Freeflow",
+      "desc": "上游 30 个免费模型（12 OpenCode Zen + 16 KiloCode 网关 + 1 Cline + 8 OVHcloud），最高 1M 上下文；BYO 中继池轮询破限流",
+      "note": "本地代理 127.0.0.1:28180；429/504 自动冷却，Zen→Kilo 兜底需显式开 PI_FREEFLOW_ZEN_KILO_FAILOVER；/freeflow status|list|use 管理；第三方扩展（上游 trefeon），非本团队维护",
+      "url": "https://github.com/trefeon/pi-freeflow",
+      "models": [
+        "crouton-alpha-free · Zen · 1M / 270K / 视觉",
+        "inkling-2-small-free · Zen · 1M / 131K / 视觉",
+        "iceman-free · Zen · 262K / 131K",
+        "mimo-v2.6-flash-free · Zen · 1M / 131K",
+        "deepseek-v4.1-flash-free · Zen · 1M / 393K / 视觉",
+        "nemotron-3.5-super-vl-free · Zen · 1M / 236K / 视觉",
+        "nvidia/nemotron-3-ultra-550b-a55b:free · Kilo · 1M / 183K",
+        "liquid/lfm-3-1.7b:free · Kilo · 262K / 8K",
+        "cline/nemotron-3.5-super-vl · Cline",
+        "ovh-free/Qwen3.8-27B · OVH · 免费端点",
+        "…共 30 个（12 Zen + 16 Kilo + 1 Cline + 8 OVH），装后 /freeflow list 查看全量"
+      ]
+    },
+    "pi-free": {
+      "npm": "npm:pi-free",
+      "name": "Free",
+      "desc": "多网关免费模型聚合（Kilo / Cline / LLM7 / FastRouter / Ollama Cloud / StepFun…），OpenCode 免费档以 opencode-free 注册，另带 OpenRouter 免费视图",
+      "note": "默认只显示免费模型（/toggle-<provider> 切全量目录）；当前模型报错自动切换其他免费模型；/pi-free-health 诊断",
+      "url": "https://github.com/apmantza/pi-free",
+      "models": [
+        "Kilo / Cline / LLM7 / FastRouter 多网关免费档",
+        "Ollama Cloud · StepFun 等",
+        "opencode-free（OpenCode 免费档）· /toggle-openrouter 免费视图",
+        "自带 Coding Index 评分与不可用模型自动探测"
+      ]
+    },
+    "pi-bansos": {
+      "npm": "npm:pi-bansos",
+      "name": "Bansos",
+      "desc": "OpenCode Zen + KiloCode 双上游免费档（19 个精选：9 Zen + 10 Kilo），本地 127.0.0.1:18080 代理，免账号免 API Key",
+      "note": "Zen 免费额度按出口 IP 计：429 时 /bansos warp on 用 WARP 换 IPv6 /64 再试，或走免费中转（Cloudflare / Vercel）；Kilo 侧约 200 请求/小时/IP；/bansos 看健康与开关",
+      "url": "https://www.npmjs.com/package/pi-bansos",
+      "models": [
+        "hy4-flash-free · Zen · 1M / 65K / 视觉",
+        "iceman-free · Zen · 262K / 131K",
+        "mimo-v2.6-flash-free · Zen · 200K / 32K / 视觉",
+        "deepseek-v4.1-flash-free · Zen · 320K / 64K / 视觉",
+        "nemotron-3.5-super-vl-free · Zen · 1M / 131K / 视觉",
+        "seaglass-alpha-free · Zen · 1M / 131K",
+        "flint-40b-free · Zen · 262K / 65K",
+        "nvidia/nemotron-3-ultra-550b-a55b:free · Kilo · 1M / 65K",
+        "baidu/ernie-5.5-flash-preview:free · Kilo · 1M / 921K",
+        "openrouter/free · Kilo · 200K / 65K / 视觉",
+        "…共 19 个（9 Zen + 10 Kilo），装后 /bansos 查看全量"
+      ]
+    },
+    "pi-free-bridge": {
+      "npm": "npm:pi-free-bridge",
+      "name": "Free Bridge",
+      "desc": "只注册 OpenCode Zen 匿名免费档（provider 用 oc-sdk-zen），自带门禁头契约；免 API Key，也不用装 opencode",
+      "note": "有 Bun 就直接跑包内 relay.mjs（无需额外下载）；没 Bun 才从 release 取约 110MB 单文件 relay，在菜单里装/更新；/free-bridge-doctor 修模型列表",
+      "url": "https://github.com/Deury08/pi-free-bridge",
+      "models": [
+        "oc-sdk-zen/<模型>（前缀固定，目录随上游免费榜变动）",
+        "常见项：deepseek-v4.1-flash-free / iceman-free / big-pickle",
+        "…上游发布即自动进选择器，退役自动消失"
+      ]
+    },
+    "@zeldrisho/pi-opencode-free": {
+      "npm": "npm:@zeldrisho/pi-opencode-free",
+      "name": "OpenCode Free (zeldrisho)",
+      "desc": "OpenCode 免费档接入 Pi（/model 里前缀 opencode-free），免账号 / 免 API Key / 免装 OpenCode；打开模型选择器时实时刷新目录",
+      "note": "免费额度由 OpenCode 控制，429 时错误里带重置时间；长会话自动分段摘要再合并，不换模型也不改思考级别",
+      "url": "https://github.com/zeldrisho/pi-packages/tree/main/packages/pi-opencode-free",
+      "models": [
+        "/model 里输 opencode-free 过滤可用模型",
+        "…目录随上游免费榜动态同步，无固定清单"
+      ]
+    },
+    "@tduyng/pi-opencode-z": {
+      "npm": "npm:@tduyng/pi-opencode-z",
+      "name": "OpenCode Zen (tduyng)",
+      "desc": "Zen 模型（含免费档）接进 Pi，但请求交给本机 opencode 服务器代发——绕开免费档对非 OpenCode 来源的 403；免 API Key",
+      "note": "需本机已装并登录 opencode（由它发起上游请求）；provider 名 opencode-z，pi 的工具经 MCP 反代执行；配置 \"models\": \"free\" 只留免费档，/opencode-z models 看清单",
+      "url": "https://gitlab.com/tduyng/pi-agent/-/tree/main/extensions/pi-opencode-z",
+      "models": [
+        "opencode-z/mimo-v2.6-flash-free（示例）",
+        "免费档优先列出，Zen 目录启动时实时读取",
+        "…可用范围取决于本机 opencode 登录的账号"
+      ]
+    }
+  }
+}
