@@ -12,7 +12,7 @@ ext:
   soul: 快捷键应当长在键盘上，而不是文档里。
   type: aiti-ext
   category: 系统工具
-  version: "0.1.0"
+  version: "0.1.1"
   status: experimental
   author: aiti-ai
   publisher: aiti-ai
