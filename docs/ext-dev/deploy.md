@@ -63,6 +63,22 @@ curl http://127.0.0.1:<端口>/api/extensions/status
 - **唯一事实源是 `package.json` 的 `version`**（发布流程维护）；entry 里的 `version` 字段只是
   老扩展兜底，新扩展禁写。
 - 注册表/extman/manifest 显示的版本都来自 package.json（缺失才回退 entry 值）。
+- **宿主版本下限（`piWeb.host`）**：扩展用到较新 pi-web 才有的 core 能力时，在 `package.json` 声明版本范围，
+  可选 `hostFeatures` 标注功能名 → 引入版本：
+
+  ```jsonc
+  "piWeb": {
+    "protocol": "1.0",
+    "host": ">=0.22.0",
+    "hostFeatures": { "session-restart": "0.22.0" }
+  }
+  ```
+
+  范围支持 `>=` `>` `<=` `<` `=` `^` `~`、部分版本（`0.22` / `0.22.x`）、`*`、`||` 与连字符区间；排序按 fork 版本
+  `X.Y.Z-aiti.N` 的 dpkg 语义（`0.22.1-aiti.2 > 0.22.1 > 0.22.0`），不是 npm semver 的 prerelease 语义。extman 在
+  **替换旧版本之前**预检：不满足时返回 `host_incompatible` 并弹「升级 pi-web / 仍然安装」（覆盖写进安装元数据），
+  批量更新逐项跳过；宿主加载时对绕过安装器的扩展告警并标徽，`PI_WEB_EXT_HOST_STRICT=1` 才拒载。发布门禁会拒绝
+  「下限高于当前仓内 pi-web 版本」的扩展——扩展不得先于宿主发版。未声明 = 旧扩展，零影响。
 - 配套发布纪律（私仓验证 → 官方源）见各发布仓文档；文档站登记见
   [ext 元数据规范](/extensions/spec.md)。
 
@@ -74,4 +90,5 @@ curl http://127.0.0.1:<端口>/api/extensions/status
 | client 改动不生效 | 浏览器刷新了吗？bundle 路径与 entry `client` 字段一致吗？ |
 | API 404 | 未命中路径必须显式 `return null`（宿主按 null 判 404，返回 undefined 亦同）；检查路由拼接：`/api/extensions/<id>/<path...>` |
 | 依赖的扩展不在 | extman 详情看依赖解析（`dependsOn` 声明式警告，不阻断加载——运行时自己降级） |
+| 安装/更新被拦「需 pi-web ≥ X」 | 扩展声明了 `piWeb.host`；先升级 pi-web（更新中心），或确认可用后点「仍然安装」 |
 | dev 扩展在生产看不到 | dev 实例根是 `~/.pi/web-dev/extensions/`，生产装 `~/.pi/web/extensions/` |
