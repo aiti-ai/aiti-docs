@@ -12,8 +12,15 @@ ext:
   soulEn: "Requirements, branches and sessions in one place."
   type: extension
   category: 研发协作
-  version: "0.1.6"
+  version: "0.1.7"
   status: active
+  # Broken published versions, each with its own cause. aiti-extman reads this catalog at startup
+  # and replaces a matching install with `fixedIn` (the shared-deps reconcile never upgrades a
+  # version that already satisfies its range, so this is the only path that reaches such installs).
+  brokenVersions:
+    - version: "0.1.6"
+      reason: "工作项面板打开即抛 ReferenceError：workitems.tsx 使用 apiUrl 但未 import（bundle 里没有绑定）。"
+  fixedIn: "0.1.7"
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw

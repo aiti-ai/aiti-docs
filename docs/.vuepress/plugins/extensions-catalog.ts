@@ -42,6 +42,16 @@ export interface ExtCatalogEntry {
   category?: string;
   version?: string;
   status?: string;
+  /**
+   * Versions of this extension that are known to be broken, each with its own cause.
+   * Consumed by aiti-extman's auto-heal: an installed version listed here is replaced by
+   * `fixedIn` after boot (the shared-deps reconcile only satisfies version ranges, so it never
+   * replaces a version that already fits). Keep it here — the catalog is already the batch
+   * source every install reads, so no separate status file is needed.
+   */
+  brokenVersions?: { version: string; reason?: string }[];
+  /** The published version that carries the fix for the entries above. Without it, no auto-heal. */
+  fixedIn?: string;
   author?: string;
   /** 发行者（发布/维护方，如 aiti-ai）；比 author 更明确的发布主体标识。 */
   publisher?: string;
@@ -120,6 +130,18 @@ const extensionsCatalog = (): PluginObject => {
         category: raw.category ?? "",
         version: raw.version ?? "",
         status: raw.status ?? "active",
+        ...(Array.isArray(raw.brokenVersions) && raw.brokenVersions.length > 0
+          ? {
+              brokenVersions: raw.brokenVersions
+                .filter((b): b is { version: string; reason?: string } => !!b && typeof b === "object" && typeof (b as { version?: unknown }).version === "string")
+                .map((b) => ({
+                  version: String(b.version).trim(),
+                  ...(typeof b.reason === "string" && b.reason.trim() ? { reason: b.reason.trim() } : {}),
+                }))
+                .filter((b) => b.version.length > 0),
+            }
+          : {}),
+        ...(typeof raw.fixedIn === "string" && raw.fixedIn.trim() ? { fixedIn: raw.fixedIn.trim() } : {}),
         author: raw.author ?? "",
         publisher: raw.publisher ?? "",
         website: raw.website ?? "",
