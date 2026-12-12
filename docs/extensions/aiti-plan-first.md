@@ -12,7 +12,7 @@ ext:
   soulEn: "Think it through before touching the keyboard — plans are cheapest when written first."
   type: aiti-ext
   category: 开发工具
-  version: "0.2.5"
+  version: "0.2.6"
   status: active
   author: aiti-ai
   publisher: aiti-ai

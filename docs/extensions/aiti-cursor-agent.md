@@ -12,7 +12,7 @@ ext:
   soul: Cursor 的会话，也进 All Sessions。
   type: aiti-ext
   category: 会话管理
-  version: "0.1.19"
+  version: "0.1.20"
   status: beta
   author: aiti-ai
   publisher: aiti-ai

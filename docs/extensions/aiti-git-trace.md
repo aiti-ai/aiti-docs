@@ -11,7 +11,7 @@ ext:
   soul: AI 改过的每一行都有账。
   type: aiti-ext
   category: 系统工具
-  version: "0.2.26"
+  version: "0.2.27"
   status: active
   author: aiti-ai
   publisher: aiti-ai

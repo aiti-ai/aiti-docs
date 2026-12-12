@@ -12,7 +12,7 @@ ext:
   soulEn: "Requirements, branches and sessions in one place."
   type: extension
   category: 研发协作
-  version: "0.1.5"
+  version: "0.1.6"
   status: active
   author: aiti-ai
   publisher: aiti-ai
