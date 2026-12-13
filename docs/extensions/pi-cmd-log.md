@@ -40,7 +40,7 @@ pi 插件，零侵入记录 bash 工具调用的**完整输出**。AI 看到的�
   tee 是有界写入：全量透传给下游，但每个日志文件最多保留
   `PI_CMD_LOG_MAX_TEE_BYTES`（默认 100 MiB）。
 - **日志头注释 + 分隔线**：每个 tee 文件开头是命令说明注释，随后
-  `---- full output from: <上游命令> ----` 分隔线，之后是原始字节流；
+  `---` 分隔线（上一行注明这是哪个上游命令的原始输出），之后是原始字节流；
   二进制按分隔线截取即可恢复。
 - **截断持久化**：pi 自身把超长输出截断到 /tmp temp file 时，插件异步转存进持久目录。
 - **会话索引**：每条 bash 调用一行 JSONL（原始命令 / 实际执行 / exitCode / 时长 /
@@ -85,12 +85,12 @@ aiti-cmd-log 的 dock 工具条 ⚙ 提供图形管理。
 ```
 # pi-cmd-log · tee #0 · <ISO 时间> · session <id>
 # command: seq 100|grep 1|tail -5
-# this file holds everything upstream of `grep` (later stages see only its output)
----- full output from: seq 100| ----
+# content after --- is the raw output of: seq 100|
+---
 <原始流>
 ```
 
-从第一条分隔线的换行之后截取即原始数据；注释中的命令文本逐行带 `#` 前缀，不会伪造分隔线。
+从第一条 `---` 分隔线的换行之后截取即原始数据；注释中的命令文本逐行带 `#` 前缀，不会伪造分隔线。
 
 ## 查看器
 

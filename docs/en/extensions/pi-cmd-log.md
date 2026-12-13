@@ -21,7 +21,7 @@ intrusion — the model sees exactly the output it would see without it.
   everything passes through, but each log keeps at most
   `PI_CMD_LOG_MAX_TEE_BYTES` (default 100 MiB).
 - **log header + separator**: each tee file starts with a comment header
-  describing the command, then `---- full output from: <upstream> ----`,
+  describing the command, then a `---` separator (the line above names the upstream command),
   then the raw byte stream; a binary capture is recovered by cutting there.
 - **truncation persistence**: when pi truncates a long output to a /tmp temp
   file, the plugin copies it into the persistent store.
@@ -76,12 +76,12 @@ defaults. aiti-cmd-log's dock gear manages it graphically.
 ```
 # pi-cmd-log · tee #0 · <ISO time> · session <id>
 # command: seq 100|grep 1|tail -5
-# this file holds everything upstream of `grep` (later stages see only its output)
----- full output from: seq 100| ----
+# content after --- is the raw output of: seq 100|
+---
 <raw stream>
 ```
 
-Cut after the first separator line's newline to recover the original bytes;
+Cut after the first `---` separator line's newline to recover the original bytes;
 command lines are `#`-prefixed, so they cannot fake a separator.
 
 ## Viewer
