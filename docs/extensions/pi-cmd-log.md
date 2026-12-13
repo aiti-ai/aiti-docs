@@ -10,7 +10,7 @@ ext:
   soulEn: "The model sees tail's tail; the full stream lives here."
   type: pi-plugin
   category: pi 插件
-  version: 0.1.8
+  version: 0.1.9
   status: active
   author: aiti-ai
   publisher: aiti-ai
@@ -22,7 +22,7 @@ ext:
     pi install npm:@aiti-ai/pi-cmd-log
     # 或源码直连：pi -e /path/to/pi-cmd-log/src/index.ts
   license: MIT
-  tags: [pi, plugin, bash, log, tail, head, tee, full-output, debugging]
+  tags: [pi, plugin, bash, log, tail, head, grep, tee, full-output, configurable, debugging]
   installable: false  # pi 插件——装进 ~/.pi/agent，不进 aiti-agent/pi-web 扩展体系
 ---
 
