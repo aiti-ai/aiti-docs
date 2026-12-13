@@ -138,6 +138,7 @@ export const enSidebar = sidebar({
         "aiti-secret-vault.md",
         "pi-session-search.md",
         "pi-git-trace.md",
+        "pi-cmd-log.md",
         // Sessions & projects
         "session-manager.md",
         "session-manager-archive.md",
@@ -147,6 +148,7 @@ export const enSidebar = sidebar({
         "aiti-agent-manager.md",
         "sm-demo-source.md",
         // System & admin / reading UI
+        "aiti-cmd-log.md",
         "aiti-cmd.md",
         "aiti-extman.md",
         "aiti-configs.md",

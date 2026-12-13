@@ -1,0 +1,59 @@
+---
+title: aiti-cmd-log（命令日志查看器）
+icon: 📜
+ext:
+  id: aiti-cmd-log
+  name: 命令日志查看器
+  nameEn: "Command Log"
+  description: 浏览 bash 命令的完整输出——被 | tail / | head 消费丢弃的部分、pi 截断的长输出；侧栏面板按会话浏览 + 独立浮窗 tail -f 跟随运行中命令 + 下载；安装时自动注册 pi-cmd-log 插件
+  descriptionEn: "Browse the full output of bash commands — the part | tail / | head discarded and pi's truncated long output; a sidebar panel per session plus an independent tail -f follow window for running commands with download. Installing it auto-provisions the pi-cmd-log plugin."
+  soul: 被 tail 吃掉的那段，还在这里。
+  soulEn: "The part tail ate is still here."
+  type: aiti-ext
+  category: 系统工具
+  version: "0.1.0"
+  status: active
+  author: aiti-ai
+  publisher: aiti-ai
+  website: https://aiti.pw
+  npm: "@aiti-ai/aiti-cmd-log"
+  license: MIT
+  tags: [command-log, bash, tail, head, full-output, tail-f, debugging, aiti-cmd]
+  installable: true
+  defaultBundled: false
+---
+
+# aiti-cmd-log（命令日志查看器）
+
+> ❝ **被 tail 吃掉的那段，还在这里。** ❞
+
+`aiti-cmd-log` 是 [pi-cmd-log](pi-cmd-log.md) pi 插件落盘数据的 **pi-web 查看器**，只读。
+AI 排错时大量使用 `cmd | tail -10`，被管道丢弃的输出无处可寻——本扩展把它们找回来。
+
+## 界面
+
+- **侧栏面板（命令日志 dock）**：选会话 → 命令列表（exit 码 / 耗时 / tee 大小 /
+  截断徽标）→ 点开单条全量输出；窗口化分段读，GB 级日志不进内存。
+- **跟随窗口（tail -f）**：aiti-cmd 的运行中命令行上「日志/tail」按钮打开的独立浮窗，
+  跟随运行中命令的磁盘全量输出，支持下载；命令结束跟随自动停止；**纯手动点开，绝不自动弹**。
+
+## 自动注册 pi-cmd-log
+
+安装本扩展时，启动过程把内置的 pi-cmd-log 插件副本物化到
+`<agentDir>/extensions/pi-cmd-log`，此后所有 pi 会话（TUI 与 pi-web）自动开始记录。
+opt-out：`<configDir>/plugin-provision.json` → `{"disabled": true}` 或
+`AITI_CMD_LOG_NO_PLUGIN=1`。**未安装本扩展时两者都不安装**——pi 插件清单里它是
+`auto:false`，pi-web npm 包也不含本扩展（暂不进默认 bundled）。
+
+## 集成关系
+
+- **pi-cmd-log**：数据之源（tee 捕获 / 截断转存 / 会话索引 / cmd_log_read 工具）；
+- **aiti-cmd**：running 行按钮经 `aiti-cmd-log.openFullLog` 客户端服务打开跟随窗；
+  运行中命令的 full-log API 与实时帧由 aiti-cmd 承载；
+- **独立可用**：两者都不在时，侧栏面板仍可浏览既有 `cmd-logs` 存储。
+
+## 数据与隐私
+
+只读 `<pi agent dir>/cmd-logs`（`PI_CMD_LOG_DIR` 可覆盖）；0700/0600 仅本机用户
+可读；整目录可随时删除，可再生。命令输出可能含密钥/内网信息，落盘前请知悉
+（pi-cmd-log 方案文档有完整风险评估）。

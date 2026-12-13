@@ -139,6 +139,7 @@ export const zhSidebar = sidebar({
         "aiti-secret-vault.md",
         "pi-session-search.md",
         "pi-git-trace.md",
+        "pi-cmd-log.md",
         // 会话与项目
         "session-manager.md",
         "session-manager-archive.md",
@@ -148,6 +149,7 @@ export const zhSidebar = sidebar({
         "aiti-agent-manager.md",
         "sm-demo-source.md",
         // 系统与管理 / 界面与阅读
+        "aiti-cmd-log.md",
         "aiti-cmd.md",
         "aiti-extman.md",
         "aiti-configs.md",
