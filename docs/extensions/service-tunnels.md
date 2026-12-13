@@ -44,6 +44,7 @@ ext:
 - **expose**：把本地端口暴露为 http / https / tcp 隧道（schema 驱动参数，如 provider / site / host 后缀）
 - **tunnel-start / tunnel-stop / tunnel-stop-all**：隧道启停管理
 - 暴露入口绑定（addBinding）由扩展 middleware 统一代理（vhost 直通）
+- **与 aiti-msg-smart 的链接集成**：聊天消息里的链接先二次确认；本机/内网地址可直接在确认区填写暴露参数（五种模式全列）并拿到结果 URL（内部仍走本扩展的 status / expose API）
 
 ### 3. 自暴露（Self）
 

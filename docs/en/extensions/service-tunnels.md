@@ -21,6 +21,7 @@ Service port discovery and tunnels (**the full implementation ships self-contain
 - **expose**: expose a local port as an http / https / tcp tunnel (schema-driven parameters, e.g. provider / site / host suffix)
 - **tunnel-start / tunnel-stop / tunnel-stop-all**: tunnel start/stop management
 - Exposure entry binding (addBinding) is proxied uniformly by the extension middleware (vhost passthrough)
+- **Link integration with aiti-msg-smart**: links in chat messages ask for confirmation first; local/LAN addresses can be exposed right there (all five modes) with the resulting URL shown back (it still goes through this extension's status / expose API)
 
 ### 3. Self-exposure (Self)
 

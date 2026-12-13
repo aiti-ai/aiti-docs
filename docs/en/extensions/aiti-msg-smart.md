@@ -19,11 +19,22 @@ pi-web's **message click intelligence**: any piece of text in the chat can be qu
 - **Recognizers** (features can enable/disable them, managed by extman):
   - `recognizer.question`: closed-ended questions → yes/no, A/B option buttons (quote prefill)
   - `recognizer.file`: file/directory paths → 📂 open + 📁 locate (existence check, silent on 404)
-  - `recognizer.url`: http/https links → 🔗 open in a new window
+  - `recognizer.url`: http/https links → 🔗 link confirmation (no direct navigation); local/LAN addresses can be exposed in one click via service-tunnels
   - `recognizer.summary`: any paragraph → copy full text / quote full text
   - `recognizer.selection`: text selection → popup copy / quote-reply (current session) / quote into a new session
   - `recognizer.fileExternalRoots`: when the primary cwd misses, resolves files across repos via aiti-git-trace's session-recognized repos / watched paths (optional dependency)
 - **user messages**: a fixed 💬 quote inside the bubble (action area, no paragraph-click detection)
+
+## Link confirmation and quick expose (service-tunnels)
+
+http/https links in messages no longer navigate directly: the first click opens a confirmation area with the full URL laid out (only the password is masked when credentials are present; copy still yields the complete link), and "Open" is the second click that actually opens a new window.
+
+- **Local / LAN addresses** (loopback, `10/8`, `172.16/12`, `192.168/16`, link-local, `*.local`, single-label host names, IPv6 ULA/link-local) additionally get an **Expose** button.
+- **The expose parameter panel** reuses service-tunnels' capability model: all five modes (tunnel / proxy / both / portmap / ipv6), protocol, tunnel, auth provider, site, port, Base Path, dynamic tunnel/provider parameters, router mapping, IPv6 address, and whether to allow tunnel tool downloads.
+- **Unauthenticated or tcp exposes** require an explicit risk acknowledgement; a private IP also requires "I confirm this address belongs to this machine".
+- **After exposing**, result URLs are shown with the original path/query/hash composed back in (Base Path is not duplicated, the `?tk=` token is kept); clicking a result URL goes through the same confirmation.
+- **Already-exposed ports** are listed with a stop button; the panel can also open the full service-tunnels UI for advanced configuration.
+- **Without service-tunnels** link confirmation still works; only the expose entry disappears (`optionalDependsOn`, not a hard dependency).
 
 ## Architecture (boundary with core)
 
@@ -35,6 +46,7 @@ Page (markdown paragraphs/pre)            aiti-msg-smart (client bundle)
      (p/li/tr/h1-h6 + pre lines)            Overlay positioning: tr/pre fixed following scroll
      host-api: openFile/revealDir/appendText  Clause highlight / clicked-line highlight
      tip visual contract (hint copy provided by the extension)   Inline code click-to-copy (event delegation)
+                                                                 URL confirm -> service-tunnels expose (optional)
 ```
 
 core holds no recognition/decision/UI copy (i18n hints are moved out too); adding a new clickable scenario (e.g. headings) = the extension declares `tags` and it takes effect.
@@ -52,7 +64,8 @@ ai:
     - Troubleshooting "clicking a paragraph does nothing": extension loaded/enabled (/api/extensions/status) + whether core contains registerParagraphClick (unavailable if the production build lags behind)
     - Adding clickable semantic blocks: within the core CLICKABLE_TAGS candidates + declared in the extension's ph.tags (no hardcoding core business)
     - Popup positioning: tr/pre go through portal fixed (the extension manages anchorRect + scroll following itself); p/li/h go in-flow sibling
-  storage_dir: none (no server-side storage; only a resolve-roots read-only API, consuming the aiti-git-trace outlet in-process for cross-repo file resolution; optionalDependsOn aiti-git-trace)
+    - Quick-expose an internal address: http://127.0.0.1 / LAN IP in a message -> click the link -> Expose -> pick mode/tunnel/auth -> copy the result URL or open it after confirmation
+  storage_dir: none (no server-side storage; only a resolve-roots read-only API, consuming the aiti-git-trace outlet in-process for cross-repo file resolution; optionalDependsOn aiti-git-trace / service-tunnels)
   page: direct clicks on chat message paragraphs/code blocks
 ```
 
