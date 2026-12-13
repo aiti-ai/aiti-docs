@@ -12,7 +12,7 @@ ext:
   soulEn: "Manage the vault in the browser; the AI only gets tokens."
   type: aiti-ext
   category: 安全
-  version: 0.3.8
+  version: 0.3.10
   status: active
   author: aiti-ai
   publisher: aiti-ai

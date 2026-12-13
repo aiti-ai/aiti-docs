@@ -11,7 +11,7 @@ ext:
   soul: 只读档零依赖——MIT 本扩展 + Apache 的 docx-preview，编辑交给 SuperDoc / OnlyOffice。
   type: aiti-ext
   category: 开发工具
-  version: "0.1.19"
+  version: "0.1.20"
   status: active
   author: aiti-ai
   publisher: aiti-ai
