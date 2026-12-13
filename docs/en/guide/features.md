@@ -353,6 +353,9 @@ Expose local services to the public internet with one command: automatic port di
 #### Command center (`aiti-cmd`)
 One extension, three apps: command favorites (groups / tags / lexicon + one-click run), running (terminal sessions / agent commands / execution history) and a real PTY terminal; plus message recognition, a composer runtime entry and a unified cross-extension execution outlet. Terminal sessions survive reloads and restarts.
 
+#### Full command output logs (`pi-cmd-log` + `aiti-cmd-log`)
+Output swallowed by filters (`| tail`, `| head`, `grep`, …) is no longer lost: the pi plugin inserts a tee before the **first filter of each pipeline** (bounded, 100 MiB per file by default), so the full stream lands on disk while the model-visible output stays identical. The filter whitelist is configurable (`<agentDir>/pi-cmd-log.json`; the dock gear edits it graphically; new pi sessions pick it up). Every log file starts with a comment header and a `---` separator, then the byte-exact raw output (binary recoverable by cutting there); the single `cmd_log_list` tool lists captures and the AI reads the paths with its own file tools. The aiti-cmd-log viewer browses by session, tabs per file, follows running commands and downloads.
+
 #### Container management (`aiti-containers`)
 One panel for containers, images, volumes, networks and compose projects (docker / podman / nerdctl), with start/stop, logs and cleanup coverage, linked to the service-tunnels port page. Dangerous actions share one confirmation protocol: the UI enters "click again within 5 seconds", the API returns 428 + a danger description without `confirm:true`, and the AI must show the exact action to the user and get explicit consent before retrying.
 
