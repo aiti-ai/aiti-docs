@@ -1,7 +1,7 @@
 ---
 title: aiti-cmd-log
 icon: 📜
-description: Browse the full output of bash commands — the part | tail / | head discarded and pi's truncated long output; a sidebar panel per session plus an independent tail -f follow window for running commands, with download. Installing it auto-provisions the pi-cmd-log plugin.
+description: Browse the full output of bash commands — the part the filters discarded and pi's truncated long output; a sidebar panel per session with per-file tabs, an independent tail -f follow window for running commands with download, and a capture-filter settings card. Installing it auto-provisions the pi-cmd-log plugin.
 ---
 
 # aiti-cmd-log
@@ -17,11 +17,18 @@ it back.
 
 - **Sidebar panel (command log dock)**: pick a session → command list (exit
   code, duration, tee size, truncated badges) → full output of one command;
-  windowed reads, so GB-sized logs never load whole.
+  windowed reads, so GB-sized logs never load whole. With several tee files
+  the output area switches per file via **tabs** (`#0 <name>`, `#1 …`); a
+  single file shows no tabs. The active tab shows its full path and size.
+- **Capture settings card**: the dock gear (⚙) toggles builtin filter
+  commands, adds/removes custom ones, and saves to
+  `<agentDir>/pi-cmd-log.json` (new pi sessions pick it up; running ones keep
+  their set).
 - **Follow window (tail -f)**: the `日志/tail` button on aiti-cmd's running
   rows opens an independent floating window following a command's on-disk
   full output while it runs, with download. The follow stops by itself when
-  the command ends; the window never auto-opens.
+  the command ends; the window never auto-opens. Per-file tabs as well
+  (archive and live modes).
 
 ## Auto-provisions pi-cmd-log
 
@@ -36,10 +43,13 @@ does not include this extension (not in the default bundle yet).
 ## Integrations
 
 - **pi-cmd-log**: the data source (tee capture / truncation persistence /
-  session index / cmd_log_read tool);
+  session index / cmd_log_list tool);
 - **aiti-cmd**: running rows open the follow window via the
   `aiti-cmd-log.openFullLog` client service; the full-log API and live frames
-  for running commands are served by aiti-cmd;
+  for running commands are served by aiti-cmd (window data carries
+  `segments`);
+- **capture config**: `GET/POST /api/extensions/aiti-cmd-log/capture-commands`
+  reads/writes pi-cmd-log's filter configuration (atomic write, 0600);
 - **standalone**: with neither present, the sidebar panel still browses any
   existing `cmd-logs` store.
 

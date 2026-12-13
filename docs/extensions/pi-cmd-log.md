@@ -4,13 +4,13 @@ icon: 📜
 ext:
   id: pi-cmd-log
   name: pi-cmd-log 命令全量日志
-  description: 给 pi 编码代理加命令全量日志——tee 捕获被 | tail / | head 丢弃的输出、持久化 pi 截断的长输出 temp file、按会话索引、cmd_log_read 工具自助回读；被 aiti-cmd-log 查看器消费
-  descriptionEn: "Full command output logging for the pi coding agent — tee-captures the stream behind | tail / | head, persists pi's truncation temp files, indexes per session, and a cmd_log_read tool for self-service readback. Consumed by the aiti-cmd-log viewer. A pi package."
+  description: 给 pi 编码代理加命令全量日志——tee 捕获被过滤命令丢弃的输出（每条管道只拦第一个）、持久化 pi 截断的长输出 temp file、按会话索引、cmd_log_list 工具列出捕获文件；过滤命令白名单可配置；被 aiti-cmd-log 查看器消费
+  descriptionEn: "Full command output logging for the pi coding agent — tee-captures the stream before the first filter of each pipeline, persists pi's truncation temp files, indexes per session, and a cmd_log_list tool to locate captured outputs. Configurable filter whitelist. Consumed by the aiti-cmd-log viewer. A pi package."
   soul: AI 看到的只是 tail 的尾巴；全量在这里。
   soulEn: "The model sees tail's tail; the full stream lives here."
   type: pi-plugin
   category: pi 插件
-  version: 0.1.0
+  version: 0.1.8
   status: active
   author: aiti-ai
   publisher: aiti-ai
@@ -34,16 +34,24 @@ pi 插件，零侵入记录 bash 工具调用的**完整输出**。AI 看到的�
 
 ## 能力
 
-- **tee 捕获**：`cat x | tail -10` 执行前被改写为
-  `cat x | tee <log> | tail -10`——模型仍只看到 tail 的 10 行，被丢弃的前 90 行落盘。
-  改写用 unbash 真解析，保守策略：heredoc / 命令替换 / 进程替换 / `|&` / 带前缀段 /
-  残缺命令一律不改写（仅索引记录，`wrapped === command` 可识别）。
+- **tee 捕获（每条管道只拦第一个过滤命令）**：`docker logs app 2>&1 | grep x | head -10`
+  只在 `grep` 前插 tee（`head` 的输入只是 grep 的输出，不再重复捕获）。
+  内置过滤命令：`tail head grep egrep fgrep rg awk sed cut sort uniq jq wc`，可配置追加/禁用。
+  tee 是有界写入：全量透传给下游，但每个日志文件最多保留
+  `PI_CMD_LOG_MAX_TEE_BYTES`（默认 100 MiB）。
+- **日志头注释 + 分隔线**：每个 tee 文件开头是命令说明注释，随后
+  `---- full output from: <上游命令> ----` 分隔线，之后是原始字节流；
+  二进制按分隔线截取即可恢复。
 - **截断持久化**：pi 自身把超长输出截断到 /tmp temp file 时，插件异步转存进持久目录。
 - **会话索引**：每条 bash 调用一行 JSONL（原始命令 / 实际执行 / exitCode / 时长 /
   tee 路径 / 截断标记 / 预览），坏行容忍。
 - **live 登记**：运行中命令的 tee 路径可被外部发现（aiti-cmd 跟随窗口的数据源）。
-- **`cmd_log_read` 工具**：AI 自助回读任意历史命令的全量输出；id 接受 toolCallId
-  （或前缀）/ `latest` / `latest-N` / 序号；回读顺序 tee → 转存 → pi temp → 预览。
+- **`cmd_log_list` 工具**：列出本会话已捕获的 bash 输出（完成 + 运行中）及磁盘路径；
+  AI 用自己的文件读取工具打开。日志头的分隔线已说明如何解析，无需额外 read 工具。
+
+改写用 unbash 真解析，保守策略：heredoc / 进程替换 / `|&` / 管道头即过滤命令 /
+带赋值或重定向前缀的段 / 残缺命令一律不改写（仅索引记录，`wrapped === command` 可识别）；
+**命令替换与反引号已支持**（unbash 给出绝对位置）。
 
 ## 安装
 
@@ -55,11 +63,36 @@ pi 插件，零侵入记录 bash 工具调用的**完整输出**。AI 看到的�
 ## 数据
 
 `<agentDir>/cmd-logs/`（`PI_CMD_LOG_DIR` 可覆盖），目录 0700 / 文件 0600：
-`index/<sessionId>.jsonl` + `outputs/*.log` + `live/*.json`。保留策略：索引 7 天、
+`index/<sessionId>.jsonl` + `outputs/*.log` + `live/*.json` +
+`bin/tee-capped.<hash>.mjs`（生成的受限 tee 助手）。保留策略：索引 7 天、
 输出总量 500MB（保最近 50 个）、live 24h；惰性清理（写索引触发，24h 一次），无轮询。
 整目录可随时删除。
 
+## 配置
+
+`<agentDir>/pi-cmd-log.json`（`PI_CMD_LOG_CONFIG` 可覆盖）：
+
+```json
+{ "extraCommands": ["my-filter"], "disabledCommands": ["awk", "sed"] }
+```
+
+生效集合 =（内置 ∪ extra）− disabled。进程内首次 bash 调用时读取一次，**不 watch**：
+运行中的会话保持原集合，新会话生效。文件缺失/损坏时回退内置默认。
+aiti-cmd-log 的 dock 工具条 ⚙ 提供图形管理。
+
+## 日志格式
+
+```
+# pi-cmd-log · tee #0 · <ISO 时间> · session <id>
+# command: seq 100|grep 1|tail -5
+# this file holds everything upstream of `grep` (later stages see only its output)
+---- full output from: seq 100| ----
+<原始流>
+```
+
+从第一条分隔线的换行之后截取即原始数据；注释中的命令文本逐行带 `#` 前缀，不会伪造分隔线。
+
 ## 查看器
 
-[aiti-cmd-log](aiti-cmd-log.md)（侧栏浏览 + 跟随窗）与 aiti-cmd 的运行中列表
-（`日志/tail` 按钮）。
+[aiti-cmd-log](aiti-cmd-log.md)（侧栏浏览 + 跟随窗，均按文件分段 tab 切换）与 aiti-cmd
+的运行中列表（`日志/tail` 按钮）。

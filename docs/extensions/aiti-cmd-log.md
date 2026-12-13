@@ -5,8 +5,8 @@ ext:
   id: aiti-cmd-log
   name: 命令日志查看器
   nameEn: "Command Log"
-  description: 浏览 bash 命令的完整输出——被 | tail / | head 消费丢弃的部分、pi 截断的长输出；侧栏面板按会话浏览 + 独立浮窗 tail -f 跟随运行中命令 + 下载；安装时自动注册 pi-cmd-log 插件
-  descriptionEn: "Browse the full output of bash commands — the part | tail / | head discarded and pi's truncated long output; a sidebar panel per session plus an independent tail -f follow window for running commands with download. Installing it auto-provisions the pi-cmd-log plugin."
+  description: 浏览 bash 命令的完整输出——被过滤命令消费丢弃的部分、pi 截断的长输出；侧栏面板按会话浏览（多文件分段 tab）+ 独立浮窗 tail -f 跟随运行中命令 + 下载 + 捕获命令设置卡片；安装时自动注册 pi-cmd-log 插件
+  descriptionEn: "Browse the full output of bash commands — the part the filters discarded and pi's truncated long output; a sidebar panel per session with per-file tabs, an independent tail -f follow window for running commands with download, and a capture-filter settings card. Installing it auto-provisions the pi-cmd-log plugin."
   soul: 被 tail 吃掉的那段，还在这里。
   soulEn: "The part tail ate is still here."
   type: aiti-ext
@@ -34,8 +34,13 @@ AI 排错时大量使用 `cmd | tail -10`，被管道丢弃的输出无处可寻
 
 - **侧栏面板（命令日志 dock）**：选会话 → 命令列表（exit 码 / 耗时 / tee 大小 /
   截断徽标）→ 点开单条全量输出；窗口化分段读，GB 级日志不进内存。
+  多个 tee 文件时输出区按文件 **tab 切换**（`#0 <文件名>`、`#1 …`），单文件不分段；
+  当前 tab 显示完整路径与大小。
+- **捕获设置卡片**：dock 工具条的 ⚙ → 勾选/取消内置过滤命令、增删自定义命令，
+  保存到 `<agentDir>/pi-cmd-log.json`（新 pi 会话生效，运行中会话不重读）。
 - **跟随窗口（tail -f）**：aiti-cmd 的运行中命令行上「日志/tail」按钮打开的独立浮窗，
   跟随运行中命令的磁盘全量输出，支持下载；命令结束跟随自动停止；**纯手动点开，绝不自动弹**。
+  同样按文件 tab 切换（存档/实时两种模式）。
 
 ## 自动注册 pi-cmd-log
 
@@ -47,9 +52,11 @@ opt-out：`<configDir>/plugin-provision.json` → `{"disabled": true}` 或
 
 ## 集成关系
 
-- **pi-cmd-log**：数据之源（tee 捕获 / 截断转存 / 会话索引 / cmd_log_read 工具）；
+- **pi-cmd-log**：数据之源（tee 捕获 / 截断转存 / 会话索引 / cmd_log_list 工具）；
 - **aiti-cmd**：running 行按钮经 `aiti-cmd-log.openFullLog` 客户端服务打开跟随窗；
-  运行中命令的 full-log API 与实时帧由 aiti-cmd 承载；
+  运行中命令的 full-log API 与实时帧由 aiti-cmd 承载（分段数据含 `segments`）；
+- **捕获配置**：`GET/POST /api/extensions/aiti-cmd-log/capture-commands` 读写
+  pi-cmd-log 的过滤命令配置（原子写、0600）；
 - **独立可用**：两者都不在时，侧栏面板仍可浏览既有 `cmd-logs` 存储。
 
 ## 数据与隐私
