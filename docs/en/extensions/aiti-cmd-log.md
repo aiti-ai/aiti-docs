@@ -11,7 +11,7 @@ description: Browse the full output of bash commands — the part the filters di
 `aiti-cmd-log` is the pi-web viewer for the on-disk store of the
 [pi-cmd-log](pi-cmd-log) pi plugin. Read-only. When the agent debugs with
 `cmd | tail -10`, the discarded stream is lost forever — this extension brings
-it back.
+it back. Every detail is inspectable later without re-running the command.
 
 ## UI
 

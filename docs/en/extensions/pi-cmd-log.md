@@ -23,6 +23,8 @@ intrusion — the model sees exactly the output it would see without it.
 - **log header + separator**: each tee file starts with a comment header
   describing the command, then a `---` separator (the line above names the upstream command),
   then the raw byte stream; a binary capture is recovered by cutting there.
+  The AI still sees only the narrowed output (context-efficient); the full
+  stream stays on disk and can be inspected any time without re-running.
 - **truncation persistence**: when pi truncates a long output to a /tmp temp
   file, the plugin copies it into the persistent store.
 - **session index**: one JSONL line per bash call (original command / executed
