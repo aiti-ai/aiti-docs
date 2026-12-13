@@ -143,6 +143,7 @@ Other forms' extension surfaces are real too; the difference is how far they rea
 | Code editing / LSP / refactor | ⚠️ Monaco editing; no LSP or refactoring | ✅ Its job | ⚠️ No editor | ⚠️ Limited | ⚠️ Implementation-dependent |
 | Breakpoint debugging | ⚠️ Dedicated page / JVM channels, no general debugger | ✅ | ⚠️ Command-line debuggers | ❌ | ❌ |
 | Terminal (real PTY) | ✅ Survives reload and restart | ✅ | ✅ | ⚠️ Sometimes | ⚠️ Sometimes |
+| Full command logs (recoverable) | ✅ tee before the first filter of each pipeline, configurable whitelist, raw bytes after the `---` separator (binary recoverable) | ⚠️ Terminal scrollback / tool output truncates | ⚠️ Manual `tee` / redirection | ⚠️ Limited built-in logs | ⚠️ Depends |
 | Files / documents / Office | ✅ Word / Excel / PPT preview and editing, full-text doc center | ⚠️ Mostly text, Office via plugins | ❌ | ⚠️ Attachment preview | ⚠️ File browsing by implementation |
 | Containers / images / compose | ✅ docker / podman / nerdctl panel | ⚠️ Docker / K8s plugins | ⚠️ Commands | ❌ | ⚠️ Sandboxed env, not a management panel |
 | Virtual desktop VNC / RDP | ✅ Virtual display on headless servers, straight from the browser | ⚠️ Viewer plugins, no display orchestration | ❌ | ❌ | ❌ |
