@@ -4,8 +4,8 @@ icon: 📜
 ext:
   id: pi-cmd-log
   name: pi-cmd-log 命令全量日志
-  description: 给 pi 编码代理加命令全量日志——tee 捕获被过滤命令丢弃的输出（每条管道只拦第一个）、持久化 pi 截断的长输出 temp file、按会话索引、cmd_log_list 工具列出捕获文件；过滤命令白名单可配置；被 aiti-cmd-log 查看器消费
-  descriptionEn: "Full command output logging for the pi coding agent — tee-captures the stream before the first filter of each pipeline, persists pi's truncation temp files, indexes per session, and a cmd_log_list tool to locate captured outputs. Configurable filter whitelist. Consumed by the aiti-cmd-log viewer. A pi package."
+  description: 给 pi 编码代理加命令全量日志——tee 捕获被过滤命令丢弃的输出（每条管道只拦第一个）、保留命令自己重定向到文件的输出（> log / 2>&1，含 cd 后的相对路径）、持久化 pi 截断的长输出 temp file、按会话索引、cmd_log_list 工具列出捕获文件；过滤命令白名单可配置；被 aiti-cmd-log 查看器消费
+  descriptionEn: "Full command output logging for the pi coding agent — tee-captures the stream before the first filter of each pipeline, keeps the files a command redirects its own output into (> log, 2>&1; relative paths after a cd), persists pi's truncation temp files, indexes per session, and a cmd_log_list tool to locate captured outputs. Configurable filter whitelist. Consumed by the aiti-cmd-log viewer. A pi package."
   soul: AI 看到的只是 tail 的尾巴；全量在这里。
   soulEn: "The model sees tail's tail; the full stream lives here."
   type: pi-plugin
@@ -39,6 +39,13 @@ pi 插件，零侵入记录 bash 工具调用的**完整输出**。AI 看到的�
   内置过滤命令：`tail head grep egrep fgrep rg awk sed cut sort uniq jq wc`，可配置追加/禁用。
   tee 是有界写入：全量透传给下游，但每个日志文件最多保留
   `PI_CMD_LOG_MAX_TEE_BYTES`（默认 100 MiB）。
+- **重定向捕获**：命令自己把输出写进文件时（`build > log 2>&1`、`2>> err.log`、
+  `&> all.log`），目标路径记入 live 登记（运行中可跟随），结束时把文件内容转存进
+  `outputs/`（原始 /tmp 文件被清理也不丢）。`2>&1` 这类 fd 复制、输入重定向、
+  `/dev/null` 等设备目标忽略；含未解析变量（`$OUT/x`）的目标跳过。
+  同一命令里的字面量 `cd` 会移动相对目标的基准（`cd build && make > out.log` →
+  `build/out.log`），子 shell 与 `$(...)` 内的 cd 不外泄，`cd $DIR` 之后相对目标
+  宁可跳过也不猜。
 - **日志头注释 + 分隔线**：每个 tee 文件开头是命令说明注释，随后
   `---` 分隔线（上一行注明这是哪个上游命令的原始输出），之后是原始字节流；
   二进制按分隔线截取即可恢复。
@@ -64,7 +71,8 @@ pi 插件，零侵入记录 bash 工具调用的**完整输出**。AI 看到的�
 ## 数据
 
 `<agentDir>/cmd-logs/`（`PI_CMD_LOG_DIR` 可覆盖），目录 0700 / 文件 0600：
-`index/<sessionId>.jsonl` + `outputs/*.log` + `live/*.json` +
+`index/<sessionId>.jsonl` + `outputs/*.log`（tee 捕获、截断转存、重定向副本
+`redirect-*.log`）+ `live/*.json`（tee 路径 + 重定向路径）+
 `bin/tee-capped.<hash>.mjs`（生成的受限 tee 助手）。保留策略：索引 7 天、
 输出总量 500MB（保最近 50 个）、live 24h；惰性清理（写索引触发，24h 一次），无轮询。
 整目录可随时删除。
@@ -95,5 +103,5 @@ aiti-cmd-log 的 dock 工具条 ⚙ 提供图形管理。
 
 ## 查看器
 
-[aiti-cmd-log](aiti-cmd-log.md)（侧栏浏览 + 跟随窗，均按文件分段 tab 切换）与 aiti-cmd
-的运行中列表（`日志/tail` 按钮）。
+[aiti-cmd-log](aiti-cmd-log.md)（侧栏浏览 + 跟随窗，均按文件分段 tab 切换；跟随窗标题下显示命令真正写入的日志文件全路径）与
+aiti-cmd 的运行中列表（`日志/tail` 按钮）。
