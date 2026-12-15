@@ -50,6 +50,7 @@ npm run local -- --prod
 | `--prod` | 编译运行（build + start，默认 turbopack 构建） |
 | `--webpack` | prod 构建改走 webpack（与发版同引擎；吃大堆，小内存机器可能溢出） |
 | `--port <n>` | 端口，默认 30141 |
+| `--host <addr>` | 监听地址，默认 127.0.0.1；容器里用 0.0.0.0 |
 | `--build-only` | 只做依赖 + 构建，不启动（`npm run local:build`） |
 | `--only a,b` | 只构建指定扩展 |
 | `--skip-build` | 跳过扩展前端构建 |

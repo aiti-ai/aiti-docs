@@ -35,6 +35,8 @@ Open it from the **App Center** (the command catalog's “Keyboard shortcuts”)
   `when` clause
 - **Record**: one combo applies at once; a second combo within 1.2 s makes a two-stroke chord
   (`⌘K ⌘J`); combinations the browser owns (`⌘W`, `⌘T`, …) are refused outright
+- **Keymap style presets**: VS Code / IDEA / both (the default), aligning the common actions in one go
+  (actions whose chord is the same in both styles are left alone)
 - **Preview before applying**: a preset or an imported JSON first shows a per-action `old → new` diff,
   with “merge into mine” or “replace mine”, and Cancel changes nothing
 - **Conflicts**: the same chord claimed by several rules is listed as a group with `wins` /

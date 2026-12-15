@@ -29,6 +29,8 @@ ext:
 
 aiti-cmd-host / agent-starter / bridge-registry 注册表、service-tunnels pid 注册文件、pi-subagents async 目录，以及四个扩展提供的只读 `ctx.services`（`aiti-cmd.procs` 等）。Linux 走 `/proc` 两阶段采样（全量 stat 建树 + 仅可见集合读详情）；macOS `ps`（CPU 为均值，标 ≈）；Windows 降级（CPU 显示 —，kill 走 taskkill）。
 
+内存/CPU 按运行时如实上报：Bun 下用 `bun:jsc` 的 `heapStats()` 取堆/上限/外部内存（`process.memoryUsage()` 在 Bun 下名义是 V8 形状，但 heapTotal 可落后于 heapUsed、arrayBuffers 恒为 0），没有等价物的字段直接隐藏，并标注运行时与版本而不是一律写 node。
+
 ## 选项
 
 | 选项 | 默认 | 说明 |

@@ -68,6 +68,8 @@ pi 插件，零侵入记录 bash 工具调用的**完整输出**。AI 看到的�
 
 新 pi 会话下次启动生效；已运行会话保持现状。
 
+若配置了多份插件（`settings.json` 的 npm pin + 本地检出，或同一个包列了两次），只有第一个匹配的 `settings.json` `packages` 条目所指的副本会注册；没有这样的条目时先加载的副本胜出。被跳过的副本只打一行日志、不注册 hook 与工具，`cmd_log_list` 永不冲突。`AITI_PLUGIN_DUP_FORCE=1` 可加载所有副本（调试用）。
+
 ## 数据
 
 `<agentDir>/cmd-logs/`（`PI_CMD_LOG_DIR` 可覆盖），目录 0700 / 文件 0600：

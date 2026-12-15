@@ -76,6 +76,7 @@ ctx.registerItems("sessionTopbar", [{
 | `chatOverlay` | Overlay above the message area | Message scroll navigator etc. floating toolbars |
 | `composerTools` | Control row under the input | Same row as compact/stop/import-queue (git-trace timeline entry etc.) |
 | `composerAffix` | Affix position inside the input, right edge | Mobile 🎤 etc. (rendered only on the mobile input row; naturally exclusive with the built-in ×) |
+| `composerPrimaryVariants` | Long-press / hover variant menu of the primary send/continue button (registration-only, no render point) | Variant entries (contract `ComposerPrimaryVariantMeta`: `label` / `hint` / `text` / `onSelect`; the host owns the gesture and menu chrome, extensions only supply localized entries) |
 | `userMessageActions` | Hover area under user messages | Message actions (📌 save prompt etc.) |
 | `assistantMessageActions` | Hover area under assistant messages | Message actions (🔊 read aloud etc.) |
 | `assistantMessageFooter` | End of assistant message content | Turn-level aggregates (changed-file lines etc.; contract `AssistantMessageFooterSlotProps`) |

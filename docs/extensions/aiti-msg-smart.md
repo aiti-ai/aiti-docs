@@ -12,7 +12,7 @@ ext:
   soul: AI 说得再好，抄起来也挺费劲。
   type: aiti-ext
   category: 聊天增强
-  version: "0.1.23"
+  version: "0.1.24"
   status: experimental
   author: aiti-ai
   publisher: aiti-ai
@@ -39,7 +39,7 @@ pi-web 的 **消息点击智能**：聊天里任何一段文本，点击即可�
 - **内联 code 点击**：行内代码一键复制 + 小动作层（默认「复制」，外部 provider 可追加动作）
 - **识别器**（features 可启停，extman 管理）：
   - `recognizer.question`：封闭问句 → 是/否、A/B 选项按钮（引用预填）
-  - `recognizer.file`：文件/目录路径 → 📂打开 + 📁定位（存在性校验，404 静默）
+  - `recognizer.file`：文件/目录路径 → 📂打开 + 📁定位（存在性校验，404 静默）；cwd 未命中时还会拿同一消息里点名的目录做候选（尾斜杠目录、文件路径的 dirname、无扩展名路径；最多 6 个 hint，懒探测、并行、记忆化），候选顺序 cwd → 消息目录 → 外部根 → 自身文件名，打开标题显示解析出的完整路径（消息扫描上限 200k 字符）
   - `recognizer.url`：http/https 链接 → 🔗 链接确认（不直接跳转）；本机/内网地址可一键经 service-tunnels 暴露
   - `recognizer.summary`：任意段落 → 复制全文 / 引用全文
   - `recognizer.selection`：划选文字 → 弹层复制 / 引用回复（当前会话）/ 新会话引用

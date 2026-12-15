@@ -32,8 +32,10 @@ ext:
 
 aiti-agent（pi-web）的跨项目会话管理扩展：tag 树 + 颜色、收藏、FTS5 全文搜索、[`.pwarc` 归档](/extensions/session-manager-archive.html)、看板视图。All Sessions 侧栏 dock 的承载扩展。
 
-## 近期能力（2026-09 中旬～11）
+## 近期能力（2026-09 ～ 12）
 
+- **会话行右键菜单（2026-12）**：侧栏与 All Sessions 面板的会话行右键在指针处弹出与 ⋮ 相同的菜单（扩展若声明 `pi-web:session-row-contextmenu` 事件仍优先接管）；菜单补全 Tags 与 Archive（带子会话归档 / 真归档 / 移除 / 恢复），并按分隔线分组：管理（pin / 重命名 / 自动命名 / 移动）、生命周期、引用与分享、时间线、组织（标签 / 归档）。
+- **响应阶段标签改为「生成中」（2026-12）**：`replying` 改为 `generating`（三语言同改：generating / 生成中 / 生成中）。
 - **输入框一键归档 + 待归档（2026-11-29）**：输入框下方工具条（手机在 ＋ 面板底部）新增归档按钮，位置在队列导入/导出之后，**每次点击都先确认**——空闲会话确认即归档（与侧栏「直接归档」同守卫同执行）；运行中的会话确认后挂「待归档」：本轮结束后倒计时（默认 3 分钟）到期自动归档，**到期时按运行结果判定：报错/中止/未正常结束一律不归档**（防把没注意到的错误会话收走），结果以通知告知。详见 [输入框一键归档与待归档](/extensions/session-manager-composer-archive.md)。
 - **新建会话「分支 / Worktree」选择器（2026-09-17）**：欢迎页 Workspace×Backend 之间（宿主 `newSessionSelectors`/`newSessionPreparers` 双插槽）——选择阶段零副作用，只暂存意图 + 显示意图条；发送首条消息时 preparer 统一执行写操作：建/复用 worktree 改写目标 cwd，或 checkout——遇 409 未提交文件冲突弹三选一卡（转 worktree / stash 后切 / 取消），**绝不丢文件**；远程分支先建同名本地分支。非 git 目录整器不渲染；aiti-git-ops 缺席（refs 404）→ 分支分区隐藏、worktree 模式强制按开。
 - **分支 chip + BranchPanel（共享 git-ops 客户端）**：折叠头 `⎇` 分支 chip 与选择器复用 `_shared/git-ops-client` BranchPanel（分支/worktree 管理、stash 交互、冲突卡）；模块级 refs 缓存，切回已探测目录零请求；数据零轮询——`aiti-git-ops:changed:*` topic 订阅驱动刷新。

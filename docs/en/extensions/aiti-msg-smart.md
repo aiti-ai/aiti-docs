@@ -18,7 +18,7 @@ pi-web's **message click intelligence**: any piece of text in the chat can be qu
 - **Inline code click**: one-click copy of inline code + a small action layer (default "copy"; external providers can append actions)
 - **Recognizers** (features can enable/disable them, managed by extman):
   - `recognizer.question`: closed-ended questions → yes/no, A/B option buttons (quote prefill)
-  - `recognizer.file`: file/directory paths → 📂 open + 📁 locate (existence check, silent on 404)
+  - `recognizer.file`: file/directory paths → 📂 open + 📁 locate (existence check, silent on 404); when the cwd misses, directories named in the same message become candidates too (trailing-slash dirs, file dirnames, extensionless paths; at most 6 hints, probed lazily in parallel and memoized). Candidate order: cwd → message dirs → external roots → self-name, and the open title shows the resolved full path (message scan capped at 200k chars)
   - `recognizer.url`: http/https links → 🔗 link confirmation (no direct navigation); local/LAN addresses can be exposed in one click via service-tunnels
   - `recognizer.summary`: any paragraph → copy full text / quote full text
   - `recognizer.selection`: text selection → popup copy / quote-reply (current session) / quote into a new session

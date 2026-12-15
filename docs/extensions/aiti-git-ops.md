@@ -29,7 +29,8 @@ ext:
 
 零 UI 纯服务端扩展：aiti-folder（提交面板/SyncBar）与 session-manager（侧栏分支 chip 面板）的共用 git 写层。
 
-- **REST**：`POST /api/extensions/aiti-git-ops/git/*`（refs / log / checkout / branch-create / branch-delete / tags / tag-create / commit-show / commit-diff / cherry-pick / stage / unstage / discard / commit / plan/execute / plan/rollback / stash/{list,files,push,apply,drop,branch} / push / pull / fetch）；cwd 走 JSON body。
+- **REST**：`POST /api/extensions/aiti-git-ops/git/*`（refs / log / checkout / branch-create / branch-delete / tags / tag-create / commit-show / commit-diff / cherry-pick / stage / unstage / discard / commit / plan/execute / plan/rollback / stash/{list,files,push,apply,drop,branch} / init / remote/{list,add,rename,set-url,remove} / ahead-behind / push / pull / fetch）；cwd 走 JSON body。
+- **初始化与远端管理（2026-12）**：`init` 在非仓库目录建仓（bare 安全检测、已有 `.git` 拒绝、可选初始分支名）；`remote/*` 增删改查远端，URL 校验拒绝 transport-helper 方案，凭据在审计/UI/错误输出里一律脱敏；`ahead-behind` 给精确前后计数，`push`/`pull`/`fetch` 支持 `<remote>/<branch>` 作用域。拉取前做轻量快照（stash 提交藏在隐藏 ref、复用对象库），快照失败即中止拉取；detached HEAD 推送 `HEAD:<branch>`，detached 拉取前先建备份分支。
 - **services**：`ctx.services.get("aiti-git-ops.api")` 与 REST 同面（进程内直调）。
 - **事件**：`aiti-git-ops:changed:<hash(repoRoot)>`（经 aiti-event-bus publish-local；订阅方 `POST /alive {types}` 保活，45s 停推）。
 - **安全**：子命令白名单 + 每入口手写参数拼装 + ref 字符集白名单/check-ref-format；checkout 永不 `-f`、reset 仅 `--mixed`（unstage/discard 走 `reset -q`）、untracked 丢弃入 `cache/` 隔离区；checkout 家族 dirty∩affected 预检 409 三选一（worktree / stash / 取消）；同仓写经 queueRepo 串行；审计 `state/aiti-git-ops/git-ops.jsonl`（5MB 滚动）。

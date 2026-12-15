@@ -72,6 +72,7 @@ ctx.registerItems("sessionTopbar", [{
 | `chatOverlay` | 消息区上浮层 | 消息滚动导航等浮动工具条 |
 | `composerTools` | 输入框下控制行 | 与压缩/停止/导入队列同排（git-trace 时间线入口等） |
 | `composerAffix` | 输入框内右缘 affix 位 | 移动端 🎤 等（仅移动输入行渲染；与内置 × 天然互斥） |
+| `composerPrimaryVariants` | 发送/继续主按钮的长按 / hover 变体菜单（仅注册面，无渲染点） | 变体条目（契约 `ComposerPrimaryVariantMeta`：`label` / `hint` / `text` / `onSelect`；宿主管手势与菜单 chrome，扩展只提供已本地化的条目） |
 | `userMessageActions` | user 消息底部 hover 区 | 消息级行为（📌 收藏 prompt 等） |
 | `assistantMessageActions` | assistant 消息底部 hover 区 | 消息级行为（🔊 朗读等） |
 | `assistantMessageFooter` | assistant 消息内容区末尾 | turn 级聚合信息（变更文件行等；契约 `AssistantMessageFooterSlotProps`） |

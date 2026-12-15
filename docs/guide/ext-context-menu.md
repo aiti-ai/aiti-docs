@@ -92,6 +92,8 @@ document.addEventListener(CONTEXT_MENU_EVENT, (event) => {
 - **接管**：`event.preventDefault()`。宿主不再弹自己的菜单；扩展自己渲染 UI（例如 aiti-editor 的「打开方式」）。接管时请自己负责定位/关闭/焦点归还。
 - 同一个面可能有多个扩展监听：谁先 `preventDefault` 谁接管；追加型的监听互不影响。
 
+会话行（侧栏与 All Sessions 面板）在打开自己的行菜单前还会先派发 `pi-web:session-row-contextmenu`（`window` 上的 `CustomEvent`，`cancelable`，detail = `{ id, path, cwd, name?, clientX, clientY, refresh }`）：同步监听者 `preventDefault()` 即接管该行的右键菜单；没人接管时才轮到 session-manager 的行菜单。
+
 ## 4. 与 `⋯` 共存
 
 规范：**同一份条目定义，右键只换锚点**。把条目组装抽成纯函数，`⋯` 按钮和右键都调用它，不要维护两套业务逻辑（宿主自己的各个面就是这样做的）。

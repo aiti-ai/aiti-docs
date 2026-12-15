@@ -1,7 +1,7 @@
 ---
 title: Context Menu Contract
 icon: 🖱️
-description: Wiring extensions into pi-web's unified context menu: the host `pi-web.contextmenu` service, the ext-shared helper, and appending to / taking over the enrich event
+description: "Wiring extensions into pi-web's unified context menu: the host `pi-web.contextmenu` service, the ext-shared helper, and appending to / taking over the enrich event"
 tags: [guide, ext, context-menu, right-click, extension]
 ---
 
@@ -91,6 +91,8 @@ document.addEventListener(CONTEXT_MENU_EVENT, (event) => {
 - **Append**: call `detail.add([...])` (or mutate `detail.items` directly); the host menu pops as usual with your items after the host's.
 - **Take over**: `event.preventDefault()`. The host no longer shows its own menu; the extension renders its own UI (e.g. aiti-editor's "open with"). When taking over, you own positioning / closing / focus return.
 - Several extensions may listen on the same surface: whoever calls `preventDefault` first takes over; append-only listeners never interfere with each other.
+
+Session rows (sidebar and All Sessions panel) additionally dispatch `pi-web:session-row-contextmenu` (a `CustomEvent` on `window`, `cancelable`, detail = `{ id, path, cwd, name?, clientX, clientY, refresh }`) before opening their own row menu: a synchronous listener that calls `preventDefault()` takes over that row's context menu; only when nobody claims it does session-manager's row menu open.
 
 ## 4. Coexisting with `⋯`
 

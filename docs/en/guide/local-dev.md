@@ -50,6 +50,7 @@ Build output lives in `.next-local/`, isolated from any existing `.next` / `.nex
 | `--prod` | compiled mode (build + start, turbopack by default) |
 | `--webpack` | prod build via webpack (release-parity engine; needs a big heap, may OOM on small machines) |
 | `--port <n>` | port (default 30141) |
+| `--host <addr>` | bind address (default 127.0.0.1; use 0.0.0.0 in containers) |
 | `--build-only` | dependencies + builds, no server (`npm run local:build`) |
 | `--only a,b` | build only the listed extension ids |
 | `--skip-build` | skip extension client builds |

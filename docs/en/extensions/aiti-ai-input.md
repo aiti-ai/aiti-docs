@@ -27,6 +27,10 @@ Typing a prefix in the input box pops a candidate panel:
 - **`POST /suggest`**: aggregates provider results + strict filtering for short input (`suggest.looseLen` default 10)
 - **⚡ one-click run**: feature `ai-input.suggestRun` default off (enable in extman)
 
+### Primary send/continue variant menu (2026-12)
+
+Long-press (touch) or hover (desktop) the composer's primary send/continue button → a variant menu appears: entries come from the host's `composerPrimaryVariants` slot (the host owns the gesture, the menu chrome and item rendering), and this extension maps its `composer.primaryVariants` string setting to them — comma-separated (ASCII or full-width), de-duplicated case-insensitively, capped at 8. Built-in tokens (`continue` / `confirm` / `reject`) use localized labels with a second-line hint; custom tokens are sent verbatim as the text. A picked entry is sent through the host's extension-send path and does not clear the composer.
+
 ### Voice input (three layers)
 
 **① Dictation detection + repair** (default off: `voice.fix` / `voice.indicator`)

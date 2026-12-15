@@ -38,6 +38,9 @@ pi-web 文件编辑器扩展（可扩展编辑器架构）：
 - **压缩包解析**：7-Zip 解析链——系统已装直接用，未装经 justget 多源竞速下载 portable 7za 缓存本地
 - **已交付**（原 M2+ 路线）：注册表 `window.__aitiEditor` 已开放；文件 provider 注册（registerFileProvider + `/file` 委派）；Markdown 智能预览（editor.mdPreviewSmart）；TS 兄弟文件 extraLib（/ts-siblings）
 - **文档预览**：票据化 `/preview`（CSP sandbox + opaque origin + `noscript=1` 可剥作者脚本）；soffice 转 PDF（doc-pdf，feature `soffice.path`）；转可编辑格式另存（`POST /convert-saveas`：.doc→.docx / .ppt→.pptx）；AI 自管理 skill install-soffice
+- **HTML 预览信任模型（2026-12）**：默认沙箱运行，图片/媒体换成占位符。打开前用浏览器自身的 DOMParser 做惰性审计（脚本面、嵌套文档、外部请求、CSS 向量）：审计干净即自动信任，但强制紧 CSP（`connect/form/frame/object/worker none`，媒体只允许命名空间来源 + `data:`/`blob:`）；用户也可显式信任，以同源全权运行（仅本次、不持久化），手动撤销不会被审计覆盖。信任决定按票据保存（`POST /t/<ticket>/preview-trust`），URL 不携带 `trusted`/`tight` 参数。
+- **命名空间感知的预览资源（2026-12）**：相对路径与 `/` 根路径统一相对文档目录解析，`..` 不越过票据命名空间根；HTML 根绝对属性与 CSS `url()` 被重写并注入 `<base>`，过期票据在窗口聚焦时重新换票；坏图替换为带说明的占位符。图片页签从图片自己的目录列举，前后切换不受全项目扫描上限影响。
+- **下载原始字节**：`/file?download=1` 按 RFC 6266 以附件返回（UTF-8 `filename*`，忽略 `<a download>` 的移动浏览器也能保存）；下载动作强制换新票据（内存票据表在扩展 reload 后清空，旧票据会 403），换票失败显式提示而不静默。
 - **编辑器周边**：文件重命名/移动（`/rename` `/move`）；未保存编辑缓存（cache-write/read/delete，重开不丢）；git 变更标记（git-changes/git-base）；session-files 会话文件聚合；`GET/PUT /prefs` 偏好（editor-prefs.json 入 aiti-configs 备份）
 
 依赖 js-yaml / sql-formatter / tar-stream / yauzl / exifr / @aiti-ai/ext-shared。

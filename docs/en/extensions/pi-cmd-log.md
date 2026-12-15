@@ -52,6 +52,8 @@ backticks **are** supported (unbash reports absolute positions).
 
 New pi sessions pick it up on their next start.
 
+If more than one copy is configured (an npm pin plus a local checkout, or the same package listed twice), only the copy named by the first matching `settings.json` `packages` entry registers; without such an entry the first loaded copy wins. The skipped copy logs one line and registers no hooks or tools, so `cmd_log_list` never collides. `AITI_PLUGIN_DUP_FORCE=1` loads every copy (debugging).
+
 ## Data
 
 `<agentDir>/cmd-logs/` (override with `PI_CMD_LOG_DIR`), dirs 0700 / files
