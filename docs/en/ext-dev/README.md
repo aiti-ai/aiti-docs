@@ -46,6 +46,7 @@ keywords: extension development, pi-web extensions, aiti extensions, ExtSlot, ct
 | Doc | Content |
 |---|---|
 | [Extension services & cross-extension calls](/en/guide/ext-services.md) | 🔌 The `ctx.services` locator: provide/consume/degrade; dependency & capability model; global-variable red lines (**must-read**) |
+| [Context menu contract](/en/guide/ext-context-menu.md) | 🖱️ Unified right-click: the `pi-web.contextmenu` service, the `attachContextMenu` helper, appending to / taking over the `pi-web:contextmenu` enrich event |
 | [Extension data & storage](/en/guide/ext-data.md) | 💾 Three-tier data model config/state/cache: decision tree, behavior contract, migration rules (**must-read**) |
 | [Lazy-loading contract](/en/guide/ext-lazy-loading.md) | Two-phase: thin entry resident + heavy UI materialized on demand (`clientImmediately: false`) |
 | [Reference implementation: demo](/extensions/demo.md) | The all-slots demo extension — "framework first has examples, people have patterns" |

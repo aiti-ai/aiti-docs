@@ -42,6 +42,7 @@ keywords: 扩展开发, pi-web 扩展, aiti 扩展, extension development, ExtSl
 | 文档 | 内容 |
 |---|---|
 | [扩展服务与跨扩展调用规范](/guide/ext-services.md) | 🔌 `ctx.services` 定位器：提供/消费/降级；依赖与能力模型（dependsOn/provides/takeover 详解）；全局量红线（**写扩展必读**） |
+| [右键菜单契约](/guide/ext-context-menu.md) | 🖱️ 统一右键：`pi-web.contextmenu` 服务、`attachContextMenu` helper、`pi-web:contextmenu` 富集事件的追加/接管 |
 | [扩展数据与存储规范](/guide/ext-data.md) | 💾 config/state/cache 三层判定决策树、行为契约、迁移铁律（**写扩展必读**） |
 | [懒加载契约](/guide/ext-lazy-loading.md) | 两段式：薄 entry 常驻 + 重 UI 按需物化（clientImmediately:false） |
 | [参考实现：demo](/extensions/demo.md) | 全插槽演示扩展——框架先有例子，人才有样子 |
