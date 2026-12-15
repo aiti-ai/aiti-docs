@@ -8,6 +8,7 @@ ext:
   description: 浏览 bash 命令的完整输出——被过滤命令消费丢弃的部分、pi 截断的长输出；侧栏面板按会话浏览（多文件分段 tab）+ 独立浮窗 tail -f 跟随运行中命令 + 下载 + 捕获命令设置卡片；安装时自动注册 pi-cmd-log 插件
   descriptionEn: "Browse the full output of bash commands — the part the filters discarded and pi's truncated long output; a sidebar panel per session with per-file tabs, an independent tail -f follow window for running commands with download, and a capture-filter settings card. Installing it auto-provisions the pi-cmd-log plugin."
   soul: 被 tail 吃掉的那段，还在这里。
+  iconUrl: "/ext-icons/aiti-cmd-log.svg"
   soulEn: "The part tail ate is still here."
   type: aiti-ext
   category: 系统工具
