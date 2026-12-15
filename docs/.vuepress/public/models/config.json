@@ -40,7 +40,26 @@
         "cline/nemotron-3.5-super-vl · Cline",
         "ovh-free/Qwen3.8-27B · OVH · 免费端点",
         "…共 30 个（12 Zen + 16 Kilo + 1 Cline + 8 OVH），装后 /freeflow list 查看全量"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "desc": "30 upstream free models (12 OpenCode Zen + 16 KiloCode gateway + 1 Cline + 8 OVHcloud), up to 1M context; a BYO relay pool rotates to dodge rate limits",
+          "note": "Local proxy 127.0.0.1:28180; auto cool-down on 429/504; Zen→Kilo fallback requires PI_FREEFLOW_ZEN_KILO_FAILOVER explicitly; manage with /freeflow status|list|use; third-party extension (upstream trefeon), not maintained by this team",
+          "models": [
+            "crouton-alpha-free · Zen · 1M / 270K / vision",
+            "inkling-2-small-free · Zen · 1M / 131K / vision",
+            "iceman-free · Zen · 262K / 131K",
+            "mimo-v2.6-flash-free · Zen · 1M / 131K",
+            "deepseek-v4.1-flash-free · Zen · 1M / 393K / vision",
+            "nemotron-3.5-super-vl-free · Zen · 1M / 236K / vision",
+            "nvidia/nemotron-3-ultra-550b-a55b:free · Kilo · 1M / 183K",
+            "liquid/lfm-3-1.7b:free · Kilo · 262K / 8K",
+            "cline/nemotron-3.5-super-vl · Cline",
+            "ovh-free/Qwen3.8-27B · OVH · free endpoint",
+            "…30 total (12 Zen + 16 Kilo + 1 Cline + 8 OVH); run /freeflow list after install for the full set"
+          ]
+        }
+      }
     },
     "pi-free": {
       "npm": "npm:pi-free",
@@ -53,7 +72,19 @@
         "Ollama Cloud · StepFun 等",
         "opencode-free（OpenCode 免费档）· /toggle-openrouter 免费视图",
         "自带 Coding Index 评分与不可用模型自动探测"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "desc": "Multi-gateway free-model aggregation (Kilo / Cline / LLM7 / FastRouter / Ollama Cloud / StepFun…); the OpenCode free tier registers as opencode-free, plus an OpenRouter free view",
+          "note": "Shows free models only by default (/toggle-<provider> switches to the full catalog); the current model auto-switches to another free model on errors; /pi-free-health diagnostics",
+          "models": [
+            "Kilo / Cline / LLM7 / FastRouter multi-gateway free tiers",
+            "Ollama Cloud · StepFun etc.",
+            "opencode-free (OpenCode free tier) · /toggle-openrouter free view",
+            "Built-in Coding Index scores and automatic detection of unavailable models"
+          ]
+        }
+      }
     },
     "pi-bansos": {
       "npm": "npm:pi-bansos",
@@ -73,7 +104,26 @@
         "baidu/ernie-5.5-flash-preview:free · Kilo · 1M / 921K",
         "openrouter/free · Kilo · 200K / 65K / 视觉",
         "…共 19 个（9 Zen + 10 Kilo），装后 /bansos 查看全量"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "desc": "OpenCode Zen + KiloCode dual-upstream free tier (19 picks: 9 Zen + 10 Kilo); local proxy at 127.0.0.1:18080; no account or API key needed",
+          "note": "Zen free quota is per egress IP: on 429, /bansos warp on switches to a WARP IPv6 /64 and retries, or use a free relay (Cloudflare / Vercel); Kilo is ~200 requests/hour/IP; /bansos shows health and switches",
+          "models": [
+            "hy4-flash-free · Zen · 1M / 65K / vision",
+            "iceman-free · Zen · 262K / 131K",
+            "mimo-v2.6-flash-free · Zen · 200K / 32K / vision",
+            "deepseek-v4.1-flash-free · Zen · 320K / 64K / vision",
+            "nemotron-3.5-super-vl-free · Zen · 1M / 131K / vision",
+            "seaglass-alpha-free · Zen · 1M / 131K",
+            "flint-40b-free · Zen · 262K / 65K",
+            "nvidia/nemotron-3-ultra-550b-a55b:free · Kilo · 1M / 65K",
+            "baidu/ernie-5.5-flash-preview:free · Kilo · 1M / 921K",
+            "openrouter/free · Kilo · 200K / 65K / vision",
+            "…19 total (9 Zen + 10 Kilo); run /bansos after install for the full set"
+          ]
+        }
+      }
     },
     "pi-free-bridge": {
       "npm": "npm:pi-free-bridge",
@@ -85,7 +135,18 @@
         "oc-sdk-zen/<模型>（前缀固定，目录随上游免费榜变动）",
         "常见项：deepseek-v4.1-flash-free / iceman-free / big-pickle",
         "…上游发布即自动进选择器，退役自动消失"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "desc": "Registers only the OpenCode Zen anonymous free tier (provider oc-sdk-zen) with its gate-header contract; no API key and no opencode install needed",
+          "note": "With Bun it runs the bundled relay.mjs (no extra download); without Bun it fetches the ~110MB single-file relay from the release and installs/updates it from the menu; /free-bridge-doctor repairs the model list",
+          "models": [
+            "oc-sdk-zen/<model> (fixed prefix; the catalog follows the upstream free list)",
+            "Common: deepseek-v4.1-flash-free / iceman-free / big-pickle",
+            "…new upstream models enter the picker automatically and retired ones disappear"
+          ]
+        }
+      }
     },
     "@zeldrisho/pi-opencode-free": {
       "npm": "npm:@zeldrisho/pi-opencode-free",
@@ -96,7 +157,17 @@
       "models": [
         "/model 里输 opencode-free 过滤可用模型",
         "…目录随上游免费榜动态同步，无固定清单"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "desc": "OpenCode free tier inside Pi (opencode-free prefix in /model); no account / API key / OpenCode install; the catalog refreshes live when the model picker opens",
+          "note": "Free quota is controlled by OpenCode; 429 errors include the reset time; long sessions are segmented, summarized and merged automatically without switching models or changing the thinking level",
+          "models": [
+            "Type opencode-free in /model to filter available models",
+            "…the catalog syncs with the upstream free list; no fixed set"
+          ]
+        }
+      }
     },
     "@tduyng/pi-opencode-z": {
       "npm": "npm:@tduyng/pi-opencode-z",
@@ -108,7 +179,18 @@
         "opencode-z/mimo-v2.6-flash-free（示例）",
         "免费档优先列出，Zen 目录启动时实时读取",
         "…可用范围取决于本机 opencode 登录的账号"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "desc": "Zen models (including the free tier) inside Pi, but requests are sent by the local opencode server — bypassing the free tier's 403 for non-OpenCode sources; no API key",
+          "note": "Requires opencode installed and signed in locally (it makes the upstream request); provider name opencode-z; Pi tools run through the MCP reverse proxy; set \"models\": \"free\" to keep only the free tier; /opencode-z models lists them",
+          "models": [
+            "opencode-z/mimo-v2.6-flash-free (example)",
+            "Free tier listed first; the Zen catalog is read live at startup",
+            "…availability depends on the account signed in to the local opencode"
+          ]
+        }
+      }
     }
   }
 }
