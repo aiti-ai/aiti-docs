@@ -46,6 +46,17 @@ AI 排错时大量使用 `cmd | tail -10`，被管道丢弃的输出无处可寻
   跟随泵跑在本扩展的服务端（对共享日志文件 fs.watch，事件驱动），因此**不依赖会话由谁承载**：
   detached agent 会话、以及从另一个 pi-web 实例打开本页（只要能读到同一 `cmd-logs` 目录）都能跟随。
 
+## 长命令耗时与估计
+
+- **数据源**：pi-cmd-log 的会话索引（已带 cwd、完整命令、durationMs、exitCode）——不新增记录格式，不改插件。
+- **只统计长命令**：达到阈值才聚合（默认 20s，可配置）。
+- **成功/失败分开**：失败次数、最短、最长、合计单独聚合；**均值只算成功**，失败耗时永不进入。
+- **估计**：`min(成功均值 × 1.2, 最长成功耗时)`；没有成功样本就不给估计。
+- **估计窗**：运行次数、最短、最长、均值、合计、失败行、预计结束与剩余时间；命令结束时（复用 full log 的 `fulllog-end` 事件）时钟停下并重新读取统计。
+- **最近运行**：默认保留 10 条，可配 0–100，先进先出（只截显示列表，聚合仍用全部运行）。
+- **配置**：命令日志设置卡片，或 `<configDir>/timing.json` 的 `longMs` / `recentLimit`；`AITI_CMD_LOG_LONG_MS` / `AITI_CMD_LOG_RECENT_LIMIT` 环境变量优先。
+- **API**：`POST /api/extensions/aiti-cmd-log/timing`（`{cmd,cwd,toolCallId}`）、`GET/POST /api/extensions/aiti-cmd-log/timing/config`。
+
 ## 自动注册 pi-cmd-log
 
 安装本扩展时，启动过程把内置的 pi-cmd-log 插件副本物化到

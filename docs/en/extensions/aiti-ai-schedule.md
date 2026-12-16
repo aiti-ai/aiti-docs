@@ -19,7 +19,8 @@ pi-web resident scheduler: **runs 7×24, regardless of session life or death**. 
 
 | Capability | Description |
 |---|---|
-| Scheduling | cron expressions (5/6 fields, `0 9 * * *`), intervals (`30m`/`90s`), one-shot (`+30m` / ISO time); multi-schedule (array/multiple lines — the run fires when any time point is reached) |
+| Scheduling | cron expressions (5/6 fields, `0 9 * * *`), intervals (`30m`/`90s`), one-shot (`+30m` / ISO time); multi-schedule (array/multiple lines — the run fires when any time point is reached); cron/interval may carry a `startAt` anchor |
+| Delayed send | The new-session alarm control (see [aiti-ai-input](/en/extensions/aiti-ai-input.md)) schedules the first message: once = fire-and-forget plan (runs even after the page closes), repeat rules (interval/daily/weekdays/weekly/cron) carry a startAt anchor; the plan carries cwd/model/backend and image or file attachments |
 | Watermark persistence | state.json records `nextRunAt`; catch-up runs within the stop grace window (default 5min), recorded as missed beyond it |
 | Three execution modes | `session` injects into a live session's steer · one-shot full-featured session (tools/files available) · `invokeAI` lightweight Q&A; `auto` degrades automatically |
 | Safety nets | concurrency cap 2 · per-run timeout 10min · 1 retry on failure (after 60s) · once/maxRuns self-stop at quota · auto-pause after 3 consecutive failures · daily execution budget (per-plan dailyCap + global config.dailyCap; manual runs don't consume quota) |

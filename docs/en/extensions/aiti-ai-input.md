@@ -31,6 +31,15 @@ Typing a prefix in the input box pops a candidate panel:
 
 Long-press (touch) or hover (desktop) the composer's primary send/continue button → a variant menu appears: entries come from the host's `composerPrimaryVariants` slot (the host owns the gesture, the menu chrome and item rendering), and this extension maps its `composer.primaryVariants` string setting to them — comma-separated (ASCII or full-width), de-duplicated case-insensitively, capped at 8. Built-in tokens (`continue` / `confirm` / `reject`) use localized labels with a second-line hint; custom tokens are sent verbatim as the text. A picked entry is sent through the host's extension-send path and does not clear the composer.
 
+### Delayed send (2026-12)
+
+The alarm control in the new-session options row (next to "survive restarts"): give the first message a send time instead of sending it immediately.
+
+- **Time and repeat**: first send time (second precision) plus a repeat rule — once, interval (minute/hour/day/week), daily, weekdays, weekly, or a cron expression; the button shows a compact target (`HH:mm:ss` same day, otherwise `MM-DD HH:mm`) and can be edited or cleared anytime
+- **Becomes a scheduled task**: submitting does not send from this page; it creates an aiti-ai-schedule plan — a one-shot task runs as a fire-and-forget plan at the target time (it still runs after the page closes), and repeat rules become cron/interval plans with a startAt anchor
+- **Carried with the message**: cwd, model, session backend and detach preference, plus image attachments; file attachments only go to backends declaring the fileAttachments capability (otherwise a notice says it is unsupported)
+- **Validation and notices**: a target time already past → expired notice; creation success/failure each get a notice. The plan is executed by aiti-ai-schedule (creation fails when that extension is absent)
+
 ### Voice input (three layers)
 
 **① Dictation detection + repair** (default off: `voice.fix` / `voice.indicator`)

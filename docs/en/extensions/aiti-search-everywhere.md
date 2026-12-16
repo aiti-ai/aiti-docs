@@ -14,6 +14,7 @@ The global search palette of pi-web: commands, session messages and workspace fi
 
 - **`Ctrl+P` (`⌘P`)**: the manifest declares the default chord for `ext.aiti-search-everywhere.open`, dispatched by the host shortcut registry — rebindable in aiti-hotkeys.
 - **Double `Shift`**: the keybinding grammar has no modifier-only stroke, so the gesture is detected by the bundle itself (two bare Shift presses within 400ms, excluding auto-repeat, IME composition and other modifiers); the `doubleShift.enabled` feature turns it off.
+- **Blank-area double-click / double-tap (2026-12)**: double-clicking (mouse) or double-tapping (touch/pen) the blank message area or the empty composer also opens it. The mouse uses a 500ms window (matching OS double-click habits), touch/pen 350ms with a 32px distance check; taps on messages, links, buttons and filled inputs never trigger; the listener is read-only (no preventDefault), so scrolling and selection are unaffected.
 - The same action is reachable from the App Center command catalog.
 
 ## Ranges and prefixes
