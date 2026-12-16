@@ -8,10 +8,11 @@ ext:
   description: Pi Web 的统一搜索入口——命令、会话、文件集中在一个居中面板（Ctrl+P 或双击 Shift），融合 IDEA 的范围页签与 VS Code 的前缀操作符
   descriptionEn: "One search box for Pi Web: commands, sessions and files from a centered palette (Ctrl+P or double Shift), blending IDEA-style range tabs with VS Code-style prefixes"
   soul: 一个入口，搜遍整个工作台。
+  iconUrl: "/ext-icons/aiti-search-everywhere.svg"
   soulEn: "One entry point, the whole workbench searchable."
   type: aiti-ext
   category: 聊天增强
-  version: "0.1.0"
+  version: "0.1.2"
   status: active
   author: aiti-ai
   publisher: aiti-ai
