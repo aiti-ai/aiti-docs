@@ -5,14 +5,14 @@ ext:
   id: aiti-cmd-log
   name: 命令日志查看器
   nameEn: "Command Log"
-  description: 浏览 bash 命令的完整输出——被过滤命令消费丢弃的部分、pi 截断的长输出；侧栏面板按会话浏览（多文件分段 tab）+ 独立浮窗 tail -f 跟随运行中命令 + 下载 + 捕获命令设置卡片；聊天 bash 卡片的 Log/下载/预估时长（长命令历史、成功/失败分组、预计结束）；安装时自动注册 pi-cmd-log 插件
-  descriptionEn: "Browse the full output of bash commands — the part the filters discarded and pi's truncated long output; a sidebar panel per session with per-file tabs, an independent tail -f follow window for running commands with download, and a capture-filter settings card; chat-card Log / download / duration estimate (long-command history, success/failure split, expected finish). Installing it auto-provisions the pi-cmd-log plugin."
+  description: 浏览 bash 命令的完整输出——被过滤命令消费丢弃的部分、pi 截断的长输出；侧栏面板按会话浏览（多文件分段 tab）+ 独立浮窗 tail -f 跟随运行中命令 + 下载 + 捕获命令设置卡片；安装时自动注册 pi-cmd-log 插件
+  descriptionEn: "Browse the full output of bash commands — the part the filters discarded and pi's truncated long output; a sidebar panel per session with per-file tabs, an independent tail -f follow window for running commands with download, and a capture-filter settings card. Installing it auto-provisions the pi-cmd-log plugin."
   soul: 被 tail 吃掉的那段，还在这里。
   iconUrl: "/ext-icons/aiti-cmd-log.svg"
   soulEn: "The part tail ate is still here."
   type: aiti-ext
   category: 系统工具
-  version: "0.1.3"
+  version: "0.1.7"
   status: active
   author: aiti-ai
   publisher: aiti-ai
@@ -45,26 +45,6 @@ AI 排错时大量使用 `cmd | tail -10`，被管道丢弃的输出无处可寻
   同样按文件 tab 切换（存档/实时两种模式），内容上方一行是当前日志文件的全路径。
   跟随泵跑在本扩展的服务端（对共享日志文件 fs.watch，事件驱动），因此**不依赖会话由谁承载**：
   detached agent 会话、以及从另一个 pi-web 实例打开本页（只要能读到同一 `cmd-logs` 目录）都能跟随。
-- **聊天 bash 卡片动作**：`Log`、下载、`预估` 都由本扩展的客户端通过宿主的通用槽位
-  `toolCallActions` 渲染（宿主只传命令/会话/cwd/运行状态等数据，不调用扩展服务）；
-  `预估` 只在命令运行中且超过长命令阈值后出现。
-
-## 长命令耗时与预估
-
-- **数据来源**：pi-cmd-log 的会话索引（已有 cwd、完整命令、durationMs、exitCode），
-  不新增记录格式、不改插件。
-- **只统计长命令**：默认 ≥ 20s，阈值可调。
-- **成功/失败分开**：失败次数、最短、最长、总时长单独聚合；**平均时长只算成功**，
-  失败时长绝不进入平均。
-- **预估公式**：`min(成功平均 × 1.2, 最长成功运行)`，取二者较小值；无成功样本时不给预估。
-- **预估窗口**：执行次数、最短、最长、平均、总时长，失败单独一行，预计结束时间与剩余时间；
-  命令结束时（复用 full log 的 `fulllog-end` 事件）立即停表并重读统计。
-- **最近记录**：默认 10 条，可调（0–100），超出先进先出（只截断展示列表，聚合仍用全部记录）。
-- **配置**：命令日志设置卡的「长命令耗时」输入框；或 `<configDir>/timing.json` 的
-  `longMs` / `recentLimit`；环境变量 `AITI_CMD_LOG_LONG_MS` / `AITI_CMD_LOG_RECENT_LIMIT`
-  优先生效。
-- **API**：`POST /api/extensions/aiti-cmd-log/timing`（`{cmd,cwd,toolCallId}`）、
-  `GET/POST /api/extensions/aiti-cmd-log/timing/config`。
 
 ## 自动注册 pi-cmd-log
 
@@ -81,8 +61,6 @@ opt-out：`<configDir>/plugin-provision.json` → `{"disabled": true}` 或
   运行中命令的 full-log API 与实时帧由 aiti-cmd 承载（分段数据含 `segments`）；
 - **捕获配置**：`GET/POST /api/extensions/aiti-cmd-log/capture-commands` 读写
   pi-cmd-log 的过滤命令配置（原子写、0600）；
-- **宿主聊天卡片**：通过通用槽位 `toolCallActions` 提供 Log/下载/预估动作
-  （宿主只传数据，按钮与窗口都在本扩展）；
 - **独立可用**：两者都不在时，侧栏面板仍可浏览既有 `cmd-logs` 存储。
 
 ## 数据与隐私
