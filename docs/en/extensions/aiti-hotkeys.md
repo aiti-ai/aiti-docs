@@ -33,6 +33,9 @@ Open it from the **App Center** (the command catalog's “Keyboard shortcuts”)
 - **Action tree**: every bindable action, including the ones with no key yet; each row shows its
   chords, where they come from (default / extension / mine) and both the action's and the binding's
   `when` clause
+- **Gesture hints**: modifier-only gestures (like Search Everywhere's double `Shift`) cannot be
+  expressed in the chord grammar and never enter the registry; the manager shows `Shift Shift` as a
+  dashed read-only pill on that action's row — not recordable, not rebindable
 - **Record**: one combo applies at once; a second combo within 1.2 s makes a two-stroke chord
   (`⌘K ⌘J`); combinations the browser owns (`⌘W`, `⌘T`, …) are refused outright
 - **Keymap style presets**: VS Code / IDEA / both (the default), aligning the common actions in one go
