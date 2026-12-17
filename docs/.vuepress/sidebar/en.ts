@@ -139,6 +139,7 @@ export const enSidebar = sidebar({
         "pi-session-search.md",
         "pi-git-trace.md",
         "pi-cmd-log.md",
+        "image-audit.md",
         // Sessions & projects
         "session-manager.md",
         "session-manager-archive.md",

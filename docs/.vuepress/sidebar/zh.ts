@@ -140,6 +140,7 @@ export const zhSidebar = sidebar({
         "pi-session-search.md",
         "pi-git-trace.md",
         "pi-cmd-log.md",
+        "image-audit.md",
         // 会话与项目
         "session-manager.md",
         "session-manager-archive.md",
