@@ -25,10 +25,10 @@ The global search palette of pi-web: commands, session messages, workspace files
 | All | — | Every source as groups (5 results per group) |
 | Commands | `>` | App Center command catalog |
 | Sessions | `s ` | Full-text session messages (with the space, so a session titled "search" is not read as a range) |
-| Prompts | `p ` | Your own messages; switch Current session / All sessions (unarchived) / Archived below the input |
+| Prompts | `p ` | Your own messages; switch Current session / All sessions (unarchived) / Archived below the input, with a checked Favorites box merging the aiti-prompts library |
 | Files | `/` | File index of the active workspace |
 
-`Tab` / `Shift+Tab` cycle the ranges and clicking a chip writes the same prefix; once a range is chosen the per-group cap grows to 20 (100 for prompts). `?` shows the key help, and the bottom shortcut sheet reads **live chords** from the host `pi-web.keybindings` service (rebind or disable and it updates immediately), including the double-`Shift` gesture.
+`Tab` / `Shift+Tab` cycle the ranges and clicking a chip writes the same prefix; once a range is chosen the per-group cap grows to 20 (500 for prompts). `?` shows the key help, and the bottom shortcut sheet reads **live chords** from the host `pi-web.keybindings` service (rebind or disable and it updates immediately), including the double-`Shift` gesture. The Favorites checkbox (on by default) merges the prompts saved in aiti-prompts into the results; uncheck it to see session history only.
 
 ## Built-in sources
 
