@@ -150,6 +150,6 @@ file and fails the command. The release container smoke already runs it as step 
 ## 8. Related
 
 - [Install · isolated runs (including the full-home warning)](./install.md#isolated-runs-trial-versions-side-by-side-instances)
-- [Local development · isolated runs](./local-dev.md#9-running-in-an-isolated-environment)
+- [Local development · isolated runs](./local-dev.md#_9-running-in-an-isolated-environment)
 - [Extension data layering (config / state / cache)](./ext-data.md)
-- [Docker deployment](./docker.md)
+- [Docker deployment](./install.md)
