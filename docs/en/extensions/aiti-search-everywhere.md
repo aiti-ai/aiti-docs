@@ -65,6 +65,6 @@ Each keystroke gets one `AbortController` (200ms debounce) that cancels the prev
 
 ## Keyboard
 
-`↑↓` select · `Enter` open · `Ctrl+2` / `Ctrl+I` append the selection to the composer (text as-is, files as `@relative/path`; never sends) · `Tab`/`Shift+Tab` range · `?` help · `Esc` close. When the browser owns `Ctrl+2`, `Ctrl+@` and `Alt+2` work too.
+`↑↓` select (↑ on the first row returns to the input) · `PageUp`/`PageDown` move a page · `Home`/`End` jump to the ends · `Enter` open · `Ctrl+2` / `Ctrl+I` append the selection to the composer (text as-is, files as `@relative/path`; never sends) · `Tab`/`Shift+Tab` range · `?` help · `Esc` close. When the browser owns `Ctrl+2`, `Ctrl+@` and `Alt+2` work too.
 
 It depends on the host session service (`pi-web.session` for the active workspace) and the App Center command catalog; when either is absent the matching source is simply empty and the palette still works.

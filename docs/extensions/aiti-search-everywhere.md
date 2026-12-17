@@ -86,6 +86,6 @@ interface SearchProvider {
 
 ## 键盘
 
-`↑↓` 选择 · `Enter` 打开 · `Ctrl+2` / `Ctrl+I` 把选中项追加进输入框（文本直接插入，文件插入 `@相对路径`；不发送） · `Tab`/`Shift+Tab` 切范围 · `?` 帮助 · `Esc` 关闭。`Ctrl+2` 被浏览器占用时也接受 `Ctrl+@` 与 `Alt+2`。
+`↑↓` 选择（第一条再按 ↑ 回到输入框） · `PageUp`/`PageDown` 翻页 · `Home`/`End` 跳首尾 · `Enter` 打开 · `Ctrl+2` / `Ctrl+I` 把选中项追加进输入框（文本直接插入，文件插入 `@相对路径`；不发送） · `Tab`/`Shift+Tab` 切范围 · `?` 帮助 · `Esc` 关闭。`Ctrl+2` 被浏览器占用时也接受 `Ctrl+@` 与 `Alt+2`。
 
 依赖宿主会话服务（`pi-web.session` 取当前工作区）与 App Center 命令目录；两者缺席时对应来源为空，面板本身照常可用。
