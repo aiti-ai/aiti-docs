@@ -22,7 +22,7 @@
     "@vuepress/plugin-slimsearch": "2.0.0-rc.144",
     "gh-pages": "^6.3.0",
     "mermaid": "^13.0.0",
-    "sass": "^1.97.3",
+    "sass": "^2.0.0",
     "vue": "^3.5.47",
     "vuepress": "2.0.0-rc.33",
     "vuepress-theme-hope": "2.0.0-rc.112",
