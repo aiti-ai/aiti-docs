@@ -117,6 +117,9 @@ Every enhancement below builds on these bases. For example, worktree switching: 
 ### 🔵 Queue persistence and crash recovery
 Upstream has a send queue; this project mirrors the steer / follow-up queue to a sidecar file (`lib/queue-store.ts`, `lib/composer/recovery.ts`). After a service restart a recovery dialog resolves entries one by one and never auto-delivers — together with `aiti-recovery`, you choose "resend / drop / later".
 
+### 🟢 Resume on boot
+After a service restart or a machine reboot, interrupted tasks can keep going on their own: `running-journal` records the sessions that were still running when the previous process stopped, and on startup, when both the **global switch** (Settings › General; also shown and toggleable in the recovery wizard) and **the session's own mark** (Session Info dropdown) are on, the session is reopened and sent "Continue". Only a genuinely unfinished turn is resumed, and the original prompt is never replayed; sessions the user stopped, turns that finished, external / subagent / bridged sessions and sessions running on another instance are skipped. Queued messages are never auto-delivered and stay with the recovery dialog. Both switches default to off, and resumes run one at a time after startup without blocking it.
+
 ### 🟢 Complete mobile adaptation
 Upstream has no systematic touch interaction. This project adds a mobile toolbar, back gesture, right-panel state restore, top-bar collapse, WeChat-style input matrix, thinking menu, long-press keep-awake and more (`AppShell.mobile*`, `ChatInput.mobile*`); small screens are a redesign of input and navigation, not a shrunken desktop.
 
@@ -329,7 +332,7 @@ Hard-link incremental snapshots for large state-layer data (sessions and more): 
 Devices connected to the same bridge (mobile browser / another computer / agent session / injected page) can message each other and transfer files — cross-device collaboration without building your own relay.
 
 #### Recovery wizard (`aiti-recovery`)
-After an interrupted session, queued messages and interrupted tasks each get a choice; the red line is **never auto-deliver**, and continuing only sends "continue" — recovery is always a human decision.
+After an interrupted session, queued messages and interrupted tasks each get a choice; the default red line is **never auto-deliver**, and continuing only sends "continue" — recovery is a human decision. Only after explicitly enabling "resume on boot" (globally and for that session) does the next startup continue automatically, still without touching queued messages; the global switch is also shown and toggleable at the top of the wizard.
 
 ---
 
@@ -596,7 +599,7 @@ These are small individually but handy day to day. They are additions not expand
 - 🟢 **Multi-tab file viewer**: tabs can be detached into independent windows, re-docked and grouped by folder; preview state survives tab switches.
 - 🟢 **Queue export/import**: queued messages and the recovery queue can be exported whole (Markdown / JSON) and parsed back on import — no more copying entries one by one when changing machines or debugging.
 - 🟢 **Crash rescue page**: a bilingual rescue UI and an emergency AI endpoint when the page crashes, saving data before investigating.
-- 🟢 **Restart recovery**: scans the interrupted-session list recorded in the running journal and orchestrates recovery, so after a restart you know which sessions were interrupted and how to resume.
+- 🟢 **Restart recovery**: scans the interrupted-session list recorded in the running journal and orchestrates recovery, so after a restart you know which sessions were interrupted and how to resume; the optional "resume on boot" continues the interrupted turn automatically when both the global switch and the session's mark are on (off by default, and sessions the user stopped are skipped).
 - 🟢 **Masking plugin preinstalled**: the first launch installs the bundled first-party pi plugin (default `pi-secret-mask` — paste safely); skipped plugins state the reason instead of failing silently.
 - 🟢 **Extension background self-healing**: bundled extensions reconcile in the background with a cooldown on failure, so they do not retry forever and slow startup.
 - 🟢 **Composer command hints**: the placeholder hints at available commands and the trigger word is consumed after typing; the file panel also has an "open terminal" command card.
