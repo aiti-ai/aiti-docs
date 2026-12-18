@@ -37,7 +37,7 @@ Per platform:
 | Windows PowerShell | `$env:PI_WEB_BRIDGE_AUTO = "1"` | `[Environment]::SetEnvironmentVariable("PI_WEB_BRIDGE_AUTO","1","User")` |
 | Windows cmd | `set PI_WEB_BRIDGE_AUTO=1` | `setx PI_WEB_BRIDGE_AUTO 1` |
 
-On Windows a permanent setting applies to new terminals (or after signing in again).
+On Windows a permanent setting applies to **new terminals**; an already-open PowerShell session can refresh it with `refreshenv` (Chocolatey) or manually with `$env:PI_WEB_BRIDGE_AUTO = [Environment]::GetEnvironmentVariable("PI_WEB_BRIDGE_AUTO","User")`. cmd has no equivalent: reopen the terminal.
 
 Afterwards every terminal `pi` session (including `-c` / `--resume` restores) automatically executes the equivalent of
 `/web --attach --no-spawn --no-open` at `session_start`: starts the socket rpc bridge + writes `~/.pi/agent/bridge-registry.json`,

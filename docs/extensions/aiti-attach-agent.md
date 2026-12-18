@@ -58,7 +58,7 @@ export PI_WEB_BRIDGE_AUTO=1                              # 任何 pi CLI 会话�
 | Windows PowerShell | `$env:PI_WEB_BRIDGE_AUTO = "1"` | `[Environment]::SetEnvironmentVariable("PI_WEB_BRIDGE_AUTO","1","User")` |
 | Windows cmd | `set PI_WEB_BRIDGE_AUTO=1` | `setx PI_WEB_BRIDGE_AUTO 1` |
 
-Windows 永久设置后需要重开终端（或重新登录）才生效。
+Windows 永久设置对**新开的终端**生效；当前 PowerShell 会话可以刷新：装了 Chocolatey 用 `refreshenv`，否则手动读回 `$env:PI_WEB_BRIDGE_AUTO = [Environment]::GetEnvironmentVariable("PI_WEB_BRIDGE_AUTO","User")`。cmd 没有等价命令，重开终端即可。
 
 之后每个终端 `pi` 会话（含 `-c` / `--resume` 恢复）在 `session_start` 时自动执行等价
 `/web --attach --no-spawn --no-open`：起 socket rpc 桥 + 写 `~/.pi/agent/bridge-registry.json`，
