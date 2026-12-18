@@ -88,7 +88,10 @@ jobs:
   # pipeline keeps working unchanged.
   edgeone:
     needs: build-deploy
-    runs-on: ubuntu-latest
+    # Org-level self-hosted runner (label ubuntu-24) sits in the CN network,
+    # close to the EdgeOne API — avoids the intermittent 522s GitHub-hosted
+    # runners hit on this upload.
+    runs-on: ubuntu-24
     timeout-minutes: 20
     steps:
       - uses: actions/download-artifact@v8
