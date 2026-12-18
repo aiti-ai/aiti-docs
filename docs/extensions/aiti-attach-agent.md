@@ -39,7 +39,7 @@ Socket 附着型会话后端：连接一个已在运行的 agent 进程（pi TUI
 
 ## 自动桥：任何 CLI 会话免命令实时上 web（PI_WEB_BRIDGE_AUTO=1）
 
-不想每次手敲 `/web`？在 shell 配置（`~/.bashrc` / `~/.zshrc`）里导出（本机 2026-08-30 已启用）：
+不想每次手敲 `/web`？在 shell 配置（`~/.bashrc` / `~/.zshrc`）里导出：
 
 ```bash
 export PI_WEB_BRIDGE_AUTO=1                              # 任何 pi CLI 会话起动即自动起桥

@@ -18,7 +18,7 @@ Socket-attach session backend: connects to an already running agent process (pi 
 
 ## Auto bridge: any CLI session goes to the web in real time without typing commands (PI_WEB_BRIDGE_AUTO=1)
 
-Don't want to type `/web` manually every time? Export this in your shell config (`~/.bashrc` / `~/.zshrc`) (enabled on this machine since 2026-08-30):
+Don't want to type `/web` manually every time? Export this in your shell config (`~/.bashrc` / `~/.zshrc`):
 
 ```bash
 export PI_WEB_BRIDGE_AUTO=1                              # any pi CLI session auto-starts the bridge on launch
