@@ -476,7 +476,7 @@ Colours match too: an extension writes its theme's colours, a subprocess emits 2
 - **One request, two renderers**: the same panel can also be drawn by a **web card** (ADR 0008's claim); cards are clickable and fillable, and a card that fails to load or exceeds 2MB falls back to the ANSI panel — the extension only has to keep the panel usable.
 - **Recoverable**: requests carry an id and a replay — after a page refresh, with several instances open, or after the host restarts, the same panel can still be answered (the child's parked request is replayed by the wrapper).
 
-![An extension's own TUI panel: a tic-tac-toe board rendered by xterm, human and agent alternating moves; the maximize button sits in the title bar](/images/ext-tui-panel.png)
+![An extension's own TUI panel: a tic-tac-toe board rendered by xterm, human and agent alternating moves; the maximize button sits in the title bar](/images/shared/ext-tui-panel.png)
 
 #### Quick start (`aiti-quickstart`)
 The new-session welcome page offers getting-started steps, shortcuts, task runtime and example prompts; the workspace Hub supports git clone / zip upload / local directory / new directory; there are also a fully collapsed left-sidebar guide card and static sidebar entries.
