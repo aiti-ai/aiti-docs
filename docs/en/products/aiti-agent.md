@@ -70,13 +70,13 @@ npm package **`@aiti-ai/pi-web`** (ships 63+ bundled extensions); for all instal
 @tab npm
 
 ```bash
-npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web && pi-web
+npm install -g @aiti-ai/pi-web@latest && pi-web
 ```
 
 @tab npx
 
 ```bash
-npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest        # no install needed, runs directly
+npx @aiti-ai/pi-web@latest        # no install needed, runs directly
 ```
 
 @tab macOS / Linux

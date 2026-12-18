@@ -262,7 +262,7 @@ These form factors are complements, not substitutes. Use the web as the **center
 
 Skip the prose and just do this:
 
-1. **Start it**: `npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest` (or `docker run -d -p 30142:30142 aitiai/pi-web:core`).
+1. **Start it**: `npx @aiti-ai/pi-web@latest` (or `docker run -d -p 30142:30142 aitiai/pi-web:core`).
 2. **Open two agents**: create a pi session, then attach an installed, logged-in Claude Code / Codex session from the sidebar; confirm both live in one project tree.
 3. **Switch devices**: open the same URL on a phone (or through a tunnel), send a message, queue one, switch the model.
 4. **Close the browser**: wait 30 seconds and reopen; the agent has not stopped and the output is still there.

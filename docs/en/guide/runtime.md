@@ -53,7 +53,7 @@ Everything below was tested on a build that **includes the Bun native PTY suppor
 | Sessions and agents | ✓ Creating a session and streaming replies work |
 | **Terminal** | ✓ Bun's native PTY: input, output, resize and exit all work |
 | Native modules (N-API) | ✓ Build toolchain (SWC) and dependencies load |
-| Global install + `postinstall` | ✓ Install scripts run under Bun |
+| Global install | ✓ Installs; dependency lifecycle scripts run only after `bun pm -g trust` |
 
 ## Development server: stay on Node
 
@@ -76,7 +76,7 @@ Production has no such limit: `next build --webpack` and `next start` both work 
 |---|---|
 | **Terminal vs version** | Both sides have to be recent: Bun < 1.4 has no native PTY (the terminal fails with an explicit error telling you to upgrade Bun or use Node), and the app has to be a build that includes the Bun PTY support — older builds show the terminal as exited with no output on Bun. Upgrade the app, or start it with Node |
 | **Test suite** | The project's tests run on Node. Bun's `node:test` compatibility layer does not cover every Node API yet, so `node --test` is not meant to be swapped for `bun test` |
-| **Blocked `postinstall`** | Bun does not run dependency lifecycle scripts by default — after installing, run `bun pm -g trust` (or install with `--trust`), otherwise terminal preparation is skipped |
+| **Blocked dependency scripts** | Bun does not run dependency lifecycle scripts by default — run `bun pm -g trust` (or install with `--trust`) if a native dependency needs its install script. Pi Web itself has none: terminal preparation happens when the server starts |
 | **macOS version** | Bun itself requires macOS 13+; older systems should use Node |
 | **Upstream support** | Next.js officially supports Node only; running it on Bun is a community path. After upgrading Next or Bun, re-check the home page, extension panels and the terminal |
 

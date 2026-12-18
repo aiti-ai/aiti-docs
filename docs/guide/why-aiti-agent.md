@@ -262,7 +262,7 @@ tags: [guide, comparison, positioning]
 
 不用看文档，按下面顺序做一遍就能判断它是否适合你：
 
-1. **起服务**：`npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest`（或 `docker run -d -p 30142:30142 aitiai/pi-web:core`）。
+1. **起服务**：`npx @aiti-ai/pi-web@latest`（或 `docker run -d -p 30142:30142 aitiai/pi-web:core`）。
 2. **开两个 agent**：新建一个 pi 会话，再从侧栏接一个已安装并登录的 Claude Code / Codex 会话，确认它们出现在同一个项目树里。
 3. **换设备**：手机浏览器打开同一地址（或经隧道），发一条消息、排一条队、改一次模型。
 4. **关浏览器**：等 30 秒再打开，确认 agent 没停、输出还在。

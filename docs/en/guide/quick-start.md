@@ -19,14 +19,14 @@ Get **aiti-agent** (the self-hosted web workbench, npm package `@aiti-ai/pi-web`
 
 ```bash
 # Node.js ≥ 22.19
-npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web
+npm install -g @aiti-ai/pi-web@latest
 ```
 
 @tab npx
 
 ```bash
 # nothing installed to disk, every run pulls the latest
-npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest
+npx @aiti-ai/pi-web@latest
 ```
 
 @tab Bun

@@ -19,14 +19,14 @@ tags: [guide, quick-start, pi-web, workbench]
 
 ```bash
 # Node.js ≥ 22.19
-npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web
+npm install -g @aiti-ai/pi-web@latest
 ```
 
 @tab npx
 
 ```bash
 # 不落盘，每次拉最新
-npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest
+npx @aiti-ai/pi-web@latest
 ```
 
 @tab Bun

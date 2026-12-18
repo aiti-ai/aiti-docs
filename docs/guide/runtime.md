@@ -53,7 +53,7 @@ bunx --bun @aiti-ai/pi-web@latest
 | 会话与 agent | ✓ 创建会话、流式回复正常 |
 | **终端** | ✓ 走 Bun 原生 PTY：输入、输出、窗口尺寸（resize）、退出均正常 |
 | 原生模块（N-API） | ✓ 构建链（SWC）与依赖可用 |
-| 全局安装 + `postinstall` | ✓ 安装脚本在 Bun 下执行成功 |
+| 全局安装 | ✓ 安装成功；依赖的生命周期脚本需 `bun pm -g trust` 后才执行 |
 
 ## 开发服务器：建议仍用 Node
 
@@ -73,7 +73,7 @@ bun --bun node_modules/next/dist/bin/next dev --webpack   # 想在 Bun 上开发
 |---|---|
 | **终端与版本** | 两端都要够新：Bun < 1.4 没有原生 PTY（打开终端会**明确报错**，提示升级 Bun 或改用 Node）；应用侧也要是含 Bun PTY 适配的版本，更早的版本在 Bun 上终端只会显示「已退出」且没有任何输出——升级应用，或改用 Node 启动 |
 | **测试套件** | 项目自带测试以 Node 运行；Bun 内置的 `node:test` 兼容层尚未覆盖全部 Node API，因此不建议把 `node --test` 换成 `bun test` |
-| **`postinstall` 被拦截** | Bun 默认不执行依赖的生命周期脚本，装完需要 `bun pm -g trust`（或安装时用 `--trust`）；否则终端准备等步骤不会执行 |
+| **依赖脚本被拦截** | Bun 默认不执行依赖的生命周期脚本：若某个原生依赖需要安装脚本，运行 `bun pm -g trust`（或安装时用 `--trust`）。Pi Web 自身没有安装脚本，终端准备在服务启动时完成 |
 | **macOS 版本** | Bun 自身要求 macOS 13+；更老的系统请用 Node |
 | **上游支持面** | Next.js 官方只支持 Node，跑在 Bun 上属社区路径；升级 Next 或 Bun 之后建议回归一次首页、扩展面板与终端 |
 

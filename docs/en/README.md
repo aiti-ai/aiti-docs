@@ -70,10 +70,10 @@ footer: MIT Licensed | Copyright © 2026 aiti-ai
 
 ```bash
 # Node.js ≥ 22.19
-npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web && pi-web
+npm install -g @aiti-ai/pi-web@latest && pi-web
 ```
 
-On first launch, sign in or fill an API key in the **Models** panel and start chatting — the 70+ built-in extensions are already in place. No global install? `npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest` runs it directly; other methods (curl / PowerShell / Docker) in the **[install guide](/en/guide/install.md)**.
+On first launch, sign in or fill an API key in the **Models** panel and start chatting — the 70+ built-in extensions are already in place. No global install? `npx @aiti-ai/pi-web@latest` runs it directly; other methods (curl / PowerShell / Docker) in the **[install guide](/en/guide/install.md)**.
 
 Want to look around first? Online demo (mock data): **[demo.aiti.pw](https://demo.aiti.pw/)**.
 
@@ -139,7 +139,7 @@ Want to look around first? Online demo (mock data): **[demo.aiti.pw](https://dem
 
 ```bash
 # Node.js ≥ 22.19
-npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web
+npm install -g @aiti-ai/pi-web@latest
 pi-web          # starts the service and opens the browser (default http://127.0.0.1:30141)
 ```
 
@@ -147,7 +147,7 @@ pi-web          # starts the service and opens the browser (default http://127.0
 
 ```bash
 # nothing installed to disk, every run pulls the latest
-npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest
+npx @aiti-ai/pi-web@latest
 ```
 
 @tab macOS / Linux

@@ -18,7 +18,7 @@ download always point at the verified stable build, never at an unverified one.
 | Channel | Meaning | Install |
 |---|---|---|
 | **stable** (default) | verified release | `npm install -g @aiti-ai/pi-web@latest` (default, no flags) |
-| **next** | published, under verification | `npm install -g @aiti-ai/pi-web@next --allow-scripts=@aiti-ai/pi-web` |
+| **next** | published, under verification | `npm install -g @aiti-ai/pi-web@next` |
 
 The one-shot installers follow the same rule: stable by default; `--channel next` or
 `AITI_CHANNEL=next` for the testing build; `--ref vX.Y.Z` pins an exact version. Which tag
@@ -34,19 +34,17 @@ each channel points at lives at [aiti.pw/releases.json](https://aiti.pw/releases
 Requires Node.js ≥ 22.19 (check with `node --version`):
 
 ```bash
-npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web
+npm install -g @aiti-ai/pi-web@latest
 ```
-
-> npm ≥11.16 requires an explicit install-script allowlist: use `--allow-scripts=<names>` AFTER the package spec. A bare `--allow-scripts` makes npm 12 block every install script and leaves the install incomplete, while older npm ignores the flag.
 
 By default the install uses whatever registry your npm is configured with (`npm config get registry`). To switch it for this command only, append `--registry <url>`:
 
 ```bash
 # npmjs — explicit, handy when a mirror is stale or misconfigured
-npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web --registry https://registry.npmjs.org
+npm install -g @aiti-ai/pi-web@latest --registry https://registry.npmjs.org
 
 # mirror example (China); any full npm mirror works the same way
-npm install -g @aiti-ai/pi-web@latest --allow-scripts=@aiti-ai/pi-web --registry https://registry.npmmirror.com
+npm install -g @aiti-ai/pi-web@latest --registry https://registry.npmmirror.com
 ```
 
 `--registry` applies to this command only and leaves your global `.npmrc` untouched; use `npm config set registry <url>` to make it permanent. Mirrors sync official releases with a delay (minutes to tens of minutes), so a brand-new version may only be available from npmjs at first.
@@ -57,7 +55,7 @@ Then start:
 pi-web          # serves http://127.0.0.1:30141 and opens your browser
 ```
 
-Prefer a throwaway run? `npx --allow-scripts=@aiti-ai/pi-web @aiti-ai/pi-web@latest` — no global install (the same allow-scripts flag applies, and `--registry` works the same way).
+Prefer a throwaway run? `npx @aiti-ai/pi-web@latest` — no global install (and `--registry` works the same way).
 
 @tab Bun
 
