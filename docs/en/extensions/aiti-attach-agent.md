@@ -18,7 +18,7 @@ Socket-attach session backend: connects to an already running agent process (pi 
 
 ## Auto bridge: any CLI session goes to the web in real time without typing commands (PI_WEB_BRIDGE_AUTO=1)
 
-Don't want to type `/web` manually every time? Export this in your shell config (`~/.bashrc` / `~/.zshrc`):
+Don't want to type `/web` manually every time? Add the environment variable to your shell config (Linux/macOS: `~/.bashrc` / `~/.zshrc`; Windows: PowerShell or a system environment variable, see below):
 
 ```bash
 export PI_WEB_BRIDGE_AUTO=1                              # any pi CLI session auto-starts the bridge on launch
@@ -27,6 +27,17 @@ export PI_WEB_BRIDGE_AUTO=1                              # any pi CLI session au
 # export PI_WEB_BRIDGE_BASE=https://your-pi-web.example.com/dev    # dev instance
 # export PI_WEB_BRIDGE_BASE=https://your-pi-web.example.com        # prod instance
 ```
+
+Per platform:
+
+| Platform | Temporary (current session) | Permanent |
+|---|---|---|
+| Linux / macOS (bash, zsh) | `export PI_WEB_BRIDGE_AUTO=1` | add it to `~/.bashrc` / `~/.zshrc` |
+| macOS GUI apps (launchd) | `launchctl setenv PI_WEB_BRIDGE_AUTO 1` (lost on reboot) | a LaunchAgent plist |
+| Windows PowerShell | `$env:PI_WEB_BRIDGE_AUTO = "1"` | `[Environment]::SetEnvironmentVariable("PI_WEB_BRIDGE_AUTO","1","User")` |
+| Windows cmd | `set PI_WEB_BRIDGE_AUTO=1` | `setx PI_WEB_BRIDGE_AUTO 1` |
+
+On Windows a permanent setting applies to new terminals (or after signing in again).
 
 Afterwards every terminal `pi` session (including `-c` / `--resume` restores) automatically executes the equivalent of
 `/web --attach --no-spawn --no-open` at `session_start`: starts the socket rpc bridge + writes `~/.pi/agent/bridge-registry.json`,

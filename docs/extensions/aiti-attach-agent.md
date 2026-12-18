@@ -39,7 +39,7 @@ Socket 附着型会话后端：连接一个已在运行的 agent 进程（pi TUI
 
 ## 自动桥：任何 CLI 会话免命令实时上 web（PI_WEB_BRIDGE_AUTO=1）
 
-不想每次手敲 `/web`？在 shell 配置（`~/.bashrc` / `~/.zshrc`）里导出：
+不想每次手敲 `/web`？把环境变量加进你的 shell 配置（Linux/macOS 用 `~/.bashrc` / `~/.zshrc`；Windows 用 PowerShell 或系统环境变量，见下）：
 
 ```bash
 export PI_WEB_BRIDGE_AUTO=1                              # 任何 pi CLI 会话起动即自动起桥
@@ -48,6 +48,17 @@ export PI_WEB_BRIDGE_AUTO=1                              # 任何 pi CLI 会话�
 # export PI_WEB_BRIDGE_BASE=https://your-pi-web.example.com/dev    # dev 实例
 # export PI_WEB_BRIDGE_BASE=https://your-pi-web.example.com        # prod 实例
 ```
+
+各平台写法：
+
+| 平台 | 临时（当前会话） | 永久 |
+|---|---|---|
+| Linux / macOS（bash、zsh） | `export PI_WEB_BRIDGE_AUTO=1` | 写进 `~/.bashrc` / `~/.zshrc` |
+| macOS 图形应用（launchd） | `launchctl setenv PI_WEB_BRIDGE_AUTO 1`（重启失效） | LaunchAgent plist |
+| Windows PowerShell | `$env:PI_WEB_BRIDGE_AUTO = "1"` | `[Environment]::SetEnvironmentVariable("PI_WEB_BRIDGE_AUTO","1","User")` |
+| Windows cmd | `set PI_WEB_BRIDGE_AUTO=1` | `setx PI_WEB_BRIDGE_AUTO 1` |
+
+Windows 永久设置后需要重开终端（或重新登录）才生效。
 
 之后每个终端 `pi` 会话（含 `-c` / `--resume` 恢复）在 `session_start` 时自动执行等价
 `/web --attach --no-spawn --no-open`：起 socket rpc 桥 + 写 `~/.pi/agent/bridge-registry.json`，
