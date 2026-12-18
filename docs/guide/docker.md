@@ -13,14 +13,14 @@ tags: [guide, docker, deploy, pi-web]
 
 ```bash
 docker run -d --name aiti --init \
-  -p 30142:30142 \
+  -p 30141:30141 \
   -v aiti_data:/opt/aiti/data \
   -v aiti_agent:/opt/aiti/agent \
   -v ~/my-project:/workspace \
   -e PUID=$(id -u) -e PGID=$(id -g) \
   -e TZ=Asia/Shanghai \
   aitiai/pi-web:core
-# 浏览器打开 http://localhost:30142
+# 浏览器打开 http://localhost:30141
 ```
 
 > **国内拉取慢？** 把镜像名换成阿里云仓即可，tag 与 Docker Hub 完全一致：
@@ -67,7 +67,7 @@ docker run -d --name aiti --init \
 
 | 端口 | 服务 | 默认 |
 |---|---|---|
-| 30142 | pi-web 主界面 | 必须映射 |
+| 30141 | pi-web 主界面 | 必须映射 |
 | 8777 | aiti-bridge（页面注入 / MCP / agent REST） | 使用外部 agent / 注入时映射 |
 | 8767 | ASR WS/HTTP（full） | full 默认开启；按需映射 |
 | 6080 | noVNC 网页桌面（full） | 仅回环，按需映射 |
@@ -104,7 +104,7 @@ docker run -d --name aiti --init \
 
 ```bash
 docker run -d --name aiti --init \
-  -p 127.0.0.1:30144:30142 -p 127.0.0.1:18777:8777 \
+  -p 127.0.0.1:30144:30141 -p 127.0.0.1:18777:8777 \
   -e PI_WEB_ALLOWED_HOSTS="pi.example.com,aiti.pi.example.com" \
   -e PI_WEB_BASE_DOMAIN="pi.example.com:8443" \
   -e AITI_BASE_URL="https://aiti.pi.example.com:8443" \
@@ -124,7 +124,7 @@ git clone https://github.com/aiti-ai/aiti-ai
 cd aiti-ai && docker compose -f docker/compose.yaml up -d
 ```
 
-compose 默认跑 `full` 镜像（`AITI_MODE: full`），只映射 30142/8777（GUI 等端口注释掉按需开），卷与上面 docker run 一致。
+compose 默认跑 `full` 镜像（`AITI_MODE: full`），只映射 30141/8777（GUI 等端口注释掉按需开），卷与上面 docker run 一致。
 
 ## 7. full 版功能速览
 
