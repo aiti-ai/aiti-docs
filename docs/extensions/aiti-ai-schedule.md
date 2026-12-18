@@ -66,6 +66,7 @@ pi-web 常驻调度器：**7×24 与会话死活无关**。两类任务统一进
 | `PORT` | drop-in 显式设置（一次性会话自调地址兜底，不依赖 Next 内部行为） |
 | `AITI_AI_SCHEDULE_API_ORIGIN` | 一次性会话自调地址（默认 `http://127.0.0.1:$PORT`） |
 | `AITI_AI_SCHEDULE_CATCHUP_GRACE_SEC` | 补跑宽限秒数（默认 300） |
+| `AITI_AI_SCHEDULE_SELF_MANAGE` | `=0` 关闭任务运行中的自管理（改自己的 prompt/记忆）。缺省开启，且仅对具备工具能力的模式生效（invokeAI 无自管理块）；关闭后计划照常执行，只是不再发令牌 |
 
 ## 存储
 
@@ -73,6 +74,8 @@ pi-web 常驻调度器：**7×24 与会话死活无关**。两类任务统一进
 <extRoot>/state/plans.json                # AI 计划快照（原子写）
 <extRoot>/state/state.json                # 水位表（崩溃后凭此补跑/记 missed）
 <extRoot>/state/runs.jsonl                # 运行历史（append-only，≥256KB 截断保留最近 500 条）
+<extRoot>/state/plan-history.jsonl        # 计划编辑历史（用户保存 + 任务自改，按改动字段记 before/after；≥512KB 截断）
+<extRoot>/state/tasks/<planId>/          # 任务工作区：scripts/（可复用脚本）、notes/（大产物）、self.json（本次运行的自管理令牌，0600）
 <extRoot>/config/aiti-ai-schedule.json    # 运行时启停开关
 ```
 

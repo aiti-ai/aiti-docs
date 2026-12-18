@@ -46,6 +46,7 @@ pi-web resident scheduler: **runs 7×24, regardless of session life or death**. 
 | `PORT` | explicitly set by the drop-in (fallback address for the one-shot session's self-calls, not relying on Next internals) |
 | `AITI_AI_SCHEDULE_API_ORIGIN` | one-shot session self-call address (default `http://127.0.0.1:$PORT`) |
 | `AITI_AI_SCHEDULE_CATCHUP_GRACE_SEC` | catch-up grace seconds (default 300) |
+| `AITI_AI_SCHEDULE_SELF_MANAGE` | `=0` disables run-time self-management (a run rewriting its own prompt/memory). On by default and only in tool-capable modes (invokeAI has no self-management block); plans keep running normally, they just get no token |
 
 ## Storage
 
@@ -53,6 +54,8 @@ pi-web resident scheduler: **runs 7×24, regardless of session life or death**. 
 <extRoot>/state/plans.json                # AI plan snapshot (atomic write)
 <extRoot>/state/state.json                # watermark table (post-crash catch-up runs / missed marking rely on it)
 <extRoot>/state/runs.jsonl                # run history (append-only, truncated at ≥256KB keeping the latest 500 entries)
+<extRoot>/state/plan-history.jsonl        # plan edit history (user saves + self edits, before/after per changed field; truncated at ≥512KB)
+<extRoot>/state/tasks/<planId>/          # task workspace: scripts/ (reusable scripts), notes/ (large artifacts), self.json (this run's self-management token, 0600)
 <extRoot>/config/aiti-ai-schedule.json    # runtime enable/disable switch
 ```
 
