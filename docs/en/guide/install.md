@@ -168,6 +168,18 @@ See [Local development and one-command start](/en/guide/local-dev.md).
 | Session engine | Bundled out of the box — the default local engine runs in-process via the SDK, no separate install needed. For a terminal TUI use `pi-web pi` — it runs the pi bundled here, the same version the web app drives (see [Local TUI](#local-tui-pi-web-pi)). The attach / spawn backends use that same bundled pi too, so **no global pi is needed**; install a [pi coding agent](https://github.com/earendil-works/pi) CLI (`npm install -g @earendil-works/pi-coding-agent`) only if you want a standalone `pi` command for other scripts and tools |
 | Models | sign in or add an API key in the **Models** panel on first run |
 
+### Install the runtimes (Node.js / Bun)
+
+If neither is present yet, install one per platform (this satisfies the requirements above, no reboot needed):
+
+| Platform | Node.js (default, recommended) | Bun (optional, faster) |
+|---|---|---|
+| macOS | `brew install node` | `brew install bun` |
+| Linux (Debian/Ubuntu) | `sudo apt install nodejs npm` | `curl -fsSL https://bun.sh/install \| bash` |
+| Windows | `winget install OpenJS.NodeJS.LTS` | `winget install Oven-sh.Bun` |
+
+Official sites and other installers: [nodejs.org](https://nodejs.org) · [bun.sh](https://bun.sh). The desktop app (pi-web-desktop) shows the same guidance when a runtime is missing.
+
 ## Start
 
 ```bash
@@ -175,6 +187,8 @@ pi-web
 ```
 
 The CLI opens your browser once the server is ready; if it does not, open [http://127.0.0.1:30141](http://127.0.0.1:30141). The server listens on `127.0.0.1` only by default — use `pi-web start -H <host>` to listen elsewhere and secure the transport yourself.
+
+![First-run setup: search providers when adding a model](/images/en/guide/install-first-run.png)
 
 ## Bundled pi plugins (auto-provisioned)
 
