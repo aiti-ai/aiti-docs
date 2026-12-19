@@ -298,6 +298,7 @@ HOME=/tmp/pi-home npx -y @aiti-ai/pi-web --port 12345
 
 ## 下一步
 
+- [桌面版](/guide/desktop.md) —— 原生窗口 + 本机服务，三层结构与各平台安装、更新、卸载
 - [更新](/guide/update.md) —— 版本号方案与各安装形态的更新步骤
 - [aiti-agent · 产品总览](/products/aiti-agent.md) —— 能力全景与定位
 - [项目起源](/guide/origin.md) —— pi-web → aiti 的来龙去脉

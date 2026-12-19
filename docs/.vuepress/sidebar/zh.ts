@@ -26,6 +26,7 @@ export const zhSidebar = sidebar({
       children: [
         "README.md",
         "install.md",
+        "desktop.md",
         "runtime.md",
         "docker.md",
         "update.md",

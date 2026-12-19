@@ -306,6 +306,7 @@ Upgrade: see [Update](update.md) (installer-channel users can re-run the install
 
 ## Next steps
 
+- [Desktop app](/en/guide/desktop.md) — a native window around the local server: three layers, installs, updates and uninstall
 - [Update](/en/guide/update.md) — the version scheme and update steps for every install shape
 - [Quick Start (aiti-agent workbench)](/en/guide/quick-start.md) — the first steps after installing
 - [devtools quick start](/en/devtools/quick-start.md) — if what you want is the "AI operates your page" debugging toolchain
