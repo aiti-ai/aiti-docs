@@ -8,6 +8,9 @@ description: Draft persistence + restore take-over — sole owner of the compose
 
 > ❝ **A crash can take the page away, but not the words you were halfway through typing.** ❞
 
+![Draft persistence: the half-written prompt is still in the composer after a reload](/images/en/extensions/aiti-draft-keeper.png)
+
+
 Draft persistence + restore take-over extension — a pi-web defork P2 product. The core's draft logic has fully moved out; **core has zero draft-store dependencies**; the core accesses this extension's storage API through the `lib/composer/draft-api.ts` registry.
 
 **Model (shared slots + no-contribution-no-writeback)**:

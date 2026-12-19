@@ -27,6 +27,9 @@ ext:
 
 > ⚠️ **同名不同物**：本页说的是部署在 `~/.pi/web/extensions/aiti-devtools/` 的 **pi-web 扩展**；npm 发布的注入 SDK 本体与各框架插件（vite/webpack/nuxt…）**不是扩展**，归在独立大主题 → **[aiti-devtools 集成](/devtools/)**（SDK 本体见 [core](/devtools/core.html)，框架集成见 [integrations](/devtools/integrations/vite.html)，示例见 [examples](/devtools/examples.html)）。
 
+![页面调试：把 AI 请到页面现场](/images/zh/extensions/aiti-devtools.png)
+
+
 ## 这个扩展做什么
 
 pi-web 场景下 aiti-devtools 的服务端与接线层：

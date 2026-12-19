@@ -11,6 +11,13 @@ tags: [guide, ext, services, extension, dependency-injection]
 
 pi-web 扩展开发中，**跨扩展调用能力/数据**只有一条正道：core 注入的 `ctx.services`（服务端）/ `ctx.registerExtService` 族（客户端）。本指南说明怎么提供、怎么消费、怎么降级，以及哪些全局量是 core 保留口（不许新造）。
 
+```mermaid
+flowchart LR
+  E1[提供方扩展] -->|ctx.services.provide| R[(服务定位器 ctx.services)]
+  E2[消费方扩展] -->|get / require / onChange| R
+  R -->|down 广播 / disposer| E1
+```
+
 
 ## 1. 服务端：提供能力
 

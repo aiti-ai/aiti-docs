@@ -8,6 +8,9 @@ description: Manage pi's APPEND_SYSTEM.md (appended into the system prompt at se
 
 > ❝ **One line of reminder, effective every time.** ❞
 
+![The append-system-prompt panel: global and project scopes, each reading its current content and saving](/images/en/extensions/aiti-append-system.png)
+
+
 Append system prompt management extension: at every session start pi appends the contents of `APPEND_SYSTEM.md` into the system prompt (global `~/.pi/agent/APPEND_SYSTEM.md` + per-project `<cwd>/.pi/APPEND_SYSTEM.md`). This extension gives these two files an **online editing panel** + an **AI draft-and-write-directly** help point — no more opening a terminal to hand-edit.
 
 - **📝 Web panel**: global / project tabs, edit online + save; shows file path, set status, mtime, word count and an unsaved marker

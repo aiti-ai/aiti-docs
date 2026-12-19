@@ -29,6 +29,7 @@ ext:
 
 > ❝ **调试器该穿在哪件衣服里，由你说了算。** ❞
 
+
 把 **dev-exts/aiti-inject**（dev 专用、硬编码生产地址、始终注入）演变成的**正经扩展**，极简版：无 toolbar / 无弹窗 / 无自带配置 UI——「就是简单注入 JS」。
 
 - **无 UI**：不声明 `ui`，client 不 `registerItems`。

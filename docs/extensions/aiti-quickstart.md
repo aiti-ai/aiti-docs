@@ -30,6 +30,8 @@ ext:
 
 > ❝ **空白不可怕，第一句从这里开始。** ❞
 
+![新会话页的快速上手卡：选目录、发出第一条消息、@ 引用文件、切换模型与 demo 项目](/images/zh/extensions/aiti-quickstart.png)
+
 pi-web 的「完全空白态」引导：新建会话欢迎页引导 + 工作区获取 Hub + **内置 demo 项目**。2026-12-07 起侧栏/应用中心的 quickstart 入口（filler + footer 静态条目）已移除——欢迎页第 6 项、无工作区首屏卡与开始卡 chip 是仅有的 demo 入口。v2 起含服务端出口（workspace/*、demo/*），缺席/禁用时各面自然回退现状。
 
 ## 能力

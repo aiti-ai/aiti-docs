@@ -29,6 +29,9 @@ ext:
 
 > ❝ 老格式不挡路——转换、派生、编辑各归其位。 ❞
 
+![不离开工作台：文档、表格与邮件面板](/images/zh/extensions/aiti-sheet-univer.png)
+
+
 多编辑器机制（aiti-editor M0）的 Excel 实现扩展，命名规范 `aiti-<filetype>-<impl>`。
 
 ## 能力

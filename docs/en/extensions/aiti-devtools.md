@@ -10,6 +10,9 @@ description: pi-web extension — injector / bridge / MCP server side + Plan M a
 
 > ⚠️ **Same name, different thing**: this page is about the **pi-web extension** deployed at `~/.pi/web/extensions/aiti-devtools/`; the npm-published injection SDK proper and the framework plugins (vite/webpack/nuxt…) are **not extensions** — they belong to a separate big topic → **[aiti-devtools integration](/en/devtools/)** (SDK proper in [core](/en/devtools/core.html), framework integrations in [integrations](/en/devtools/integrations/vite.html), examples in [examples](/en/devtools/examples.html)).
 
+![Page debugging: bringing AI onto the page](/images/en/extensions/aiti-devtools.png)
+
+
 ## What this extension does
 
 The server side and wiring layer of aiti-devtools in the pi-web scenario:

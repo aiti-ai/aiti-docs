@@ -8,6 +8,9 @@ description: One hub for work items and repositories across Yunxiao, GitHub, Git
 
 > **Requirements, branches and sessions in one place.**
 
+![Work items panel (real UI)](/images/en/extensions/aiti-codehub.png)
+
+
 Brings work items and repositories from your R&D platforms into the workbench, so you stop hunting across a browser, an IDE and a chat for "which branch belongs to this requirement, and which conversation produced it".
 
 ## Two surfaces

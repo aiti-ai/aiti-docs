@@ -11,6 +11,8 @@ keywords: 页面内 AI 调试, 浏览器调试注入, CDP 命令, Vite 插件, w
 
 > ⚠️ **同名不同物**：[扩展注册表](/extensions/)里的 `aiti-devtools` 是 **pi-web 扩展**（pi-web 场景下的注入器/桥/MCP server 端）；本大类讲的是 npm 发布的 **SDK 与各框架插件**——它不是扩展。
 
+![aiti-devtools 注入后的页面：右侧悬浮的 AI 消息与 Inspector 按钮](/images/shared/devtools-launcher.png)
+
 ## 文档地图
 
 | 文档 | 内容 |

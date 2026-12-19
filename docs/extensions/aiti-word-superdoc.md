@@ -31,6 +31,9 @@ ext:
 
 > ❝ ProseMirror 双向——打开即 docx 结构，导出即 docx 文件。 ❞
 
+![Word 编辑：.docx 以结构化文档打开，带编辑工具栏与保存能力](/images/zh/extensions/aiti-word-superdoc.png)
+
+
 多编辑器机制（aiti-editor M0）的 Word 编辑实现扩展（M1b）。
 
 ## 能力

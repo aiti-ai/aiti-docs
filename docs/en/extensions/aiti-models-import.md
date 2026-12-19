@@ -8,6 +8,9 @@ description: Imports models config from other agents — scans codex/ZCode/OpenC
 
 > ❝ **Don't copy the config — just move in.** ❞
 
+![Import model configs panel (real UI)](/images/en/extensions/aiti-models-import.png)
+
+
 Scans the provider·model configs of other coding agents on this machine into drafts; a first-launch dialog guides a one-time import into pi's models.json. Key plaintext never leaves the server, changes are detected via source-level fingerprints, and saving always goes through the 🧙 aiti-model-wizard chain.
 
 ## Source adapters

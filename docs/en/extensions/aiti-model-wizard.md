@@ -8,6 +8,9 @@ description: Guided AI provider/model onboarding — catalog search (models.dev 
 
 > ❝ **Addresses, tokens, signup pages — keys scattered far and wide, strung into one chain.** ❞
 
+![Models panel (real UI)](/images/en/extensions/aiti-model-wizard.png)
+
+
 The model-add onboarding wizard extension: **catalog-driven + reverse matching + auto detection**, three steps to add AI providers/models into models.json.
 
 - **Catalog**: full models.dev coverage (191 providers, including 44 domestic) + a built-in **domestic AI catalog** (Chinese names / signup instructions / token pickup URLs / api type / known models, 20+ providers)

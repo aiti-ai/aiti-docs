@@ -8,6 +8,9 @@ description: Message click recognition — paragraph/heading/code-line clicks �
 
 > ❝ **However well the AI says it, copying it is still a chore.** ❞
 
+![The message smart-action popup: copy, quote, fill, new session, share](/images/en/extensions/aiti-msg-smart.png)
+
+
 pi-web's **message click intelligence**: any piece of text in the chat can be quoted/copied/acted on with a click — the recognition capability and popup UI live entirely in this extension, and core only provides thin extension points (broadcasting paragraph clicks + passing through host capabilities).
 
 ## What it can do

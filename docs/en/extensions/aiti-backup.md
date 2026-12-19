@@ -8,6 +8,7 @@ description: "pi-web data backup extension (state-tier snapshots: hardlink incre
 
 > ❝ **config has its safety net; state deserves one too.** ❞
 
+
 Snapshot backup for big state-tier data (session archives `.pwarc`, git-trace ops, `~/.pi/agent/sessions`) —
 complementary to aiti-configs: configs handles "small-config git versioning"; this extension handles "big-data snapshots".
 

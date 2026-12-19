@@ -8,6 +8,9 @@ description: The pi-web host upgrade panel — version state, two-phase upgrades
 
 > **An upgrade should be a tire change, not a pit stop.**
 
+![Updater panel (real UI)](/images/en/extensions/aiti-updater.png)
+
+
 The pi-web host upgrade panel, executed through service-tunnels (the `st` CLI / daemon): version state, two-phase upgrades, service management. It deliberately does three things — show the version, check again, one upgrade action. Progress and observation stay on the assistant window's own status page; the panel never draws a fake stepper.
 
 ## Two-phase upgrade

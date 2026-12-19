@@ -6,6 +6,9 @@ description: "workspace markdown collection/organization/search — FTS5 trigram
 
 # aiti-doc-center
 
+![文档中心面板 (real feature panel)](/images/en/extensions/aiti-doc-center.png)
+
+
 workspace markdown collection/organization/search extension: node:sqlite FTS5 trigram Chinese full-text search + Obsidian-compatible tag system + 📚 float dialog with four views + tag tree.
 
 - **tag seven-source two-layer**: 5 static sources (front-matter / inline `#tag` anywhere / path-derived / UI write-back / manual tags added in the doc center — non-md files can be tagged via 🏷 too) + 2 dynamic sources (plan-first plan binding → the "Plan" tag, session-manager vocabulary session tag inheritance); the dynamic layer is joined in memory.

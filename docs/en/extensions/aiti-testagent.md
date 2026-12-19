@@ -8,6 +8,9 @@ description: AI debugging MCP + IDE for Java backends — scan Java processes / 
 
 > ❝ **All operations are reversible (delete/stop restores), so AI can experiment freely in a running JVM.** ❞
 
+![Java panel (real UI)](/images/en/extensions/aiti-testagent.png)
+
+
 TestAgent 2.0 — **Arthas++ built for AI**: it teaches AI how to debug a running Java backend (first-class Spring Boot / Solon support, attachable to any JVM). A stdio MCP server (`mcp-testagent.cjs`) exposes TestAgent's HTTP JSON API as standard MCP tools: in-process expression evaluation, diagnostics (threads / sc / sysprop / classloader / logger…, continuously aligned with the Arthas capability surface), performance sampling. **The tier beyond Arthas is "modify": hot updates + arbitrary in-JVM modification + interception simulation** — source-code hot update, method hot update, new controllers, Mock / SQL interception simulation, Bean·XML / declarative Conf, property hot refresh, component hot operations; and all operations are reversible (delete/stop restores), so AI can experiment freely in a running JVM.
 
 Beyond MCP, TestAgent ships its own **Web console** (React, same port and origin as the API): method/code hot update, declarative Conf, Eval, Mock, SQL interception, Bean·XML, Arthas diagnostics, Profiling, live monitoring, ClassWatch, Terminal, config history — humans look at the same port, with full input completion for class names / method names / URLs / beans.

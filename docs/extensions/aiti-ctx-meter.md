@@ -28,6 +28,9 @@ ext:
 
 > ❝ **上下文还剩多少，看一眼电池就知道。** ❞
 
+![上下文用量：点输入区百分比打开会话信息面板（上下文占比、token、成本）](/images/zh/extensions/aiti-ctx-meter.png)
+
+
 输入区上下文比例条指示器：桌面 `compactLead` 竖向比例条（压缩按钮左邻位）显示 context %，小屏宿主新插槽 `modelInfoLead`（展开态输入行 + InfoSheet 模型行两处 ModelSelector 前导位）也有它。纯 client 扩展（免 vite，纯 mjs + 宿主渲染原语），装上即生效。
 
 ## 能力

@@ -6,6 +6,8 @@ description: Git history browser — commit list with filters (message/author/pa
 
 # aiti-git-history · Git History
 
+![The Git History page: the commit list with filters and the File history / Blame / Compare / Reflog tabs](/images/en/extensions/aiti-git-history.png)
+
 A client-only UI extension: there is **no git logic here** — every read/write goes through the `aiti-git-ops` shared engine REST (`/api/extensions/aiti-git-ops/git/*`). Without the engine the page shows a guided empty state and nothing else breaks (`optionalDependsOn` soft dependency).
 
 ## Five views

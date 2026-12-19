@@ -26,6 +26,9 @@ ext:
 
 > ❝ **笔记即待办，待办进面板。** ❞
 
+![Joplin 接入 CodeHub 工作项：Provider 选 Joplin（Demo notes），notebook 作为 scope，笔记与待办按更新时间列出](/images/zh/extensions/aiti-codehub-joplin.png)
+
+
 把 Joplin 变成 aiti-codehub 的一个工作项平台：笔记本就是项目，笔记和 todo 就是工作项——在同一个面板里跟 GitHub issues、云效需求一起看，AI 工具（`aiti_codehub_*`）也能直接查。
 
 ## 它是什么

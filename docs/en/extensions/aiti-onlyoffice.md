@@ -8,6 +8,9 @@ description: Full-fidelity preview + editing for .docx/.xlsx/.pptx (OnlyOffice D
 
 > ❝ The deep-fidelity tier — the same engine as desktop Office, no compromise on complex-layout editing. ❞
 
+![The multi-editor open-with menu: the OnlyOffice Word provider (settable as default) next to Word preview and SuperDoc, over the startup guide shown when the DocumentServer is not running](/images/en/extensions/aiti-onlyoffice.png)
+
+
 The deep-fidelity implementation extension of the multi-editor mechanism (aiti-editor M0) (M2, a multi-domain exception to the `aiti-<filetype>-<impl>` naming convention).
 
 ## Capabilities

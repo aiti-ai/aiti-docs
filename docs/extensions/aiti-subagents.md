@@ -29,6 +29,9 @@ ext:
 
 > ❝ **主 agent 负责思考，脏活累活分给专职的它。** ❞
 
+![技能、插件与子代理](/images/zh/extensions/aiti-subagents.png)
+
+
 子代理舰队扩展：**fork 引擎的 Fleet 观测 / 运行控制 / Agent 管理台**。子代理由上游 `@aiti-ai/pi-subagents` 包 fork spawn（subagent 工具由上游提供），本扩展零进程内状态、不注入任何 agent 工具（`agent: {}`）。
 
 - **Fleet 监控面板**：Web UI 实时查看所有 fork 子代理运行状态（扫上游工件 + registry）；检查器看运行详情 / 日志 / 工具调用 / 输出，桥在线时附实时消息；左栏「子代理任务」区点击直达对应会话

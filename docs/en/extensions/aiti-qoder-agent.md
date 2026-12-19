@@ -8,6 +8,9 @@ description: Qoder CLI-exclusive backend — dual-region credits/listModels, WAS
 
 > ❝ **Others take the ACP highway; it insists on the signed single-plank bridge — because the scenery is on the other side.** ❞
 
+![Qoder CLI: the backend selected in a new session with its model catalog open](/images/en/extensions/aiti-qoder-agent.png)
+
+
 Session backend exclusive to the Qoder CLI (qodercli/qoderclicn). Both are members of the claude-code protocol family, with a driving layer isomorphic to aiti-claude-code-agent; this extension exclusively owns the two qoder members and adds on top of them:
 
 | Capability | Notes |

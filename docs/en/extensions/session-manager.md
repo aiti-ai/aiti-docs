@@ -10,6 +10,9 @@ description: Cross-project session panel — tag tree + colors / favorites / sea
 
 The cross-project session management extension for aiti-agent (pi-web): tag tree + colors, favorites, FTS5 full-text search, [`.pwarc` archive](/en/extensions/session-manager-archive.html), kanban view. The host extension of the All Sessions sidebar dock.
 
+![The All Sessions sidebar: history from many agents](/images/en/extensions/session-manager.png)
+
+
 ## Recent Capabilities (2026-09 to December)
 
 - **Session row context menu (2026-12)**: right-clicking a session row in the sidebar or the All Sessions panel opens the same menu as `⋮` at the pointer (an extension claiming the `pi-web:session-row-contextmenu` event still takes precedence); the menu gains Tags and Archive (archive with children / true archive / remove / restore) and is grouped by dividers: manage (pin / rename / auto-name / move), lifecycle, reference & share, timeline, organize (tags / archive).

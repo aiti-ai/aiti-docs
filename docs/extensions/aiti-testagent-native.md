@@ -31,6 +31,10 @@ ext:
 
 > ❝ 任意 Windows 进程→AI 可编程工具面：API/COM 调用级追踪、原生求值、mock 覆写、函数体热替换，全可逆审计。 ❞
 
+![Windows 原生追踪面板：broker 在线，列出已注入的会话（pid/架构/能力）与可注入进程](/images/zh/extensions/aiti-testagent-native.png)
+
+
+
 **testagent-native 面板**（原名 `aiti-wintrace`，2026-11-07 随项目改名）——IDE 内可视面：tan broker 状态/进程扫描+attach/会话+eject/挂钩表单/实时事件流。服务端代理 broker HTTP（`8766 /api/rpc` 全方法，= testagent-native-mcp 工具 1:1）。
 
 能力模型 = TestAgent 六原语的 native 复刻：

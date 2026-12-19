@@ -23,6 +23,7 @@ ext:
 
 # aiti-crash-fatal
 
+
 崩溃演习扩展：验证 pi-web 扩展崩溃自愈/恢复链路。三个崩溃入口（部分崩理念：每次只蹦一个，均有备份/可恢复）：
 
 - **🧨 崩扩展 startup**：`POST /crash-ext` 写崩溃标志 → reload 后 startup throw → 页面左下角 ⚠「启动失败」指示器（页面/API/client 全活）→ `POST /restore-ext` 幂等清除恢复（或 ⚠ 弹层恢复，60s 自动恢复）

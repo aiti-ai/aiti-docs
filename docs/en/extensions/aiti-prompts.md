@@ -8,6 +8,9 @@ description: Prompt snippet collection — favorites/groups/session extraction/s
 
 > ❝ **My input is my precious fortune — good lines are never typed twice.** ❞
 
+![Export prompts panel (real UI)](/images/en/extensions/aiti-prompts.png)
+
+
 pi-web's **prompt snippet library**: collect the good lines you've said and the commands that work, ready to use any time.
 
 - **Library**: prompt CRUD + tree grouping (modeled on aiti-cmd's command management)

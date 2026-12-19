@@ -24,6 +24,9 @@ ext:
 
 # aiti-cpu-meter
 
+![渲染流畅度面板：实时评分、平均/最高/最低与 1/5/10 分钟窗口](/images/zh/extensions/aiti-cpu-meter.png)
+
+
 主线程流畅度检测器：实时读秒 + 0-100 流畅度分 + 颜色分层显示，FAB 可最小化。
 
 - **双产物 + 三通道注入**：内部版（pi-web 页面）+ 外部版（standalone 单文件 aiti-cpu-meter.js，publicApi + meter-version 内容哈希强制拉新）——排查 launcher 注入页卡顿时把同一把尺子带过去。外部版三通道注入：① service-tunnels 公开页勾选注入（主路径）② bookmarklet 任意站点 ③ 跨实例注入（feature `inject.enabled` + `service.url`，参照 aiti-debug-inject）

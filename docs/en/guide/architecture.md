@@ -7,6 +7,8 @@ tags: [guide, architecture]
 
 # Architecture
 
+![Session hosting: work keeps running across a service restart](/images/en/guide/architecture.png)
+
 ## 1. Layered Architecture
 
 ```

@@ -9,6 +9,8 @@ tags: [guide, aiti-bridge, cockpit, ai-window]
 
 **cockpit** 是 aiti 的通用 AI 窗口：三个角色合一 —— **引导页**（无可用 AI 界面时默认打开）、**地址配置中枢**（显示/设置桥地址与 AI 服务器地址，把任意 agent 纳入体系）、**人机协作操作台**（连桥后与 agent 协作）。
 
+![通用 AI 窗口（cockpit）：已连接本地桥的引导页](/images/zh/shared/devtools-ai-window.png)
+
 ## 1. 三个地址概念（别混）
 
 | 地址 | 含义 | 谁用 | 来源 |

@@ -29,6 +29,9 @@ ext:
 
 > ❝ **每一枚 token 都该有去向。** ❞
 
+![AI 用量报表（真实功能面板）](/images/zh/extensions/aiti-ai-usage.png)
+
+
 AI token 用量统计扩展：workspace / provider / model / key / 时段(0–23) / 日期多维统计，维度透视页支持任意多维组合 × 多指标（交叉热力表 / 扁平明细 / 桑基流向图三视图 + CSV 导出），Web 报表 + 月视图上卷查询，独立 SQLite（node:sqlite）存储（明细幂等 PK + 日汇总分区重算）。
 
 **数据三路汇入（全事件驱动，零轮询）**：

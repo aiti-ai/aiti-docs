@@ -14,6 +14,14 @@ tags: [ext-dev, slots, reference]
 唯一事实源：`lib/ext/types.ts`（`ExtSlotName` + `ExtSlotContractMap`）。插槽随宿主版本持续增加，
 本表按宿主 2026-11 快照整理。
 
+```mermaid
+flowchart LR
+  A[扩展 client bundle] -->|ctx.registerItems| B[宿主 ExtSlot]
+  C[package.json ui 声明] -->|清单| D[零 bundle 条目]
+  D --> B
+  B --> E[页面插槽渲染]
+```
+
 ## 1. 使用方式
 
 ```js

@@ -8,6 +8,7 @@ description: Socket-attaches to already running agent processes — connects the
 
 > ❝ **Don't grab the steering wheel — the agent is already running; attach to it and watch.** ❞
 
+
 Socket-attach session backend: connects to an already running agent process (pi TUI bridge) instead of spawning a new one. For hooking a pi running in the terminal directly into the All Sessions panel for spectating/interaction.
 
 ## Mechanism

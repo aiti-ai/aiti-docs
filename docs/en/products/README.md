@@ -46,21 +46,15 @@ npx @aiti-ai/aiti-bridge --port 8777
 
 ## 2. Layered Architecture
 
+```mermaid
+flowchart TB
+  L4["L4 Entry layer<br/>aiti-agent web workbench · IDE plugins · Chrome extension<br/>Unified surface: sessions / services / terminal / desktop / debugging"]
+  L3["L3 Agent layer<br/>Upgrade any AI agent (MCP client)<br/>Claude Code · Cursor · IDE built-in AI · aiti-agent"]
+  L2["L2 Bridge layer<br/>aiti-bridge (MCP endpoint built in)<br/>Bridges aiti-devtools · pageId sessions · SSE page bridge"]
+  L1["L1 Injection layer<br/>aiti-devtools + vite / webpack / nuxt plugins<br/>client · Inspector · CDP-like command set · local injection"]
+  L1 --> L2 --> L3 --> L4
 ```
-┌ L4 Entry layer ─────────────────────────────────────
-│ aiti-agent (web workbench) · IDE plugins · Chrome extension
-│ Unified surface: sessions / services / terminal / desktop / debugging
-├ L3 Agent layer ─────────────────────────────────────
-│ Upgrade any AI agent (MCP client)
-│ Claude Code · Cursor · IDE built-in AI · aiti-agent
-├ L2 Bridge layer ────────────────────────────────────
-│ aiti-bridge (MCP endpoint built in)
-│ Bridges aiti-devtools · pageId sessions · SSE page bridge
-├ L1 Injection layer ─────────────────────────────────
-│ aiti-devtools + vite / webpack / nuxt plugins
-│ client · Inspector · CDP-like command set · local injection
-└─────────────────────────────────────────────────────
-```
+
 
 ### Layer Responsibilities
 

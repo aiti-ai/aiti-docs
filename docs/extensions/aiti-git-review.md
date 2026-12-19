@@ -29,6 +29,8 @@ ext:
 
 > ❝ **作为人类，这是我对抗ai的最后倔犟了** ❞
 
+![代码审核选择器：工作区未提交变更、指定基线或两版本对比，以及已有的审核任务](/images/zh/extensions/aiti-git-review.png)
+
 Git 代码审核扩展：默认审「未提交的全部变更」（`git diff HEAD` + untracked，git 概念对用户隐藏），也支持**任意版本基线**——base（branch/tag/commitid，缺省 HEAD）与 ref2 两版本互比。**只读 git 白名单**（status/diff/log/show/rev-parse/merge-base/ls-files/hash-object/for-each-ref），无任何写子命令。
 
 - **三入口上下文感知**：顶部 toolbar 👁️（repo 全部）/ 文件工具条 👁️（该文件）/ 文件夹工具条 👁️（该目录）

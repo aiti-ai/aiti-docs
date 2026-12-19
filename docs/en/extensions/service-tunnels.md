@@ -6,6 +6,9 @@ description: One-click public reachability for local services — port discovery
 
 # service-tunnels
 
+![Service ports panel (real UI)](/images/en/extensions/service-tunnels.png)
+
+
 Service port discovery and tunnels (**the full implementation ships self-contained with the extension**, split out of pi-web core in 2026-08). **Your local services should be safely reachable from anywhere** — that is exactly where it comes from.
 
 ## Capabilities

@@ -89,10 +89,14 @@ pi-web
 
 CLI 在服务就绪后自动打开浏览器（默认 [http://127.0.0.1:30141](http://127.0.0.1:30141)；Docker 为 30142）。未打开则手动访问。
 
+![新建会话主界面：快速上手卡、输入框与模型/推理选择](/images/zh/guide/quick-start-main.png)
+
 ## 3. 首启配置
 
 - **模型**：左侧 **Models** 面板登录订阅或填 API key；也可以在 🧙 向导里用「从其他 agent 导入」（自动扫描 codex / zcode / opencode 的现有配置）
 - **会话引擎**：默认本地引擎随包内置（SDK 进程内运行），开箱即用；终端 TUI 用 `pi-web pi`（随包内置、与 Web 同版本，见[安装：本地 TUI](./install.md#本地-tui-pi-web-pi)）。attach / spawn 后端也用这份内置 pi，无需另装；只有想给别的脚本一个独立 `pi` 命令时才装全局 [pi coding agent](https://github.com/earendil-works/pi) CLI（`npm install -g @earendil-works/pi-coding-agent`）
+
+![模型选择器：按服务商分组的模型列表](/images/zh/guide/quick-start-model-picker.png)
 
 ## 4. 开箱即用（70+ 内置扩展）
 
@@ -106,6 +110,8 @@ CLI 在服务就绪后自动打开浏览器（默认 [http://127.0.0.1:30141](ht
 | 🧙 模型 | 模型向导 / 可用性检查 / 余额面板 |
 | 🔀 服务隧道 | 端口暴露给外网（TOTP） |
 | 📡 模型检查 | 可用性探测 / 限流提醒 |
+
+![首轮对话：消息、工具卡与命令日志](/images/zh/guide/quick-start-first-chat.png)
 
 全部清单与文档见 [扩展注册表](/extensions/)。
 

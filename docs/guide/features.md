@@ -32,6 +32,8 @@ aiti-agent 构建于开源项目 [pi-web](https://github.com/agegr/pi-web) 之�
 
 ### 🟢 招牌一：把几十种 Agent 的历史会话全部汇进一个界面
 
+![多个 agent 的历史会话汇入一个侧栏](/images/zh/guide/features-multi-agent.png)
+
 这不是简单的「导入」——是把各家 agent 的**私有会话存储格式**统一解析成一套会话模型，塞进同一个「All Sessions」侧栏里，点开就能看、能续聊、能搜索、能归档：
 
 - **pi 原生会话**由宿主直接读取；`aiti-pi-agent` 通过 `pi --mode rpc` 拉起多开会话，是网页端跑 pi 的主路径。
@@ -44,6 +46,8 @@ aiti-agent 构建于开源项目 [pi-web](https://github.com/agegr/pi-web) 之�
 
 ### 🟢 招牌二：全栈用量与统计体系
 
+![AI 用量报表：按 provider 的 30 天趋势、固定窗口 KPI 与 Top 模型](/images/zh/extensions/aiti-ai-usage.png)
+
 不是一个「本月 token 数」计数器，而是从** token 明细 → 多维透视 → 成本/配额 → 上下文/流畅度 → 会话级汇总**的完整观测体系：
 
 - **多维用量报表** `aiti-ai-usage`：按 workspace / provider / model / key / 时段（0–23）/ 日期统计，支持任意维度组合 × 多指标的三种视图——交叉热力表、扁平明细表、手写 SVG 桑基流向图，全部可导 CSV（含 BOM）；数据落独立 SQLite（明细幂等主键 + 日汇总分区重算），事件驱动零轮询。还能摄入**外部 agent 的 token 用量**（Claude / Qoder / CodeBuddy / ZCode 四源 + codex / opencode / cursor 的 model 归因），不只统计 pi 自己。
@@ -53,6 +57,8 @@ aiti-agent 构建于开源项目 [pi-web](https://github.com/agegr/pi-web) 之�
 - **会话级统计**（🔵 上游 + 增强）每会话 token / 成本 / 工具调用 / 活跃时长汇总，可导出 HTML；再由 `aiti-git-trace` 把「AI 改了哪些文件、对应哪句对话、哪个操作」也纳入统计与审计。
 
 ### 🟢 招牌三：多工作区并行 + 一个工作区多文件夹 + 固定常用目录
+
+![All Sessions 侧栏：多工作区、多 agent 会话统一管理](/images/zh/extensions/session-manager.png)
 
 上游只支持「当前工作区」这一个上下文。我们把工作区与文件夹做成可并行、可固定：
 
@@ -65,9 +71,13 @@ aiti-agent 构建于开源项目 [pi-web](https://github.com/agegr/pi-web) 之�
 
 ### 🟢 招牌四：会话脱离服务进程运行（start detached）
 
+![子进程管理面板：wrapper 进程与会话托管形态](/images/zh/extensions/aiti-proc-tree.png)
+
 原生的 agent 会话跑在 pi-web **服务进程**里：关掉浏览器标签页或断开网络，agent 照常继续跑——这一点本来就没问题；真正会中断的是**停掉或重启 pi-web 服务**（会话文件还在，但正在运行的 agent 随之终止）。我们做了完整的 `agent-starter` 体系来解决这一点：Linux/macOS 用 systemd-run 或普通脱离进程，Windows 走 Win32_Process.Create + 管道端点，agent 由独立 wrapper 进程托管并通过本地 socket 与服务通信。于是服务重启后仍能重连回原会话，agent 全程不停；无客户端附着且长时间无输出的会话由 wrapper 空闲回收，不会无限占资源。CLI 接入家族（含 ACP 全系与 CodeBuddy）也在陆续接入这个可脱离宿主。详见 [会话与 detachment 说明](/guide/architecture.md)。
 
 ### 🟢 招牌五：把输入框和消息区做成「不会丢、看得快、听得走」的工作流
+
+![并行工作教程：队列、插队与多文件夹的输入框工作流](/images/zh/guide/features-composer.png)
 
 上游把输入框当发送控件、把消息当只读文本。我们把这两块每天点击最多的界面做成了有状态、可恢复、可操作的完整链路——每一环都有专门扩展接管，宿主只留薄契约：
 
@@ -81,6 +91,8 @@ aiti-agent 构建于开源项目 [pi-web](https://github.com/agegr/pi-web) 之�
 > 结果：打字打到一半去查资料、AI 忙时先排三条想法、看长回答懒得读、需要把某一段引用回来——这些日常动作都不用再「手动复制 / 手动记 / 手动翻」。机制细节见 §四「输入与消息」。
 
 ### 🟢 招牌六：pi 里配好的模型，直接给外面用（模型网关）
+
+![模型网关面板：token、模型与外部接入地址](/images/zh/extensions/aiti-model-gateway.png)
 
 在 pi-web 里配一遍模型（provider / API key / 组合模型全在 `models.json`），过去只有这个网页吃得到。`aiti-model-gateway` 把这套配置**原样导出成标准 API**——外部 CLI、脚本、别的 AI 工具改个 base URL 就能用同一批模型，而真实 key 一颗都不出本机：
 

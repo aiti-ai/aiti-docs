@@ -8,6 +8,9 @@ description: Unified aggregation of external agent login states + login action p
 
 > ❝ **Six agents' login states on one screen; multi-account rotation, one-click switch.** ❞
 
+![Agent manager panel (real UI)](/images/en/extensions/aiti-agent-manager.png)
+
+
 A unified agent management surface: the toolbar 🤖 opens a panel that aggregates each external agent's login state, account profiles (multi-account backup/switch/logout) and account quotas on one screen.
 **Implements no login protocol, never touches credential contents** (forwards existing `/login/*`; account profiles only take file-level snapshots, never parse tokens).
 

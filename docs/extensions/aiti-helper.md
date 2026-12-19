@@ -30,6 +30,8 @@ ext:
 > ❝ **AI 的工具该由 AI 自己接线、自己进化——人类的角色是掌舵，不是搬砖。** ❞
 > 工具本该会飞（AI），却像一滴水圣母的眼泪——清澈、珍贵，却只能往下坠。ai-helper 就是那个「坐飞机」的通道：**扩展一句话呼唤 AI，AI 的产出落地成扩展能用的东西。**
 
+![AI 助手面板：按扩展分组的技能库，以及一句话交给它执行的输入框](/images/zh/extensions/aiti-helper.png)
+
 给**所有扩展**的「一句话 AI 能力」入口。扩展只需声明帮助点 + 调一次 `invoke`，其余（AI 输入框、上下文装配、输出校验、预览审核、回填/执行）全由 ai-helper 完成。
 
 - **声明式帮助点（pi skills 标准）**：扩展在 `index.ts` 声明 `ai: { manage, intro, skills: "skills" }`；帮助点按 **skills 目录**组织——`skills/index.json`（只列 skill 名，避免全目录扫描）+ `skills/<name>/SKILL.md`（frontmatter 承载元数据 title/placeholder/outputs/action，正文是给 AI 读的手册）。ai-helper 读 index → 各 SKILL.md frontmatter 组装；invoke 只注入一行 skill 路径，AI 用 read 工具按需阅读（不内联长 system）。输出格式支持 `json-obj`（列字段即可）与 `text`；动作支持 API 直写或 CDP 回填扩展弹窗表单

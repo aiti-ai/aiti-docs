@@ -8,6 +8,9 @@ description: One composer button to browse and invoke every capability — built
 
 > **Every capability a session can use should be visible and within reach in one drawer.**
 
+![The composer toolbox: tools, MCP, skills, help points, registry and actions](/images/en/extensions/aiti-toolbox.png)
+
+
 A 🧰 button in the composer toolbar (mobile: the bottom action area of the `＋` sheet) opening a floating panel that browses and invokes everything the session can use.
 
 ## Six tabs

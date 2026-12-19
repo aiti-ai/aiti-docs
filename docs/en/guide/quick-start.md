@@ -89,10 +89,14 @@ pi-web
 
 The CLI opens the browser automatically once the service is ready (default [http://127.0.0.1:30141](http://127.0.0.1:30141); Docker uses 30142). Open it manually if it doesn't.
 
+![The new-session screen: quickstart card, composer, model and reasoning pickers](/images/en/guide/quick-start-main.png)
+
 ## 3. First-run configuration
 
 - **Models**: sign in or fill an API key in the **Models** panel; or use the 🧙 wizard's "import from other agents" (auto-scans existing codex / zcode / opencode configs)
 - **Session engine**: bundled out of the box — the default local engine runs in-process via the SDK. For a terminal TUI use `pi-web pi` (bundled, the same version the web app drives — see [Install: local TUI](./install.md#local-tui-pi-web-pi)). The attach / spawn backends use that same bundled pi, so no global install is needed; a [pi coding agent](https://github.com/earendil-works/pi) CLI is only for a standalone `pi` command of your own: `npm install -g @earendil-works/pi-coding-agent`
+
+![The model picker: models grouped by provider](/images/en/guide/quick-start-model-picker.png)
 
 ## 4. Out of the box (70+ built-in extensions)
 
@@ -106,6 +110,8 @@ No per-extension installs needed — the common entries are one glance away:
 | 🧙 Models | Model wizard / availability check / balance panel |
 | 🔀 Tunnels | Expose ports to the outside world (TOTP) |
 | 📡 Model check | Availability probing / rate-limit reminders |
+
+![A first conversation: messages, tool cards and the command log](/images/en/guide/quick-start-first-chat.png)
 
 The full list and docs live in the [extension registry](/en/extensions/).
 

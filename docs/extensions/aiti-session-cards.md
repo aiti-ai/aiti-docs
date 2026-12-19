@@ -28,6 +28,9 @@ ext:
 
 > ❝ **agent 求你作答的卡片，长什么样由扩展说了算。** ❞
 
+![会话请求卡：agent 请求修改设置文件时的工具授权卡，带允许一次、总是允许与拒绝](/images/zh/extensions/aiti-session-cards.png)
+
+
 agent 能力 UI 去核化 P1 外迁产物（组件 ~630 行自 pi-web core 迁出）：宿主留 `sessionRequestCard` 插槽（请求-作答形态唯一缝）+ 极简兜底卡（capability 不裸奔），完整卡 UI 归本扩展。
 
 ## 请求卡家族

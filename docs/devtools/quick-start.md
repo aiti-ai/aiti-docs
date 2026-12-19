@@ -9,6 +9,8 @@ tags: [devtools, quick-start]
 
 5 分钟跑通「AI 操作你的页面」。要装的是 **aiti-agent Web 工作台**本身？见 [工作台快速开始](/guide/quick-start.md) 与 [安装](/guide/install.md)。
 
+![aiti-devtools 注入后的页面：右侧悬浮的 AI 消息与 Inspector 按钮](/images/shared/devtools-launcher.png)
+
 ## 前置
 
 - Node.js ≥ 20

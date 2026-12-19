@@ -9,6 +9,8 @@ tags: [product, aiti-bridge, mcp, ai-agent]
 
 > **一句话**：MCP 桥把“页面调试能力”变成**任意 AI agent 的工具** —— `page_*` / `user_*` 工具族直连任意 MCP 客户端；为 aiti-devtools 及 aiti-devtools-vscode/idea 等插件提供桥接配套；**通过 aiti-bridge 直接把消息发到 IDE 里的 AI agent 窗口**。
 
+![通用 AI 窗口（cockpit）：已连接本地桥](/images/zh/shared/devtools-ai-window.png)
+
 ## 1. 产品构成
 
 | 包 | 形态 | 职责 |

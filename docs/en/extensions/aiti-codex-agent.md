@@ -8,6 +8,9 @@ description: OpenAI Codex CLI driver — exec --json + resume integrated into Al
 
 > ❝ **Wherever Codex runs, the panel watches.** ❞
 
+![Codex CLI: the backend selected in a new session with its model catalog open](/images/en/extensions/aiti-codex-agent.png)
+
+
 OpenAI Codex CLI session backend: drives the codex CLI with `exec --json`, supports resume, and plugs into the All Sessions multi-agent frontend.
 
 ## Mechanism

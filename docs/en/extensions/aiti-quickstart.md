@@ -8,6 +8,8 @@ description: Blank-state onboarding extension — new-session welcome page widge
 
 > ❝ **A blank slate is nothing to fear; your first sentence starts here.** ❞
 
+![The quickstart card on a new session: pick a directory, send, @-mention files, switch models and demo projects](/images/en/extensions/aiti-quickstart.png)
+
 Onboarding for pi-web's "completely blank state": both the new-session welcome page and the left sidebar fully-collapsed blank get getting-started content, and the common area can always return to the quickstart page. Since v2 it ships server-side endpoints (workspace/clone|history|forget|record); when absent/disabled, all surfaces naturally fall back to the status quo.
 
 ## Capabilities

@@ -8,6 +8,8 @@ description: Default keymap pack plus a shortcut manager — declares bindings i
 
 > ❝ **A shortcut should live on the keyboard, not in the docs.** ❞
 
+![The keyboard shortcuts panel: bindings grouped by area, with conflicts and enable state](/images/en/extensions/aiti-hotkeys.png)
+
 The keymap pack **and** the shortcut manager for Pi Web. The bindings themselves are declared in the
 extension's `package.json` (`piWeb.keybindings`), travel with the client manifest and are dispatched
 by the **host registry**; this extension owns the shipped defaults and the editing UI. Disabling it

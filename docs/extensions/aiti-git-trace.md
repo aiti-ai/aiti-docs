@@ -23,6 +23,9 @@ ext:
 
 # aiti-git-trace
 
+![AI 改动归因：会话、提示词与文件改动的关系](/images/zh/extensions/aiti-git-trace.png)
+
+
 编外 AI 变更追踪：仓根顶层 `.aiti-trace` 独立追踪仓（git 仓内 git init + hermetic 三件套，经 info/exclude 托管块对用户 git 隐身；**无 git 时 `trace.autoInit` 开（默认开）且非 denylist、文件预算内自动建简易追踪仓**，可关），op 编号 before/after 双 commit，文件⇄消息⇄操作全链路可溯。
 
 - **关注路径模型**：cwd 外=关注路径（workspace 级配置 + session 识别，autoDiscover 可关）；非 git 目录 autoInit 简易仓（系统目录/超预算跳过）。

@@ -51,6 +51,11 @@ export const zhNavbar = navbar([
         icon: "road",
         link: "/roadmaps/",
       },
+      {
+        text: "图片库",
+        icon: "image",
+        link: "/gallery/",
+      },
     ],
   },
 ]);

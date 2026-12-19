@@ -8,6 +8,7 @@ description: The session identity badge next to the composer — current agent, 
 
 > **Who is running, where it lives, whether it is alive — one badge says it all.**
 
+
 A small badge in the composer's left icon row (mobile: the bottom action area of the `＋` sheet) showing which agent the session uses, whether a turn is running and where the process is hosted. Click it to open a panel and switch hosting in place.
 
 ## Status dots

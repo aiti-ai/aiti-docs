@@ -27,6 +27,7 @@ ext:
 
 # aiti-git-ops · Git 操作共享引擎
 
+
 零 UI 纯服务端扩展：aiti-folder（提交面板/SyncBar）与 session-manager（侧栏分支 chip 面板）的共用 git 写层。
 
 - **REST**：`POST /api/extensions/aiti-git-ops/git/*`（refs / log / checkout / branch-create / branch-delete / tags / tag-create / commit-show / commit-diff / cherry-pick / stage / unstage / discard / commit / plan/execute / plan/rollback / stash/{list,files,push,apply,drop,branch} / init / remote/{list,add,rename,set-url,remove} / ahead-behind / push / pull / fetch）；cwd 走 JSON body。

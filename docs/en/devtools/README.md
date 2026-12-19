@@ -11,6 +11,8 @@ Bring AI to the page development scene: injected debug client + Inspector + MCP 
 
 > ⚠️ **Same name, different thing**: the `aiti-devtools` in the [extension registry](/en/extensions/) is a **pi-web extension** (the injector/bridge/MCP server side in pi-web scenarios); this section is about the npm-published **SDK and framework plugins** — it is not an extension.
 
+![A page after aiti-devtools injection: the floating AI-message and Inspector buttons on the right](/images/shared/devtools-launcher.png)
+
 ## Documentation Map
 
 | Document | Content |

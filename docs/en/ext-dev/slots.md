@@ -15,6 +15,14 @@ renders before the client materializes).
 Source of truth: `lib/ext/types.ts` (`ExtSlotName` + `ExtSlotContractMap`). Slots keep growing with
 the host; this table reflects the host as of 2026-11.
 
+```mermaid
+flowchart LR
+  A[Extension client bundle] -->|ctx.registerItems| B[Host ExtSlot]
+  C[package.json ui declaration] -->|manifest| D[Zero-bundle entries]
+  D --> B
+  B --> E[Slot rendered in the page]
+```
+
 ## 1. Usage
 
 ```js

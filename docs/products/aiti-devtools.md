@@ -11,6 +11,8 @@ tags: [product, aiti-devtools, inject]
 > **形态**：① 开发者主动适配（本包）→ ② Chrome 扩展/平台内置 → ③ IDE 插件（vscode/idea）。
 > 当前版本 **0.2.x**：自检 21/21 全过（原生 HTML + React 均验证），含华为 HarmonyOS 真机缩放修复。
 
+![AI 窗口（aiti cockpit）：已连接本地桥，可直接与 agent 协作](/images/zh/shared/devtools-ai-window.png)
+
 ## 1. 快速接入（形态①）
 
 工程内接入**优先用载体插件**（Vite / Webpack / Nuxt 一行接入，见 [插件矩阵](/products/aiti-devtools-plugins.md)）。手动接入只需一个 `<script>`（先 `npx @aiti-ai/aiti-bridge --port 8777` 起本地桥）：

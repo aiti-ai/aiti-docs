@@ -8,6 +8,9 @@ description: The general "mail sending outlet" inside pi-web — zero-dependency
 
 > ❝ **Configure SMTP once, and any extension and AI inside pi-web can send mail.** ❞
 
+![Mail panel (real UI)](/images/en/extensions/aiti-mail.png)
+
+
 The general mail-sending outlet inside pi-web. The first consumer is ⏰ scheduling (task-result mail delivery in `aiti-ai-schedule` v0.4.0).
 
 - Full design: `aiti-work/docs/aiti-ai-schedule-integration-plan.md` §4.6

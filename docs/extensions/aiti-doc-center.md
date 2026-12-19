@@ -23,6 +23,9 @@ ext:
 
 # aiti-doc-center
 
+![文档中心面板（真实功能面板）](/images/zh/extensions/aiti-doc-center.png)
+
+
 workspace markdown 收集/整理/检索扩展：node:sqlite FTS5 trigram 中文全文检索 + Obsidian 兼容 tag 体系 + 📚 float 弹窗四视图 + tag 树。
 
 - **tag 七来源两层**：静态 5 来源（front-matter / 任意位置 inline `#tag` / 路径派生 / UI 写回 / 文档中心手工 tag——非 md 文件 🏷 亦可打）+ 动态 2 来源（plan-first 方案绑定 →「方案」tag、session-manager 词表会话标签继承），动态层内存 join。

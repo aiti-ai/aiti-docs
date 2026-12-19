@@ -6,6 +6,9 @@ description: Child-process tree manager — every process the pi-web ecosystem s
 
 # Process Tree (aiti-proc-tree)
 
+![子进程管理面板 (real feature panel)](/images/en/extensions/aiti-proc-tree.png)
+
+
 With the pi-web host as the root, lists every child process the ecosystem spawns in a parent/child tree: terminals (aiti-cmd), tunnels (service-tunnels), subagents (pi-subagents, including attached active runs), external agents (agent-starter / ACP backends / bridged TUI) and host descendant processes.
 
 ## Features

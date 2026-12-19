@@ -8,6 +8,9 @@ description: IM channel integration + a full frontend shell for cc-connect — h
 
 > ❝ **AI shouldn't be locked inside a web page — DingTalk/Feishu/WeChat are all its windows.** ❞
 
+![IM Channels panel (real UI)](/images/en/extensions/aiti-channels.png)
+
+
 IM channel integration extension: hosts the cc-connect process and gives cc-connect a full frontend shell. Platform schemas cover 14 kinds: dingtalk / feishu / wechat / telegram / discord / slack / line / qq / qqbot / wecom / matrix / webex / yuanbao / googlechat.
 
 ## Panels (five sections)

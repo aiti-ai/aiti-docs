@@ -8,6 +8,9 @@ description: "High-fidelity read-only .docx preview (docx-preview: pagination / 
 
 > ❝ Read-only tier with zero dependencies — an MIT extension plus the Apache-licensed docx-preview; leave editing to SuperDoc / OnlyOffice. ❞
 
+![Word preview: a .docx rendered page-by-page with headings, a table and bullet lists](/images/en/extensions/aiti-word-docx-preview.png)
+
+
 The Word pure-preview implementation extension of the multi-editor mechanism (aiti-editor M0), following the naming convention `aiti-<filetype>-<impl>`.
 
 ## Capabilities

@@ -8,6 +8,9 @@ description: Tencent CodeBuddy Code CLI (cbc) driver — stream long connection 
 
 > ❝ **Tencent CodeBuddy sessions, ready to chat anywhere.** ❞
 
+![CodeBuddy Code: the backend selected in a new session with its model catalog open](/images/en/extensions/aiti-codebuddy-agent.png)
+
+
 Tencent CodeBuddy Code (the official CLI carved out of the WorkBuddy desktop app; npm package `@tencent-ai/codebuddy-code`, command `cbc`) session backend: plugs into the All Sessions multi-agent frontend — a cbc history row in the panel (`codebuddy:<sid>`) revives into a live session with one click.
 
 (verified on 2.148.0, 2026-09-10; **stream long connection from 2.150.0**).

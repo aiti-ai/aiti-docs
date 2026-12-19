@@ -8,6 +8,8 @@ description: The model selector's "recently used" data provider — a pure servi
 
 > ❝ **Frequently used models should be at your fingertips.** ❞
 
+![The Recently used group at the top of the model selector (the model just picked comes first)](/images/en/extensions/aiti-model-recent.png)
+
 The model selector's "recently used" data provider extension (an outcome of pi-web deforking P4 externalization): **a pure data service with zero UI** — when the core ModelSelector panel renders the recently-used section it fetches data synchronously via the client service; UI belongs to the host, data belongs to the extension (the minimal seam form).
 
 ## Contract

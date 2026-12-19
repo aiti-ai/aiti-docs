@@ -6,6 +6,9 @@ description: Out-of-band AI change tracking — repo-root .aiti-trace standalone
 
 # aiti-git-trace
 
+![AI change attribution: sessions, prompts and the files they changed](/images/en/extensions/aiti-git-trace.png)
+
+
 Out-of-band AI change tracking: a standalone trace repo at the repo root `.aiti-trace` (git init inside a git repo + the hermetic trio, hidden from the user's git via an info/exclude managed block; **without git, when `trace.autoInit` is on (default on) and the path is not denylisted and within the file budget, a simple trace repo is auto-created**; can be turned off), op-numbered before/after dual commits, full file⇄message⇄op lineage traceable.
 
 - **Watched-path model**: outside cwd = watched path (workspace-level config + session detection, autoDiscover can be turned off); non-git dirs autoInit a simple repo (system dirs / over-budget skipped).

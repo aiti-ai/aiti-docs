@@ -33,6 +33,9 @@ ext:
 
 > ❝ **所有操作可逆（delete/stop 还原），AI 放心在运行中的 JVM 里做实验。** ❞
 
+![Java 功能面板（真实界面）](/images/zh/extensions/aiti-testagent.png)
+
+
 TestAgent 2.0 —— **给 AI 用的 Arthas++**：教 AI 怎么调试运行中的 Java 后端（Spring Boot / Solon 一等支持，任意 JVM 皆可挂）。stdio MCP server（`mcp-testagent.cjs`）把 TestAgent 的 HTTP JSON API 暴露为标准 MCP 工具：进程内表达式求值、诊断（threads / sc / sysprop / classloader / logger…，持续对齐 Arthas 能力面）、性能采样。**比 Arthas 强的一档在「改」：热更新 + JVM 内任意修改 + 拦截模拟**——写代码热更新、方法热更新、新建 controller、Mock/SQL 拦截模拟、Bean·XML/声明式 Conf、属性热刷新、组件热操作；且所有操作可逆（delete/stop 还原），AI 放心在运行中的 JVM 里做实验。
 
 除 MCP 外，TestAgent 自带 **Web 操作台**（React，与 API 同端口同源）：方法/代码热更新、声明式 Conf、Eval、Mock、SQL 拦截、Bean·XML、Arthas 诊断、Profiling、实时监控、ClassWatch、Terminal、配置历史——人看同一个端口，类名/方法名/URL/bean 全量输入补全。

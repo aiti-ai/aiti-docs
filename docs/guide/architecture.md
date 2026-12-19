@@ -7,6 +7,8 @@ tags: [guide, architecture]
 
 # 架构
 
+![会话托管：服务重启后任务继续运行](/images/zh/guide/architecture.png)
+
 ## 1. 分层架构
 
 ```

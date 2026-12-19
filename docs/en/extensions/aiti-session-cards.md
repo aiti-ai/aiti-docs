@@ -8,6 +8,9 @@ description: Session request card extension — full UI for interaction-primitiv
 
 > ❝ **The cards where an agent begs you for an answer — what they look like is the extension's call.** ❞
 
+![The session request card: a tool-authorization request to edit the settings file, with allow once / always / deny](/images/en/extensions/aiti-session-cards.png)
+
+
 Product of the agent-capability-UI de-coring P1 migration (~630 lines of components moved out of pi-web core): the host keeps the `sessionRequestCard` slot (the single seam for the request-answer form) + a minimal fallback card (capabilities never run bare), while the full card UI belongs to this extension.
 
 ## Request Card Family

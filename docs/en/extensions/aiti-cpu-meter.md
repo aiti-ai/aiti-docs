@@ -6,6 +6,9 @@ description: Main-thread smoothness detection — second counter + 0-100 score +
 
 # aiti-cpu-meter
 
+![The render-fluency panel: live score, average/max/min and 1/5/10-minute windows](/images/en/extensions/aiti-cpu-meter.png)
+
+
 Main-thread smoothness detector: real-time second counter + 0-100 smoothness score + color-tiered display; the FAB can be minimized.
 
 - **Dual artifacts + three injection channels**: internal version (pi-web pages) + external version (standalone single-file aiti-cpu-meter.js, publicApi + meter-version content-hash forced re-fetch) — when investigating jank on launcher-injected pages, bring the same ruler along. The external version has three injection channels: (1) service-tunnels checkbox injection on exposed pages (main path); (2) bookmarklet on any site; (3) cross-instance injection (feature `inject.enabled` + `service.url`, modeled on aiti-debug-inject)

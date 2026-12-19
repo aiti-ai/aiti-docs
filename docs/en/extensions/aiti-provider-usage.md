@@ -8,6 +8,9 @@ description: Provider balance/quota lookup — 17 adapter ids (DeepSeek/OpenRout
 
 > ❝ **How much quota each provider has left, all on one panel.** ❞
 
+![Models, quotas and secrets: balance, quota and multi-key management](/images/en/extensions/aiti-provider-usage.png)
+
+
 Provider balance/quota lookup extension (pi-web defork B1 migration product): an adapter registry system + the session info panel's "remaining quota" section.
 
 ## Capabilities

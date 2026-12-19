@@ -29,6 +29,7 @@ ext:
 
 > ❝ **不抢方向盘——agent 已经在跑，附着上去看就好。** ❞
 
+
 Socket 附着型会话后端：连接一个已在运行的 agent 进程（pi TUI bridge），不 spawn 新进程。适合「终端里跑着的 pi」直接挂进 All Sessions 面板旁观/交互。
 
 ## 机制

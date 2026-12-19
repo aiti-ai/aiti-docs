@@ -29,6 +29,9 @@ ext:
 
 > ❝ **看到不对的代码，当场就能改——不用切出去开 IDE。** ❞
 
+![右侧文件面板：Markdown 预览与目录](/images/zh/extensions/aiti-editor.png)
+
+
 pi-web 文件编辑器扩展（可扩展编辑器架构）：
 
 - **fileViewer slot 接管**：文本类文件由扩展组件渲染（Monaco 编辑），非文本交核心旧查看器

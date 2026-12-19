@@ -30,6 +30,8 @@ ext:
 
 > ❝ **框架先有例子，人才有样子。** ❞
 
+![框架自检面板：逐个扩展点运行检查并显示 ✓ 与延迟（API、core、计数器、middleware、client、agent 工具）](/images/zh/extensions/demo.png)
+
 扩展体系样板间：**一个包内两个扩展条目**（平台 `piWeb.extensions` 多条目能力）：
 
 - `demo` —— 全插槽自检面板 + **能力矩阵**（覆盖 37/40 扩展点；插槽行按 live manifest 解析）+ feature 开关（布尔 / 文本）+ agent hooks / skills / 配置文件；

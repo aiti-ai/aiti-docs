@@ -8,6 +8,9 @@ description: Queue panel take over — full queue UI (banner / row actions / dra
 
 > ❝ **Queuing isn't scary; what's scary is forgetting what you wanted to say after queuing.** ❞
 
+![The queue panel: messages queued behind a running turn, with edit, import/export and send](/images/en/extensions/aiti-queue-keeper.png)
+
+
 Product of pi-web deforking P3: moves the ~900–1000-line queue enhancement UI out of ChatInput into a standalone extension; core returns to "upstream-shaped mechanism + thin integration" —
 measured ChatInput fork lines +2556 → +1617 (net −939), queue-keyword lines 112 ≤ the 150 exit threshold.
 

@@ -30,6 +30,9 @@ ext:
 > ❝ **AI 敢乱改，因为身后有一整个 git 当后悔药。** ❞
 > 让 AI 放心大胆实验的安全网：每次改动都有提交、有 diff、可回滚；改崩了，命令行哨兵在系统之外把东西捞回来。
 
+![配置弄坏了怎么回退：版本化与恢复](/images/zh/extensions/aiti-configs.png)
+
+
 配置版本化 + 崩溃自检独立扩展（原 ai-helper 的 M4 独立化）。**不依赖 ai-helper 活着**——watchdog 是纯命令行，pi-web/桥挂掉也能跑。
 
 - **注册制 includes（生态自动入网）**：任何扩展声明 `configs.includes` 即被版本化（启动聚合所有扩展声明 + `ai-configs.json` 手写项）

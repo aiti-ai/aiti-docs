@@ -19,6 +19,22 @@ All three forms inject **the same script** (the launcher bundled in `inject.js`)
 
 ## 2. Injection Sequence
 
+```mermaid
+sequenceDiagram
+  participant H as HTML response
+  participant L as launcher
+  participant C as mini client
+  participant I as Inspector UI
+  participant F as iframe
+  participant B as MCP bridge
+  H->>L: prepend inject.js, executes earliest
+  L->>C: createAitiLauncher aiUrl + bridgeBase
+  C->>I: mount the Inspector floating UI
+  C->>F: inject same-origin iframes + MutationObserver
+  C-->>B: optional SSE long connection mcpConnect
+  C->>H: persist instanceId in localStorage
+```
+
 ```
 HTML response (prepended, executes earliest)
   → createAitiLauncher(aiUrl, {bridgeBase, bridgeToken})

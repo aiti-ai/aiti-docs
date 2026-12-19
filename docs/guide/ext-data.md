@@ -22,6 +22,15 @@ tags: [guide, ext, data, storage, extension, 方案/已实施]
 
 ## 1. 判定决策树
 
+```mermaid
+flowchart TD
+  A[准备落盘一份数据] --> B{删掉后能自动重建吗?}
+  B -- 能 --> C[cacheDir: 索引 / 缩略图 / venv / 下载物 / 日志]
+  B -- 不能 --> D{用户显式设置的小量键值?}
+  D -- 是 --> E[configDir: settings / api-key / 模型选择 / 标签 / 热词]
+  D -- 否 --> F[stateDir: 归档 / 历史 / 统计 / 数据库 / 创作物]
+```
+
 ```
 准备落盘一份数据，依次问自己：
 

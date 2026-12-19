@@ -29,6 +29,9 @@ ext:
 
 > ❝ **omp 的独立世界：ready 握手 / get_state 能力面 / host tools / login / branch。** ❞
 
+![Oh My Pi (omp.sh) — pi fork：新建会话里选中该后端，并展开它的模型目录](/images/zh/extensions/aiti-omp-agent.png)
+
+
 Oh My Pi（omp.sh，pi 的 Bun-only 超集 fork：subagents / plan mode / LSP-DAP / hindsight 记忆等）的 RPC spawn 后端——每会话一个独立 `omp --mode rpc` 子进程（bun 解释，stdio 换行分隔 JSON 协议）。拆分自 aiti-pi-agent 专一 omp；引擎层 `fork-rpc/` 与 pi-agent 同源（`_shared/pi-fork-rpc` 部署副本，差异全由 spec.commands 布尔位声明）。
 
 ## 机制

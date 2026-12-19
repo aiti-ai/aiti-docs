@@ -8,6 +8,9 @@ description: pi-web management dialog for the encrypted secret vault — list/ad
 
 > ❝ **Manage the vault in the browser; the AI only gets tokens.** ❞
 
+![Secret Vault panel (real UI)](/images/en/extensions/aiti-secret-vault.png)
+
+
 The pi-web management surface for `@aiti-ai/pi-secret-vault` (toolbar key icon → dialog).
 
 ## Dialog

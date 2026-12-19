@@ -8,6 +8,9 @@ description: fileViewer folder take-over + pathPicker directory picker — brows
 
 > ❝ **The directory tree is not the end of navigation — it is the start of action.** ❞
 
+![Files, @mentions and diffs](/images/en/extensions/aiti-folder.png)
+
+
 pi-web folder browser extension:
 
 - **fileViewer folder slot take-over**: directory-type entries are rendered and browsed by the extension component

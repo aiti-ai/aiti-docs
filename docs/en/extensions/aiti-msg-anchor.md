@@ -8,6 +8,8 @@ description: A persistent banner at the top of the message area — shows "the u
 
 > ❝ **Replying to the wrong person's words is more awkward than calling someone the wrong name.** ❞
 
+![The message anchor banner: after scrolling, the top keeps showing which user input produced what is on screen](/images/en/extensions/aiti-msg-anchor.png)
+
 A persistent **anchor banner** at the top of the message window: each user input and the AI replies after it form a "turn segment"; as you scroll, the banner follows the turn segment where the **top boundary** of the current viewport sits — **whichever input generated the content at the top of your screen, the banner shows that input** (with index/total; clicking the banner smooth-scrolls to that input).
 
 - **Reference use**: when a large chunk of output sits at the top and you can't tell which input it belongs to, the banner shows the corresponding input for reference (right-aligned to the end of the message column, temporarily standing in for the off-screen user input); **the banner auto-hides when the anchor input is already visible on screen** (if you can see the input, what's the point).

@@ -6,6 +6,7 @@ description: Whitelisted git write engine — checkout precheck / stash / plan b
 
 # aiti-git-ops · Git Operations Shared Engine
 
+
 Zero-UI pure server-side extension: the shared git write layer for aiti-folder (commit panel/SyncBar) and session-manager (sidebar branch chip panel).
 
 - **REST**: `POST /api/extensions/aiti-git-ops/git/*` (refs / log / checkout / branch-create / branch-delete / tags / tag-create / commit-show / commit-diff / cherry-pick / stage / unstage / discard / commit / plan/execute / plan/rollback / stash/{list,files,push,apply,drop,branch} / init / remote/{list,add,rename,set-url,remove} / ahead-behind / push / pull / fetch); cwd goes in the JSON body.

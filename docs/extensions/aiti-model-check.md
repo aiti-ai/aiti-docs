@@ -29,6 +29,10 @@ ext:
 
 > ❝ **模型在不在家，敲门问问它。** ❞
 
+![模型可用性检查：按 provider 的状态、余额与历史](/images/zh/extensions/aiti-model-check.png)
+
+
+
 模型可用性管理扩展：对 models.json 里每个 model 用**类 suggest 的轻量直连**发一条极小探针消息（`"ping" → 期望回 "ok"`），看返回：**200=可用 / 429=限流（解析 Retry-After、X-RateLimit-Reset、错误提示 → 预测恢复时间）/ 其它=异常**。每次探测记录入 `history.jsonl` + `state.json`，后台哨兵周期复测非可用模型 → **观测到实际恢复时间**，识别可用窗口。
 
 - **模型清单两源合并**：每次打开都按「models.json 显式配置 ∪ pi ModelRuntime 快照」合并——快照是扩展启动时建的，之后向导新加的 provider/模型不在快照里也会从 models.json 补上（`source: models.json`），不依赖重建；runtime 有的仍以 runtime 为准（store 补全 + baseUrl/api 规范化）。检查列表永不只基于自己的历史 state

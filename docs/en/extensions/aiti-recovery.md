@@ -8,6 +8,9 @@ description: "Recovery UI extension — queue recovery dialog (resolving queued 
 
 > ❝ **Interruption isn't scary; what's scary is not finding the way back.** ❞
 
+![The restart recovery wizard: sessions interrupted by the last process exit, each recoverable or discardable](/images/en/extensions/aiti-recovery.png)
+
+
 Recovery UI extension (pi-web defork B3 migration product): moves the handling UI for post-crash queued-message residue and interrupted sessions out of the core, while the mechanisms (running-journal scanning / sidecar persistence / recovery RPC primitives) stay in the core.
 
 ## Capabilities

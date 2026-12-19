@@ -29,6 +29,9 @@ ext:
 
 > ❝ **别人走 ACP 大路，它偏要走签名的独木桥——因为风景在对面。** ❞
 
+![Qoder CLI：新建会话里选中该后端，并展开它的模型目录](/images/zh/extensions/aiti-qoder-agent.png)
+
+
 Qoder CLI（qodercli/qoderclicn）专属会话后端。二者是 claude-code 协议族成员，驱动层与 aiti-claude-code-agent 同构；本扩展独占 qoder 两个成员，在其之上增加：
 
 | 能力 | 说明 |

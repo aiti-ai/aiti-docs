@@ -8,6 +8,9 @@ description: Register custom session backends with a UI form — launch command 
 
 > ❝ **One command line, one backend.** ❞
 
+![The custom agent panel: registered backends with driver, command, args prefix and probe state](/images/en/extensions/aiti-custom-agent.png)
+
+
 Custom agent registry: the toolbar 🧩 opens the management panel (list + form), registering "launch command + args prefix + env vars + bridge mode" as backends for new sessions — **no JSON writing at all**, hot effective on save (unregister/register hot update; on failure, fall back to an extension reload).
 
 ## Typical scenarios

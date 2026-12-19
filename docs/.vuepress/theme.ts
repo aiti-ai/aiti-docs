@@ -188,6 +188,9 @@ export default hopeTheme({
 
     slimsearch: {
       indexContent: true,
+      // The gallery has its own image search; indexing its ~100 cards would
+      // drown normal documentation results in the site-wide search.
+      filter: (page) => !page.path.startsWith("/gallery/") && !page.path.startsWith("/en/gallery/"),
       suggestion: true,
       customFields: [
         {

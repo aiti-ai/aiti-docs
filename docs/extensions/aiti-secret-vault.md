@@ -27,6 +27,9 @@ ext:
 
 > ❝ **在网页里管库，AI 永远只拿令牌。** ❞
 
+![密钥库 功能面板（真实界面）](/images/zh/extensions/aiti-secret-vault.png)
+
+
 `@aiti-ai/pi-secret-vault` 的 pi-web 管理面：工具栏钥匙图标 → 管理弹窗，直接操作同一份
 `~/.pi/agent/secret-vault/` 加密库。
 

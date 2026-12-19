@@ -32,6 +32,9 @@ ext:
 
 > ❝ **没有显示器，也可以有舞台。** ❞
 
+![无头服务器：虚拟显示与手机访问](/images/zh/extensions/aiti-ui-env.png)
+
+
 后台无头服务器（VPS/工作站）上的 UI 调试环境管理器：一套 **4 态模式开关**，
 裁决「新启动的 MCP / GUI 应用」落在 **真实桌面** 还是 **Xvfb 无头虚拟屏**
 （openbox WM + AT-SPI 总线 + VNC-on-web），人在浏览器里也能看到/操作虚拟桌面。

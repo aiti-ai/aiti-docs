@@ -8,6 +8,9 @@ description: File feedback from inside the UI — the dialog previews the saniti
 
 > **Reporting a problem should not start with pasting logs and scrubbing them by hand.**
 
+![Report an issue panel (real UI)](/images/en/extensions/aiti-feedback.png)
+
+
 Toolbar "Report an issue" → a dialog (type / title / description / repro steps / an optional paste box) with a live **preview of the final, sanitized content** → one click opens a prefilled GitHub issue. You log into GitHub yourself and hit Submit.
 
 ## Privacy model

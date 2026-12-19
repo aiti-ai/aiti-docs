@@ -8,7 +8,8 @@
     "docs:dev": "node tools/build-demo-zips.mjs --optional && NODE_ENV=development vuepress dev docs",
     "docs:build": "node tools/build-demo-zips.mjs --optional && NODE_ENV=production vuepress build docs",
     "docs:deploy": "node tools/build-demo-zips.mjs --optional && NODE_ENV=production vuepress build docs && gh-pages -d docs/.vuepress/dist",
-    "demos:build": "node tools/build-demo-zips.mjs"
+    "demos:build": "node tools/build-demo-zips.mjs",
+    "check:images": "node tools/check-doc-images.mjs"
   },
   "devDependencies": {
     "@vuepress/bundler-vite": "2.0.0-rc.33",

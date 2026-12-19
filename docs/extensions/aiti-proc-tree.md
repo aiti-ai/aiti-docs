@@ -13,6 +13,9 @@ ext:
 
 # 子进程管理（aiti-proc-tree）
 
+![子进程管理面板（真实功能面板）](/images/zh/extensions/aiti-proc-tree.png)
+
+
 以 pi-web 宿主为根，把生态派生的子进程按父子关系树形列出：终端（aiti-cmd）、隧道（service-tunnels）、子代理（pi-subagents，含 attached 活动 run）、外部 Agent（agent-starter / ACP 后端 / 桥接 TUI）以及宿主后代进程。
 
 ## 功能

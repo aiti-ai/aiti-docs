@@ -6,6 +6,9 @@ description: Voice reading of AI output — switchable voice/pause/skip/stop; br
 
 # aiti-ai-speek
 
+![Read-aloud settings panel (real UI)](/images/en/extensions/aiti-ai-speek.png)
+
+
 The pi-web "follow-read mode" extension: reads AI output text aloud with speech.
 
 - **Dual engines**: browser Web Speech by default (zero dependencies); optional edge-tts server-side synthesis (more natural voices).

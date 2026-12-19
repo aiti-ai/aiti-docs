@@ -46,21 +46,15 @@ npx @aiti-ai/aiti-bridge --port 8777
 
 ## 二、分层架构
 
+```mermaid
+flowchart TB
+  L4["L4 入口层<br/>aiti-agent Web 工作台 · IDE 插件 · Chrome 扩展<br/>统一操作面：会话 / 服务 / 终端 / 桌面 / 调试"]
+  L3["L3 Agent 层<br/>改造任意 AI agent（MCP client）<br/>Claude Code · Cursor · IDE 内置 AI · aiti-agent"]
+  L2["L2 桥接层<br/>aiti-bridge（MCP 端点内置）<br/>桥接 aiti-devtools · pageId 会话 · SSE 页面桥"]
+  L1["L1 注入层<br/>aiti-devtools + vite / webpack / nuxt 插件<br/>client · Inspector · 类 CDP 命令集 · 本地注入"]
+  L1 --> L2 --> L3 --> L4
 ```
-┌ L4 入口层 ──────────────────────────────────────
-│ aiti-agent（Web 工作台）· IDE 插件 · Chrome 扩展
-│ 统一操作面：会话 / 服务 / 终端 / 桌面 / 调试
-├ L3 Agent 层 ────────────────────────────────────
-│ 改造任意 AI agent（MCP client）
-│ Claude Code · Cursor · IDE 内置 AI · aiti-agent
-├ L2 桥接层 ──────────────────────────────────────
-│ aiti-bridge（MCP 端点内置）
-│ 桥接 aiti-devtools · pageId 会话 · SSE 页面桥
-├ L1 注入层 ──────────────────────────────────────
-│ aiti-devtools + vite / webpack / nuxt 插件
-│ client · Inspector · 类 CDP 命令集 · 本地注入
-└─────────────────────────────────────────────────
-```
+
 
 ### 各层职责
 

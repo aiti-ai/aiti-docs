@@ -8,6 +8,8 @@ description: Dedicated to reviewing uncommitted changes — Monaco diff workspac
 
 > ❝ **As a human, this is my last stubborn stand against AI.** ❞
 
+![The review picker: uncommitted worktree changes, a baseline or two-ref diff, plus existing review tasks](/images/en/extensions/aiti-git-review.png)
+
 Git code review extension: by default reviews "all uncommitted changes" (`git diff HEAD` + untracked, with git concepts hidden from the user), and also supports **arbitrary version baselines** — comparing base (branch/tag/commitid, default HEAD) against ref2, the two versions against each other. **Read-only git whitelist** (status/diff/log/show/rev-parse/merge-base/ls-files/hash-object/for-each-ref), no write subcommands at all.
 
 - **Three context-aware entry points**: top toolbar 👁️ (whole repo) / file toolbar 👁️ (that file) / folder toolbar 👁️ (that directory)

@@ -8,6 +8,10 @@ description: Visual panel for testagent-native (live Windows-native process cont
 
 > ❝ Any Windows process becomes an AI-programmable tool surface: API/COM call-level tracing, native evaluation, behavior mocking, function-body hot-patching — all reversible and audited. ❞
 
+![The Windows native trace panel: broker online, with injected sessions (pid/arch/capabilities) and attachable processes](/images/en/extensions/aiti-testagent-native.png)
+
+
+
 **testagent-native panel** (formerly `aiti-wintrace`, renamed with the project on 2026-11-07) — the in-IDE visual surface: tan broker status / process scan + attach / sessions + eject / hook form / live event stream. The server proxies the broker HTTP API (`8766 /api/rpc`, all methods, 1:1 with the testagent-native-mcp tools).
 
 Capability model = the native replica of TestAgent's six primitives:

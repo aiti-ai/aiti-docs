@@ -7,6 +7,8 @@ import LatestVersion from './components/LatestVersion.ts';
 import ReleaseList from './components/ReleaseList.ts';
 import ShareTargetStatus from './components/ShareTargetStatus.ts';
 import FbPrefill from './components/FbPrefill.ts';
+import ImageGallery from './components/ImageGallery.ts';
+import GalleryShortcut from './components/GalleryShortcut.ts';
 
 declare global {
   interface Window {
@@ -22,6 +24,7 @@ export default defineClientConfig({
     app.component('ReleaseList', ReleaseList);
     app.component('ShareTargetStatus', ShareTargetStatus);
     app.component('FbPrefill', FbPrefill);
+    app.component('ImageGallery', ImageGallery);
 
     // Baidu Analytics: this site is an SPA — hm.js would only track the initial
     // page load. Disable auto pageview and report one PV per route change instead.
@@ -38,6 +41,6 @@ export default defineClientConfig({
     // ...
   },
   rootComponents: [
-    // ...
+    GalleryShortcut,
   ],
 });

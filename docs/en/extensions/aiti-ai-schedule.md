@@ -8,6 +8,9 @@ description: pi-web resident scheduler — extension declarative scheduled tasks
 
 > ❝ **Stop hand-rolling setInterval in every extension — declare it and it's scheduled; AI can roster its own shifts too.** ❞
 
+![Tasks panel (real UI)](/images/en/extensions/aiti-ai-schedule.png)
+
+
 pi-web resident scheduler: **runs 7×24, regardless of session life or death**. Two kinds of tasks feed one kernel:
 
 1. **Extension hook tasks (§2.5 mechanism)**: other extensions add a top-level `schedules: [{ id, name, intervalSec, enabled, run(ctx) }]` to their entry's `export default`; this extension aggregates, registers, and calls them on time — integrators write zero timers.

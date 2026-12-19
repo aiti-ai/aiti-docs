@@ -8,6 +8,7 @@ description: Echo agent — session-provider slot demo (minimal example for the 
 
 > ❝ **Get one echo online first, then let the armies plug in.** ❞
 
+
 Echo agent: the minimal demo backend of the session-provider slot, a runnable example of the multi-agent frontend contract. To write your own session backend, read it first.
 
 ## Mechanism

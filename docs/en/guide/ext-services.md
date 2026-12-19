@@ -11,6 +11,13 @@ tags: [guide, ext, services, extension, dependency-injection]
 
 In pi-web extension development, there is exactly one sanctioned path for **calling capabilities/data across extensions**: the core-injected `ctx.services` (server side) / the `ctx.registerExtService` family (client side). This guide explains how to provide, how to consume, how to degrade, and which globals are core-reserved slots (creating new ones of the same kind is forbidden).
 
+```mermaid
+flowchart LR
+  E1[Providing extension] -->|ctx.services.provide| R[(Service locator ctx.services)]
+  E2[Consuming extension] -->|get / require / onChange| R
+  R -->|down broadcast / disposer| E1
+```
+
 
 ## 1. Server Side: Providing Capabilities
 

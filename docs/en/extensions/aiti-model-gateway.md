@@ -8,6 +8,9 @@ description: Exports the models configured in pi as dual-protocol APIs (OpenAI C
 
 > **Configure the model once, use it everywhere.**
 
+![模型网关面板 (real feature panel)](/images/en/extensions/aiti-model-gateway.png)
+
+
 Models configured inside pi-web (providers, API keys, combo models — all in `models.json`) used to be reachable only from this web app. The gateway exports that configuration as **standard APIs**: an external CLI, a script or another AI tool only swaps a base URL and shares the same models — while no real provider key ever leaves the machine.
 
 ## What it solves

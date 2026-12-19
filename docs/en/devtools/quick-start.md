@@ -9,6 +9,8 @@ tags: [devtools, quick-start]
 
 Get "AI operating your page" running in 5 minutes. Looking to install the **aiti-agent web workbench** itself? See the [workbench quick start](/en/guide/quick-start.md) and [Installation](/en/guide/install.md).
 
+![A page after aiti-devtools injection: the floating AI-message and Inspector buttons on the right](/images/shared/devtools-launcher.png)
+
 ## Prerequisites
 
 - Node.js ≥ 20

@@ -21,6 +21,15 @@ Let the AI talk to your pages. Guides for configuring aiti-devtools usage, retro
 
 **aiti-bridge turns "page debugging capabilities" into standard MCP tools for any AI agent**: any MCP-capable agent (Claude Code / Cursor / IDE AI / aiti-agent / any CLI) can operate pages, pick elements and ask the user once configured; on the human side, the **universal AI window (cockpit)** displays/configures the bridge address, guides agents through onboarding, and serves as the human-AI collaboration console in the MCP fallback mode.
 
+```mermaid
+flowchart LR
+  P[Page: aiti-devtools injected] -->|SSE / HTTP| B[aiti-bridge :8777]
+  B -->|MCP tools| A[AI agent: Claude Code / Cursor / IDE AI / aiti-agent]
+  A -->|page and user tool calls| B
+  B --> P
+  C[cockpit AI window] -.->|human-AI collaboration / address config| B
+```
+
 ## Quick start
 
 ```bash

@@ -8,6 +8,9 @@ description: Joplin notebooks / notes / todos as work items in aiti-codehub — 
 
 > ❝ **Notes are todos; todos belong on the board.** ❞
 
+![Joplin as a CodeHub work-item source: the Joplin provider selected, notebooks as scopes, notes and todos listed by update time](/images/en/extensions/aiti-codehub-joplin.png)
+
+
 Turns Joplin into a work-item platform for aiti-codehub: notebooks are projects, notes and todos are work items — viewed in the same panel as GitHub issues and other backends, and queryable by the AI tools (`aiti_codehub_*`) too.
 
 ## What it is

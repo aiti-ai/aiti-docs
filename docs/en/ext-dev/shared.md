@@ -51,6 +51,7 @@ Two rules learned the hard way:
 - **Importing a new export on the server → bump the extension's `@aiti-ai/ext-shared` floor** in package.json: `server/index.ts` is resolved at runtime by jiti from the shared root, so an old floor installs an old copy.
 - **Client-only / host-side use** is inlined at build time (vite alias to `extensions/_shared/`); no floor bump needed.
 - A few modules are **copied per deployment unit** (`ext-model-state.ts`, `cursor-cli-store.ts`): after changing the shared source, sync every extension copy.
+- Session backend capability keys and gates: [Agent capability matrix](/en/ext-dev/agent-capabilities.md) (`@aiti-ai/ext-shared/agent-capabilities` is plain data, with no type enforcement).
 
 ### 3.1 Common UI / client modules
 

@@ -28,6 +28,9 @@ ext:
 
 > ❝ **被 tail 吃掉的那段，还在这里。** ❞
 
+![命令日志面板（真实功能面板）](/images/zh/extensions/aiti-cmd-log.png)
+
+
 `aiti-cmd-log` 是 [pi-cmd-log](pi-cmd-log.md) pi 插件落盘数据的 **pi-web 查看器**，只读。
 AI 排错时大量使用 `cmd | tail -10`，被管道丢弃的输出无处可寻——本扩展把它们找回来。完整细节随时可查，不用重跑命令。
 

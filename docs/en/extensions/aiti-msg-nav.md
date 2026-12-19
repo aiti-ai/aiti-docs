@@ -8,6 +8,8 @@ description: A scroll navigation bar on the right side of the message area — t
 
 > ❝ **For chat histories thousands of stories tall, the elevator beats the stairs.** ❞
 
+![The right-side scroll nav: to earliest, previous user input, next user input, to latest](/images/en/extensions/aiti-msg-nav.png)
+
 A vertical **scroll navigation bar** on the right side of the message area, with four buttons:
 
 - ⏫ **To earliest**: scroll to the top of the message container (triggers core lazy pagination → older messages load automatically while the viewport is held)

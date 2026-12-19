@@ -28,6 +28,9 @@ ext:
 
 > ❝ **别再每个扩展自造 setInterval 了——声明即调度，AI 也能自己排班。** ❝
 
+![任务 功能面板（真实界面）](/images/zh/extensions/aiti-ai-schedule.png)
+
+
 pi-web 常驻调度器：**7×24 与会话死活无关**。两类任务统一进同一内核：
 
 1. **扩展 hook 任务（§2.5 机制）**：其他扩展在入口 `export default` 加顶层 `schedules: [{ id, name, intervalSec, enabled, run(ctx) }]`，本扩展聚合注册、到点调用——接入方零定时器。

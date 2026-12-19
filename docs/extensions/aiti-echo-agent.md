@@ -28,6 +28,7 @@ ext:
 
 > ❝ **先让一声回声上线，再让千军万马接入。** ❞
 
+
 Echo agent：session-provider slot 的最小演示后端，多 agent 前端契约的可运行示例。想写自己的会话后端，先读它。
 
 ## 机制

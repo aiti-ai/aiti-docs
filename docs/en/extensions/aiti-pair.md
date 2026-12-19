@@ -8,6 +8,10 @@ description: Devices on the same bridge (phone browsers, other computers, agent 
 
 > **Different devices, one bridge — as if everyone sat in the same room.**
 
+![The device-pair panel: online and offline devices, the message history and the send box](/images/en/extensions/aiti-pair.png)
+
+
+
 Devices attached to the same bridge — phone browsers, another computer, agent sessions, injected pages — message each other and move files. Temporariness first: messages stay in memory, files expire after 1 h and offline devices are reclaimed after 1 h.
 
 ## Shape

@@ -19,6 +19,22 @@ tags: [devtools, inject, architecture]
 
 ## 2. 注入时序
 
+```mermaid
+sequenceDiagram
+  participant H as HTML 响应
+  participant L as launcher
+  participant C as 迷你 client
+  participant I as Inspector UI
+  participant F as iframe
+  participant B as MCP 桥
+  H->>L: prepend inject.js，最早执行
+  L->>C: createAitiLauncher aiUrl + bridgeBase
+  C->>I: 挂载 Inspector 悬浮 UI
+  C->>F: 同源 iframe 批量注入 + MutationObserver
+  C-->>B: 可选 SSE 长连 mcpConnect
+  C->>H: instanceId 持久化 localStorage
+```
+
 ```
 HTML 响应（prepend，最早执行）
   → createAitiLauncher(aiUrl, {bridgeBase, bridgeToken})

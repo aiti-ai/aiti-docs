@@ -24,6 +24,9 @@ ext:
 
 # aiti-cursor-agent
 
+![Cursor Agent：新建会话里选中该后端，并展开它的模型目录](/images/zh/extensions/aiti-cursor-agent.png)
+
+
 Cursor CLI 会话接入扩展：把 Cursor Agent CLI 会话纳入 All Sessions 统一管理。
 
 - **驱动**：stream-json print 模式起会话，`--resume` 续聊多轮；模型切换走下轮 `-m`（共享 `ext-model-state.ts` 临时模型状态文件）。

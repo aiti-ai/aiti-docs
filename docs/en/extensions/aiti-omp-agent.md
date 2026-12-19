@@ -8,6 +8,9 @@ description: "Oh My Pi (omp.sh) — RPC spawn backend for pi's largest fork (spl
 
 > ❝ **omp's independent world: ready handshake / get_state capability surface / host tools / login / branch.** ❞
 
+![Oh My Pi (omp.sh) — pi fork: the backend selected in a new session with its model catalog open](/images/en/extensions/aiti-omp-agent.png)
+
+
 The RPC spawn backend for Oh My Pi (omp.sh, a Bun-only superset fork of pi: subagents / plan mode / LSP-DAP / hindsight memory, etc.) — one independent `omp --mode rpc` child process per session (run by bun, stdio newline-delimited JSON protocol). Split from aiti-pi-agent to specialize in omp; the engine layer `fork-rpc/` shares the same origin as pi-agent (a `_shared/pi-fork-rpc` deploy copy; all differences are declared via spec.commands boolean flags).
 
 ## Mechanism

@@ -30,6 +30,9 @@ ext:
 
 > ❝ **腾讯 CodeBuddy 会话，哪儿都能接上聊。** ❞
 
+![CodeBuddy Code：新建会话里选中该后端，并展开它的模型目录](/images/zh/extensions/aiti-codebuddy-agent.png)
+
+
 腾讯 CodeBuddy Code（WorkBuddy 桌面端剥离的官方 CLI，npm 包 `@tencent-ai/codebuddy-code`，命令 `cbc`）会话后端：接入 All Sessions 多 agent 前端——面板里的 cbc 历史行（`codebuddy:<sid>`）一键复活为 live 会话。
 
 （2026-09-10 实测 2.148.0；**2.150.0 起转 stream 长连接**）。

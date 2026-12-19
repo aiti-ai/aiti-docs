@@ -29,6 +29,8 @@ tags: [guide, demo, quickstart, aiti-devtools, extension, gomoku]
 
 ## 1. 五子棋 · 和 AI 下一盘（aiti-devtools）
 
+![五子棋 demo：对弈棋盘、给 AI 的下棋简报与三步上手说明](/images/zh/guide/demo-gomoku.png)
+
 一个 Vue 3 + Vite 写的 15×15 五子棋：你执黑先手，页面电脑执白自动应手；页面里注入了 aiti-devtools，所以 AI 也能代表你下。
 
 ### 运行

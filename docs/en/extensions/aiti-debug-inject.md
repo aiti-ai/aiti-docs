@@ -8,6 +8,7 @@ description: Minimal remote-debug injection — injects another pi-web instance'
 
 > ❝ **Which outfit the debugger wears is up to you.** ❞
 
+
 The evolved **proper extension** of **dev-exts/aiti-inject** (dev-only, hardcoded prod address, always injected), in minimal form: no toolbar / no dialogs / no built-in config UI — "just inject JS, simply".
 
 - **No UI**: declares no `ui`, and the client doesn't `registerItems`.

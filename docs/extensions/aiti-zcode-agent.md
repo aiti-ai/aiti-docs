@@ -29,6 +29,9 @@ ext:
 
 > ❝ **GLM 套餐在哪儿跑，面板就在哪儿看。** ❞
 
+![ZCode CLI (智谱)：新建会话里选中该后端，并展开它的模型目录](/images/zh/extensions/aiti-zcode-agent.png)
+
+
 智谱 ZCode 会话后端：驱动 ZCode 官方 CLI（桌面端 AppImage 内嵌的 `resources/glm/zcode.cjs`，node 直接跑），接入 All Sessions 多 agent 前端。编程套餐额度仅限官方工具白名单（Claude Code/Codex/ZCode/…）——**借道官方 CLI 本体 = 合规吃套餐**；所有 HTTP 调用（UA/指纹/工具定义）由官方 CLI 构造，扩展只做协议层驱动。
 
 

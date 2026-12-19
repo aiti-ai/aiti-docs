@@ -32,6 +32,9 @@ ext:
 
 aiti-agent（pi-web）的跨项目会话管理扩展：tag 树 + 颜色、收藏、FTS5 全文搜索、[`.pwarc` 归档](/extensions/session-manager-archive.html)、看板视图。All Sessions 侧栏 dock 的承载扩展。
 
+![All Sessions 侧栏：多个 agent 的历史会话](/images/zh/extensions/session-manager.png)
+
+
 ## 近期能力（2026-09 ～ 12）
 
 - **会话行右键菜单（2026-12）**：侧栏与 All Sessions 面板的会话行右键在指针处弹出与 ⋮ 相同的菜单（扩展若声明 `pi-web:session-row-contextmenu` 事件仍优先接管）；菜单补全 Tags 与 Archive（带子会话归档 / 真归档 / 移除 / 恢复），并按分隔线分组：管理（pin / 重命名 / 自动命名 / 移动）、生命周期、引用与分享、时间线、组织（标签 / 归档）。

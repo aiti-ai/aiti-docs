@@ -14,4 +14,6 @@ keywords: aiti 扩展, pi-web 扩展, AI 调试扩展, 页面注入扩展, 模�
 
 ## 扩展列表
 
+![扩展管理面板：目录与详情](/images/zh/extensions/README.png)
+
 <ExtensionList />

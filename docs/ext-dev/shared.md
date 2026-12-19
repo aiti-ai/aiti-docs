@@ -49,6 +49,7 @@ import { DockBody, present } from "@aiti-ai/ext-shared/ext-float-dock";
 - **服务端 import 新导出 → 同步 bump 扩展 package.json 里 `@aiti-ai/ext-shared` 的 floor**：server/index.ts 由 jiti 在运行时从共享根解析，floor 不升会装到旧版。
 - **纯 client / 宿主侧使用**由构建期内联（vite alias 到 `extensions/_shared/`），不需要 bump。
 - 少数模块是**按部署单元复制**的（`ext-model-state.ts`、`cursor-cli-store.ts`）：改共享源后要同步各扩展目录的副本，别只改一处。
+- 会话后端的能力键表与门控：[Agent 能力矩阵](/ext-dev/agent-capabilities.md)（`@aiti-ai/ext-shared/agent-capabilities` 是纯数据模块，不做类型强制）。
 
 ### 3.1 常用 UI / 客户端模块
 

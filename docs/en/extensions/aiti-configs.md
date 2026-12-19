@@ -9,6 +9,9 @@ description: A safety net for configuration — when AI/humans or extension chan
 > ❝ **The AI dares to change recklessly, because an entire git repo stands behind it as the undo button.** ❞
 > A safety net that lets the AI experiment with confidence: every change gets a commit, a diff, and is revertible; if things break, the command-line watchdog fishes everything back from outside the system.
 
+![Breaking a config and getting back: versioning and recovery](/images/en/extensions/aiti-configs.png)
+
+
 A standalone extension for config versioning + crash self-check (the M4 split-out of the former ai-helper). **Does not depend on ai-helper being alive** — the watchdog is pure command line and runs even when pi-web/the bridge is down.
 
 - **Registration-based includes (the ecosystem joins automatically)**: any extension declaring `configs.includes` gets versioned (declarations from all extensions are aggregated at startup + handwritten entries in `ai-configs.json`)

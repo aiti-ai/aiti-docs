@@ -10,6 +10,8 @@ tags: [product, aiti-agent, pi-web]
 > **In one sentence**: a self-hosted personal AI development workbench powered by **pi** — the browser as the primary operating surface (same-source compatible with pi: pi CLI / pi IDE extensions operate the same set of sessions), one-command `docker run` startup, `just get` to install tools.
 > **Backstory**: built on top of the open-source project pi-web; the deeper it was used and the more it was modified, the more it grew into its own release line (see [Project Origin](/en/guide/origin.md)).
 
+![The app center: every extension app at a glance](/images/en/products/app-center.png)
+
 ## 1. Positioning
 
 | Dimension | Conclusion |

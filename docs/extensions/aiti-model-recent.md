@@ -29,6 +29,8 @@ ext:
 
 > ❝ **常用的模型，应当在指尖。** ❞
 
+![模型选择器顶部多出的「最近使用」分组（刚选过的模型排在最前）](/images/zh/extensions/aiti-model-recent.png)
+
 模型选择器「最近使用」数据提供方扩展（pi-web 去 fork 化 P4 外迁产物）：**纯数据服务、零 UI**——core ModelSelector 面板渲染最近使用段时经 client service 同步取数，UI 归宿主、数据归扩（最小接缝形态）。
 
 ## 契约

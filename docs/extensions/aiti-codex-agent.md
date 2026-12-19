@@ -29,6 +29,9 @@ ext:
 
 > ❝ **Codex 在哪儿跑，面板就在哪儿看。** ❞
 
+![Codex CLI：新建会话里选中该后端，并展开它的模型目录](/images/zh/extensions/aiti-codex-agent.png)
+
+
 OpenAI Codex CLI 会话后端：以 `exec --json` 驱动 codex CLI，支持 resume，接入 All Sessions 多 agent 前端。
 
 ## 机制

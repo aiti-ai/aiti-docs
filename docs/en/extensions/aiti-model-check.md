@@ -8,6 +8,10 @@ description: Model health probing — sends a tiny probe message to each model t
 
 > ❝ **Is the model home? Knock and ask.** ❞
 
+![Model availability check: status, balance and history per provider](/images/en/extensions/aiti-model-check.png)
+
+
+
 Model availability management extension: sends one minimal probe message (`"ping" → expects "ok"`) to every model in models.json via a **suggest-like lightweight direct connection**, and reads the result: **200 = available / 429 = rate-limited (parse Retry-After, X-RateLimit-Reset, error text → predict recovery time) / anything else = error**. Each probe is recorded into `history.jsonl` + `state.json`, and a background sentinel periodically re-tests non-available models → **the actual recovery time is observed**, identifying availability windows.
 
 - **Model list merges two sources**: each time it opens, "explicit models.json config ∪ pi ModelRuntime snapshot" is merged — the snapshot is built at extension startup, so providers/models newly added via the wizard afterwards are supplemented from models.json even if not in the snapshot (`source: models.json`), without relying on a rebuild; entries the runtime has still defer to the runtime (store completion + baseUrl/api normalization). The check list is never based solely on its own historical state

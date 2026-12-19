@@ -29,6 +29,8 @@ You can also download the zips directly:
 
 ## 1. Gomoku · play against the page with AI (aiti-devtools)
 
+![The gomoku demo: the board, the brief for the AI and the three-step guide](/images/en/guide/demo-gomoku.png)
+
 A 15×15 gomoku game built with Vue 3 + Vite. You play black and move first; the page plays white automatically. aiti-devtools is injected, so an AI can play on your behalf.
 
 ### Run

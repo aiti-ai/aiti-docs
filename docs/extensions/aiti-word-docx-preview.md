@@ -29,6 +29,9 @@ ext:
 
 > ❝ 只读档零依赖——MIT 本扩展 + Apache 的 docx-preview，编辑交给 SuperDoc / OnlyOffice。 ❞
 
+![Word 预览：.docx 分页渲染，含标题、表格与项目符号列表](/images/zh/extensions/aiti-word-docx-preview.png)
+
+
 多编辑器机制（aiti-editor M0）的 Word 纯预览实现扩展，命名规范 `aiti-<filetype>-<impl>`。
 
 ## 能力

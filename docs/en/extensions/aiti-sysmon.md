@@ -8,6 +8,9 @@ description: "Server status viewer — sidebar dock panel for the pi-web host ma
 
 > ❝ **How busy is the server? One glance at the left sidebar tells you.** ❞
 
+![System Status panel (real UI)](/images/en/extensions/aiti-sysmon.png)
+
+
 A live status panel for the machine pi-web runs on: the "System status" dock block in the left sidebar shows **CPU / memory / disk / network / temperature / sensors** at a glance. Data comes from
 [`systeminformation`](https://www.npmjs.com/package/systeminformation) (pure JS, zero native compilation, cross Linux / Windows / macOS).
 npm package: [`@aiti-ai/aiti-sysmon`](https://www.npmjs.com/package/@aiti-ai/aiti-sysmon).

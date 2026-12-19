@@ -29,6 +29,9 @@ ext:
 
 > ❝ **中断不可怕，可怕的是找不到回去的路。** ❞
 
+![重启恢复向导：上次进程中断的会话列表，可逐条恢复或丢弃](/images/zh/extensions/aiti-recovery.png)
+
+
 恢复 UI 扩展（pi-web 去 fork 化 B3 外迁产物）：把 crash 后残留的排队消息与中断会话的处理 UI 从 core 迁出，机制（running-journal 扫描 / sidecar 持久化 / recovery RPC 原语）留在 core。
 
 ## 能力

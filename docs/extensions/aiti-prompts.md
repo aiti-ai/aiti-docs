@@ -29,6 +29,9 @@ ext:
 
 > ❝ **我的输入是我宝贵的财富——好话不说二遍。** ❞
 
+![导出 Prompts 功能面板（真实界面）](/images/zh/extensions/aiti-prompts.png)
+
+
 pi-web 的 **prompt 片段收藏库**：把说过的好话、好用的指令收藏起来，随时取用。
 
 - **收藏库**：prompt CRUD + 树形分组（照 aiti-cmd 命令管理）

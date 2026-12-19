@@ -31,6 +31,9 @@ ext:
 
 > ❝ 深度保真档——与桌面 Office 同引擎，复杂排版编辑不将就。 ❞
 
+![多编辑器「打开方式」菜单：OnlyOffice 的 Word 深度保真 provider（可设默认）与 Word 预览、SuperDoc 并存；背后是 DocumentServer 未运行时的启动引导面板](/images/zh/extensions/aiti-onlyoffice.png)
+
+
 多编辑器机制（aiti-editor M0）的深度保真实现扩展（M2，`aiti-<filetype>-<impl>` 命名规范的多域例外）。
 
 ## 能力

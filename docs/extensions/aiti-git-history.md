@@ -27,6 +27,8 @@ ext:
 
 # aiti-git-history · Git 历史浏览器
 
+![Git 历史页：提交列表与筛选栏，文件历史、Blame、Compare、Reflog 页签](/images/zh/extensions/aiti-git-history.png)
+
 纯客户端 UI 扩展：本扩展内**没有任何 git 逻辑**，每一次读/写都走 `aiti-git-ops` 共享引擎的 REST（`/api/extensions/aiti-git-ops/git/*`）。引擎缺席时页面只显示引导空态，其余一切不受影响（`optionalDependsOn` 软依赖）。
 
 ## 五个视图

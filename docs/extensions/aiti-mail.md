@@ -27,6 +27,9 @@ ext:
 
 > ❝ **配置一次 SMTP，pi-web 里任何扩展和 AI 都能发邮件。** ❝
 
+![邮件 功能面板（真实界面）](/images/zh/extensions/aiti-mail.png)
+
+
 pi-web 内的通用邮件发送出口。首个消费方是 ⏰调度（`aiti-ai-schedule` v0.4.0 的任务结果邮件送达）。
 
 - 设计全文：`aiti-work/docs/aiti-ai-schedule-integration-plan.md` §4.6

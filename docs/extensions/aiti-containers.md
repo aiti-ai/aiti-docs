@@ -26,6 +26,9 @@ ext:
 
 > ❝ **容器在哪，面板就在哪。** ❞
 
+![容器管理 功能面板（真实界面）](/images/zh/extensions/aiti-containers.png)
+
+
 对标 `microsoft/vscode-containers`：运行时探测、资源聚合、白名单动作，再把同一套能力以 agent 工具暴露给 AI——人点面板，AI 走工具，动作与安全口径一致。
 
 ## 

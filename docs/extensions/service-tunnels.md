@@ -29,6 +29,9 @@ ext:
 
 # service-tunnels
 
+![服务端口 功能面板（真实界面）](/images/zh/extensions/service-tunnels.png)
+
+
 服务端口发现与隧道（**完整实现随扩展自包含**，2026-08 从 pi-web core 剥离）。**在哪都该能安全访问自己的本地服务**——这正是它的来源。
 
 ## 能力

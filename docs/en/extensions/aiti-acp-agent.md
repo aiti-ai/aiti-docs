@@ -8,6 +8,10 @@ description: A universal ACP driver — one adapter connects all Agent Client Pr
 
 > ❝ **Once the protocol is unified, the adapter only needs to be written once.** ❞
 
+![ACP panel (real UI)](/images/en/extensions/aiti-acp-agent.png)
+
+
+
 A universal Agent Client Protocol (ACP) driver: one adapter connects every agent that speaks ACP, serving as the generic session backend for the multi-agent front end. CLIs with dedicated binaries (qoder, etc.) with deeper customization needs go through their own dedicated extensions.
 
 ## Mechanism

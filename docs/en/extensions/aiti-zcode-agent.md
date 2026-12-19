@@ -8,6 +8,9 @@ description: Driven by Zhipu ZCode (CLI runtime embedded in the desktop AppImage
 
 > ❝ **Where the GLM plan runs, that's where the panel watches it.** ❞
 
+![ZCode CLI (智谱): the backend selected in a new session with its model catalog open](/images/en/extensions/aiti-zcode-agent.png)
+
+
 Zhipu ZCode session backend: drives the official ZCode CLI (`resources/glm/zcode.cjs` embedded in the desktop AppImage, run directly with node) and plugs into the All Sessions multi-agent frontend. Coding plan quota is restricted to the official tool whitelist (Claude Code/Codex/ZCode/…) — **going through the official CLI itself = consuming the plan compliantly**; all HTTP calls (UA/fingerprint/tool definitions) are constructed by the official CLI, and this extension only does protocol-level driving.
 
 

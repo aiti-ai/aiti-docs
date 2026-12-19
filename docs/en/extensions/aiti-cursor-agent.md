@@ -6,6 +6,9 @@ description: "Drives Cursor Agent CLI sessions (agentKey: cursor) — stream-jso
 
 # aiti-cursor-agent
 
+![Cursor Agent: the backend selected in a new session with its model catalog open](/images/en/extensions/aiti-cursor-agent.png)
+
+
 The Cursor CLI session integration extension: brings Cursor Agent CLI sessions into unified All Sessions management.
 
 - **Driving**: sessions launched in stream-json print mode, `--resume` continues multi-turn chats; model switching goes through the next turn's `-m` (shared `ext-model-state.ts` temporary model state file).

@@ -27,6 +27,9 @@ ext:
 
 > ❝ **不抄配置，只搬家。** ❞
 
+![导入模型配置 功能面板（真实界面）](/images/zh/extensions/aiti-models-import.png)
+
+
 把本机其他 coding agent 的 provider·模型配置扫描成草稿，首启弹窗一次性引导导入 pi 的 models.json。key 明文全程不出 server、变更靠源级指纹检测、保存全走 🧙 aiti-model-wizard 链路。
 
 ## 来源适配器

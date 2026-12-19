@@ -8,6 +8,9 @@ description: "Online .docx editing (SuperDoc: ProseMirror bidirectional docx). A
 
 > ❝ ProseMirror both ways — opening gives docx structure, exporting gives a docx file. ❞
 
+![Word editing: a .docx opened as a structured document with the editing toolbar and save](/images/en/extensions/aiti-word-superdoc.png)
+
+
 The Word editing implementation extension (M1b) of the multi-editor mechanism (aiti-editor M0).
 
 ## Capabilities

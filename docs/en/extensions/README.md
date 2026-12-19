@@ -15,6 +15,8 @@ keywords: aiti extensions, pi-web extensions, AI debugging extensions, page inje
 
 ## Extension List
 
+![The extension manager: catalog and details](/images/en/extensions/README.png)
+
 <ExtensionList />
 
 Card descriptions follow the source registry (compiled from the Chinese entries); extension ids stay as-is.

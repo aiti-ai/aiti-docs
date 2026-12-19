@@ -26,6 +26,9 @@ ext:
 
 > ❝ **配一次模型，到处都能用。** ❞
 
+![模型网关面板（真实功能面板）](/images/zh/extensions/aiti-model-gateway.png)
+
+
 pi-web 里配好的模型（provider、API key、组合模型，全在 `models.json`）过去只有这个网页吃得到。模型网关把它们**原样导出成标准 API**：外部 CLI、脚本、别的 AI 工具只要改一个 base URL，就能用同一批模型——而真实的 provider key 一颗都不出本机。
 
 ## 它解决什么问题

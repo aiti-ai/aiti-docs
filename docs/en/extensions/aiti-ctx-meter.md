@@ -8,6 +8,9 @@ description: Input-area context ratio-bar indicator — desktop compactLead vert
 
 > ❝ **How much context is left — one glance at the battery tells you.** ❞
 
+![Context usage: clicking the percentage opens the session info panel (context share, tokens, cost)](/images/en/extensions/aiti-ctx-meter.png)
+
+
 Input-area context ratio-bar indicator: on desktop the `compactLead` vertical bar (immediately left of the compact button) shows context %, and the host's new small-screen slot `modelInfoLead` (the leading position of the ModelSelector in both the expanded input row and the InfoSheet model row) has it too. A pure client extension (vite-free, pure mjs + host render primitives); it works as soon as it is installed.
 
 ## Capabilities

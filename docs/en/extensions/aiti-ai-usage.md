@@ -8,6 +8,9 @@ description: AI token usage statistics — multi-dimensional reports by workspac
 
 > ❝ **Every token should have a traceable destination.** ❞
 
+![AI 用量报表 (real feature panel)](/images/en/extensions/aiti-ai-usage.png)
+
+
 AI token usage statistics extension: multi-dimensional statistics across workspace / provider / model / key / time-slot (0–23) / date. The dimension pivot page supports arbitrary dimension combinations × multiple metrics (three views — cross heatmap table / flat detail table / sankey flow diagram + CSV export), web reports + month-view roll-up queries, standalone SQLite (node:sqlite) storage (idempotent PK for details + partition-recomputed daily summaries).
 
 **Three data inflows (all event-driven, zero polling)**:

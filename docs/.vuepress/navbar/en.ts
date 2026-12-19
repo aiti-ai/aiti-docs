@@ -51,6 +51,11 @@ export const enNavbar = navbar([
         icon: "road",
         link: "/en/roadmaps/",
       },
+      {
+        text: "Image Gallery",
+        icon: "image",
+        link: "/en/gallery/",
+      },
     ],
   },
 ]);

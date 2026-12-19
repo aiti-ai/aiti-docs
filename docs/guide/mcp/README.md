@@ -21,6 +21,15 @@ tags: [guide, aiti-bridge, mcp, ai-agent]
 
 **aiti-bridge 把"页面调试能力"变成任意 AI agent 的标准 MCP 工具**：任何支持 MCP 的 agent（Claude Code / Cursor / IDE AI / aiti-agent / 任意 CLI）配置后即可操作页面、点选元素、询问用户；人侧的**通用 AI 窗口（cockpit）**负责显示/配置桥地址、引导 agent 接入、并在 MCP 降级方式下作为人机协作操作台。
 
+```mermaid
+flowchart LR
+  P[页面：aiti-devtools 注入] -->|SSE / HTTP| B[aiti-bridge :8777]
+  B -->|MCP 工具| A[AI agent：Claude Code / Cursor / IDE AI / aiti-agent]
+  A -->|page 与 user 工具调用| B
+  B --> P
+  C[通用 AI 窗口 cockpit] -.->|人机协作 / 地址配置| B
+```
+
 ## 快速开始
 
 ```bash

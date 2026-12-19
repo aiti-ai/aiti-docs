@@ -8,6 +8,9 @@ description: Chat input box enhancement — L0/L1 two-layer autocomplete + favor
 
 > ❝ **Before you finish typing, it has already guessed half of it.** ❞
 
+![Input enhancer: typing a keyword pops up command and app suggestions](/images/en/extensions/aiti-ai-input.png)
+
+
 Input enhancement extension for the AI chat input box (long-term keeper, not a temporary experiment).
 
 ### Autocomplete (L0 local instant → L1 AI)

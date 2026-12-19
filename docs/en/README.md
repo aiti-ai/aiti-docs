@@ -65,6 +65,7 @@ footer: MIT Licensed | Copyright © 2026 aiti-ai
   <a href="https://www.npmjs.com/package/@aiti-ai/pi-web"><img style="display:inline-block" alt="license" src="https://img.shields.io/npm/l/@aiti-ai/pi-web"></a>
 </div>
 
+![The aiti-agent workbench: sessions and files on the left, the conversation in the middle, the extension toolbar on top](/images/en/home/hero.png)
 
 ### One command, browser-first
 

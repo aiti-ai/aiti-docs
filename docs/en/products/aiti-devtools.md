@@ -11,6 +11,8 @@ tags: [product, aiti-devtools, inject]
 > **Forms**: ① active adaptation by developers (this package) → ② Chrome extension / platform built-in → ③ IDE plugins (vscode/idea).
 > Current version **0.2.x**: all 21/21 self-checks pass (verified on both native HTML and React), including a Huawei HarmonyOS real-device scaling fix.
 
+![The AI window (aiti cockpit): connected to the local bridge, ready to work with an agent](/images/en/shared/devtools-ai-window.png)
+
 ## 1. Quick Start (Form ①)
 
 For in-project integration, **prefer a carrier plugin** (one line for Vite / Webpack / Nuxt — see the [plugin matrix](/en/products/aiti-devtools-plugins.md)). Manual integration is a single `<script>` (start the local bridge first: `npx @aiti-ai/aiti-bridge --port 8777`):

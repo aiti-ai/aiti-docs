@@ -28,6 +28,9 @@ ext:
 
 > ❝ **一句提醒，次次生效。** ❞
 
+![追加系统提示词面板：全局与项目两个作用域，分别读取已有内容并保存](/images/zh/extensions/aiti-append-system.png)
+
+
 追加系统提示词管理扩展：pi 每次会话启动都会把 `APPEND_SYSTEM.md` 的内容追加进 system prompt（全局 `~/.pi/agent/APPEND_SYSTEM.md` + 项目 `<cwd>/.pi/APPEND_SYSTEM.md`）。本扩展给这两份文件一个**在线编辑面板** + **AI 起草直写**帮助点，不用再开终端手改。
 
 - **📝 网页面板**：全局 / 项目两个 tab，在线编辑 + 保存；显示文件路径、设置状态、修改时间、字数与未保存标记

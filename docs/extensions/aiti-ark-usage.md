@@ -26,6 +26,9 @@ ext:
 
 > ❝ **套餐还剩多少，不必再手动查询。** ❞
 
+![Provider 额度面板：Volcano Ark Plan 的额度行（由 aiti-ark-usage 提供）](/images/zh/extensions/aiti-ark-usage.png)
+
+
 零 UI 的服务型扩展：把火山方舟（Volcano Ark）的**套餐余量**接进宿主既有的配额显示面。它只做一件事——在 `ctx.usageAdapters` 注册 `ark-plan` 适配器，统计行 chip、会话信息里的「剩余额度」区块、provider-usage 总览便同时活过来。
 
 ## 两种套餐

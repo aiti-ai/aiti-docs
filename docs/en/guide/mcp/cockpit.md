@@ -9,6 +9,8 @@ tags: [guide, aiti-bridge, cockpit, ai-window]
 
 **cockpit** is aiti's universal AI window: three roles in one — **onboarding page** (opens by default when no AI UI is available), **address configuration hub** (displays/sets the bridge address and AI server address, bringing any agent into the system), **human-AI collaboration console** (works with agents once connected to the bridge).
 
+![The universal AI window (cockpit): the onboarding page connected to the local bridge](/images/en/shared/devtools-ai-window.png)
+
 ## 1. Three address concepts (don't mix them up)
 
 | Address | Meaning | Who uses it | Where it comes from |

@@ -1,15 +1,102 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T01:54:56.116Z",
+  "generatedAt": "2026-12-17T12:15:16.627Z",
   "channels": {
     "stable": {
-      "tag": "v0.22.1-aiti.1",
-      "version": "0.22.1-aiti.1"
+      "tag": "v0.22.2-aiti.2",
+      "version": "0.22.2-aiti.2"
     },
     "next": null
   },
-  "count": 17,
+  "count": 20,
   "releases": [
+    {
+      "tag": "v0.22.2-aiti.2",
+      "version": "0.22.2-aiti.2",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.22.2-aiti.2",
+      "compareUrl": null,
+      "highlights": [
+        "**全局搜索（Search Everywhere，P1）**：新增命令面板式的全局搜索——双击/双触打开，聚合会话、文件、命令与设置入口；键盘方案可切换 IDE 风格预设，触屏体验完整打磨",
+        "**定时发送**：消息可定时发出（单次闹钟 + 周期性计划任务），图片与文件附件随任务一起投递；编辑往返与窄屏弹层已加固",
+        "**命令日志全面升级**：bash 卡片直接展示时长估算与日志动作；长命令耗时统计可配置阈值（默认 20s，环境变量/配置文件可调）；日志行与划选文本可呼出消息智能弹层，@ 按钮把日志文件（含行范围）引用进会话",
+        "**文件面板**：目录树可选展示文件大小与修改时间（触屏长按菜单恢复）；每个目录自带「显示忽略项」开关；被忽略目录直接打开时不再显示为空",
+        "**右键菜单铺开**：会话行、面板、标签页、编辑器工具条全面支持右键菜单；会话行菜单按功能分组",
+        "**Git 能力**：非仓库目录可一键 init 并管理 remote；git trace 不再触碰 $HOME 且超大工作树自动跳过",
+        "**编辑器预览**：HTML 预览信任模型落地（默认不信任、审核通过的安全文档自动信任并套紧 CSP）；预览资源相对路径统一解析、图片可步进浏览",
+        "**其它**：加密思考显示提示（不再让用户以为坏了）、侧栏会话行显示运行状态与真实命令名、消息智能新增「填充」动作并按消息内目录上下文解析文件名、快捷键工作台预设、Bun 运行时兼容（全局安装支持 + zcode/扩展加载原生解析）"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**Search Everywhere (P1)**: a new command-palette style global search — open with a double-click/double-tap, aggregating sessions, files, commands and settings; switchable IDE-style keymap presets with a fully polished touch experience",
+          "**Delayed send**: schedule a message with alarm control (one-shot and recurring plans); images and file attachments ride along with the task; edit round-trips and narrow-viewport popovers hardened",
+          "**Command log overhaul**: bash cards show duration estimates and extension-owned log actions; long-command timing stats with a configurable threshold (default 20s, env/config); log lines and selections open the msg-smart popover, and an @ button mentions the log file (with a line range) in the composer",
+          "**Files panel**: optional file size and modified time in the folder tree (touch long-press menu restored); a per-root show-ignored switch; directories opened inside ignored trees no longer look empty",
+          "**Context menus everywhere**: session rows, panels, tabs and the editor toolbar all support right-click menus; the session row menu is grouped by function",
+          "**Git capabilities**: initialize non-repo folders and manage remotes; git trace never touches $HOME and skips oversized work-trees automatically",
+          "**Editor preview**: the HTML preview trust model ships (untrusted by default; audited safe documents auto-trust under a tight CSP); preview resources resolve through one namespace, images step through",
+          "**Also**: an explicit notice for encrypted reasoning, run status and real command names in sidebar rows, a fill action in msg-smart with in-message directory context for file names, workbench hotkey presets, and Bun-runtime compatibility (global installs, zcode on real Node, native SDK resolution)"
+        ],
+        "sections": []
+      }
+    },
+    {
+      "tag": "v0.22.2-aiti.1",
+      "version": "0.22.2-aiti.1",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.22.2-aiti.1",
+      "compareUrl": null,
+      "highlights": [
+        "**已并入上游 pi-web v0.22.2**：聊天流断线后补回丢失的工具结果；Code 模式父会话的请求不再被子会话抢走；会话信息面板新增「返回 fork 来源会话」；默认关闭的重面板改为懒加载、模型运行时在普通目录间共享（首屏更快）；同步升级 pi 1.10.0",
+        "**命令日志（新）**：AI 的输出总是被截断省略？完整日志在后台自动记录，需要时随时查看，并自动轮转、不长期占存盘。`aiti-cmd-log` 停靠面板跟随当前会话，按文件分页签、字节级定位，多段记录可打包 zip 下载，工具栏一键开合；聊天里展开的 bash 工具卡直接带「日志」按钮；aiti-cmd 也能 tail 运行中命令的完整输出",
+        "**会话管理**：归档会话时连同其 fork/子代理子会话一起归档（运行中的子会话绝不归档）；运行中会话卡片实时显示运行来源；标签槽改为固定宽度 + 弹层编辑器",
+        "**CodeHub**：工作项多选绑定与项目规则条目、紧凑单行筛选栏（可展开更多）、多值筛选即时生效、GitLab OAuth 双配置（共享只读 / 自建写入）与三种权限预设、跨平台的 Pull Request 与 GitHub Discussions",
+        "**提交规则（commit-rule）**：工作项可绑定会话，并通过可链式 git hook 强制引用；启用开关自带说明",
+        "**Plan First / 消息智能 / 模型选择器 / 会话卡片**：Plan First 显示会话上下文并优化下拉；aiti-msg-smart 打开链接前二次确认、展示局域网可访问地址（loopback 或局域网地址可选择 expose 供外网访问）、动作按语气分组；小屏也能给默认模型加星；会话卡片把工具名映射为友好标签",
+        "**其它修复**：非对象 JSON 请求不再能整体覆盖 `models.json`；扩展加载器在运行时解析 createRequire，且在 Bun 运行时下热重载（reload）重新生效——扩展服务端代码改动无需重启进程；多实例的本地控制面相互隔离；队列面板头部在小屏更紧凑"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**Upstream pi-web v0.22.2 absorbed**: tool results missed during a chat stream disconnect are recovered; a Code-mode parent's request stays in its side chats; the session info panel offers a way back to a fork's origin session; default-closed heavy panels are lazy-loaded and the model runtime is shared across ordinary folders (faster first paint); pi upgraded to 1.10.0",
+          "**Command log (new)**: AI output keeps getting truncated? The full log is recorded in the background, viewable on demand, and rotated so it never grows unbounded. The `aiti-cmd-log` dock follows the current chat session with per-file tabs and byte-accurate cursors, multi-capture downloads as a zip, and one toolbar toggle; expanded bash tool cards in the chat carry a Log button, and aiti-cmd can tail a running command's full output",
+          "**Session manager**: archiving a session archives its fork/subagent children too (a running child is never archived); running-session cards show live run sources; the tags slot is fixed-width with a popover editor",
+          "**CodeHub**: multi-select work-item binding and project-rule entries, a compact single-row filter bar with collapsible extras, live multi-value filters, dual GitLab OAuth profiles (shared read-only / own write app) with three presets, and pull requests + GitHub discussions across providers",
+          "**Commit rule (commit-rule)**: bind work items to sessions and enforce refs through a chainable git hook; the enable toggle explains itself",
+          "**Plan First / message intelligence / model selector / session cards**: Plan First shows session context and polishes its dropdown; aiti-msg-smart confirms URLs before opening, exposes local addresses (loopback or LAN can be chosen for external access), and groups actions by tone; the default star works on small screens; session cards map tool names to friendly labels",
+          "**Other fixes**: a non-object JSON request can no longer overwrite `models.json`; the extension loader resolves createRequire at runtime and hot reloads work again on the Bun runtime — server-side extension changes no longer need a process restart; local control surfaces are isolated per instance; the queue header compacts on small screens"
+        ],
+        "sections": []
+      }
+    },
+    {
+      "tag": "v0.22.1-aiti.2",
+      "version": "0.22.1-aiti.2",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.22.1-aiti.2",
+      "compareUrl": null,
+      "highlights": [
+        "**git 更新通道：按你的方式构建，也更稳**：安装命令、构建命令、dist 目录、构建环境、更新模式与目标 ref 都可配置（面板设置 `updater-settings.json` / `AITI_UPDATER_*`，git 检出目录也可用旗标自带规格），一路贯穿预检与生成的助手配置，动作按钮下方直接显示「Will run: …」，构建环境限定在构建相关前缀（`PI_WEB_` / `NEXT_` / `TURBOPACK` / `BUN_` 等）；Windows 实机演练暴露的四个缺陷一并修掉——自定义旗标此前执行时被静默丢弃，显式安装命令现在沿 PATH 加用户工具链目录解析到真实可执行文件（服务拉起的宿主 PATH 很窄，npm shim 起不来），暂存冒烟启动带上构建环境按将来真实运行的方式探测，turbopack 外置包软链在目录切换后重定向到安装目录；移动 HEAD 前先在旧位置建 `update-backup/<ts>-<fromVersion>` 分支（失败即中止），`--mode auto|ff|pin` 自动适配分支检出与 tag 安装，回滚报告保留的分支名；`next start -p 20341` 方式启动的宿主能从启动参数解析端口，面板按真实原因（仅 npx 通道不支持 / 缺 st CLI / 缺 launcher / 端口未解析）逐条提示，不再一刀切报「缺 service-tunnels CLI」",
+        "**更新失败一步交给 AI**：预取失败（脏工作区、解析不了 ref、缺安装命令、切换后起 500）时不再让人自己拼上下文——失败行带「@ AI」按钮，把目标、通道、安装目录、执行过的命令、报错、日志尾部和下一步建议组成一份自包含报告附进输入框草稿并聚焦；不自动发送，看过再发",
+        "**扩展管理器自动修复已知损坏版本**：启动 8 秒后后台处理（不阻塞）——备份当前目录、经正常安装器装到修复版本、reconcile 并重载；bundled 副本同样处理；只动用户根安装，每个 (扩展， 版本) 只尝试一次",
+        "**扩展可声明所需宿主版本（`piWeb.host`）**：dpkg 式版本排序与范围匹配（`>=`、`^`、`~`、`||`、连字符区间）；扩展管理器在替换已装目录前预检，不兼容返回 409 并可显式强制安装，一键升级跳过不兼容目标；宿主加载时警告并显示状态徽章，`PI_WEB_EXT_HOST_STRICT=1` 时拒绝加载",
+        "**队列恢复更准**：后端退出时若已知队列为空，清掉 sidecar 残留条目，wrapper 重启后不再弹假恢复对话框；活 wrapper 仍持有的条目不再出现在恢复建议里",
+        "**细节**：更新中心对话框改为浮窗（可拖拽、边缘缩放、位置持久化，小屏自动全屏）；`aiti-msg-smart` 的工具卡弹出层首行新增展开/折叠动作，直接操作卡片本体；`aiti-codehub` 工作项面板修复 apiUrl 导入"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**The git update channel: builds the way you build, and survives real checkouts**: install command, build command, dist dir, build env, update mode and target ref are all configurable (panel settings `updater-settings.json` / `AITI_UPDATER_*`, or flags declared by the checkout itself), carrying through preflight and the generated assistant config with \"Will run: …\" printed under the action button, and the build env restricted to build-shaped prefixes (`PI_WEB_` / `NEXT_` / `TURBOPACK` / `BUN_` etc.); four defects found in a Windows drill are fixed — custom flags used to be dropped before execution, an explicit install command now resolves through PATH plus the user toolchain dirs to a real executable, the staged smoke boot receives the build env and probes the build the way it will actually run, and turbopack's externalized-package symlinks are retargeted at the install after the swap; every HEAD move first parks an `update-backup/<ts>-<fromVersion>` branch at the old position (a failure aborts the move untouched), `--mode auto|ff|pin` adapts to branch checkouts and tag installs, and rollback reports the branch it keeps; a host started as `next start -p 20341` resolves its port from the launch args, and the panel renders one hint per real reason (npx-only channel unsupported / st CLI missing / launcher missing / port unresolved) instead of a blanket \"service-tunnels CLI missing\"",
+          "**Hand a failed update step to the AI**: when a prefetch fails (dirty worktree, unresolvable ref, missing install command, a swap that boots into a 500), the failure line carries an \"@ AI\" button that appends a self-contained report — target, channel, install dir, the exact command that ran, the error, the log tail and the commands that move forward — to the composer draft and focuses the input; nothing is sent, you review and press Send",
+          "**The extension manager auto-heals known-broken versions**: scheduled 8 s after boot without blocking — back up the current directory, install the fixed version through the normal installer, reconcile and reload; broken bundled copies are healed too; user-root installs only, each (extension, version) attempted once",
+          "**Extensions can declare the host version they need (`piWeb.host`)**: dpkg-style version ordering with range matching (`>=`, `^`, `~`, `||`, hyphen ranges); the extension manager screens a package before replacing the installed directory — incompatible targets get a 409 with an explicit install-anyway override, and update-all skips them; the host warns at load time and shows a status badge, `PI_WEB_EXT_HOST_STRICT=1` refuses to load",
+          "**More accurate queue recovery**: when the backend exits with a last-known empty queue, the sidecar's stale entries are cleared, so a relaunched wrapper no longer pops a false recovery dialog; entries a live wrapper still owns no longer show up as recovery suggestions",
+          "**Details**: the update center dialog is a floating window — draggable, edge-resizable, position persisted and fullscreen on small screens; `aiti-msg-smart`'s tool-card popover ends its first row with an expand/collapse action that toggles the card itself; `aiti-codehub`'s work items panel fixes an apiUrl import"
+        ],
+        "sections": []
+      }
+    },
     {
       "tag": "v0.22.1-aiti.1",
       "version": "0.22.1-aiti.1",

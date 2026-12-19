@@ -9,6 +9,8 @@ tags: [product, aiti-bridge, mcp, ai-agent]
 
 > **In one sentence**: the MCP bridge turns "page debugging capability" into **tools for any AI agent** — it configures aiti-devtools usage; enables AI agents; supports aiti-devtools, aiti-devtools-vscode/idea and other plugins to complete injection; and **delivers messages directly to the AI agent window inside the IDE via aiti-bridge**.
 
+![The universal AI window (cockpit): connected to the local bridge](/images/en/shared/devtools-ai-window.png)
+
 ## 1. Product Composition
 
 | Package | Form | Responsibility |

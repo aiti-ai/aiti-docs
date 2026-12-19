@@ -29,6 +29,9 @@ ext:
 
 > ❝ **历史会话不是化石——点一下就活过来。** ❞
 
+![Claude Code：新建会话里选中该后端，并展开它的模型目录](/images/zh/extensions/aiti-claude-code-agent.png)
+
+
 Claude Code CLI 会话后端：驱动 claude CLI 会话，从 All Sessions 恢复历史会话行（agentKey: claude）。claude-code 协议族驱动层同构（qoder/qoder-cn 成员已移交专属扩展 aiti-qoder-agent——同 agentKey 双注册会在 UI 出现重复后端，FAMILY 仅剩 claude-code）。
 
 ## 机制

@@ -29,6 +29,7 @@ ext:
 
 > ❝ **config 有安全网，state 也该有。** ❞
 
+
 state 层大数据（会话归档 `.pwarc`、git-trace ops、`~/.pi/agent/sessions`）的快照备份——
 与 aiti-configs 互补：configs 管「小配置 git 版本化」，本扩展管「大数据快照」。
 

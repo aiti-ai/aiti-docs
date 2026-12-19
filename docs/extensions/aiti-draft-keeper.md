@@ -29,6 +29,9 @@ ext:
 
 > ❝ **崩溃可以带走页面，带不走你打到一半的话。** ❞
 
+![草稿持久化：浏览器刷新后，输入框里写到一半的提示词仍在](/images/zh/extensions/aiti-draft-keeper.png)
+
+
 草稿持久化 + 恢复接管扩展——pi-web 去 fork 化 P2 的产物。core 的草稿逻辑已全部迁出，**core 零 draft-store 依赖**；core 经 `lib/composer/draft-api.ts` 注册表访问本扩展的存储 API。
 
 **模型（共享槽位 + 无贡献不回写）**：

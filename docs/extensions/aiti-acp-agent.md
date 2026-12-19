@@ -29,6 +29,10 @@ ext:
 
 > ❝ **协议统一了，适配器只需要写一次。** ❞
 
+![ACP 功能面板（真实界面）](/images/zh/extensions/aiti-acp-agent.png)
+
+
+
 泛用 Agent Client Protocol（ACP）驱动：一个适配器接入所有讲 ACP 的 agent，作为多 agent 前端的通用会话后端。专属 CLI（qoder 等）有更深的定制需求时走各自专属扩展。
 
 ## 机制

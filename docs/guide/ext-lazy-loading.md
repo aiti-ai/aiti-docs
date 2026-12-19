@@ -9,6 +9,16 @@ tags: [guide, ext, lazy-loading, extension, performance]
 
 把扩展 client 标为 `ui.clientImmediately: false` 即懒扩展：**冷启动不加载你的 client bundle**，直到某条显式通道拉起。全仓 15+ 扩展已懒化（冷启动请求 42→28），M1-M3/D1/D3 已实施。
 
+```mermaid
+flowchart TD
+  L[懒扩展 clientImmediately false] --> C1[通道一：静态条目点击（两段式）]
+  L --> C2[通道二：交互时挂载插槽]
+  L --> C3[通道三：显式 API ensureMaterialized]
+  C1 --> M[宿主物化 client bundle]
+  C2 --> M
+  C3 --> M
+```
+
 ## 1. 物化规则（宿主机制）
 
 懒扩展不再靠「常挂插槽首渲染」触发——常挂插槽（toolbar/sidebar/chatInputTop 等 20+）的**自动通道对懒扩展整体关闭**。只有三条显式通道拉起：

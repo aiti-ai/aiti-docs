@@ -8,6 +8,9 @@ description: Command manager — real PTY terminal + favorite commands + message
 
 > ❝ **Leave thinking to the brain; hand commands to the favorites.** ❞
 
+![The aiti-cmd terminal window: a running bash session with real command output, session tabs and new-session actions](/images/en/extensions/aiti-cmd.png)
+
+
 Command manager extension: node-pty real TTY terminal, favorite-command CRUD (parameterized placeholders), message-click recognition execution (PopoverAction extension point), append-only audit log, live view of commands running in agent sessions (pi-commands: in-process subscription to the `tool_execution_*` and `bash_execution_*` events → list/live output/abort, without interrupting agent thinking; the composer's `!` / `!!` commands join the list too, `!!` is marked as keeping its output out of the model's context, and killing one stops only that command), **unified cross-extension execution outlet (services runner + /shell)**.
 
 - Three panel tabs (📋 Overview / Commands / History): the overview aggregates agent commands + terminal sessions, click a row for details; the history page carries a **source distribution** filter bar (per-source audit accountability)

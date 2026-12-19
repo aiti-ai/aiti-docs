@@ -8,6 +8,8 @@ description: data-ext-float contract take-over — drag/edge resize/position per
 
 > ❝ **The panel just sets one attribute; everything about floating is left to it.** ❞
 
+![The dock-position menu of a floating panel: floating window, left dock, right dock](/images/en/extensions/aiti-float.png)
+
 Pure client extension: any dialog panel whose root node carries `data-ext-float="1"` automatically gets drag-to-move, edge resize, position persistence, click-to-front, double-click reset; the first child element serves as the drag handle. Since v0.4.0 it also auto-injects the standard ⛶/❐ **maximize button** into the title bar (click to fill the viewport; auto-hidden in small-screen fullscreen state; `data-ext-float-max="0"` opts out) — zero code for the integrating extension. Adding `data-ext-float-full="1"` makes the panel auto-fill the viewport on small screens (≤640px wide) and disable gestures/persistence, switching dynamically across breakpoints. Since v0.4.5, **automatic mask removal**: when enhancing a panel, semi-transparent fullscreen masks in the ancestor chain automatically turn transparent + click-through (floats no longer block message-area interactions; true modal confirm dialogs add `data-ext-float-keepmask="1"` to opt out, side effect = outside-click-to-close stops working).
 
 When this extension is not installed/disabled, panels fall back to an ordinary centered dialog (their own style as fallback) — zero logic, zero state for integrators.

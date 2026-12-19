@@ -8,6 +8,9 @@ description: Subagent fleet — Fleet observation / run control / agent manageme
 
 > ❝ **The main agent does the thinking; the dirty work goes to the specialist.** ❞
 
+![Skills, plugins and subagents](/images/en/extensions/aiti-subagents.png)
+
+
 Subagent fleet extension: the **Fleet observation / run control / agent management console for the fork engine**. Subagents are fork-spawned by the upstream `@aiti-ai/pi-subagents` package (the subagent tool itself is provided upstream); this extension keeps zero in-process state and injects no agent tools (`agent: {}`).
 
 - **Fleet monitoring panel**: watch all fork subagent run states in real time from the Web UI (scans upstream artifacts + registry); an inspector shows run details / logs / tool calls / output, with live messages when the bridge is online; the left sidebar "Subagent tasks" area jumps straight to the matching session

@@ -8,6 +8,9 @@ description: The core of VS Code Container Tools inside the AI window — contai
 
 > **Wherever the containers are, the panel is there.**
 
+![Containers panel (real UI)](/images/en/extensions/aiti-containers.png)
+
+
 Modelled on `microsoft/vscode-containers`: runtime probing, resource aggregation and whitelisted actions — then the same surface exposed to the AI as agent tools. A person clicks the panel, the AI calls the tools; actions and safety rules are identical.
 
 ## Capabilities

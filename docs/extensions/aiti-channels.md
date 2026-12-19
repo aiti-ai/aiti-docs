@@ -29,6 +29,9 @@ ext:
 
 > ❝ **AI 不该被锁在网页里——钉钉/飞书/微信都是它的窗口。** ❞
 
+![IM 渠道 功能面板（真实界面）](/images/zh/extensions/aiti-channels.png)
+
+
 IM 渠道接入扩展：托管 cc-connect 进程，给 cc-connect 一个大前端外壳。平台 schema 覆盖 14 类：dingtalk / feishu / wechat / telegram / discord / slack / line / qq / qqbot / wecom / matrix / webex / yuanbao / googlechat。
 
 ## 面板（五大分区）

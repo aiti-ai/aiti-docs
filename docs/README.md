@@ -65,6 +65,7 @@ footer: MIT Licensed | Copyright © 2026 aiti-ai | <a href="https://beian.miit.g
   <a href="https://www.npmjs.com/package/@aiti-ai/pi-web"><img style="display:inline-block" alt="license" src="https://img.shields.io/npm/l/@aiti-ai/pi-web"></a>
 </div>
 
+![aiti-agent 工作台全貌：左侧会话与文件、中间对话、顶部扩展工具条](/images/zh/home/hero.png)
 
 ### 一条命令，浏览器即用
 

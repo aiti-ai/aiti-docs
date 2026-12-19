@@ -6,6 +6,7 @@ description: Flag write → startup throw → ⚠ indicator + restore-ext idempo
 
 # aiti-crash-fatal
 
+
 Crash drill extension: verifies the pi-web extension crash self-healing/recovery chain. Three crash entry points (partial-crash philosophy: only one thing breaks at a time, each with backup / recoverable):
 
 - **🧨 Crash extension startup**: `POST /crash-ext` writes the crash flag → after reload the startup throws → a ⚠ "startup failed" indicator appears at the bottom-left of the page (page/API/client all alive) → `POST /restore-ext` idempotently clears and recovers (or recover from the ⚠ popup; auto-recovers after 60s)

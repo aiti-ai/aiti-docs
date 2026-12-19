@@ -8,6 +8,9 @@ description: Environment allocator for UI debugging on headless background serve
 
 > ❝ **No monitor needed — there can still be a stage.** ❞
 
+![A headless box: virtual display reachable from a phone](/images/en/extensions/aiti-ui-env.png)
+
+
 A UI debugging environment manager for background headless servers (VPS/workstations): a set of **4-state mode switches**
 decides whether "newly launched MCP / GUI apps" land on the **real desktop** or the **Xvfb headless virtual display**
 (openbox WM + AT-SPI bus + VNC-on-web), so a person can see and operate the virtual desktop from a browser.

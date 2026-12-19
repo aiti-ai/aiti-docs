@@ -29,6 +29,9 @@ ext:
 
 > ❝ **各家还剩多少额度，一面看尽。** ❞
 
+![模型额度与密钥：余额、配额与多 key 管理](/images/zh/extensions/aiti-provider-usage.png)
+
+
 Provider 余额/配额查询扩展（pi-web 去 fork 化 B1 外迁产物）：适配器注册表体系 + 会话信息面板「剩余额度」区块。
 
 ## 能力

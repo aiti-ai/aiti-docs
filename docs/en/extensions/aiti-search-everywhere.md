@@ -8,6 +8,9 @@ description: "One search box for Pi Web: commands, sessions and files from a cen
 
 > ❝ **One entry point, the whole workbench searchable.** ❞
 
+![Search Everywhere panel (real UI)](/images/en/extensions/aiti-search-everywhere.png)
+
+
 The global search palette of pi-web: commands, session messages, workspace files, documents, work items and **your own prompts** in one centered dialog, where IDEA-style range tabs and VS Code-style prefix operators are **one state** (clicking a tab and typing a prefix do the same thing).
 
 ## Opening it

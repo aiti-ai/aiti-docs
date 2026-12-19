@@ -8,6 +8,8 @@ description: Share sessions, single messages, selections, files and images — t
 
 > ❝ **Sharing it out is how the conversation continues.** ❞
 
+![The share center: an editable preview, page-info and redaction toggles, save-to and share targets](/images/en/extensions/aiti-msg-share.png)
+
 The workbench runs on your own machine, so a session URL is not reachable from outside. This extension uploads what you pick through a **configurable share target** and hands back a public URL — plus a QR code, clipboard copy and, where the platform supports it, the OS share sheet.
 
 Sharing only happens when you say so, and the **preview is always editable** first, so you see exactly what leaves your machine.

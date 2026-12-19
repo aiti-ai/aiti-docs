@@ -28,6 +28,9 @@ ext:
 
 > ❝ **服务器忙不忙，开左栏看一眼就知道。** ❞
 
+![系统状态 功能面板（真实界面）](/images/zh/extensions/aiti-sysmon.png)
+
+
 pi-web 所在服务器的实时状态面板：左栏停靠块「系统状态」，一眼看到 **CPU / 内存 / 磁盘 / 网络 / 温度 / 传感器**。数据来自
 [`systeminformation`](https://www.npmjs.com/package/systeminformation)（纯 JS、零原生编译、跨 Linux / Windows / macOS）。
 npm 包：[`@aiti-ai/aiti-sysmon`](https://www.npmjs.com/package/@aiti-ai/aiti-sysmon)。

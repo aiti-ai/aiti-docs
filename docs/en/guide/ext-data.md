@@ -22,6 +22,15 @@ Every extension has its own data directory `~/.pi/web/data/<extId>/` (override w
 
 ## 1. Decision Tree
 
+```mermaid
+flowchart TD
+  A[About to persist some data] --> B{Can the next run rebuild it?}
+  B -- yes --> C[cacheDir: indexes / thumbnails / venvs / downloads / logs]
+  B -- no --> D{Small user-set key-values?}
+  D -- yes --> E[configDir: settings / api-key / model choice / tags / hotwords]
+  D -- no --> F[stateDir: archives / history / stats / databases / user work]
+```
+
 ```
 About to persist a piece of data? Ask yourself in order:
 

@@ -29,6 +29,9 @@ ext:
 
 > ❝ **目录树不是导航的终点，是操作的起点。** ❞
 
+![文件浏览、@ 引用与 Diff 演示](/images/zh/extensions/aiti-folder.png)
+
+
 pi-web 文件夹浏览器扩展：
 
 - **fileViewer folder slot 接管**：目录类型由扩展组件渲染浏览

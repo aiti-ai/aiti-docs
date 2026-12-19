@@ -32,6 +32,8 @@ Basis: a path-by-path comparison with the upstream pi-web mainline. The upstream
 
 ### 🟢 Signature one: every agent's history, in one sidebar
 
+![Histories from many agents gathered into one sidebar](/images/en/guide/features-multi-agent.png)
+
 This is not a simple "import": it parses each agent's **private session storage format** into one session model and puts it into the same **All Sessions** sidebar, where a session can be opened, continued, searched and archived:
 
 - **pi native sessions** are read by the host directly; `aiti-pi-agent` starts multiple sessions through `pi --mode rpc` and is the main path for running pi in the browser.
@@ -44,6 +46,8 @@ This is not a simple "import": it parses each agent's **private session storage 
 
 ### 🟢 Signature two: full-stack usage and statistics
 
+![The AI usage report: 30-day per-provider trend, fixed-window KPIs and top models](/images/en/extensions/aiti-ai-usage.png)
+
 Not a "tokens this month" counter, but a complete observation system from **token detail → multi-dimensional pivots → cost/quota → context/smoothness → per-session rollups**:
 
 - **Multi-dimensional usage reports** `aiti-ai-usage`: statistics by workspace / provider / model / key / hour (0–23) / date, with any dimension combination × multiple metrics in three views — a cross-tab heat table, a flat detail table and a hand-drawn SVG Sankey; all exportable as CSV (with BOM). Data lives in its own SQLite (idempotent detail keys + daily rollup partitions), event-driven with zero polling. It also ingests **external agents' token usage** (Claude / Qoder / CodeBuddy / ZCode four sources + model attribution for codex / opencode / cursor), not just pi's own.
@@ -53,6 +57,8 @@ Not a "tokens this month" counter, but a complete observation system from **toke
 - **Per-session statistics** (🔵 upstream base + enhancement): token / cost / tool calls / active duration per session, exportable as HTML; `aiti-git-trace` then brings "which files the AI changed, which message and which operation did it" into the same statistics and audit trail.
 
 ### 🟢 Signature three: multi-workspace parallel + several folders per workspace + pinned directories
+
+![The All Sessions sidebar: many workspaces and agents managed in one place](/images/en/extensions/session-manager.png)
 
 Upstream supports only one context: "the current workspace". This project makes workspaces and folders parallel and pinnable:
 
@@ -65,9 +71,13 @@ Upstream supports only one context: "the current workspace". This project makes 
 
 ### 🟢 Signature four: sessions detached from the service process (start detached)
 
+![The process-tree panel: wrapper processes and session hosting shapes](/images/en/extensions/aiti-proc-tree.png)
+
 Native agent sessions run inside the pi-web **service process**: closing the browser tab or losing the network is fine — the agent keeps running; what actually interrupts it is **stopping or restarting the pi-web service** (the session file survives, but the running agent dies with the process). This project solves that with a complete `agent-starter` system: Linux/macOS use systemd-run or a plain detached process, Windows uses Win32_Process.Create plus a pipe endpoint, and the agent is hosted by an independent wrapper process that talks to the service over a local socket. After a service restart the UI can reattach to the original session and the agent never stops; sessions with no attached client and no output for a long time are idle-collected by the wrapper, so resources are not held forever. The CLI driver family (including the whole ACP line and CodeBuddy) is progressively adopting this detached host. See [sessions and detachment](/en/guide/architecture.md).
 
 ### 🟢 Signature five: the composer and message area as a "never lost, fast to read, listenable" workflow
+
+![The parallel-work tutorial: queues, steering and the multi-folder composer workflow](/images/en/guide/features-composer.png)
 
 Upstream treats the composer as a send control and messages as read-only text. This project turns the two most-clicked surfaces into a stateful, recoverable, operable chain — each link is owned by a dedicated extension, and the host keeps only thin contracts:
 
@@ -81,6 +91,8 @@ Upstream treats the composer as a send control and messages as read-only text. T
 > Result: leaving mid-sentence to look something up, queueing three ideas while the AI is busy, not wanting to read a long answer, needing to quote a paragraph back — none of these require "copy by hand / remember by hand / scroll by hand" anymore. Mechanisms are detailed in §4.
 
 ### 🟢 Signature six: the models configured in pi, usable directly from outside (Model Gateway)
+
+![The model gateway panel: tokens, models and the external base URL](/images/en/extensions/aiti-model-gateway.png)
 
 Configure your models once inside pi-web (providers, API keys, combo models — all in `models.json`) and until now only this web app could use them. `aiti-model-gateway` exports that configuration as **standard APIs**: an external CLI, script or another AI tool only swaps its base URL and shares the same models — while not a single real key leaves the machine:
 

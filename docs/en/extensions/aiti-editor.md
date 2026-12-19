@@ -8,6 +8,9 @@ description: Extensible editor — Monaco editing take over + save (mtime confli
 
 > ❝ **See wrong code, fix it on the spot — no switching out to open an IDE.** ❞
 
+![Right file panel: Markdown preview with a table of contents](/images/en/extensions/aiti-editor.png)
+
+
 pi-web file editor extension (extensible editor architecture):
 
 - **fileViewer slot take over**: text-like files are rendered by the extension component (Monaco editing); non-text goes to the core's legacy viewer

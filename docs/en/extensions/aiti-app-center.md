@@ -8,7 +8,10 @@ description: The app drawer (start menu) shown in the blank state after every le
 
 > ❝ **Home for every plugin entry — collapsed, it becomes the start menu.** ❞
 
+
 The large blank space in the left column after all DockStack blocks are collapsed → presents the App Center: a search row (with edit `✏️` / open extension manager `＋` / view switching) + a grid of frequent (pinned) cards + a "More" category browse. The moment any block expands, it automatically yields (filler semantics, zero show/hide state).
+
+![The App Center: every extension app at a glance, with search and categories](/images/en/products/app-center.png)
 
 ## Capabilities
 

@@ -9,6 +9,16 @@ tags: [guide, ext, lazy-loading, extension, performance]
 
 Marking an extension's client as `ui.clientImmediately: false` makes it a lazy extension: **your client bundle is not loaded on cold start** until some explicit channel pulls it up. 15+ extensions across the repo are already lazy (cold-start requests 42→28); M1-M3/D1/D3 implemented.
 
+```mermaid
+flowchart TD
+  L[Lazy extension clientImmediately false] --> C1[Channel 1: static item click (two-phase)]
+  L --> C2[Channel 2: interactive slot mount]
+  L --> C3[Channel 3: explicit API ensureMaterialized]
+  C1 --> M[Host materializes the client bundle]
+  C2 --> M
+  C3 --> M
+```
+
 ## 1. Materialization Rules (Host Mechanism)
 
 Lazy extensions are no longer triggered by "first render of a persistent slot" — the **automatic channel of persistent slots (toolbar/sidebar/chatInputTop and 20+ others) is closed entirely for lazy extensions**. Only three explicit channels pull them up:

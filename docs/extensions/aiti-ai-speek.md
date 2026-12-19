@@ -24,6 +24,9 @@ ext:
 
 # aiti-ai-speek
 
+![跟读设置 功能面板（真实界面）](/images/zh/extensions/aiti-ai-speek.png)
+
+
 pi-web「跟读模式」扩展：把 AI 输出的文本用语音朗读出来。
 
 - **双引擎**：默认浏览器 Web Speech（零依赖）；可选 edge-tts 服务端合成（更自然的音色）。

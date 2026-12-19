@@ -8,6 +8,9 @@ description: "Drives Claude Code CLI sessions — restores history rows from All
 
 > ❝ **Historical sessions are not fossils — one click brings them back to life.** ❞
 
+![Claude Code: the backend selected in a new session with its model catalog open](/images/en/extensions/aiti-claude-code-agent.png)
+
+
 Claude Code CLI session backend: drives claude CLI sessions and restores historical session rows from All Sessions (agentKey: claude). The claude-code protocol family drives through an isomorphic layer (the qoder/qoder-cn members have been handed over to the dedicated extension aiti-qoder-agent — double registration under the same agentKey would show duplicate backends in the UI; only claude-code remains in FAMILY).
 
 ## Mechanism

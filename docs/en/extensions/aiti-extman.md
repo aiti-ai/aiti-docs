@@ -6,7 +6,10 @@ description: Extension manager — search / enable-disable / install / online re
 
 # aiti-extman
 
+
 pi-web's extension manager extension: extension management moves out of the host's built-in UI, with all the logic implemented in the extension itself.
+
+![The extension manager: catalog and details](/images/en/extensions/README.png)
 
 - **Search**: the search box above the left list — merged results of locally installed extensions + the online registry (aiti.pw); local ones carry an installed badge, online ones come with an install button directly
 - **Install from source**: paste a `git:` / `npm:` / github link / local path into the search box and an "Install from source" quick entry appears

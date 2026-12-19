@@ -8,6 +8,9 @@ description: Volcano Ark Coding Plan / Agent Plan quota over the host usage-adap
 
 > **How much plan is left, without going to look it up.**
 
+![Provider quota panel: the Volcano Ark Plan row supplied by aiti-ark-usage](/images/en/extensions/aiti-ark-usage.png)
+
+
 A zero-UI service extension: it plugs Volcano Ark **plan quota** into the host's existing quota surfaces. All it does is register an `ark-plan` adapter in `ctx.usageAdapters` — the stats-row chip, the session-info "remaining quota" block and the provider-usage overview light up at once.
 
 ## Two plan products
