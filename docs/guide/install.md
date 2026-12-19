@@ -160,6 +160,18 @@ bun --bun node_modules/next/dist/bin/next start
 | 会话引擎 | 随包内置，开箱即用（默认本地引擎经 SDK 进程内运行，无需单独安装）。终端 TUI 用 `pi-web pi`（跑的就是随包这份 pi，与 Web 同一版本，见[本地 TUI](#本地-tui-pi-web-pi)）；Web 的 attach / spawn 后端也都用这份内置 pi，**不需要**另装全局 pi。[pi coding agent](https://github.com/earendil-works/pi) CLI 只在你想给别的脚本/工具一个独立的 `pi` 命令时才装（`npm install -g @earendil-works/pi-coding-agent`） |
 | 模型 | 首启后在 **Models** 面板登录或填 API key |
 
+### 安装运行时（Node.js / Bun）
+
+还没有 Node.js 或 Bun 时按平台装一个（装好即满足上方要求，无需重启电脑）：
+
+| 平台 | Node.js（默认推荐） | Bun（可选，更快） |
+|---|---|---|
+| macOS | `brew install node` | `brew install bun` |
+| Linux (Debian/Ubuntu) | `sudo apt install nodejs npm` | `curl -fsSL https://bun.sh/install \| bash` |
+| Windows | `winget install OpenJS.NodeJS.LTS` | `winget install Oven-sh.Bun` |
+
+官网与其它安装方式：[nodejs.org](https://nodejs.org) · [bun.sh](https://bun.sh)。桌面版（pi-web-desktop）在缺少运行时时也会弹出同样的安装指引。
+
 ## 启动
 
 ```bash
@@ -167,6 +179,8 @@ pi-web
 ```
 
 CLI 在服务就绪后自动打开浏览器；未打开则访问 [http://127.0.0.1:30141](http://127.0.0.1:30141)。默认只监听 `127.0.0.1`，监听其它地址请用 `pi-web start -H <host>` 并自行保证传输安全（HTTPS / 可信内网）。
+
+![首启配置：添加模型的提供商搜索](/images/zh/guide/install-first-run.png)
 
 ## 内置 pi 插件（自动预配）
 
