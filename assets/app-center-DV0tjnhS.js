@@ -1,0 +1,1 @@
+var e=`/images/en/products/app-center.png`;export{e as t};

@@ -1,0 +1,1 @@
+var e=`/images/zh/extensions/session-manager.png`;export{e as t};

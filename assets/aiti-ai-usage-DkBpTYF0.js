@@ -1,0 +1,1 @@
+var e=`/images/en/extensions/aiti-ai-usage.png`;export{e as t};

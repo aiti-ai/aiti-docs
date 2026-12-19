@@ -1,0 +1,7261 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T11:10:19.637Z",
+  "count": 170,
+  "warnings": [],
+  "images": [
+    {
+      "id": "/images/shared/devtools-launcher.png",
+      "src": "/images/shared/devtools-launcher.png",
+      "locale": "shared",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 66483,
+      "alt": "A page after aiti-devtools injection: the floating AI-message and Inspector buttons on the right",
+      "category": "devtools",
+      "categories": [
+        "devtools"
+      ],
+      "tags": [
+        "页面内 AI 调试",
+        "浏览器调试注入",
+        "CDP 命令",
+        "Vite 插件",
+        "webpack 插件",
+        "Nuxt Astro 集成",
+        "Inspector",
+        "devtools",
+        "quick-start",
+        "in-page AI debugging",
+        "browser debug injection",
+        "CDP commands",
+        "Vite plugin",
+        "webpack plugin",
+        "Nuxt Astro integration"
+      ],
+      "sources": [
+        {
+          "page": "/devtools/quick-start.html",
+          "doc": "devtools/quick-start.md",
+          "title": "devtools 快速开始",
+          "heading": "aiti-devtools 快速开始",
+          "locale": "zh",
+          "alt": "aiti-devtools 注入后的页面：右侧悬浮的 AI 消息与 Inspector 按钮",
+          "tags": [
+            "devtools",
+            "quick-start"
+          ]
+        },
+        {
+          "page": "/devtools/",
+          "doc": "devtools/README.md",
+          "title": "aiti-devtools",
+          "heading": "aiti-devtools",
+          "locale": "zh",
+          "alt": "aiti-devtools 注入后的页面：右侧悬浮的 AI 消息与 Inspector 按钮",
+          "tags": [
+            "页面内 AI 调试",
+            "浏览器调试注入",
+            "CDP 命令",
+            "Vite 插件",
+            "webpack 插件",
+            "Nuxt Astro 集成",
+            "Inspector"
+          ]
+        },
+        {
+          "page": "/en/devtools/quick-start.html",
+          "doc": "en/devtools/quick-start.md",
+          "title": "devtools Quick Start",
+          "heading": "aiti-devtools Quick Start",
+          "locale": "en",
+          "alt": "A page after aiti-devtools injection: the floating AI-message and Inspector buttons on the right",
+          "tags": [
+            "devtools",
+            "quick-start"
+          ]
+        },
+        {
+          "page": "/en/devtools/",
+          "doc": "en/devtools/README.md",
+          "title": "aiti-devtools",
+          "heading": "aiti-devtools",
+          "locale": "en",
+          "alt": "A page after aiti-devtools injection: the floating AI-message and Inspector buttons on the right",
+          "tags": [
+            "in-page AI debugging",
+            "browser debug injection",
+            "CDP commands",
+            "Vite plugin",
+            "webpack plugin",
+            "Nuxt Astro integration",
+            "Inspector"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en",
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-acp-agent.png",
+      "src": "/images/en/extensions/aiti-acp-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 43114,
+      "alt": "ACP panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-acp-agent.html",
+          "doc": "en/extensions/aiti-acp-agent.md",
+          "title": "ACP Session Backend (aiti-acp-agent)",
+          "heading": "aiti-acp-agent",
+          "locale": "en",
+          "alt": "ACP panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-agent-manager.png",
+      "src": "/images/en/extensions/aiti-agent-manager.png",
+      "locale": "en",
+      "format": "png",
+      "width": 560,
+      "height": 460,
+      "bytes": 20740,
+      "alt": "Agent manager panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-agent-manager.html",
+          "doc": "en/extensions/aiti-agent-manager.md",
+          "title": "Agent Management UI (aiti-agent-manager)",
+          "heading": "aiti-agent-manager",
+          "locale": "en",
+          "alt": "Agent manager panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-ai-input.png",
+      "src": "/images/en/extensions/aiti-ai-input.png",
+      "locale": "en",
+      "format": "png",
+      "width": 673,
+      "height": 283,
+      "bytes": 32224,
+      "alt": "Input enhancer: typing a keyword pops up command and app suggestions",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-ai-input.html",
+          "doc": "en/extensions/aiti-ai-input.md",
+          "title": "AI Input Enhancement (aiti-ai-input)",
+          "heading": "aiti-ai-input",
+          "locale": "en",
+          "alt": "Input enhancer: typing a keyword pops up command and app suggestions",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-ai-schedule.png",
+      "src": "/images/en/extensions/aiti-ai-schedule.png",
+      "locale": "en",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 71595,
+      "alt": "Tasks panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-ai-schedule.html",
+          "doc": "en/extensions/aiti-ai-schedule.md",
+          "title": "aiti-ai-schedule",
+          "heading": "aiti-ai-schedule",
+          "locale": "en",
+          "alt": "Tasks panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-ai-speek.png",
+      "src": "/images/en/extensions/aiti-ai-speek.png",
+      "locale": "en",
+      "format": "png",
+      "width": 580,
+      "height": 774,
+      "bytes": 60403,
+      "alt": "Read-aloud settings panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-ai-speek.html",
+          "doc": "en/extensions/aiti-ai-speek.md",
+          "title": "aiti-ai-speek",
+          "heading": "aiti-ai-speek",
+          "locale": "en",
+          "alt": "Read-aloud settings panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-ai-usage.png",
+      "src": "/images/en/extensions/aiti-ai-usage.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 77781,
+      "alt": "The AI usage report: 30-day per-provider trend, fixed-window KPIs and top models",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "feature list",
+        "aiti-agent features",
+        "extension list",
+        "upstream baseline",
+        "in-house enhancements"
+      ],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-ai-usage.html",
+          "doc": "en/extensions/aiti-ai-usage.md",
+          "title": "aiti-ai-usage",
+          "heading": "aiti-ai-usage",
+          "locale": "en",
+          "alt": "AI 用量报表 (real feature panel)",
+          "tags": []
+        },
+        {
+          "page": "/en/guide/features.html",
+          "doc": "en/guide/features.md",
+          "title": "Features at a Glance",
+          "heading": "🟢 Signature two: full-stack usage and statistics",
+          "locale": "en",
+          "alt": "The AI usage report: 30-day per-provider trend, fixed-window KPIs and top models",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "feature list",
+            "aiti-agent features",
+            "extension list",
+            "upstream baseline",
+            "in-house enhancements"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/products/app-center.png",
+      "src": "/images/en/products/app-center.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 211683,
+      "alt": "The App Center: every extension app at a glance, with search and categories",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "products"
+      ],
+      "tags": [
+        "product",
+        "aiti-agent",
+        "pi-web"
+      ],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-app-center.html",
+          "doc": "en/extensions/aiti-app-center.md",
+          "title": "aiti-app-center",
+          "heading": "aiti-app-center · App Center",
+          "locale": "en",
+          "alt": "The App Center: every extension app at a glance, with search and categories",
+          "tags": []
+        },
+        {
+          "page": "/en/products/aiti-agent.html",
+          "doc": "en/products/aiti-agent.md",
+          "title": "aiti-agent",
+          "heading": "aiti-agent — the Main Web Workbench",
+          "locale": "en",
+          "alt": "The app center: every extension app at a glance",
+          "tags": [
+            "product",
+            "aiti-agent",
+            "pi-web"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-append-system.png",
+      "src": "/images/en/extensions/aiti-append-system.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 31307,
+      "alt": "The append-system-prompt panel: global and project scopes, each reading its current content and saving",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-append-system.html",
+          "doc": "en/extensions/aiti-append-system.md",
+          "title": "Append System Prompt Management (aiti-append-system)",
+          "heading": "aiti-append-system",
+          "locale": "en",
+          "alt": "The append-system-prompt panel: global and project scopes, each reading its current content and saving",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-ark-usage.png",
+      "src": "/images/en/extensions/aiti-ark-usage.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1080,
+      "height": 382,
+      "bytes": 129077,
+      "alt": "Provider quota panel: the Volcano Ark Plan row supplied by aiti-ark-usage",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-ark-usage.html",
+          "doc": "en/extensions/aiti-ark-usage.md",
+          "title": "aiti-ark-usage (Volcano Ark plan quota)",
+          "heading": "Volcano Ark plan quota (aiti-ark-usage)",
+          "locale": "en",
+          "alt": "Provider quota panel: the Volcano Ark Plan row supplied by aiti-ark-usage",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-channels.png",
+      "src": "/images/en/extensions/aiti-channels.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1100,
+      "height": 760,
+      "bytes": 62486,
+      "alt": "IM Channels panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-channels.html",
+          "doc": "en/extensions/aiti-channels.md",
+          "title": "IM Channels (aiti-channels)",
+          "heading": "aiti-channels",
+          "locale": "en",
+          "alt": "IM Channels panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-claude-code-agent.png",
+      "src": "/images/en/extensions/aiti-claude-code-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 25088,
+      "alt": "Claude Code: the backend selected in a new session with its model catalog open",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-claude-code-agent.html",
+          "doc": "en/extensions/aiti-claude-code-agent.md",
+          "title": "Claude Code session backend (aiti-claude-code-agent)",
+          "heading": "aiti-claude-code-agent",
+          "locale": "en",
+          "alt": "Claude Code: the backend selected in a new session with its model catalog open",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-cmd-log.png",
+      "src": "/images/en/extensions/aiti-cmd-log.png",
+      "locale": "en",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 41118,
+      "alt": "命令日志面板 (real feature panel)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-cmd-log.html",
+          "doc": "en/extensions/aiti-cmd-log.md",
+          "title": "aiti-cmd-log",
+          "heading": "aiti-cmd-log",
+          "locale": "en",
+          "alt": "命令日志面板 (real feature panel)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-cmd.png",
+      "src": "/images/en/extensions/aiti-cmd.png",
+      "locale": "en",
+      "format": "png",
+      "width": 860,
+      "height": 620,
+      "bytes": 42492,
+      "alt": "The aiti-cmd terminal window: a running bash session with real command output, session tabs and new-session actions",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-cmd.html",
+          "doc": "en/extensions/aiti-cmd.md",
+          "title": "aiti-cmd",
+          "heading": "aiti-cmd",
+          "locale": "en",
+          "alt": "The aiti-cmd terminal window: a running bash session with real command output, session tabs and new-session actions",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-codebuddy-agent.png",
+      "src": "/images/en/extensions/aiti-codebuddy-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 25891,
+      "alt": "CodeBuddy Code: the backend selected in a new session with its model catalog open",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-codebuddy-agent.html",
+          "doc": "en/extensions/aiti-codebuddy-agent.md",
+          "title": "CodeBuddy Code Session Backend (aiti-codebuddy-agent)",
+          "heading": "aiti-codebuddy-agent",
+          "locale": "en",
+          "alt": "CodeBuddy Code: the backend selected in a new session with its model catalog open",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-codehub-joplin.png",
+      "src": "/images/en/extensions/aiti-codehub-joplin.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 77263,
+      "alt": "Joplin as a CodeHub work-item source: the Joplin provider selected, notebooks as scopes, notes and todos listed by update time",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-codehub-joplin.html",
+          "doc": "en/extensions/aiti-codehub-joplin.md",
+          "title": "Joplin Work Items (aiti-codehub-joplin)",
+          "heading": "aiti-codehub-joplin · Joplin Work Items Plugin",
+          "locale": "en",
+          "alt": "Joplin as a CodeHub work-item source: the Joplin provider selected, notebooks as scopes, notes and todos listed by update time",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-codehub.png",
+      "src": "/images/en/extensions/aiti-codehub.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 45062,
+      "alt": "Work items panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-codehub.html",
+          "doc": "en/extensions/aiti-codehub.md",
+          "title": "aiti-codehub (R&D hub)",
+          "heading": "aiti-codehub (R&D hub)",
+          "locale": "en",
+          "alt": "Work items panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-codex-agent.png",
+      "src": "/images/en/extensions/aiti-codex-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 24482,
+      "alt": "Codex CLI: the backend selected in a new session with its model catalog open",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-codex-agent.html",
+          "doc": "en/extensions/aiti-codex-agent.md",
+          "title": "Codex Session Backend (aiti-codex-agent)",
+          "heading": "aiti-codex-agent",
+          "locale": "en",
+          "alt": "Codex CLI: the backend selected in a new session with its model catalog open",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-configs.png",
+      "src": "/images/en/extensions/aiti-configs.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 179352,
+      "alt": "Breaking a config and getting back: versioning and recovery",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-configs.html",
+          "doc": "en/extensions/aiti-configs.md",
+          "title": "Config Versioning + Crash Self-Check (aiti-configs)",
+          "heading": "aiti-configs",
+          "locale": "en",
+          "alt": "Breaking a config and getting back: versioning and recovery",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-containers.png",
+      "src": "/images/en/extensions/aiti-containers.png",
+      "locale": "en",
+      "format": "png",
+      "width": 860,
+      "height": 680,
+      "bytes": 49446,
+      "alt": "Containers panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-containers.html",
+          "doc": "en/extensions/aiti-containers.md",
+          "title": "aiti-containers (Containers)",
+          "heading": "Containers (aiti-containers)",
+          "locale": "en",
+          "alt": "Containers panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-cpu-meter.png",
+      "src": "/images/en/extensions/aiti-cpu-meter.png",
+      "locale": "en",
+      "format": "png",
+      "width": 320,
+      "height": 200,
+      "bytes": 33751,
+      "alt": "The render-fluency panel: live score, average/max/min and 1/5/10-minute windows",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-cpu-meter.html",
+          "doc": "en/extensions/aiti-cpu-meter.md",
+          "title": "aiti-cpu-meter",
+          "heading": "aiti-cpu-meter",
+          "locale": "en",
+          "alt": "The render-fluency panel: live score, average/max/min and 1/5/10-minute windows",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-ctx-meter.png",
+      "src": "/images/en/extensions/aiti-ctx-meter.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1080,
+      "height": 236,
+      "bytes": 78896,
+      "alt": "Context usage: clicking the percentage opens the session info panel (context share, tokens, cost)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-ctx-meter.html",
+          "doc": "en/extensions/aiti-ctx-meter.md",
+          "title": "aiti-ctx-meter",
+          "heading": "aiti-ctx-meter",
+          "locale": "en",
+          "alt": "Context usage: clicking the percentage opens the session info panel (context share, tokens, cost)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-cursor-agent.png",
+      "src": "/images/en/extensions/aiti-cursor-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 24414,
+      "alt": "Cursor Agent: the backend selected in a new session with its model catalog open",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-cursor-agent.html",
+          "doc": "en/extensions/aiti-cursor-agent.md",
+          "title": "aiti-cursor-agent",
+          "heading": "aiti-cursor-agent",
+          "locale": "en",
+          "alt": "Cursor Agent: the backend selected in a new session with its model catalog open",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-custom-agent.png",
+      "src": "/images/en/extensions/aiti-custom-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 640,
+      "height": 267,
+      "bytes": 33833,
+      "alt": "The custom agent panel: registered backends with driver, command, args prefix and probe state",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-custom-agent.html",
+          "doc": "en/extensions/aiti-custom-agent.md",
+          "title": "Custom Agent (aiti-custom-agent)",
+          "heading": "aiti-custom-agent",
+          "locale": "en",
+          "alt": "The custom agent panel: registered backends with driver, command, args prefix and probe state",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-devtools.png",
+      "src": "/images/en/extensions/aiti-devtools.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 161661,
+      "alt": "Page debugging: bringing AI onto the page",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-devtools.html",
+          "doc": "en/extensions/aiti-devtools.md",
+          "title": "aiti-devtools",
+          "heading": "aiti-devtools (pi-web extension)",
+          "locale": "en",
+          "alt": "Page debugging: bringing AI onto the page",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-doc-center.png",
+      "src": "/images/en/extensions/aiti-doc-center.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 86465,
+      "alt": "文档中心面板 (real feature panel)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-doc-center.html",
+          "doc": "en/extensions/aiti-doc-center.md",
+          "title": "aiti-doc-center",
+          "heading": "aiti-doc-center",
+          "locale": "en",
+          "alt": "文档中心面板 (real feature panel)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-draft-keeper.png",
+      "src": "/images/en/extensions/aiti-draft-keeper.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1088,
+      "height": 111,
+      "bytes": 16715,
+      "alt": "Draft persistence: the half-written prompt is still in the composer after a reload",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-draft-keeper.html",
+          "doc": "en/extensions/aiti-draft-keeper.md",
+          "title": "Draft Keeper (aiti-draft-keeper)",
+          "heading": "aiti-draft-keeper",
+          "locale": "en",
+          "alt": "Draft persistence: the half-written prompt is still in the composer after a reload",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-editor.png",
+      "src": "/images/en/extensions/aiti-editor.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 81212,
+      "alt": "Right file panel: Markdown preview with a table of contents",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-editor.html",
+          "doc": "en/extensions/aiti-editor.md",
+          "title": "File Editor (aiti-editor)",
+          "heading": "aiti-editor",
+          "locale": "en",
+          "alt": "Right file panel: Markdown preview with a table of contents",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/README.png",
+      "src": "/images/en/extensions/README.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 660,
+      "bytes": 78382,
+      "alt": "The extension manager: catalog and details",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "aiti extensions",
+        "pi-web extensions",
+        "AI debugging extensions",
+        "page injection extensions",
+        "model management",
+        "multi-agent",
+        "subagents",
+        "IM integration",
+        "terminal VNC RDP",
+        "service tunnels"
+      ],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-extman.html",
+          "doc": "en/extensions/aiti-extman.md",
+          "title": "aiti-extman",
+          "heading": "aiti-extman",
+          "locale": "en",
+          "alt": "The extension manager: catalog and details",
+          "tags": []
+        },
+        {
+          "page": "/en/extensions/",
+          "doc": "en/extensions/README.md",
+          "title": "Extensions",
+          "heading": "Extension List",
+          "locale": "en",
+          "alt": "The extension manager: catalog and details",
+          "tags": [
+            "aiti extensions",
+            "pi-web extensions",
+            "AI debugging extensions",
+            "page injection extensions",
+            "model management",
+            "multi-agent",
+            "subagents",
+            "IM integration",
+            "terminal VNC RDP",
+            "service tunnels"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-feedback.png",
+      "src": "/images/en/extensions/aiti-feedback.png",
+      "locale": "en",
+      "format": "png",
+      "width": 560,
+      "height": 742,
+      "bytes": 52645,
+      "alt": "Report an issue panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-feedback.html",
+          "doc": "en/extensions/aiti-feedback.md",
+          "title": "aiti-feedback (Report a Problem)",
+          "heading": "Report a Problem (aiti-feedback)",
+          "locale": "en",
+          "alt": "Report an issue panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-float.png",
+      "src": "/images/en/extensions/aiti-float.png",
+      "locale": "en",
+      "format": "png",
+      "width": 490,
+      "height": 132,
+      "bytes": 8441,
+      "alt": "The dock-position menu of a floating panel: floating window, left dock, right dock",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-float.html",
+          "doc": "en/extensions/aiti-float.md",
+          "title": "Floating Dialog Enhancer (aiti-float)",
+          "heading": "aiti-float",
+          "locale": "en",
+          "alt": "The dock-position menu of a floating panel: floating window, left dock, right dock",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-folder.png",
+      "src": "/images/en/extensions/aiti-folder.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 183678,
+      "alt": "Files, @mentions and diffs",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-folder.html",
+          "doc": "en/extensions/aiti-folder.md",
+          "title": "Folder Browser (aiti-folder)",
+          "heading": "aiti-folder",
+          "locale": "en",
+          "alt": "Files, @mentions and diffs",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-git-history.png",
+      "src": "/images/en/extensions/aiti-git-history.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 72544,
+      "alt": "The Git History page: the commit list with filters and the File history / Blame / Compare / Reflog tabs",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-git-history.html",
+          "doc": "en/extensions/aiti-git-history.md",
+          "title": "Git History (aiti-git-history)",
+          "heading": "aiti-git-history · Git History",
+          "locale": "en",
+          "alt": "The Git History page: the commit list with filters and the File history / Blame / Compare / Reflog tabs",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-git-review.png",
+      "src": "/images/en/extensions/aiti-git-review.png",
+      "locale": "en",
+      "format": "png",
+      "width": 680,
+      "height": 391,
+      "bytes": 41231,
+      "alt": "The review picker: uncommitted worktree changes, a baseline or two-ref diff, plus existing review tasks",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-git-review.html",
+          "doc": "en/extensions/aiti-git-review.md",
+          "title": "Git code review (aiti-git-review)",
+          "heading": "aiti-git-review",
+          "locale": "en",
+          "alt": "The review picker: uncommitted worktree changes, a baseline or two-ref diff, plus existing review tasks",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-git-trace.png",
+      "src": "/images/en/extensions/aiti-git-trace.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 195578,
+      "alt": "AI change attribution: sessions, prompts and the files they changed",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-git-trace.html",
+          "doc": "en/extensions/aiti-git-trace.md",
+          "title": "aiti-git-trace",
+          "heading": "aiti-git-trace",
+          "locale": "en",
+          "alt": "AI change attribution: sessions, prompts and the files they changed",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-helper.png",
+      "src": "/images/en/extensions/aiti-helper.png",
+      "locale": "en",
+      "format": "png",
+      "width": 584,
+      "height": 581,
+      "bytes": 52290,
+      "alt": "The AI Helper panel: a skill library grouped by extension and a one-line box to hand it a job",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-helper.html",
+          "doc": "en/extensions/aiti-helper.md",
+          "title": "AI Helper (aiti-helper)",
+          "heading": "aiti-helper",
+          "locale": "en",
+          "alt": "The AI Helper panel: a skill library grouped by extension and a one-line box to hand it a job",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-hotkeys.png",
+      "src": "/images/en/extensions/aiti-hotkeys.png",
+      "locale": "en",
+      "format": "png",
+      "width": 780,
+      "height": 600,
+      "bytes": 51176,
+      "alt": "The keyboard shortcuts panel: bindings grouped by area, with conflicts and enable state",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-hotkeys.html",
+          "doc": "en/extensions/aiti-hotkeys.md",
+          "title": "aiti-hotkeys",
+          "heading": "aiti-hotkeys · Keyboard Shortcuts",
+          "locale": "en",
+          "alt": "The keyboard shortcuts panel: bindings grouped by area, with conflicts and enable state",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-mail.png",
+      "src": "/images/en/extensions/aiti-mail.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 42162,
+      "alt": "Mail panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-mail.html",
+          "doc": "en/extensions/aiti-mail.md",
+          "title": "aiti-mail",
+          "heading": "aiti-mail",
+          "locale": "en",
+          "alt": "Mail panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-model-check.png",
+      "src": "/images/en/extensions/aiti-model-check.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1080,
+      "height": 756,
+      "bytes": 62541,
+      "alt": "Model availability check: status, balance and history per provider",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-model-check.html",
+          "doc": "en/extensions/aiti-model-check.md",
+          "title": "Model Availability Management (aiti-model-check)",
+          "heading": "aiti-model-check",
+          "locale": "en",
+          "alt": "Model availability check: status, balance and history per provider",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-model-gateway.png",
+      "src": "/images/en/extensions/aiti-model-gateway.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 620,
+      "bytes": 30885,
+      "alt": "The model gateway panel: tokens, models and the external base URL",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "feature list",
+        "aiti-agent features",
+        "extension list",
+        "upstream baseline",
+        "in-house enhancements"
+      ],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-model-gateway.html",
+          "doc": "en/extensions/aiti-model-gateway.md",
+          "title": "aiti-model-gateway (Model Gateway)",
+          "heading": "aiti-model-gateway (Model Gateway)",
+          "locale": "en",
+          "alt": "模型网关面板 (real feature panel)",
+          "tags": []
+        },
+        {
+          "page": "/en/guide/features.html",
+          "doc": "en/guide/features.md",
+          "title": "Features at a Glance",
+          "heading": "🟢 Signature six: the models configured in pi, usable directly from outside (Model Gateway)",
+          "locale": "en",
+          "alt": "The model gateway panel: tokens, models and the external base URL",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "feature list",
+            "aiti-agent features",
+            "extension list",
+            "upstream baseline",
+            "in-house enhancements"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-model-recent.png",
+      "src": "/images/en/extensions/aiti-model-recent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 261,
+      "height": 514,
+      "bytes": 20749,
+      "alt": "The Recently used group at the top of the model selector (the model just picked comes first)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-model-recent.html",
+          "doc": "en/extensions/aiti-model-recent.md",
+          "title": "aiti-model-recent",
+          "heading": "aiti-model-recent",
+          "locale": "en",
+          "alt": "The Recently used group at the top of the model selector (the model just picked comes first)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-model-wizard.png",
+      "src": "/images/en/extensions/aiti-model-wizard.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 182335,
+      "alt": "Models panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-model-wizard.html",
+          "doc": "en/extensions/aiti-model-wizard.md",
+          "title": "Model Add Wizard (aiti-model-wizard)",
+          "heading": "aiti-model-wizard",
+          "locale": "en",
+          "alt": "Models panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-models-import.png",
+      "src": "/images/en/extensions/aiti-models-import.png",
+      "locale": "en",
+      "format": "png",
+      "width": 880,
+      "height": 236,
+      "bytes": 36291,
+      "alt": "Import model configs panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-models-import.html",
+          "doc": "en/extensions/aiti-models-import.md",
+          "title": "aiti-models-import",
+          "heading": "aiti-models-import · Models Config Import",
+          "locale": "en",
+          "alt": "Import model configs panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-msg-anchor.png",
+      "src": "/images/en/extensions/aiti-msg-anchor.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1020,
+      "height": 108,
+      "bytes": 29744,
+      "alt": "The message anchor banner: after scrolling, the top keeps showing which user input produced what is on screen",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-msg-anchor.html",
+          "doc": "en/extensions/aiti-msg-anchor.md",
+          "title": "Message Anchor Banner (aiti-msg-anchor)",
+          "heading": "aiti-msg-anchor",
+          "locale": "en",
+          "alt": "The message anchor banner: after scrolling, the top keeps showing which user input produced what is on screen",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-msg-nav.png",
+      "src": "/images/en/extensions/aiti-msg-nav.png",
+      "locale": "en",
+      "format": "png",
+      "width": 128,
+      "height": 456,
+      "bytes": 15512,
+      "alt": "The right-side scroll nav: to earliest, previous user input, next user input, to latest",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-msg-nav.html",
+          "doc": "en/extensions/aiti-msg-nav.md",
+          "title": "Message Scroll Navigation (aiti-msg-nav)",
+          "heading": "aiti-msg-nav",
+          "locale": "en",
+          "alt": "The right-side scroll nav: to earliest, previous user input, next user input, to latest",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-msg-share.png",
+      "src": "/images/en/extensions/aiti-msg-share.png",
+      "locale": "en",
+      "format": "png",
+      "width": 820,
+      "height": 640,
+      "bytes": 41750,
+      "alt": "The share center: an editable preview, page-info and redaction toggles, save-to and share targets",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-msg-share.html",
+          "doc": "en/extensions/aiti-msg-share.md",
+          "title": "Message Share (aiti-msg-share)",
+          "heading": "aiti-msg-share",
+          "locale": "en",
+          "alt": "The share center: an editable preview, page-info and redaction toggles, save-to and share targets",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-msg-smart.png",
+      "src": "/images/en/extensions/aiti-msg-smart.png",
+      "locale": "en",
+      "format": "png",
+      "width": 794,
+      "height": 108,
+      "bytes": 13082,
+      "alt": "The message smart-action popup: copy, quote, fill, new session, share",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-msg-smart.html",
+          "doc": "en/extensions/aiti-msg-smart.md",
+          "title": "Message Intelligence (aiti-msg-smart)",
+          "heading": "aiti-msg-smart",
+          "locale": "en",
+          "alt": "The message smart-action popup: copy, quote, fill, new session, share",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-omp-agent.png",
+      "src": "/images/en/extensions/aiti-omp-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 23990,
+      "alt": "Oh My Pi (omp.sh) — pi fork: the backend selected in a new session with its model catalog open",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-omp-agent.html",
+          "doc": "en/extensions/aiti-omp-agent.md",
+          "title": "aiti-omp-agent",
+          "heading": "aiti-omp-agent · Oh My Pi Backend",
+          "locale": "en",
+          "alt": "Oh My Pi (omp.sh) — pi fork: the backend selected in a new session with its model catalog open",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-onlyoffice.png",
+      "src": "/images/en/extensions/aiti-onlyoffice.png",
+      "locale": "en",
+      "format": "png",
+      "width": 840,
+      "height": 900,
+      "bytes": 68769,
+      "alt": "The multi-editor open-with menu: the OnlyOffice Word provider (settable as default) next to Word preview and SuperDoc, over the startup guide shown when the DocumentServer is not running",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-onlyoffice.html",
+          "doc": "en/extensions/aiti-onlyoffice.md",
+          "title": "OnlyOffice Editing (aiti-onlyoffice)",
+          "heading": "aiti-onlyoffice",
+          "locale": "en",
+          "alt": "The multi-editor open-with menu: the OnlyOffice Word provider (settable as default) next to Word preview and SuperDoc, over the startup guide shown when the DocumentServer is not running",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-pair.png",
+      "src": "/images/en/extensions/aiti-pair.png",
+      "locale": "en",
+      "format": "png",
+      "width": 720,
+      "height": 680,
+      "bytes": 47624,
+      "alt": "The device-pair panel: online and offline devices, the message history and the send box",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-pair.html",
+          "doc": "en/extensions/aiti-pair.md",
+          "title": "aiti-pair (Device Pairing)",
+          "heading": "Device Pairing (aiti-pair)",
+          "locale": "en",
+          "alt": "The device-pair panel: online and offline devices, the message history and the send box",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-pi-agent.png",
+      "src": "/images/en/extensions/aiti-pi-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 23486,
+      "alt": "New pi subprocess (--mode rpc): the backend selected in a new session with its model catalog open",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-pi-agent.html",
+          "doc": "en/extensions/aiti-pi-agent.md",
+          "title": "pi Session Backend (aiti-pi-agent)",
+          "heading": "aiti-pi-agent",
+          "locale": "en",
+          "alt": "New pi subprocess (--mode rpc): the backend selected in a new session with its model catalog open",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-proc-tree.png",
+      "src": "/images/en/extensions/aiti-proc-tree.png",
+      "locale": "en",
+      "format": "png",
+      "width": 980,
+      "height": 640,
+      "bytes": 44939,
+      "alt": "The process-tree panel: wrapper processes and session hosting shapes",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "feature list",
+        "aiti-agent features",
+        "extension list",
+        "upstream baseline",
+        "in-house enhancements"
+      ],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-proc-tree.html",
+          "doc": "en/extensions/aiti-proc-tree.md",
+          "title": "Process Tree (aiti-proc-tree)",
+          "heading": "Process Tree (aiti-proc-tree)",
+          "locale": "en",
+          "alt": "子进程管理面板 (real feature panel)",
+          "tags": []
+        },
+        {
+          "page": "/en/guide/features.html",
+          "doc": "en/guide/features.md",
+          "title": "Features at a Glance",
+          "heading": "🟢 Signature four: sessions detached from the service process (start detached)",
+          "locale": "en",
+          "alt": "The process-tree panel: wrapper processes and session hosting shapes",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "feature list",
+            "aiti-agent features",
+            "extension list",
+            "upstream baseline",
+            "in-house enhancements"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-prompts.png",
+      "src": "/images/en/extensions/aiti-prompts.png",
+      "locale": "en",
+      "format": "png",
+      "width": 560,
+      "height": 480,
+      "bytes": 17700,
+      "alt": "Export prompts panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-prompts.html",
+          "doc": "en/extensions/aiti-prompts.md",
+          "title": "aiti prompt snippet library (aiti-prompts)",
+          "heading": "aiti-prompts",
+          "locale": "en",
+          "alt": "Export prompts panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-provider-usage.png",
+      "src": "/images/en/extensions/aiti-provider-usage.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 209874,
+      "alt": "Models, quotas and secrets: balance, quota and multi-key management",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-provider-usage.html",
+          "doc": "en/extensions/aiti-provider-usage.md",
+          "title": "aiti-provider-usage",
+          "heading": "aiti-provider-usage",
+          "locale": "en",
+          "alt": "Models, quotas and secrets: balance, quota and multi-key management",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-qoder-agent.png",
+      "src": "/images/en/extensions/aiti-qoder-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 26166,
+      "alt": "Qoder CLI: the backend selected in a new session with its model catalog open",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-qoder-agent.html",
+          "doc": "en/extensions/aiti-qoder-agent.md",
+          "title": "Qoder Session Backend (aiti-qoder-agent)",
+          "heading": "aiti-qoder-agent",
+          "locale": "en",
+          "alt": "Qoder CLI: the backend selected in a new session with its model catalog open",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-queue-keeper.png",
+      "src": "/images/en/extensions/aiti-queue-keeper.png",
+      "locale": "en",
+      "format": "png",
+      "width": 833,
+      "height": 88,
+      "bytes": 8492,
+      "alt": "The queue panel: messages queued behind a running turn, with edit, import/export and send",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-queue-keeper.html",
+          "doc": "en/extensions/aiti-queue-keeper.md",
+          "title": "Queue Keeper (aiti-queue-keeper)",
+          "heading": "aiti-queue-keeper",
+          "locale": "en",
+          "alt": "The queue panel: messages queued behind a running turn, with edit, import/export and send",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-quickstart.png",
+      "src": "/images/en/extensions/aiti-quickstart.png",
+      "locale": "en",
+      "format": "png",
+      "width": 860,
+      "height": 396,
+      "bytes": 67533,
+      "alt": "The quickstart card on a new session: pick a directory, send, @-mention files, switch models and demo projects",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-quickstart.html",
+          "doc": "en/extensions/aiti-quickstart.md",
+          "title": "aiti-quickstart",
+          "heading": "aiti-quickstart · Quick Start",
+          "locale": "en",
+          "alt": "The quickstart card on a new session: pick a directory, send, @-mention files, switch models and demo projects",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-recovery.png",
+      "src": "/images/en/extensions/aiti-recovery.png",
+      "locale": "en",
+      "format": "png",
+      "width": 760,
+      "height": 498,
+      "bytes": 50293,
+      "alt": "The restart recovery wizard: sessions interrupted by the last process exit, each recoverable or discardable",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-recovery.html",
+          "doc": "en/extensions/aiti-recovery.md",
+          "title": "aiti-recovery",
+          "heading": "aiti-recovery",
+          "locale": "en",
+          "alt": "The restart recovery wizard: sessions interrupted by the last process exit, each recoverable or discardable",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-search-everywhere.png",
+      "src": "/images/en/extensions/aiti-search-everywhere.png",
+      "locale": "en",
+      "format": "png",
+      "width": 720,
+      "height": 520,
+      "bytes": 30887,
+      "alt": "Search Everywhere panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-search-everywhere.html",
+          "doc": "en/extensions/aiti-search-everywhere.md",
+          "title": "Search Everywhere (aiti-search-everywhere)",
+          "heading": "aiti-search-everywhere",
+          "locale": "en",
+          "alt": "Search Everywhere panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-secret-vault.png",
+      "src": "/images/en/extensions/aiti-secret-vault.png",
+      "locale": "en",
+      "format": "png",
+      "width": 760,
+      "height": 560,
+      "bytes": 45381,
+      "alt": "Secret Vault panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-secret-vault.html",
+          "doc": "en/extensions/aiti-secret-vault.md",
+          "title": "aiti-secret-vault (vault management UI)",
+          "heading": "aiti-secret-vault (vault management UI)",
+          "locale": "en",
+          "alt": "Secret Vault panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-session-cards.png",
+      "src": "/images/en/extensions/aiti-session-cards.png",
+      "locale": "en",
+      "format": "png",
+      "width": 560,
+      "height": 182,
+      "bytes": 15065,
+      "alt": "The session request card: a tool-authorization request to edit the settings file, with allow once / always / deny",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-session-cards.html",
+          "doc": "en/extensions/aiti-session-cards.md",
+          "title": "aiti-session-cards",
+          "heading": "aiti-session-cards · Session Request Cards",
+          "locale": "en",
+          "alt": "The session request card: a tool-authorization request to edit the settings file, with allow once / always / deny",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-sheet-univer.png",
+      "src": "/images/en/extensions/aiti-sheet-univer.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 195879,
+      "alt": "Specs, sheets and mail without leaving the workbench",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-sheet-univer.html",
+          "doc": "en/extensions/aiti-sheet-univer.md",
+          "title": "Excel Editor (aiti-sheet-univer)",
+          "heading": "aiti-sheet-univer",
+          "locale": "en",
+          "alt": "Specs, sheets and mail without leaving the workbench",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-subagents.png",
+      "src": "/images/en/extensions/aiti-subagents.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 214665,
+      "alt": "Skills, plugins and subagents",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-subagents.html",
+          "doc": "en/extensions/aiti-subagents.md",
+          "title": "Subagents (aiti-subagents)",
+          "heading": "aiti-subagents",
+          "locale": "en",
+          "alt": "Skills, plugins and subagents",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-sysmon.png",
+      "src": "/images/en/extensions/aiti-sysmon.png",
+      "locale": "en",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 53174,
+      "alt": "System Status panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-sysmon.html",
+          "doc": "en/extensions/aiti-sysmon.md",
+          "title": "Server Status Viewer (aiti-sysmon)",
+          "heading": "aiti-sysmon (Server Status Viewer)",
+          "locale": "en",
+          "alt": "System Status panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-testagent-native.png",
+      "src": "/images/en/extensions/aiti-testagent-native.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 44587,
+      "alt": "The Windows native trace panel: broker online, with injected sessions (pid/arch/capabilities) and attachable processes",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-testagent-native.html",
+          "doc": "en/extensions/aiti-testagent-native.md",
+          "title": "TestAgent Native (aiti-testagent-native)",
+          "heading": "aiti-testagent-native",
+          "locale": "en",
+          "alt": "The Windows native trace panel: broker online, with injected sessions (pid/arch/capabilities) and attachable processes",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-testagent.png",
+      "src": "/images/en/extensions/aiti-testagent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 64730,
+      "alt": "Java panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-testagent.html",
+          "doc": "en/extensions/aiti-testagent.md",
+          "title": "TestAgent (aiti-testagent)",
+          "heading": "aiti-testagent",
+          "locale": "en",
+          "alt": "Java panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-toolbox.png",
+      "src": "/images/en/extensions/aiti-toolbox.png",
+      "locale": "en",
+      "format": "png",
+      "width": 840,
+      "height": 580,
+      "bytes": 22732,
+      "alt": "The composer toolbox: tools, MCP, skills, help points, registry and actions",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-toolbox.html",
+          "doc": "en/extensions/aiti-toolbox.md",
+          "title": "aiti-toolbox (Toolbox)",
+          "heading": "Toolbox (aiti-toolbox)",
+          "locale": "en",
+          "alt": "The composer toolbox: tools, MCP, skills, help points, registry and actions",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-ui-env.png",
+      "src": "/images/en/extensions/aiti-ui-env.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 203694,
+      "alt": "A headless box: virtual display reachable from a phone",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-ui-env.html",
+          "doc": "en/extensions/aiti-ui-env.md",
+          "title": "UI Environment · Desktop/Headless Virtual Display (aiti-ui-env)",
+          "heading": "aiti-ui-env",
+          "locale": "en",
+          "alt": "A headless box: virtual display reachable from a phone",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-updater.png",
+      "src": "/images/en/extensions/aiti-updater.png",
+      "locale": "en",
+      "format": "png",
+      "width": 560,
+      "height": 200,
+      "bytes": 14091,
+      "alt": "Updater panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-updater.html",
+          "doc": "en/extensions/aiti-updater.md",
+          "title": "aiti-updater (Updater)",
+          "heading": "Updater (aiti-updater)",
+          "locale": "en",
+          "alt": "Updater panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-word-docx-preview.png",
+      "src": "/images/en/extensions/aiti-word-docx-preview.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 49610,
+      "alt": "Word preview: a .docx rendered page-by-page with headings, a table and bullet lists",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-word-docx-preview.html",
+          "doc": "en/extensions/aiti-word-docx-preview.md",
+          "title": "Word Preview (aiti-word-docx-preview)",
+          "heading": "aiti-word-docx-preview",
+          "locale": "en",
+          "alt": "Word preview: a .docx rendered page-by-page with headings, a table and bullet lists",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-word-superdoc.png",
+      "src": "/images/en/extensions/aiti-word-superdoc.png",
+      "locale": "en",
+      "format": "png",
+      "width": 840,
+      "height": 900,
+      "bytes": 59914,
+      "alt": "Word editing: a .docx opened as a structured document with the editing toolbar and save",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-word-superdoc.html",
+          "doc": "en/extensions/aiti-word-superdoc.md",
+          "title": "Word Editing (aiti-word-superdoc)",
+          "heading": "aiti-word-superdoc",
+          "locale": "en",
+          "alt": "Word editing: a .docx opened as a structured document with the editing toolbar and save",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/aiti-zcode-agent.png",
+      "src": "/images/en/extensions/aiti-zcode-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 24524,
+      "alt": "ZCode CLI (智谱): the backend selected in a new session with its model catalog open",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/aiti-zcode-agent.html",
+          "doc": "en/extensions/aiti-zcode-agent.md",
+          "title": "ZCode Session Backend (aiti-zcode-agent)",
+          "heading": "aiti-zcode-agent",
+          "locale": "en",
+          "alt": "ZCode CLI (智谱): the backend selected in a new session with its model catalog open",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/demo.png",
+      "src": "/images/en/extensions/demo.png",
+      "locale": "en",
+      "format": "png",
+      "width": 400,
+      "height": 200,
+      "bytes": 14271,
+      "alt": "The framework self-check panel: every extension point checked with a tick and latency (API, core, counter, middleware, client, agent tool)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/demo.html",
+          "doc": "en/extensions/demo.md",
+          "title": "Demo Extension (demo)",
+          "heading": "demo",
+          "locale": "en",
+          "alt": "The framework self-check panel: every extension point checked with a tick and latency (API, core, counter, middleware, client, agent tool)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/service-tunnels.png",
+      "src": "/images/en/extensions/service-tunnels.png",
+      "locale": "en",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 45344,
+      "alt": "Service ports panel (real UI)",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [],
+      "sources": [
+        {
+          "page": "/en/extensions/service-tunnels.html",
+          "doc": "en/extensions/service-tunnels.md",
+          "title": "service-tunnels",
+          "heading": "service-tunnels",
+          "locale": "en",
+          "alt": "Service ports panel (real UI)",
+          "tags": []
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/extensions/session-manager.png",
+      "src": "/images/en/extensions/session-manager.png",
+      "locale": "en",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 60574,
+      "alt": "The All Sessions sidebar: many workspaces and agents managed in one place",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "feature list",
+        "aiti-agent features",
+        "extension list",
+        "upstream baseline",
+        "in-house enhancements"
+      ],
+      "sources": [
+        {
+          "page": "/en/extensions/session-manager.html",
+          "doc": "en/extensions/session-manager.md",
+          "title": "session-manager",
+          "heading": "session-manager",
+          "locale": "en",
+          "alt": "The All Sessions sidebar: history from many agents",
+          "tags": []
+        },
+        {
+          "page": "/en/guide/features.html",
+          "doc": "en/guide/features.md",
+          "title": "Features at a Glance",
+          "heading": "🟢 Signature three: multi-workspace parallel + several folders per workspace + pinned directories",
+          "locale": "en",
+          "alt": "The All Sessions sidebar: many workspaces and agents managed in one place",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "feature list",
+            "aiti-agent features",
+            "extension list",
+            "upstream baseline",
+            "in-house enhancements"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-acp-agent.png",
+      "src": "/images/zh/extensions/aiti-acp-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 45040,
+      "alt": "ACP 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "acp",
+        "agent-client-protocol",
+        "session",
+        "multi-agent",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-acp-agent.html",
+          "doc": "extensions/aiti-acp-agent.md",
+          "title": "ACP 会话后端（aiti-acp-agent）",
+          "heading": "aiti-acp-agent",
+          "locale": "zh",
+          "alt": "ACP 功能面板（真实界面）",
+          "tags": [
+            "acp",
+            "agent-client-protocol",
+            "session",
+            "multi-agent",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-agent-manager.png",
+      "src": "/images/zh/extensions/aiti-agent-manager.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 560,
+      "height": 460,
+      "bytes": 23573,
+      "alt": "Agent 管理 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "agent",
+        "manager",
+        "login",
+        "oauth",
+        "account",
+        "quota",
+        "credits",
+        "multi-agent",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-agent-manager.html",
+          "doc": "extensions/aiti-agent-manager.md",
+          "title": "Agent 管理界面（aiti-agent-manager）",
+          "heading": "aiti-agent-manager",
+          "locale": "zh",
+          "alt": "Agent 管理 功能面板（真实界面）",
+          "tags": [
+            "agent",
+            "manager",
+            "login",
+            "oauth",
+            "account",
+            "quota",
+            "credits",
+            "multi-agent",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-ai-input.png",
+      "src": "/images/zh/extensions/aiti-ai-input.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 676,
+      "height": 283,
+      "bytes": 39938,
+      "alt": "输入增强：在输入框打「模型」即弹出命令与应用建议",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "input",
+        "autocomplete",
+        "voice",
+        "speech",
+        "chat",
+        "asr",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-ai-input.html",
+          "doc": "extensions/aiti-ai-input.md",
+          "title": "AI 输入增强（aiti-ai-input）",
+          "heading": "aiti-ai-input",
+          "locale": "zh",
+          "alt": "输入增强：在输入框打「模型」即弹出命令与应用建议",
+          "tags": [
+            "input",
+            "autocomplete",
+            "voice",
+            "speech",
+            "chat",
+            "asr",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-ai-schedule.png",
+      "src": "/images/zh/extensions/aiti-ai-schedule.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 88916,
+      "alt": "任务 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "scheduler",
+        "cron",
+        "interval",
+        "ai-plan",
+        "declarative",
+        "系统工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-ai-schedule.html",
+          "doc": "extensions/aiti-ai-schedule.md",
+          "title": "aiti-ai-schedule",
+          "heading": "aiti-ai-schedule",
+          "locale": "zh",
+          "alt": "任务 功能面板（真实界面）",
+          "tags": [
+            "scheduler",
+            "cron",
+            "interval",
+            "ai-plan",
+            "declarative",
+            "系统工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-ai-speek.png",
+      "src": "/images/zh/extensions/aiti-ai-speek.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 580,
+      "height": 774,
+      "bytes": 67746,
+      "alt": "跟读设置 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "tts",
+        "speech",
+        "audio",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-ai-speek.html",
+          "doc": "extensions/aiti-ai-speek.md",
+          "title": "aiti-ai-speek",
+          "heading": "aiti-ai-speek",
+          "locale": "zh",
+          "alt": "跟读设置 功能面板（真实界面）",
+          "tags": [
+            "tts",
+            "speech",
+            "audio",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-ai-usage.png",
+      "src": "/images/zh/extensions/aiti-ai-usage.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 87597,
+      "alt": "AI 用量报表：按 provider 的 30 天趋势、固定窗口 KPI 与 Top 模型",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "guide"
+      ],
+      "tags": [
+        "usage",
+        "token",
+        "statistics",
+        "sqlite",
+        "dashboard",
+        "系统工具",
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "特色功能",
+        "功能全览",
+        "feature list",
+        "aiti-agent 功能",
+        "扩展清单",
+        "上游底座"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-ai-usage.html",
+          "doc": "extensions/aiti-ai-usage.md",
+          "title": "aiti-ai-usage",
+          "heading": "aiti-ai-usage",
+          "locale": "zh",
+          "alt": "AI 用量报表（真实功能面板）",
+          "tags": [
+            "usage",
+            "token",
+            "statistics",
+            "sqlite",
+            "dashboard",
+            "系统工具"
+          ]
+        },
+        {
+          "page": "/guide/features.html",
+          "doc": "guide/features.md",
+          "title": "特色功能全览",
+          "heading": "🟢 招牌二：全栈用量与统计体系",
+          "locale": "zh",
+          "alt": "AI 用量报表：按 provider 的 30 天趋势、固定窗口 KPI 与 Top 模型",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "特色功能",
+            "功能全览",
+            "feature list",
+            "aiti-agent 功能",
+            "扩展清单",
+            "上游底座",
+            "自研增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/products/app-center.png",
+      "src": "/images/zh/products/app-center.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 236014,
+      "alt": "应用中心：全部扩展应用一览（含搜索与分类）",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "products"
+      ],
+      "tags": [
+        "app-center",
+        "launcher",
+        "start-menu",
+        "dock",
+        "spacer",
+        "category",
+        "apps",
+        "系统与管理",
+        "product",
+        "aiti-agent",
+        "pi-web"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-app-center.html",
+          "doc": "extensions/aiti-app-center.md",
+          "title": "aiti-app-center",
+          "heading": "aiti-app-center · 应用中心",
+          "locale": "zh",
+          "alt": "应用中心：全部扩展应用一览（含搜索与分类）",
+          "tags": [
+            "app-center",
+            "launcher",
+            "start-menu",
+            "dock",
+            "spacer",
+            "category",
+            "apps",
+            "系统与管理"
+          ]
+        },
+        {
+          "page": "/products/aiti-agent.html",
+          "doc": "products/aiti-agent.md",
+          "title": "aiti-agent",
+          "heading": "aiti-agent — Web 主战场",
+          "locale": "zh",
+          "alt": "应用中心：全部扩展应用一览",
+          "tags": [
+            "product",
+            "aiti-agent",
+            "pi-web"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-append-system.png",
+      "src": "/images/zh/extensions/aiti-append-system.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 31677,
+      "alt": "追加系统提示词面板：全局与项目两个作用域，分别读取已有内容并保存",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "system-prompt",
+        "append-system",
+        "prompt",
+        "rules",
+        "pi",
+        "效率工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-append-system.html",
+          "doc": "extensions/aiti-append-system.md",
+          "title": "追加系统提示词管理（aiti-append-system）",
+          "heading": "aiti-append-system",
+          "locale": "zh",
+          "alt": "追加系统提示词面板：全局与项目两个作用域，分别读取已有内容并保存",
+          "tags": [
+            "system-prompt",
+            "append-system",
+            "prompt",
+            "rules",
+            "pi",
+            "效率工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-ark-usage.png",
+      "src": "/images/zh/extensions/aiti-ark-usage.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1080,
+      "height": 382,
+      "bytes": 129134,
+      "alt": "Provider 额度面板：Volcano Ark Plan 的额度行（由 aiti-ark-usage 提供）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "usage",
+        "quota",
+        "ark",
+        "volcengine",
+        "coding-plan",
+        "agent-plan",
+        "adapter",
+        "模型与用量"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-ark-usage.html",
+          "doc": "extensions/aiti-ark-usage.md",
+          "title": "aiti-ark-usage（火山方舟套餐余量）",
+          "heading": "火山方舟套餐余量（aiti-ark-usage）",
+          "locale": "zh",
+          "alt": "Provider 额度面板：Volcano Ark Plan 的额度行（由 aiti-ark-usage 提供）",
+          "tags": [
+            "usage",
+            "quota",
+            "ark",
+            "volcengine",
+            "coding-plan",
+            "agent-plan",
+            "adapter",
+            "模型与用量"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-channels.png",
+      "src": "/images/zh/extensions/aiti-channels.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1100,
+      "height": 760,
+      "bytes": 64098,
+      "alt": "IM 渠道 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "im",
+        "dingtalk",
+        "feishu",
+        "wechat",
+        "cc-connect",
+        "channel",
+        "IM 渠道"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-channels.html",
+          "doc": "extensions/aiti-channels.md",
+          "title": "IM 渠道（aiti-channels）",
+          "heading": "aiti-channels",
+          "locale": "zh",
+          "alt": "IM 渠道 功能面板（真实界面）",
+          "tags": [
+            "im",
+            "dingtalk",
+            "feishu",
+            "wechat",
+            "cc-connect",
+            "channel",
+            "IM 渠道"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-claude-code-agent.png",
+      "src": "/images/zh/extensions/aiti-claude-code-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 24797,
+      "alt": "Claude Code：新建会话里选中该后端，并展开它的模型目录",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "claude-code",
+        "cli",
+        "session",
+        "multi-agent",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-claude-code-agent.html",
+          "doc": "extensions/aiti-claude-code-agent.md",
+          "title": "Claude Code 会话后端（aiti-claude-code-agent）",
+          "heading": "aiti-claude-code-agent",
+          "locale": "zh",
+          "alt": "Claude Code：新建会话里选中该后端，并展开它的模型目录",
+          "tags": [
+            "claude-code",
+            "cli",
+            "session",
+            "multi-agent",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-cmd-log.png",
+      "src": "/images/zh/extensions/aiti-cmd-log.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 43474,
+      "alt": "命令日志面板（真实功能面板）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "command-log",
+        "bash",
+        "tail",
+        "head",
+        "full-output",
+        "tail-f",
+        "debugging",
+        "aiti-cmd",
+        "系统工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-cmd-log.html",
+          "doc": "extensions/aiti-cmd-log.md",
+          "title": "aiti-cmd-log（命令日志查看器）",
+          "heading": "aiti-cmd-log（命令日志查看器）",
+          "locale": "zh",
+          "alt": "命令日志面板（真实功能面板）",
+          "tags": [
+            "command-log",
+            "bash",
+            "tail",
+            "head",
+            "full-output",
+            "tail-f",
+            "debugging",
+            "aiti-cmd",
+            "系统工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-cmd.png",
+      "src": "/images/zh/extensions/aiti-cmd.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 860,
+      "height": 620,
+      "bytes": 43935,
+      "alt": "aiti-cmd 终端窗口：运行中的 bash 会话带真实命令输出，顶部是会话页签与新建/新会话操作",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "terminal",
+        "command",
+        "pty",
+        "agent",
+        "audit",
+        "suggest",
+        "命令工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-cmd.html",
+          "doc": "extensions/aiti-cmd.md",
+          "title": "aiti-cmd",
+          "heading": "aiti-cmd",
+          "locale": "zh",
+          "alt": "aiti-cmd 终端窗口：运行中的 bash 会话带真实命令输出，顶部是会话页签与新建/新会话操作",
+          "tags": [
+            "terminal",
+            "command",
+            "pty",
+            "agent",
+            "audit",
+            "suggest",
+            "命令工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-codebuddy-agent.png",
+      "src": "/images/zh/extensions/aiti-codebuddy-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 25633,
+      "alt": "CodeBuddy Code：新建会话里选中该后端，并展开它的模型目录",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "codebuddy",
+        "tencent",
+        "cbc",
+        "workbuddy",
+        "cli",
+        "session",
+        "multi-agent",
+        "glm",
+        "kimi",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-codebuddy-agent.html",
+          "doc": "extensions/aiti-codebuddy-agent.md",
+          "title": "CodeBuddy Code 会话后端（aiti-codebuddy-agent）",
+          "heading": "aiti-codebuddy-agent",
+          "locale": "zh",
+          "alt": "CodeBuddy Code：新建会话里选中该后端，并展开它的模型目录",
+          "tags": [
+            "codebuddy",
+            "tencent",
+            "cbc",
+            "workbuddy",
+            "cli",
+            "session",
+            "multi-agent",
+            "glm",
+            "kimi",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-codehub-joplin.png",
+      "src": "/images/zh/extensions/aiti-codehub-joplin.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 75138,
+      "alt": "Joplin 接入 CodeHub 工作项：Provider 选 Joplin（Demo notes），notebook 作为 scope，笔记与待办按更新时间列出",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "codehub",
+        "workitem",
+        "joplin",
+        "notes",
+        "todo",
+        "web-clipper",
+        "provider-plugin",
+        "研发协作"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-codehub-joplin.html",
+          "doc": "extensions/aiti-codehub-joplin.md",
+          "title": "aiti-codehub-joplin（Joplin 工作项）",
+          "heading": "aiti-codehub-joplin · Joplin 工作项插件",
+          "locale": "zh",
+          "alt": "Joplin 接入 CodeHub 工作项：Provider 选 Joplin（Demo notes），notebook 作为 scope，笔记与待办按更新时间列出",
+          "tags": [
+            "codehub",
+            "workitem",
+            "joplin",
+            "notes",
+            "todo",
+            "web-clipper",
+            "provider-plugin",
+            "研发协作"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-codehub.png",
+      "src": "/images/zh/extensions/aiti-codehub.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 44978,
+      "alt": "工作项 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "codehub",
+        "workitem",
+        "yunxiao",
+        "github",
+        "gitee",
+        "gitlab",
+        "coding",
+        "atomgit",
+        "gitcode",
+        "cnb",
+        "gitea",
+        "forgejo"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-codehub.html",
+          "doc": "extensions/aiti-codehub.md",
+          "title": "aiti-codehub（研发平台）",
+          "heading": "aiti-codehub（研发平台）",
+          "locale": "zh",
+          "alt": "工作项 功能面板（真实界面）",
+          "tags": [
+            "codehub",
+            "workitem",
+            "yunxiao",
+            "github",
+            "gitee",
+            "gitlab",
+            "coding",
+            "atomgit",
+            "gitcode",
+            "cnb",
+            "gitea",
+            "forgejo"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-codex-agent.png",
+      "src": "/images/zh/extensions/aiti-codex-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 24092,
+      "alt": "Codex CLI：新建会话里选中该后端，并展开它的模型目录",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "codex",
+        "openai",
+        "cli",
+        "session",
+        "multi-agent",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-codex-agent.html",
+          "doc": "extensions/aiti-codex-agent.md",
+          "title": "Codex 会话后端（aiti-codex-agent）",
+          "heading": "aiti-codex-agent",
+          "locale": "zh",
+          "alt": "Codex CLI：新建会话里选中该后端，并展开它的模型目录",
+          "tags": [
+            "codex",
+            "openai",
+            "cli",
+            "session",
+            "multi-agent",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-configs.png",
+      "src": "/images/zh/extensions/aiti-configs.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 238259,
+      "alt": "配置弄坏了怎么回退：版本化与恢复",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "config",
+        "versioning",
+        "git",
+        "watchdog",
+        "restore",
+        "safety",
+        "AI 能力"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-configs.html",
+          "doc": "extensions/aiti-configs.md",
+          "title": "配置版本化 + 崩溃自检（aiti-configs）",
+          "heading": "aiti-configs",
+          "locale": "zh",
+          "alt": "配置弄坏了怎么回退：版本化与恢复",
+          "tags": [
+            "config",
+            "versioning",
+            "git",
+            "watchdog",
+            "restore",
+            "safety",
+            "AI 能力"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-containers.png",
+      "src": "/images/zh/extensions/aiti-containers.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 860,
+      "height": 680,
+      "bytes": 49149,
+      "alt": "容器管理 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "docker",
+        "podman",
+        "nerdctl",
+        "compose",
+        "containers",
+        "images",
+        "volumes",
+        "系统与管理"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-containers.html",
+          "doc": "extensions/aiti-containers.md",
+          "title": "aiti-containers（容器管理）",
+          "heading": "容器管理（aiti-containers）",
+          "locale": "zh",
+          "alt": "容器管理 功能面板（真实界面）",
+          "tags": [
+            "docker",
+            "podman",
+            "nerdctl",
+            "compose",
+            "containers",
+            "images",
+            "volumes",
+            "系统与管理"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-cpu-meter.png",
+      "src": "/images/zh/extensions/aiti-cpu-meter.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 320,
+      "height": 200,
+      "bytes": 37360,
+      "alt": "渲染流畅度面板：实时评分、平均/最高/最低与 1/5/10 分钟窗口",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "performance",
+        "monitoring",
+        "devtools",
+        "系统工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-cpu-meter.html",
+          "doc": "extensions/aiti-cpu-meter.md",
+          "title": "aiti-cpu-meter",
+          "heading": "aiti-cpu-meter",
+          "locale": "zh",
+          "alt": "渲染流畅度面板：实时评分、平均/最高/最低与 1/5/10 分钟窗口",
+          "tags": [
+            "performance",
+            "monitoring",
+            "devtools",
+            "系统工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-ctx-meter.png",
+      "src": "/images/zh/extensions/aiti-ctx-meter.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1080,
+      "height": 236,
+      "bytes": 79324,
+      "alt": "上下文用量：点输入区百分比打开会话信息面板（上下文占比、token、成本）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "context",
+        "meter",
+        "compact-lead",
+        "model-info-lead",
+        "urgency",
+        "breathing",
+        "session-stats",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-ctx-meter.html",
+          "doc": "extensions/aiti-ctx-meter.md",
+          "title": "aiti-ctx-meter",
+          "heading": "aiti-ctx-meter",
+          "locale": "zh",
+          "alt": "上下文用量：点输入区百分比打开会话信息面板（上下文占比、token、成本）",
+          "tags": [
+            "context",
+            "meter",
+            "compact-lead",
+            "model-info-lead",
+            "urgency",
+            "breathing",
+            "session-stats",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-cursor-agent.png",
+      "src": "/images/zh/extensions/aiti-cursor-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 24135,
+      "alt": "Cursor Agent：新建会话里选中该后端，并展开它的模型目录",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "cursor",
+        "agent",
+        "sessions",
+        "cli",
+        "会话管理"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-cursor-agent.html",
+          "doc": "extensions/aiti-cursor-agent.md",
+          "title": "aiti-cursor-agent",
+          "heading": "aiti-cursor-agent",
+          "locale": "zh",
+          "alt": "Cursor Agent：新建会话里选中该后端，并展开它的模型目录",
+          "tags": [
+            "cursor",
+            "agent",
+            "sessions",
+            "cli",
+            "会话管理"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-custom-agent.png",
+      "src": "/images/zh/extensions/aiti-custom-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 640,
+      "height": 251,
+      "bytes": 37124,
+      "alt": "自定义 Agent 面板：已注册后端列表，含驱动、命令、参数前缀与探活状态",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "custom-agent",
+        "session-provider",
+        "launch-wrapper",
+        "docker",
+        "generic-driver",
+        "ui-config",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-custom-agent.html",
+          "doc": "extensions/aiti-custom-agent.md",
+          "title": "自定义 Agent（aiti-custom-agent）",
+          "heading": "aiti-custom-agent",
+          "locale": "zh",
+          "alt": "自定义 Agent 面板：已注册后端列表，含驱动、命令、参数前缀与探活状态",
+          "tags": [
+            "custom-agent",
+            "session-provider",
+            "launch-wrapper",
+            "docker",
+            "generic-driver",
+            "ui-config",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-devtools.png",
+      "src": "/images/zh/extensions/aiti-devtools.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 173339,
+      "alt": "页面调试：把 AI 请到页面现场",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "inject",
+        "inspector",
+        "mcp",
+        "bridge",
+        "aiti-devtools",
+        "页面调试注入"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-devtools.html",
+          "doc": "extensions/aiti-devtools.md",
+          "title": "aiti-devtools",
+          "heading": "aiti-devtools（pi-web 扩展）",
+          "locale": "zh",
+          "alt": "页面调试：把 AI 请到页面现场",
+          "tags": [
+            "inject",
+            "inspector",
+            "mcp",
+            "bridge",
+            "aiti-devtools",
+            "页面调试注入"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-doc-center.png",
+      "src": "/images/zh/extensions/aiti-doc-center.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 88309,
+      "alt": "文档中心面板（真实功能面板）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "docs",
+        "search",
+        "fts5",
+        "tag",
+        "知识管理"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-doc-center.html",
+          "doc": "extensions/aiti-doc-center.md",
+          "title": "aiti-doc-center",
+          "heading": "aiti-doc-center",
+          "locale": "zh",
+          "alt": "文档中心面板（真实功能面板）",
+          "tags": [
+            "docs",
+            "search",
+            "fts5",
+            "tag",
+            "知识管理"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-draft-keeper.png",
+      "src": "/images/zh/extensions/aiti-draft-keeper.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1088,
+      "height": 111,
+      "bytes": 16918,
+      "alt": "草稿持久化：浏览器刷新后，输入框里写到一半的提示词仍在",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "draft",
+        "persistence",
+        "crash-restore",
+        "multi-tab",
+        "composer",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-draft-keeper.html",
+          "doc": "extensions/aiti-draft-keeper.md",
+          "title": "草稿保管员（aiti-draft-keeper）",
+          "heading": "aiti-draft-keeper",
+          "locale": "zh",
+          "alt": "草稿持久化：浏览器刷新后，输入框里写到一半的提示词仍在",
+          "tags": [
+            "draft",
+            "persistence",
+            "crash-restore",
+            "multi-tab",
+            "composer",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-editor.png",
+      "src": "/images/zh/extensions/aiti-editor.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 81627,
+      "alt": "右侧文件面板：Markdown 预览与目录",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "editor",
+        "monaco",
+        "save",
+        "file-viewer",
+        "archive",
+        "开发工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-editor.html",
+          "doc": "extensions/aiti-editor.md",
+          "title": "文件编辑器（aiti-editor）",
+          "heading": "aiti-editor",
+          "locale": "zh",
+          "alt": "右侧文件面板：Markdown 预览与目录",
+          "tags": [
+            "editor",
+            "monaco",
+            "save",
+            "file-viewer",
+            "archive",
+            "开发工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/README.png",
+      "src": "/images/zh/extensions/README.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 660,
+      "bytes": 83333,
+      "alt": "扩展管理面板：扩展目录与详情",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "aiti 扩展",
+        "pi-web 扩展",
+        "AI 调试扩展",
+        "页面注入扩展",
+        "模型管理",
+        "多 agent",
+        "子代理",
+        "IM 接入",
+        "终端 VNC RDP",
+        "服务隧道",
+        "extension",
+        "manager",
+        "registry",
+        "系统工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-extman.html",
+          "doc": "extensions/aiti-extman.md",
+          "title": "aiti-extman",
+          "heading": "aiti-extman",
+          "locale": "zh",
+          "alt": "扩展管理面板：扩展目录与详情",
+          "tags": [
+            "extension",
+            "manager",
+            "registry",
+            "系统工具"
+          ]
+        },
+        {
+          "page": "/extensions/",
+          "doc": "extensions/README.md",
+          "title": "扩展",
+          "heading": "扩展列表",
+          "locale": "zh",
+          "alt": "扩展管理面板：目录与详情",
+          "tags": [
+            "aiti 扩展",
+            "pi-web 扩展",
+            "AI 调试扩展",
+            "页面注入扩展",
+            "模型管理",
+            "多 agent",
+            "子代理",
+            "IM 接入",
+            "终端 VNC RDP",
+            "服务隧道"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-feedback.png",
+      "src": "/images/zh/extensions/aiti-feedback.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 560,
+      "height": 726,
+      "bytes": 53088,
+      "alt": "报告问题 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "feedback",
+        "issue",
+        "github",
+        "privacy",
+        "sanitize",
+        "系统与管理"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-feedback.html",
+          "doc": "extensions/aiti-feedback.md",
+          "title": "aiti-feedback（报告问题）",
+          "heading": "报告问题（aiti-feedback）",
+          "locale": "zh",
+          "alt": "报告问题 功能面板（真实界面）",
+          "tags": [
+            "feedback",
+            "issue",
+            "github",
+            "privacy",
+            "sanitize",
+            "系统与管理"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-float.png",
+      "src": "/images/zh/extensions/aiti-float.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 490,
+      "height": 132,
+      "bytes": 8438,
+      "alt": "浮窗的停靠方位菜单：浮动窗口、左停靠、右停靠",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "float",
+        "dialog",
+        "drag",
+        "resize",
+        "mobile",
+        "contract",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-float.html",
+          "doc": "extensions/aiti-float.md",
+          "title": "弹窗浮动增强器（aiti-float）",
+          "heading": "aiti-float",
+          "locale": "zh",
+          "alt": "浮窗的停靠方位菜单：浮动窗口、左停靠、右停靠",
+          "tags": [
+            "float",
+            "dialog",
+            "drag",
+            "resize",
+            "mobile",
+            "contract",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-folder.png",
+      "src": "/images/zh/extensions/aiti-folder.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 232950,
+      "alt": "文件浏览、@ 引用与 Diff 演示",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "folder",
+        "file-viewer",
+        "path-picker",
+        "trash",
+        "git",
+        "nested-git",
+        "开发工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-folder.html",
+          "doc": "extensions/aiti-folder.md",
+          "title": "文件夹浏览器（aiti-folder）",
+          "heading": "aiti-folder",
+          "locale": "zh",
+          "alt": "文件浏览、@ 引用与 Diff 演示",
+          "tags": [
+            "folder",
+            "file-viewer",
+            "path-picker",
+            "trash",
+            "git",
+            "nested-git",
+            "开发工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-git-history.png",
+      "src": "/images/zh/extensions/aiti-git-history.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 74602,
+      "alt": "Git 历史页：提交列表与筛选栏，文件历史、Blame、Compare、Reflog 页签",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "git",
+        "history",
+        "blame",
+        "reflog",
+        "compare",
+        "Git 工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-git-history.html",
+          "doc": "extensions/aiti-git-history.md",
+          "title": "Git 历史浏览器（aiti-git-history）",
+          "heading": "aiti-git-history · Git 历史浏览器",
+          "locale": "zh",
+          "alt": "Git 历史页：提交列表与筛选栏，文件历史、Blame、Compare、Reflog 页签",
+          "tags": [
+            "git",
+            "history",
+            "blame",
+            "reflog",
+            "compare",
+            "Git 工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-git-review.png",
+      "src": "/images/zh/extensions/aiti-git-review.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 680,
+      "height": 391,
+      "bytes": 40503,
+      "alt": "代码审核选择器：工作区未提交变更、指定基线或两版本对比，以及已有的审核任务",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "git",
+        "review",
+        "diff",
+        "monaco",
+        "annotation",
+        "pre-review",
+        "开发工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-git-review.html",
+          "doc": "extensions/aiti-git-review.md",
+          "title": "Git 代码审核（aiti-git-review）",
+          "heading": "aiti-git-review",
+          "locale": "zh",
+          "alt": "代码审核选择器：工作区未提交变更、指定基线或两版本对比，以及已有的审核任务",
+          "tags": [
+            "git",
+            "review",
+            "diff",
+            "monaco",
+            "annotation",
+            "pre-review",
+            "开发工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-git-trace.png",
+      "src": "/images/zh/extensions/aiti-git-trace.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 212099,
+      "alt": "AI 改动归因：会话、提示词与文件改动的关系",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "git",
+        "trace",
+        "lineage",
+        "rollback",
+        "系统工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-git-trace.html",
+          "doc": "extensions/aiti-git-trace.md",
+          "title": "aiti-git-trace",
+          "heading": "aiti-git-trace",
+          "locale": "zh",
+          "alt": "AI 改动归因：会话、提示词与文件改动的关系",
+          "tags": [
+            "git",
+            "trace",
+            "lineage",
+            "rollback",
+            "系统工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-helper.png",
+      "src": "/images/zh/extensions/aiti-helper.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 584,
+      "height": 581,
+      "bytes": 61270,
+      "alt": "AI 助手面板：按扩展分组的技能库，以及一句话交给它执行的输入框",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "ai",
+        "helper",
+        "generate",
+        "fill",
+        "followup",
+        "history",
+        "user-skills",
+        "lazy-loading",
+        "AI 能力"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-helper.html",
+          "doc": "extensions/aiti-helper.md",
+          "title": "AI Helper（aiti-helper）",
+          "heading": "aiti-helper",
+          "locale": "zh",
+          "alt": "AI 助手面板：按扩展分组的技能库，以及一句话交给它执行的输入框",
+          "tags": [
+            "ai",
+            "helper",
+            "generate",
+            "fill",
+            "followup",
+            "history",
+            "user-skills",
+            "lazy-loading",
+            "AI 能力"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-hotkeys.png",
+      "src": "/images/zh/extensions/aiti-hotkeys.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 780,
+      "height": 600,
+      "bytes": 48337,
+      "alt": "快捷键面板：按分组列出的按键绑定、冲突与启用状态",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "shortcuts",
+        "keybindings",
+        "hotkeys",
+        "registry",
+        "chord",
+        "manager",
+        "tooltip",
+        "系统工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-hotkeys.html",
+          "doc": "extensions/aiti-hotkeys.md",
+          "title": "aiti-hotkeys",
+          "heading": "aiti-hotkeys · 快捷键",
+          "locale": "zh",
+          "alt": "快捷键面板：按分组列出的按键绑定、冲突与启用状态",
+          "tags": [
+            "shortcuts",
+            "keybindings",
+            "hotkeys",
+            "registry",
+            "chord",
+            "manager",
+            "tooltip",
+            "系统工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-mail.png",
+      "src": "/images/zh/extensions/aiti-mail.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 44516,
+      "alt": "邮件 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "mail",
+        "smtp",
+        "email",
+        "notify",
+        "sqlite",
+        "系统工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-mail.html",
+          "doc": "extensions/aiti-mail.md",
+          "title": "aiti-mail",
+          "heading": "aiti-mail",
+          "locale": "zh",
+          "alt": "邮件 功能面板（真实界面）",
+          "tags": [
+            "mail",
+            "smtp",
+            "email",
+            "notify",
+            "sqlite",
+            "系统工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-model-check.png",
+      "src": "/images/zh/extensions/aiti-model-check.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1080,
+      "height": 756,
+      "bytes": 65147,
+      "alt": "模型可用性检查：按 provider 的状态、余额与历史",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "model",
+        "probe",
+        "rate-limit",
+        "availability",
+        "recovery-notify",
+        "AI 能力"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-model-check.html",
+          "doc": "extensions/aiti-model-check.md",
+          "title": "模型可用性管理（aiti-model-check）",
+          "heading": "aiti-model-check",
+          "locale": "zh",
+          "alt": "模型可用性检查：按 provider 的状态、余额与历史",
+          "tags": [
+            "model",
+            "probe",
+            "rate-limit",
+            "availability",
+            "recovery-notify",
+            "AI 能力"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-model-gateway.png",
+      "src": "/images/zh/extensions/aiti-model-gateway.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 620,
+      "bytes": 30658,
+      "alt": "模型网关面板：token、模型与外部接入地址",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "guide"
+      ],
+      "tags": [
+        "gateway",
+        "openai-compatible",
+        "anthropic",
+        "messages-api",
+        "model-export",
+        "token",
+        "usage",
+        "agent",
+        "模型与用量",
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "特色功能",
+        "功能全览",
+        "feature list"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-model-gateway.html",
+          "doc": "extensions/aiti-model-gateway.md",
+          "title": "aiti-model-gateway（模型网关）",
+          "heading": "aiti-model-gateway（模型网关）",
+          "locale": "zh",
+          "alt": "模型网关面板（真实功能面板）",
+          "tags": [
+            "gateway",
+            "openai-compatible",
+            "anthropic",
+            "messages-api",
+            "model-export",
+            "token",
+            "usage",
+            "agent",
+            "模型与用量"
+          ]
+        },
+        {
+          "page": "/guide/features.html",
+          "doc": "guide/features.md",
+          "title": "特色功能全览",
+          "heading": "🟢 招牌六：pi 里配好的模型，直接给外面用（模型网关）",
+          "locale": "zh",
+          "alt": "模型网关面板：token、模型与外部接入地址",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "特色功能",
+            "功能全览",
+            "feature list",
+            "aiti-agent 功能",
+            "扩展清单",
+            "上游底座",
+            "自研增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-model-recent.png",
+      "src": "/images/zh/extensions/aiti-model-recent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 261,
+      "height": 514,
+      "bytes": 21357,
+      "alt": "模型选择器顶部多出的「最近使用」分组（刚选过的模型排在最前）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "model-selector",
+        "recent",
+        "lru",
+        "service",
+        "defork",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-model-recent.html",
+          "doc": "extensions/aiti-model-recent.md",
+          "title": "aiti-model-recent",
+          "heading": "aiti-model-recent",
+          "locale": "zh",
+          "alt": "模型选择器顶部多出的「最近使用」分组（刚选过的模型排在最前）",
+          "tags": [
+            "model-selector",
+            "recent",
+            "lru",
+            "service",
+            "defork",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-model-wizard.png",
+      "src": "/images/zh/extensions/aiti-model-wizard.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 198284,
+      "alt": "模型 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "model",
+        "provider",
+        "wizard",
+        "onboarding",
+        "models.dev",
+        "catalog",
+        "AI 能力"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-model-wizard.html",
+          "doc": "extensions/aiti-model-wizard.md",
+          "title": "模型添加向导（aiti-model-wizard）",
+          "heading": "aiti-model-wizard",
+          "locale": "zh",
+          "alt": "模型 功能面板（真实界面）",
+          "tags": [
+            "model",
+            "provider",
+            "wizard",
+            "onboarding",
+            "models.dev",
+            "catalog",
+            "AI 能力"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-models-import.png",
+      "src": "/images/zh/extensions/aiti-models-import.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 880,
+      "height": 218,
+      "bytes": 40680,
+      "alt": "导入模型配置 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "models",
+        "import",
+        "migration",
+        "codex",
+        "zcode",
+        "opencode",
+        "onboarding",
+        "wizard",
+        "AI 能力"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-models-import.html",
+          "doc": "extensions/aiti-models-import.md",
+          "title": "aiti-models-import",
+          "heading": "aiti-models-import · 模型配置导入",
+          "locale": "zh",
+          "alt": "导入模型配置 功能面板（真实界面）",
+          "tags": [
+            "models",
+            "import",
+            "migration",
+            "codex",
+            "zcode",
+            "opencode",
+            "onboarding",
+            "wizard",
+            "AI 能力"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-msg-anchor.png",
+      "src": "/images/zh/extensions/aiti-msg-anchor.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1020,
+      "height": 108,
+      "bytes": 31355,
+      "alt": "消息锚点横幅：滚动后顶部常驻显示当前屏幕内容来自哪条用户输入",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "message",
+        "anchor",
+        "banner",
+        "scroll",
+        "input",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-msg-anchor.html",
+          "doc": "extensions/aiti-msg-anchor.md",
+          "title": "消息锚点横幅（aiti-msg-anchor）",
+          "heading": "aiti-msg-anchor",
+          "locale": "zh",
+          "alt": "消息锚点横幅：滚动后顶部常驻显示当前屏幕内容来自哪条用户输入",
+          "tags": [
+            "message",
+            "anchor",
+            "banner",
+            "scroll",
+            "input",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-msg-nav.png",
+      "src": "/images/zh/extensions/aiti-msg-nav.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 128,
+      "height": 456,
+      "bytes": 15244,
+      "alt": "右侧滚动导航条：到最早、上一个用户输入、下一个用户输入、到最新",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "message",
+        "nav",
+        "scroll",
+        "toolbar",
+        "wake-lock",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-msg-nav.html",
+          "doc": "extensions/aiti-msg-nav.md",
+          "title": "消息滚动导航（aiti-msg-nav）",
+          "heading": "aiti-msg-nav",
+          "locale": "zh",
+          "alt": "右侧滚动导航条：到最早、上一个用户输入、下一个用户输入、到最新",
+          "tags": [
+            "message",
+            "nav",
+            "scroll",
+            "toolbar",
+            "wake-lock",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-msg-share.png",
+      "src": "/images/zh/extensions/aiti-msg-share.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 820,
+      "height": 640,
+      "bytes": 43186,
+      "alt": "分享中心：可编辑的内容预览、页面信息与脱敏开关、保存到与分享目标",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "share",
+        "session",
+        "message",
+        "qrcode",
+        "redaction",
+        "sxcu",
+        "gitee",
+        "oss",
+        "joplin",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-msg-share.html",
+          "doc": "extensions/aiti-msg-share.md",
+          "title": "消息分享（aiti-msg-share）",
+          "heading": "aiti-msg-share",
+          "locale": "zh",
+          "alt": "分享中心：可编辑的内容预览、页面信息与脱敏开关、保存到与分享目标",
+          "tags": [
+            "share",
+            "session",
+            "message",
+            "qrcode",
+            "redaction",
+            "sxcu",
+            "gitee",
+            "oss",
+            "joplin",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-msg-smart.png",
+      "src": "/images/zh/extensions/aiti-msg-smart.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 718,
+      "height": 108,
+      "bytes": 12716,
+      "alt": "消息智能操作弹层：复制、引用、填充、新会话、分享",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "message",
+        "click",
+        "quote",
+        "smart",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-msg-smart.html",
+          "doc": "extensions/aiti-msg-smart.md",
+          "title": "消息智能（aiti-msg-smart）",
+          "heading": "aiti-msg-smart",
+          "locale": "zh",
+          "alt": "消息智能操作弹层：复制、引用、填充、新会话、分享",
+          "tags": [
+            "message",
+            "click",
+            "quote",
+            "smart",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-omp-agent.png",
+      "src": "/images/zh/extensions/aiti-omp-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 24823,
+      "alt": "Oh My Pi (omp.sh) — pi fork：新建会话里选中该后端，并展开它的模型目录",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "omp",
+        "rpc",
+        "spawn",
+        "session-backend",
+        "host-tools",
+        "login",
+        "branch",
+        "subagents",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-omp-agent.html",
+          "doc": "extensions/aiti-omp-agent.md",
+          "title": "aiti-omp-agent",
+          "heading": "aiti-omp-agent · Oh My Pi 后端",
+          "locale": "zh",
+          "alt": "Oh My Pi (omp.sh) — pi fork：新建会话里选中该后端，并展开它的模型目录",
+          "tags": [
+            "omp",
+            "rpc",
+            "spawn",
+            "session-backend",
+            "host-tools",
+            "login",
+            "branch",
+            "subagents",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-onlyoffice.png",
+      "src": "/images/zh/extensions/aiti-onlyoffice.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 840,
+      "height": 900,
+      "bytes": 75319,
+      "alt": "多编辑器「打开方式」菜单：OnlyOffice 的 Word 深度保真 provider（可设默认）与 Word 预览、SuperDoc 并存；背后是 DocumentServer 未运行时的启动引导面板",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "word",
+        "excel",
+        "powerpoint",
+        "onlyoffice",
+        "editor",
+        "docker",
+        "开发工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-onlyoffice.html",
+          "doc": "extensions/aiti-onlyoffice.md",
+          "title": "OnlyOffice 编辑（aiti-onlyoffice）",
+          "heading": "aiti-onlyoffice",
+          "locale": "zh",
+          "alt": "多编辑器「打开方式」菜单：OnlyOffice 的 Word 深度保真 provider（可设默认）与 Word 预览、SuperDoc 并存；背后是 DocumentServer 未运行时的启动引导面板",
+          "tags": [
+            "word",
+            "excel",
+            "powerpoint",
+            "onlyoffice",
+            "editor",
+            "docker",
+            "开发工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-pair.png",
+      "src": "/images/zh/extensions/aiti-pair.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 720,
+      "height": 680,
+      "bytes": 51635,
+      "alt": "设备互连面板：在线与离线设备列表、历史消息与发送框",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "pair",
+        "devices",
+        "chat",
+        "file-transfer",
+        "bridge",
+        "temporary",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-pair.html",
+          "doc": "extensions/aiti-pair.md",
+          "title": "aiti-pair（设备互连）",
+          "heading": "设备互连（aiti-pair）",
+          "locale": "zh",
+          "alt": "设备互连面板：在线与离线设备列表、历史消息与发送框",
+          "tags": [
+            "pair",
+            "devices",
+            "chat",
+            "file-transfer",
+            "bridge",
+            "temporary",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-pi-agent.png",
+      "src": "/images/zh/extensions/aiti-pi-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 24538,
+      "alt": "New pi subprocess (--mode rpc)：新建会话里选中该后端，并展开它的模型目录",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "pi",
+        "rpc",
+        "session",
+        "multi-agent",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-pi-agent.html",
+          "doc": "extensions/aiti-pi-agent.md",
+          "title": "pi 会话后端（aiti-pi-agent）",
+          "heading": "aiti-pi-agent",
+          "locale": "zh",
+          "alt": "New pi subprocess (--mode rpc)：新建会话里选中该后端，并展开它的模型目录",
+          "tags": [
+            "pi",
+            "rpc",
+            "session",
+            "multi-agent",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-proc-tree.png",
+      "src": "/images/zh/extensions/aiti-proc-tree.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 46927,
+      "alt": "子进程管理面板：wrapper 进程与会话托管形态",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "特色功能",
+        "功能全览",
+        "feature list",
+        "aiti-agent 功能",
+        "扩展清单",
+        "上游底座",
+        "自研增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-proc-tree.html",
+          "doc": "extensions/aiti-proc-tree.md",
+          "title": "aiti-proc-tree",
+          "heading": "子进程管理（aiti-proc-tree）",
+          "locale": "zh",
+          "alt": "子进程管理面板（真实功能面板）",
+          "tags": []
+        },
+        {
+          "page": "/guide/features.html",
+          "doc": "guide/features.md",
+          "title": "特色功能全览",
+          "heading": "🟢 招牌四：会话脱离服务进程运行（start detached）",
+          "locale": "zh",
+          "alt": "子进程管理面板：wrapper 进程与会话托管形态",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "特色功能",
+            "功能全览",
+            "feature list",
+            "aiti-agent 功能",
+            "扩展清单",
+            "上游底座",
+            "自研增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-prompts.png",
+      "src": "/images/zh/extensions/aiti-prompts.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 560,
+      "height": 480,
+      "bytes": 18548,
+      "alt": "导出 Prompts 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "prompt",
+        "collect",
+        "library",
+        "命令工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-prompts.html",
+          "doc": "extensions/aiti-prompts.md",
+          "title": "aiti prompt 片段收藏库（aiti-prompts）",
+          "heading": "aiti-prompts",
+          "locale": "zh",
+          "alt": "导出 Prompts 功能面板（真实界面）",
+          "tags": [
+            "prompt",
+            "collect",
+            "library",
+            "命令工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-provider-usage.png",
+      "src": "/images/zh/extensions/aiti-provider-usage.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 216287,
+      "alt": "模型额度与密钥：余额、配额与多 key 管理",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "provider",
+        "usage",
+        "quota",
+        "balance",
+        "defork",
+        "系统工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-provider-usage.html",
+          "doc": "extensions/aiti-provider-usage.md",
+          "title": "aiti-provider-usage",
+          "heading": "aiti-provider-usage",
+          "locale": "zh",
+          "alt": "模型额度与密钥：余额、配额与多 key 管理",
+          "tags": [
+            "provider",
+            "usage",
+            "quota",
+            "balance",
+            "defork",
+            "系统工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-qoder-agent.png",
+      "src": "/images/zh/extensions/aiti-qoder-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 25793,
+      "alt": "Qoder CLI：新建会话里选中该后端，并展开它的模型目录",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "qoder",
+        "qodercli",
+        "credits",
+        "wasm",
+        "multi-agent",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-qoder-agent.html",
+          "doc": "extensions/aiti-qoder-agent.md",
+          "title": "Qoder 会话后端（aiti-qoder-agent）",
+          "heading": "aiti-qoder-agent",
+          "locale": "zh",
+          "alt": "Qoder CLI：新建会话里选中该后端，并展开它的模型目录",
+          "tags": [
+            "qoder",
+            "qodercli",
+            "credits",
+            "wasm",
+            "multi-agent",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-queue-keeper.png",
+      "src": "/images/zh/extensions/aiti-queue-keeper.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 833,
+      "height": 88,
+      "bytes": 8783,
+      "alt": "队列面板：运行中会话里排队的消息，带编辑、导入导出与发送操作",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "queue",
+        "panel",
+        "drag-sort",
+        "trash",
+        "import-export",
+        "defork",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-queue-keeper.html",
+          "doc": "extensions/aiti-queue-keeper.md",
+          "title": "队列管家（aiti-queue-keeper）",
+          "heading": "aiti-queue-keeper",
+          "locale": "zh",
+          "alt": "队列面板：运行中会话里排队的消息，带编辑、导入导出与发送操作",
+          "tags": [
+            "queue",
+            "panel",
+            "drag-sort",
+            "trash",
+            "import-export",
+            "defork",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-quickstart.png",
+      "src": "/images/zh/extensions/aiti-quickstart.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 860,
+      "height": 396,
+      "bytes": 81585,
+      "alt": "新会话页的快速上手卡：选目录、发出第一条消息、@ 引用文件、切换模型与 demo 项目",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "quickstart",
+        "onboarding",
+        "guide",
+        "welcome",
+        "new-session-widgets",
+        "demo-projects",
+        "get-started",
+        "会话与项目"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-quickstart.html",
+          "doc": "extensions/aiti-quickstart.md",
+          "title": "aiti-quickstart",
+          "heading": "aiti-quickstart · 快速上手",
+          "locale": "zh",
+          "alt": "新会话页的快速上手卡：选目录、发出第一条消息、@ 引用文件、切换模型与 demo 项目",
+          "tags": [
+            "quickstart",
+            "onboarding",
+            "guide",
+            "welcome",
+            "new-session-widgets",
+            "demo-projects",
+            "get-started",
+            "会话与项目"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-recovery.png",
+      "src": "/images/zh/extensions/aiti-recovery.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 760,
+      "height": 482,
+      "bytes": 56392,
+      "alt": "重启恢复向导：上次进程中断的会话列表，可逐条恢复或丢弃",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "recovery",
+        "queue",
+        "restart",
+        "wizard",
+        "defork",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-recovery.html",
+          "doc": "extensions/aiti-recovery.md",
+          "title": "aiti-recovery",
+          "heading": "aiti-recovery",
+          "locale": "zh",
+          "alt": "重启恢复向导：上次进程中断的会话列表，可逐条恢复或丢弃",
+          "tags": [
+            "recovery",
+            "queue",
+            "restart",
+            "wizard",
+            "defork",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-search-everywhere.png",
+      "src": "/images/zh/extensions/aiti-search-everywhere.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 720,
+      "height": 520,
+      "bytes": 33570,
+      "alt": "全局搜索 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "search",
+        "quick-open",
+        "command-palette",
+        "providers",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-search-everywhere.html",
+          "doc": "extensions/aiti-search-everywhere.md",
+          "title": "全局搜索（aiti-search-everywhere）",
+          "heading": "aiti-search-everywhere",
+          "locale": "zh",
+          "alt": "全局搜索 功能面板（真实界面）",
+          "tags": [
+            "search",
+            "quick-open",
+            "command-palette",
+            "providers",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-secret-vault.png",
+      "src": "/images/zh/extensions/aiti-secret-vault.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 760,
+      "height": 560,
+      "bytes": 51581,
+      "alt": "密钥库 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "vault",
+        "secrets",
+        "security",
+        "keychain",
+        "pi-web",
+        "management",
+        "安全"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-secret-vault.html",
+          "doc": "extensions/aiti-secret-vault.md",
+          "title": "aiti-secret-vault（密钥库管理）",
+          "heading": "aiti-secret-vault（密钥库管理）",
+          "locale": "zh",
+          "alt": "密钥库 功能面板（真实界面）",
+          "tags": [
+            "vault",
+            "secrets",
+            "security",
+            "keychain",
+            "pi-web",
+            "management",
+            "安全"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-session-cards.png",
+      "src": "/images/zh/extensions/aiti-session-cards.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 560,
+      "height": 182,
+      "bytes": 16164,
+      "alt": "会话请求卡：agent 请求修改设置文件时的工具授权卡，带允许一次、总是允许与拒绝",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "session-request-card",
+        "plan-approval",
+        "ask-user",
+        "tool-auth",
+        "oauth",
+        "interaction",
+        "permission",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-session-cards.html",
+          "doc": "extensions/aiti-session-cards.md",
+          "title": "aiti-session-cards",
+          "heading": "aiti-session-cards · 会话请求卡",
+          "locale": "zh",
+          "alt": "会话请求卡：agent 请求修改设置文件时的工具授权卡，带允许一次、总是允许与拒绝",
+          "tags": [
+            "session-request-card",
+            "plan-approval",
+            "ask-user",
+            "tool-auth",
+            "oauth",
+            "interaction",
+            "permission",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-sheet-univer.png",
+      "src": "/images/zh/extensions/aiti-sheet-univer.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 212971,
+      "alt": "不离开工作台：文档、表格与邮件面板",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "excel",
+        "xlsx",
+        "spreadsheet",
+        "univer",
+        "editor",
+        "file-viewer",
+        "开发工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-sheet-univer.html",
+          "doc": "extensions/aiti-sheet-univer.md",
+          "title": "Excel 编辑器（aiti-sheet-univer）",
+          "heading": "aiti-sheet-univer",
+          "locale": "zh",
+          "alt": "不离开工作台：文档、表格与邮件面板",
+          "tags": [
+            "excel",
+            "xlsx",
+            "spreadsheet",
+            "univer",
+            "editor",
+            "file-viewer",
+            "开发工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-subagents.png",
+      "src": "/images/zh/extensions/aiti-subagents.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 260145,
+      "alt": "技能、插件与子代理",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "subagent",
+        "delegate",
+        "fleet",
+        "parallel",
+        "chain",
+        "AI 能力"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-subagents.html",
+          "doc": "extensions/aiti-subagents.md",
+          "title": "子代理（aiti-subagents）",
+          "heading": "aiti-subagents",
+          "locale": "zh",
+          "alt": "技能、插件与子代理",
+          "tags": [
+            "subagent",
+            "delegate",
+            "fleet",
+            "parallel",
+            "chain",
+            "AI 能力"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-sysmon.png",
+      "src": "/images/zh/extensions/aiti-sysmon.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 55036,
+      "alt": "系统状态 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "server",
+        "monitor",
+        "cpu",
+        "memory",
+        "disk",
+        "network",
+        "temperature",
+        "sensors",
+        "systeminformation",
+        "sidebar-dock",
+        "i18n",
+        "系统工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-sysmon.html",
+          "doc": "extensions/aiti-sysmon.md",
+          "title": "aiti-sysmon",
+          "heading": "aiti-sysmon（服务器状态查看器）",
+          "locale": "zh",
+          "alt": "系统状态 功能面板（真实界面）",
+          "tags": [
+            "server",
+            "monitor",
+            "cpu",
+            "memory",
+            "disk",
+            "network",
+            "temperature",
+            "sensors",
+            "systeminformation",
+            "sidebar-dock",
+            "i18n",
+            "系统工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-testagent-native.png",
+      "src": "/images/zh/extensions/aiti-testagent-native.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 45171,
+      "alt": "Windows 原生追踪面板：broker 在线，列出已注入的会话（pid/架构/能力）与可注入进程",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "windows",
+        "native",
+        "win32",
+        "com",
+        "detours",
+        "injection",
+        "hook",
+        "trace",
+        "hotpatch",
+        "tan",
+        "testagent-native",
+        "调试"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-testagent-native.html",
+          "doc": "extensions/aiti-testagent-native.md",
+          "title": "TestAgent Native（aiti-testagent-native）",
+          "heading": "aiti-testagent-native",
+          "locale": "zh",
+          "alt": "Windows 原生追踪面板：broker 在线，列出已注入的会话（pid/架构/能力）与可注入进程",
+          "tags": [
+            "windows",
+            "native",
+            "win32",
+            "com",
+            "detours",
+            "injection",
+            "hook",
+            "trace",
+            "hotpatch",
+            "tan",
+            "testagent-native",
+            "调试"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-testagent.png",
+      "src": "/images/zh/extensions/aiti-testagent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 74956,
+      "alt": "Java 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "java",
+        "jvm",
+        "debug",
+        "hotswap",
+        "mcp",
+        "testagent",
+        "spring-boot",
+        "solon",
+        "arthas",
+        "mock",
+        "hot-reload",
+        "tunnel"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-testagent.html",
+          "doc": "extensions/aiti-testagent.md",
+          "title": "TestAgent（aiti-testagent）",
+          "heading": "aiti-testagent",
+          "locale": "zh",
+          "alt": "Java 功能面板（真实界面）",
+          "tags": [
+            "java",
+            "jvm",
+            "debug",
+            "hotswap",
+            "mcp",
+            "testagent",
+            "spring-boot",
+            "solon",
+            "arthas",
+            "mock",
+            "hot-reload",
+            "tunnel"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-toolbox.png",
+      "src": "/images/zh/extensions/aiti-toolbox.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 840,
+      "height": 580,
+      "bytes": 23725,
+      "alt": "输入框工具箱：工具、MCP、skills、帮助点、仓库与功能",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "toolbox",
+        "tools",
+        "mcp",
+        "skills",
+        "help-points",
+        "registry",
+        "app-center",
+        "composer",
+        "聊天增强"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-toolbox.html",
+          "doc": "extensions/aiti-toolbox.md",
+          "title": "aiti-toolbox（工具箱）",
+          "heading": "工具箱（aiti-toolbox）",
+          "locale": "zh",
+          "alt": "输入框工具箱：工具、MCP、skills、帮助点、仓库与功能",
+          "tags": [
+            "toolbox",
+            "tools",
+            "mcp",
+            "skills",
+            "help-points",
+            "registry",
+            "app-center",
+            "composer",
+            "聊天增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-ui-env.png",
+      "src": "/images/zh/extensions/aiti-ui-env.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 218488,
+      "alt": "无头服务器：虚拟显示与手机访问",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "headless",
+        "xvfb",
+        "vnc",
+        "rdp",
+        "atspi",
+        "audio",
+        "pipewire",
+        "pulseaudio",
+        "display",
+        "virtual-desktop",
+        "noVNC",
+        "vnc-password"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-ui-env.html",
+          "doc": "extensions/aiti-ui-env.md",
+          "title": "UI 环境 · 桌面/无头虚拟屏（aiti-ui-env）",
+          "heading": "aiti-ui-env",
+          "locale": "zh",
+          "alt": "无头服务器：虚拟显示与手机访问",
+          "tags": [
+            "headless",
+            "xvfb",
+            "vnc",
+            "rdp",
+            "atspi",
+            "audio",
+            "pipewire",
+            "pulseaudio",
+            "display",
+            "virtual-desktop",
+            "noVNC",
+            "vnc-password"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-updater.png",
+      "src": "/images/zh/extensions/aiti-updater.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 560,
+      "height": 200,
+      "bytes": 15378,
+      "alt": "升级助手 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "upgrade",
+        "updater",
+        "version",
+        "service",
+        "systemd",
+        "prefetch",
+        "系统与管理"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-updater.html",
+          "doc": "extensions/aiti-updater.md",
+          "title": "aiti-updater（升级面板）",
+          "heading": "升级面板（aiti-updater）",
+          "locale": "zh",
+          "alt": "升级助手 功能面板（真实界面）",
+          "tags": [
+            "upgrade",
+            "updater",
+            "version",
+            "service",
+            "systemd",
+            "prefetch",
+            "系统与管理"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-word-docx-preview.png",
+      "src": "/images/zh/extensions/aiti-word-docx-preview.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 49786,
+      "alt": "Word 预览：.docx 分页渲染，含标题、表格与项目符号列表",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "word",
+        "docx",
+        "preview",
+        "docx-preview",
+        "file-viewer",
+        "开发工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-word-docx-preview.html",
+          "doc": "extensions/aiti-word-docx-preview.md",
+          "title": "Word 预览（aiti-word-docx-preview）",
+          "heading": "aiti-word-docx-preview",
+          "locale": "zh",
+          "alt": "Word 预览：.docx 分页渲染，含标题、表格与项目符号列表",
+          "tags": [
+            "word",
+            "docx",
+            "preview",
+            "docx-preview",
+            "file-viewer",
+            "开发工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-word-superdoc.png",
+      "src": "/images/zh/extensions/aiti-word-superdoc.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 840,
+      "height": 900,
+      "bytes": 60145,
+      "alt": "Word 编辑：.docx 以结构化文档打开，带编辑工具栏与保存能力",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "word",
+        "docx",
+        "editor",
+        "superdoc",
+        "prosemirror",
+        "开发工具"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-word-superdoc.html",
+          "doc": "extensions/aiti-word-superdoc.md",
+          "title": "Word 编辑（aiti-word-superdoc）",
+          "heading": "aiti-word-superdoc",
+          "locale": "zh",
+          "alt": "Word 编辑：.docx 以结构化文档打开，带编辑工具栏与保存能力",
+          "tags": [
+            "word",
+            "docx",
+            "editor",
+            "superdoc",
+            "prosemirror",
+            "开发工具"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/aiti-zcode-agent.png",
+      "src": "/images/zh/extensions/aiti-zcode-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 900,
+      "height": 170,
+      "bytes": 24740,
+      "alt": "ZCode CLI (智谱)：新建会话里选中该后端，并展开它的模型目录",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "zcode",
+        "glm",
+        "智谱",
+        "bigmodel",
+        "cli",
+        "session",
+        "multi-agent",
+        "coding-plan",
+        "多 agent 后端"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/aiti-zcode-agent.html",
+          "doc": "extensions/aiti-zcode-agent.md",
+          "title": "ZCode 会话后端（aiti-zcode-agent）",
+          "heading": "aiti-zcode-agent",
+          "locale": "zh",
+          "alt": "ZCode CLI (智谱)：新建会话里选中该后端，并展开它的模型目录",
+          "tags": [
+            "zcode",
+            "glm",
+            "智谱",
+            "bigmodel",
+            "cli",
+            "session",
+            "multi-agent",
+            "coding-plan",
+            "多 agent 后端"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/demo.png",
+      "src": "/images/zh/extensions/demo.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 400,
+      "height": 200,
+      "bytes": 16113,
+      "alt": "框架自检面板：逐个扩展点运行检查并显示 ✓ 与延迟（API、core、计数器、middleware、client、agent 工具）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "demo",
+        "framework",
+        "lazy",
+        "capability-matrix",
+        "示例"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/demo.html",
+          "doc": "extensions/demo.md",
+          "title": "Demo Extension（demo）",
+          "heading": "demo",
+          "locale": "zh",
+          "alt": "框架自检面板：逐个扩展点运行检查并显示 ✓ 与延迟（API、core、计数器、middleware、client、agent 工具）",
+          "tags": [
+            "demo",
+            "framework",
+            "lazy",
+            "capability-matrix",
+            "示例"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/service-tunnels.png",
+      "src": "/images/zh/extensions/service-tunnels.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 605,
+      "height": 900,
+      "bytes": 44400,
+      "alt": "服务端口 功能面板（真实界面）",
+      "category": "extensions",
+      "categories": [
+        "extensions"
+      ],
+      "tags": [
+        "tunnels",
+        "ports",
+        "expose",
+        "portmap",
+        "ipv6",
+        "ddns",
+        "auth",
+        "totp",
+        "biometric",
+        "doctor",
+        "inject",
+        "服务隧道"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/service-tunnels.html",
+          "doc": "extensions/service-tunnels.md",
+          "title": "service-tunnels",
+          "heading": "service-tunnels",
+          "locale": "zh",
+          "alt": "服务端口 功能面板（真实界面）",
+          "tags": [
+            "tunnels",
+            "ports",
+            "expose",
+            "portmap",
+            "ipv6",
+            "ddns",
+            "auth",
+            "totp",
+            "biometric",
+            "doctor",
+            "inject",
+            "服务隧道"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/extensions/session-manager.png",
+      "src": "/images/zh/extensions/session-manager.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 360,
+      "height": 900,
+      "bytes": 67564,
+      "alt": "All Sessions 侧栏：多工作区、多 agent 会话统一管理",
+      "category": "extensions",
+      "categories": [
+        "extensions",
+        "guide"
+      ],
+      "tags": [
+        "sessions",
+        "tag",
+        "search",
+        "archive",
+        "worktree",
+        "dock",
+        "agents",
+        "会话管理",
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "特色功能",
+        "功能全览",
+        "feature list",
+        "aiti-agent 功能"
+      ],
+      "sources": [
+        {
+          "page": "/extensions/session-manager.html",
+          "doc": "extensions/session-manager.md",
+          "title": "session-manager",
+          "heading": "session-manager",
+          "locale": "zh",
+          "alt": "All Sessions 侧栏：多个 agent 的历史会话",
+          "tags": [
+            "sessions",
+            "tag",
+            "search",
+            "archive",
+            "worktree",
+            "dock",
+            "agents",
+            "会话管理"
+          ]
+        },
+        {
+          "page": "/guide/features.html",
+          "doc": "guide/features.md",
+          "title": "特色功能全览",
+          "heading": "🟢 招牌三：多工作区并行 + 一个工作区多文件夹 + 固定常用目录",
+          "locale": "zh",
+          "alt": "All Sessions 侧栏：多工作区、多 agent 会话统一管理",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "特色功能",
+            "功能全览",
+            "feature list",
+            "aiti-agent 功能",
+            "扩展清单",
+            "上游底座",
+            "自研增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/guide/architecture.png",
+      "src": "/images/en/guide/architecture.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 194513,
+      "alt": "Session hosting: work keeps running across a service restart",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "architecture"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/architecture.html",
+          "doc": "en/guide/architecture.md",
+          "title": "Architecture",
+          "heading": "Architecture",
+          "locale": "en",
+          "alt": "Session hosting: work keeps running across a service restart",
+          "tags": [
+            "guide",
+            "architecture"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/guide/demo-gomoku.png",
+      "src": "/images/en/guide/demo-gomoku.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 211513,
+      "alt": "The gomoku demo: the board, the brief for the AI and the three-step guide",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "demo",
+        "quickstart",
+        "aiti-devtools",
+        "extension",
+        "gomoku"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/demo-projects.html",
+          "doc": "en/guide/demo-projects.md",
+          "title": "Built-in demo projects",
+          "heading": "1. Gomoku · play against the page with AI (aiti-devtools)",
+          "locale": "en",
+          "alt": "The gomoku demo: the board, the brief for the AI and the three-step guide",
+          "tags": [
+            "guide",
+            "demo",
+            "quickstart",
+            "aiti-devtools",
+            "extension",
+            "gomoku"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/guide/features-composer.png",
+      "src": "/images/en/guide/features-composer.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 202050,
+      "alt": "The parallel-work tutorial: queues, steering and the multi-folder composer workflow",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "feature list",
+        "aiti-agent features",
+        "extension list",
+        "upstream baseline",
+        "in-house enhancements"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/features.html",
+          "doc": "en/guide/features.md",
+          "title": "Features at a Glance",
+          "heading": "🟢 Signature five: the composer and message area as a \"never lost, fast to read, listenable\" workflow",
+          "locale": "en",
+          "alt": "The parallel-work tutorial: queues, steering and the multi-folder composer workflow",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "feature list",
+            "aiti-agent features",
+            "extension list",
+            "upstream baseline",
+            "in-house enhancements"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/guide/features-multi-agent.png",
+      "src": "/images/en/guide/features-multi-agent.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 183703,
+      "alt": "Histories from many agents gathered into one sidebar",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "feature list",
+        "aiti-agent features",
+        "extension list",
+        "upstream baseline",
+        "in-house enhancements"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/features.html",
+          "doc": "en/guide/features.md",
+          "title": "Features at a Glance",
+          "heading": "🟢 Signature one: every agent's history, in one sidebar",
+          "locale": "en",
+          "alt": "Histories from many agents gathered into one sidebar",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "feature list",
+            "aiti-agent features",
+            "extension list",
+            "upstream baseline",
+            "in-house enhancements"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/shared/ext-tui-panel.png",
+      "src": "/images/shared/ext-tui-panel.png",
+      "locale": "shared",
+      "format": "png",
+      "width": 920,
+      "height": 300,
+      "bytes": 15628,
+      "alt": "An extension's own TUI panel: a tic-tac-toe board rendered by xterm, human and agent alternating moves; the maximize button sits in the title bar",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "feature list",
+        "aiti-agent features",
+        "extension list",
+        "upstream baseline",
+        "in-house enhancements",
+        "特色功能",
+        "功能全览",
+        "aiti-agent 功能",
+        "扩展清单",
+        "上游底座",
+        "自研增强"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/features.html",
+          "doc": "en/guide/features.md",
+          "title": "Features at a Glance",
+          "heading": "Full support for an extension's own TUI (render / input / recovery)",
+          "locale": "en",
+          "alt": "An extension's own TUI panel: a tic-tac-toe board rendered by xterm, human and agent alternating moves; the maximize button sits in the title bar",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "feature list",
+            "aiti-agent features",
+            "extension list",
+            "upstream baseline",
+            "in-house enhancements"
+          ]
+        },
+        {
+          "page": "/guide/features.html",
+          "doc": "guide/features.md",
+          "title": "特色功能全览",
+          "heading": "扩展自定义 TUI 的完整支持（面板渲染 / 交互 / 持久）",
+          "locale": "zh",
+          "alt": "扩展自定义 TUI 面板：xterm 渲染的井字棋，人机轮流落子，右上角为浮窗的最大化按钮",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "特色功能",
+            "功能全览",
+            "feature list",
+            "aiti-agent 功能",
+            "扩展清单",
+            "上游底座",
+            "自研增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en",
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/guide/install-first-run.png",
+      "src": "/images/en/guide/install-first-run.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1080,
+      "height": 756,
+      "bytes": 45102,
+      "alt": "First-run setup: search providers when adding a model",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "install"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/install.html",
+          "doc": "en/guide/install.md",
+          "title": "Installation",
+          "heading": "Start",
+          "locale": "en",
+          "alt": "First-run setup: search providers when adding a model",
+          "tags": [
+            "guide",
+            "install"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/shared/devtools-ai-window.png",
+      "src": "/images/en/shared/devtools-ai-window.png",
+      "locale": "en",
+      "format": "png",
+      "width": 720,
+      "height": 908,
+      "bytes": 110712,
+      "alt": "The AI window (aiti cockpit): connected to the local bridge, ready to work with an agent",
+      "category": "guide",
+      "categories": [
+        "guide",
+        "products"
+      ],
+      "tags": [
+        "guide",
+        "aiti-bridge",
+        "cockpit",
+        "ai-window",
+        "product",
+        "mcp",
+        "ai-agent",
+        "aiti-devtools",
+        "inject"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/mcp/cockpit.html",
+          "doc": "en/guide/mcp/cockpit.md",
+          "title": "Universal AI window cockpit",
+          "heading": "Universal AI Window (cockpit.html)",
+          "locale": "en",
+          "alt": "The universal AI window (cockpit): the onboarding page connected to the local bridge",
+          "tags": [
+            "guide",
+            "aiti-bridge",
+            "cockpit",
+            "ai-window"
+          ]
+        },
+        {
+          "page": "/en/products/aiti-bridge.html",
+          "doc": "en/products/aiti-bridge.md",
+          "title": "aiti-bridge",
+          "heading": "aiti-bridge — the AI Agent Enablement Layer",
+          "locale": "en",
+          "alt": "The universal AI window (cockpit): connected to the local bridge",
+          "tags": [
+            "product",
+            "aiti-bridge",
+            "mcp",
+            "ai-agent"
+          ]
+        },
+        {
+          "page": "/en/products/aiti-devtools.html",
+          "doc": "en/products/aiti-devtools.md",
+          "title": "aiti-devtools",
+          "heading": "aiti-devtools — In-Page AI Debugging Assistant (the Injection Core Package)",
+          "locale": "en",
+          "alt": "The AI window (aiti cockpit): connected to the local bridge, ready to work with an agent",
+          "tags": [
+            "product",
+            "aiti-devtools",
+            "inject"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/guide/quick-start-first-chat.png",
+      "src": "/images/en/guide/quick-start-first-chat.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 187325,
+      "alt": "A first conversation: messages, tool cards and the command log",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "quick-start",
+        "pi-web",
+        "workbench"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/quick-start.html",
+          "doc": "en/guide/quick-start.md",
+          "title": "Quick Start (aiti-agent workbench)",
+          "heading": "4. Out of the box (70+ built-in extensions)",
+          "locale": "en",
+          "alt": "A first conversation: messages, tool cards and the command log",
+          "tags": [
+            "guide",
+            "quick-start",
+            "pi-web",
+            "workbench"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/guide/quick-start-main.png",
+      "src": "/images/en/guide/quick-start-main.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 192205,
+      "alt": "The new-session screen: quickstart card, composer, model and reasoning pickers",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "quick-start",
+        "pi-web",
+        "workbench"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/quick-start.html",
+          "doc": "en/guide/quick-start.md",
+          "title": "Quick Start (aiti-agent workbench)",
+          "heading": "2. Launch",
+          "locale": "en",
+          "alt": "The new-session screen: quickstart card, composer, model and reasoning pickers",
+          "tags": [
+            "guide",
+            "quick-start",
+            "pi-web",
+            "workbench"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/guide/quick-start-model-picker.png",
+      "src": "/images/en/guide/quick-start-model-picker.png",
+      "locale": "en",
+      "format": "png",
+      "width": 265,
+      "height": 460,
+      "bytes": 17408,
+      "alt": "The model picker: models grouped by provider",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "quick-start",
+        "pi-web",
+        "workbench"
+      ],
+      "sources": [
+        {
+          "page": "/en/guide/quick-start.html",
+          "doc": "en/guide/quick-start.md",
+          "title": "Quick Start (aiti-agent workbench)",
+          "heading": "3. First-run configuration",
+          "locale": "en",
+          "alt": "The model picker: models grouped by provider",
+          "tags": [
+            "guide",
+            "quick-start",
+            "pi-web",
+            "workbench"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/guide/architecture.png",
+      "src": "/images/zh/guide/architecture.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 248779,
+      "alt": "会话托管：服务重启后任务继续运行",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "architecture"
+      ],
+      "sources": [
+        {
+          "page": "/guide/architecture.html",
+          "doc": "guide/architecture.md",
+          "title": "架构",
+          "heading": "架构",
+          "locale": "zh",
+          "alt": "会话托管：服务重启后任务继续运行",
+          "tags": [
+            "guide",
+            "architecture"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/guide/demo-gomoku.png",
+      "src": "/images/zh/guide/demo-gomoku.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 235209,
+      "alt": "五子棋 demo：对弈棋盘、给 AI 的下棋简报与三步上手说明",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "demo",
+        "quickstart",
+        "aiti-devtools",
+        "extension",
+        "gomoku"
+      ],
+      "sources": [
+        {
+          "page": "/guide/demo-projects.html",
+          "doc": "guide/demo-projects.md",
+          "title": "内置 demo 项目",
+          "heading": "1. 五子棋 · 和 AI 下一盘（aiti-devtools）",
+          "locale": "zh",
+          "alt": "五子棋 demo：对弈棋盘、给 AI 的下棋简报与三步上手说明",
+          "tags": [
+            "guide",
+            "demo",
+            "quickstart",
+            "aiti-devtools",
+            "extension",
+            "gomoku"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/guide/features-composer.png",
+      "src": "/images/zh/guide/features-composer.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 219874,
+      "alt": "并行工作教程：队列、插队与多文件夹的输入框工作流",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "特色功能",
+        "功能全览",
+        "feature list",
+        "aiti-agent 功能",
+        "扩展清单",
+        "上游底座",
+        "自研增强"
+      ],
+      "sources": [
+        {
+          "page": "/guide/features.html",
+          "doc": "guide/features.md",
+          "title": "特色功能全览",
+          "heading": "🟢 招牌五：把输入框和消息区做成「不会丢、看得快、听得走」的工作流",
+          "locale": "zh",
+          "alt": "并行工作教程：队列、插队与多文件夹的输入框工作流",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "特色功能",
+            "功能全览",
+            "feature list",
+            "aiti-agent 功能",
+            "扩展清单",
+            "上游底座",
+            "自研增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/guide/features-multi-agent.png",
+      "src": "/images/zh/guide/features-multi-agent.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 214479,
+      "alt": "多个 agent 的历史会话汇入一个侧栏",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "features",
+        "overview",
+        "capabilities",
+        "特色功能",
+        "功能全览",
+        "feature list",
+        "aiti-agent 功能",
+        "扩展清单",
+        "上游底座",
+        "自研增强"
+      ],
+      "sources": [
+        {
+          "page": "/guide/features.html",
+          "doc": "guide/features.md",
+          "title": "特色功能全览",
+          "heading": "🟢 招牌一：把几十种 Agent 的历史会话全部汇进一个界面",
+          "locale": "zh",
+          "alt": "多个 agent 的历史会话汇入一个侧栏",
+          "tags": [
+            "guide",
+            "features",
+            "overview",
+            "capabilities",
+            "特色功能",
+            "功能全览",
+            "feature list",
+            "aiti-agent 功能",
+            "扩展清单",
+            "上游底座",
+            "自研增强"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/guide/install-first-run.png",
+      "src": "/images/zh/guide/install-first-run.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1080,
+      "height": 756,
+      "bytes": 45744,
+      "alt": "首启配置：添加模型的提供商搜索",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "install"
+      ],
+      "sources": [
+        {
+          "page": "/guide/install.html",
+          "doc": "guide/install.md",
+          "title": "安装",
+          "heading": "启动",
+          "locale": "zh",
+          "alt": "首启配置：添加模型的提供商搜索",
+          "tags": [
+            "guide",
+            "install"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/shared/devtools-ai-window.png",
+      "src": "/images/zh/shared/devtools-ai-window.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 400,
+      "height": 578,
+      "bytes": 81661,
+      "alt": "AI 窗口（aiti cockpit）：已连接本地桥，可直接与 agent 协作",
+      "category": "guide",
+      "categories": [
+        "guide",
+        "products"
+      ],
+      "tags": [
+        "guide",
+        "aiti-bridge",
+        "cockpit",
+        "ai-window",
+        "product",
+        "mcp",
+        "ai-agent",
+        "aiti-devtools",
+        "inject"
+      ],
+      "sources": [
+        {
+          "page": "/guide/mcp/cockpit.html",
+          "doc": "guide/mcp/cockpit.md",
+          "title": "通用 AI 窗口 cockpit",
+          "heading": "通用 AI 窗口（cockpit.html）",
+          "locale": "zh",
+          "alt": "通用 AI 窗口（cockpit）：已连接本地桥的引导页",
+          "tags": [
+            "guide",
+            "aiti-bridge",
+            "cockpit",
+            "ai-window"
+          ]
+        },
+        {
+          "page": "/products/aiti-bridge.html",
+          "doc": "products/aiti-bridge.md",
+          "title": "aiti-bridge",
+          "heading": "aiti-bridge — AI agent 改造层",
+          "locale": "zh",
+          "alt": "通用 AI 窗口（cockpit）：已连接本地桥",
+          "tags": [
+            "product",
+            "aiti-bridge",
+            "mcp",
+            "ai-agent"
+          ]
+        },
+        {
+          "page": "/products/aiti-devtools.html",
+          "doc": "products/aiti-devtools.md",
+          "title": "aiti-devtools",
+          "heading": "aiti-devtools — 页面内 AI 调试助手（注入核心包）",
+          "locale": "zh",
+          "alt": "AI 窗口（aiti cockpit）：已连接本地桥，可直接与 agent 协作",
+          "tags": [
+            "product",
+            "aiti-devtools",
+            "inject"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/guide/quick-start-first-chat.png",
+      "src": "/images/zh/guide/quick-start-first-chat.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 229360,
+      "alt": "首轮对话：消息、工具卡与命令日志",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "quick-start",
+        "pi-web",
+        "workbench"
+      ],
+      "sources": [
+        {
+          "page": "/guide/quick-start.html",
+          "doc": "guide/quick-start.md",
+          "title": "快速开始（aiti-agent 工作台）",
+          "heading": "4. 开箱即用（70+ 内置扩展）",
+          "locale": "zh",
+          "alt": "首轮对话：消息、工具卡与命令日志",
+          "tags": [
+            "guide",
+            "quick-start",
+            "pi-web",
+            "workbench"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/guide/quick-start-main.png",
+      "src": "/images/zh/guide/quick-start-main.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 219207,
+      "alt": "新建会话主界面：快速上手卡、输入框与模型/推理选择",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "quick-start",
+        "pi-web",
+        "workbench"
+      ],
+      "sources": [
+        {
+          "page": "/guide/quick-start.html",
+          "doc": "guide/quick-start.md",
+          "title": "快速开始（aiti-agent 工作台）",
+          "heading": "2. 启动",
+          "locale": "zh",
+          "alt": "新建会话主界面：快速上手卡、输入框与模型/推理选择",
+          "tags": [
+            "guide",
+            "quick-start",
+            "pi-web",
+            "workbench"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/guide/quick-start-model-picker.png",
+      "src": "/images/zh/guide/quick-start-model-picker.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 265,
+      "height": 460,
+      "bytes": 16147,
+      "alt": "模型选择器：按服务商分组的模型列表",
+      "category": "guide",
+      "categories": [
+        "guide"
+      ],
+      "tags": [
+        "guide",
+        "quick-start",
+        "pi-web",
+        "workbench"
+      ],
+      "sources": [
+        {
+          "page": "/guide/quick-start.html",
+          "doc": "guide/quick-start.md",
+          "title": "快速开始（aiti-agent 工作台）",
+          "heading": "3. 首启配置",
+          "locale": "zh",
+          "alt": "模型选择器：按服务商分组的模型列表",
+          "tags": [
+            "guide",
+            "quick-start",
+            "pi-web",
+            "workbench"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/en/home/hero.png",
+      "src": "/images/en/home/hero.png",
+      "locale": "en",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 193034,
+      "alt": "The aiti-agent workbench: sessions and files on the left, the conversation in the middle, the extension toolbar on top",
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "tags": [
+        "self-hosted",
+        "AI workbench",
+        "aiti-agent",
+        "pi-web",
+        "pi web ui",
+        "multi-agent",
+        "model aggregation",
+        "multi-key rotation",
+        "IM remote control",
+        "terminal",
+        "VNC",
+        "RDP"
+      ],
+      "sources": [
+        {
+          "page": "/en/",
+          "doc": "en/README.md",
+          "title": "Self-Hosted AI Dev Workbench · Enhanced pi-web",
+          "heading": "",
+          "locale": "en",
+          "alt": "The aiti-agent workbench: sessions and files on the left, the conversation in the middle, the extension toolbar on top",
+          "tags": [
+            "self-hosted",
+            "AI workbench",
+            "aiti-agent",
+            "pi-web",
+            "pi web ui",
+            "multi-agent",
+            "model aggregation",
+            "multi-key rotation",
+            "IM remote control",
+            "terminal",
+            "VNC",
+            "RDP"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "en"
+      ],
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "/images/zh/home/hero.png",
+      "src": "/images/zh/home/hero.png",
+      "locale": "zh",
+      "format": "png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 222497,
+      "alt": "aiti-agent 工作台全貌：左侧会话与文件、中间对话、顶部扩展工具条",
+      "category": "other",
+      "categories": [
+        "other"
+      ],
+      "tags": [
+        "自托管",
+        "AI 工作台",
+        "aiti-agent",
+        "pi-web",
+        "pi web ui",
+        "多 agent",
+        "AI 脱敏",
+        "密钥脱敏",
+        "API key 保护",
+        "模型聚合",
+        "多 key 轮转",
+        "IM 遥控"
+      ],
+      "sources": [
+        {
+          "page": "/",
+          "doc": "README.md",
+          "title": "自托管 AI 开发工作台 · pi-web 增强发行版",
+          "heading": "",
+          "locale": "zh",
+          "alt": "aiti-agent 工作台全貌：左侧会话与文件、中间对话、顶部扩展工具条",
+          "tags": [
+            "自托管",
+            "AI 工作台",
+            "aiti-agent",
+            "pi-web",
+            "pi web ui",
+            "多 agent",
+            "AI 脱敏",
+            "密钥脱敏",
+            "API key 保护",
+            "模型聚合",
+            "多 key 轮转",
+            "IM 遥控"
+          ]
+        }
+      ],
+      "availableLocales": [
+        "zh"
+      ],
+      "featured": false,
+      "hidden": false
+    }
+  ]
+}

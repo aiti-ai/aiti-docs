@@ -1,0 +1,1 @@
+var e=`/images/zh/extensions/aiti-proc-tree.png`;export{e as t};
