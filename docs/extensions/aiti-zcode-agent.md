@@ -71,14 +71,14 @@ ext:
 | setPermissionMode | ✅ | app-server 即时生效 |
 | queueManage / respondInteraction | ✅ | ExitPlanMode、AskUserQuestion 反向请求卡 |
 | respondProviderHeaders | ✅ | provider_headers 验证码卡（见下「验证码桥」） |
-| getUsage / listModels | ✅ | 动态模型目录（coding-plan=桌面刷新副本；基础通道=注册表启用集） |
+| getUsage / listModels | ✅ | 动态模型目录（桌面 resolver 同款：模板 id × enabled 过滤 ∪ 注册表新增） |
 | fileAttachments | ✅ | app-server v4 attachment 上传 |
 | fork | ✅ | 仅 app-server（见「fork 能力」节） |
 | getTools / getCommands | ❌ | 内置工具集固定；commands list P2 |
 
 ## 模型目录
 
-目录源按通道分型（`buildZcodeCatalogRefs`，zai 通道同构）：**coding-plan 通道 = 桌面端刷新副本**（`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json`，桌面经 CDN lease 自动下载刷新——桌面套餐选择器渲染的就是它，智谱上新即出现）> 注册表 > seed；**基础通道 = 注册表启用集**（`~/.zcode/v2/config.json` 的 models 表 = 桌面里启用的型号；厂商全量 standard 表不进选择器，未启用的老型号不展示）> 刷新副本（仅无桌面注册表的 headless 机器兜底）> seed。模型通道决定凭据链（bigmodel/zai 两套 OAuth token 分离）与端点（`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`）。
+与桌面端 resolver 同款语义（`buildZcodeCatalogRefs`，已对照 4.2.1 app bundle 核验）：**型号宇宙 = 刷新副本的模板 id（按同文件 `templateModelRules` 的 enabled 开关过滤——rev 53 里 bigmodel-standard-api 25 条中 22 条显式禁用，未启用的老型号不进选择器）++ 注册表新增**（`~/.zcode/v2/config.json` 里桌面知道而模板没有的型号，作为个人新增追加在 builtin 之后）；刷新副本（`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json`，桌面 CDN lease 自动刷新）缺失时回落注册表，再回落 seed 三档。coding-plan 与基础通道同一套规则。模型通道决定凭据链（bigmodel/zai 两套 OAuth token 分离）与端点（`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`）。
 
 ## 功能管理（extman features）
 
