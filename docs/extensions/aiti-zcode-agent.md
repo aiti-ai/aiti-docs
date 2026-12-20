@@ -29,7 +29,7 @@ ext:
 
 > ❝ **GLM 套餐在哪儿跑，面板就在哪儿看。** ❞
 
-![ZCode CLI (智谱)：新建会话里选中该后端，并展开它的模型目录](/images/zh/extensions/aiti-zcode-agent.png)
+![ZCode CLI（智谱）：新建会话里选中该后端，并展开它的模型目录（GLM-5.4 过滤视图——zcode 自有目录与 gateway 分组均提供 GLM-5.4）](/images/zh/extensions/aiti-zcode-agent.png)
 
 
 智谱 ZCode 会话后端：驱动 ZCode 官方 CLI（桌面端 AppImage 内嵌的 `resources/glm/zcode.cjs`，node 直接跑），接入 All Sessions 多 agent 前端。编程套餐额度仅限官方工具白名单（Claude Code/Codex/ZCode/…）——**借道官方 CLI 本体 = 合规吃套餐**；所有 HTTP 调用（UA/指纹/工具定义）由官方 CLI 构造，扩展只做协议层驱动。
@@ -40,7 +40,7 @@ ext:
 - **app-server（默认）**：长驻 ZCode Protocol（桌面端同款 NDJSON stdio）——流式打字机 / 原生工具卡 / steer 注入 / 热切模型 / 权限模式即时生效 / 文件附件 v4 上传，省每轮 ~5-6s 冷启动
 - **oneshot（兜底档）**：`node zcode.cjs --json --mode M [--resume sess_xxx] --prompt <text>` 每轮单发 + `--resume` 续聊
 - `--json` 为**单个 pretty JSON 对象**（exit 0 全量打印）：`{sessionId, traceId, turnId, response, usage{...}, projection{contextWindow}}`
-- **3.17+ CLI 启动闸**：CLI 新增 `prepareCliProviderRuntimeEnv`（tui/app-server/login 无 builtin provider config 即崩）——扩展 `providerRuntimeEnv()` 注入 `ZCODE_BUILTIN_PROVIDER_CONFIG_FILE`（runtime 同包 `resources/config/provider/zcode-builtin.json` 优先，回退桌面刷新副本）+ `ZCODE_PERSONAL_PROVIDER_CONFIG_FILE`（`~/.zcode/v2/provider_config.json`），buildTurnEnv 与受控登录 driver 同闸；AppImage glm-only 解压补提 `resources/config/*`
+- **3.17+ CLI 启动闸**：CLI 新增 `prepareCliProviderRuntimeEnv`（tui/app-server/login 无 builtin provider config 即崩）——扩展 `providerRuntimeEnv()` 注入 `ZCODE_BUILTIN_PROVIDER_CONFIG_FILE`（runtime 同包 `resources/config/provider/zcode-builtin.json` 与桌面刷新副本 `~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json` **按 revision 取新者**——桌面经 CDN lease 持续刷新副本，同包文件随 AppImage 老化，2026-12-20 实测 rev 44 vs 52）+ `ZCODE_PERSONAL_PROVIDER_CONFIG_FILE`（`~/.zcode/v2/provider_config.json`），buildTurnEnv 与受控登录 driver 同闸；AppImage glm-only 解压补提 `resources/config/*`
 - 懒持久化：`sess_xxx` 首轮后可知 → `session_backend_ready` 换绑 `zcode:sess_xxx`（core 双注册 handle + 站位文件跟随迁移）
 - 站位命名：接管时写入真实标题（session-manager open-live 传 meta.name）；新会话首轮换绑后取首条 user 消息截断（core 通用）；刷新不丢
 - 历史回放：resume 时经 All Sessions 服务出口（session-manager `services.sessions`）回填 liveHistory——zcode 存储的唯一读取实现在 session-manager `lib/agents/zcode.ts`，本扩展不自建读取；结构化工具行（IndexedMessage.tool）回放成 **pi 原生形状**（assistant.toolCall 块 + toolResult 消息按 toolCallId 配对）→ 前端按 pi 自家工具卡片渲染，不再退化 `🛠 {json}` 文本（2026-09-07）
@@ -71,14 +71,14 @@ ext:
 | setPermissionMode | ✅ | app-server 即时生效 |
 | queueManage / respondInteraction | ✅ | ExitPlanMode、AskUserQuestion 反向请求卡 |
 | respondProviderHeaders | ✅ | provider_headers 验证码卡（见下「验证码桥」） |
-| getUsage / listModels | ✅ | 动态模型目录（桌面端注册表优先） |
+| getUsage / listModels | ✅ | 动态模型目录（桌面端刷新副本 > 注册表 > seed） |
 | fileAttachments | ✅ | app-server v4 attachment 上传 |
 | fork | ✅ | 仅 app-server（见「fork 能力」节） |
 | getTools / getCommands | ❌ | 内置工具集固定；commands list P2 |
 
 ## 模型目录
 
-`bigmodel/GLM-5.3-Flash`（默认）、`bigmodel/GLM-5.3`、`bigmodel/GLM-5-Turbo`（seed 兜底三档）；目录以**桌面端注册表动态为准**（`buildZcodeCatalogRefs`），zai 通道同构。模型通道决定凭据链（bigmodel/zai 两套 OAuth token 分离）与端点（`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`）。
+目录源优先级（`buildZcodeCatalogRefs`，zai 通道同构）：**桌面端刷新副本**（`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json`，桌面经 CDN lease 自动下载刷新，智谱上新模型即出现）> 桌面端注册表（`~/.zcode/v2/config.json`，仅在登录/设置等 provider-upsert 事件时重写，会滞后）> seed 兜底三档。模型通道决定凭据链（bigmodel/zai 两套 OAuth token 分离）与端点（`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`）。
 
 ## 功能管理（extman features）
 

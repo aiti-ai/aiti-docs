@@ -8,7 +8,7 @@ description: Driven by Zhipu ZCode (CLI runtime embedded in the desktop AppImage
 
 > ❝ **Where the GLM plan runs, that's where the panel watches it.** ❞
 
-![ZCode CLI (智谱): the backend selected in a new session with its model catalog open](/images/en/extensions/aiti-zcode-agent.png)
+![ZCode CLI (智谱): the backend selected in a new session with its model catalog open (filtered to GLM-5.4 — both the zcode's own catalog and the gateway group offer it)](/images/en/extensions/aiti-zcode-agent.png)
 
 
 Zhipu ZCode session backend: drives the official ZCode CLI (`resources/glm/zcode.cjs` embedded in the desktop AppImage, run directly with node) and plugs into the All Sessions multi-agent frontend. Coding plan quota is restricted to the official tool whitelist (Claude Code/Codex/ZCode/…) — **going through the official CLI itself = consuming the plan compliantly**; all HTTP calls (UA/fingerprint/tool definitions) are constructed by the official CLI, and this extension only does protocol-level driving.
@@ -19,7 +19,7 @@ Zhipu ZCode session backend: drives the official ZCode CLI (`resources/glm/zcode
 - **app-server (default)**: resident ZCode Protocol (the same NDJSON stdio as the desktop app) — streaming typewriter / native tool cards / steer injection / hot model switching / permission mode taking effect immediately / v4 file attachment upload, saving the ~5-6s cold start per turn
 - **oneshot (fallback tier)**: `node zcode.cjs --json --mode M [--resume sess_xxx] --prompt <text>` one-shot per turn + `--resume` to continue a conversation
 - `--json` outputs a **single pretty-printed JSON object** (printed in full on exit 0): `{sessionId, traceId, turnId, response, usage{...}, projection{contextWindow}}`
-- **3.17+ CLI startup gate**: the CLI added `prepareCliProviderRuntimeEnv` (tui/app-server/login crash without a builtin provider config) — the extension's `providerRuntimeEnv()` injects `ZCODE_BUILTIN_PROVIDER_CONFIG_FILE` (preferring `resources/config/provider/zcode-builtin.json` shipped in the same runtime package, falling back to the desktop-refreshed copy) + `ZCODE_PERSONAL_PROVIDER_CONFIG_FILE` (`~/.zcode/v2/provider_config.json`); buildTurnEnv and the controlled-login driver apply the same gate; AppImage glm-only extraction additionally pulls `resources/config/*`
+- **3.17+ CLI startup gate**: the CLI added `prepareCliProviderRuntimeEnv` (tui/app-server/login crash without a builtin provider config) — the extension's `providerRuntimeEnv()` injects `ZCODE_BUILTIN_PROVIDER_CONFIG_FILE` (the runtime-bundled `resources/config/provider/zcode-builtin.json` vs the desktop-refreshed copy at `~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json` — **whichever has the higher revision wins**; the desktop keeps the refreshed copy current via a CDN lease while the bundled copy ages with the AppImage, field-tested 2026-12-20: rev 44 vs 52) + `ZCODE_PERSONAL_PROVIDER_CONFIG_FILE` (`~/.zcode/v2/provider_config.json`); buildTurnEnv and the controlled-login driver apply the same gate; AppImage glm-only extraction additionally pulls `resources/config/*`
 - Lazy persistence: `sess_xxx` only becomes known after the first turn → `session_backend_ready` rebinds to `zcode:sess_xxx` (core's dual-registered handle + placeholder file migrate along)
 - Placeholder naming: the real title is written on takeover (session-manager open-live passes meta.name); for new sessions, after the first-turn rebind it takes the truncated first user message (generic core behavior); survives refresh
 - History replay: on resume, liveHistory is backfilled via the All Sessions service outlet (session-manager `services.sessions`) — the only reader for zcode storage lives in session-manager `lib/agents/zcode.ts`, and this extension does not build its own reader; structured tool rows (IndexedMessage.tool) are replayed into **pi-native shape** (assistant.toolCall blocks + toolResult messages paired by toolCallId) → the frontend renders them with pi's own tool cards instead of degrading to `🛠 {json}` text (2026-09-07)
@@ -50,14 +50,14 @@ Zhipu ZCode session backend: drives the official ZCode CLI (`resources/glm/zcode
 | setPermissionMode | ✅ | takes effect immediately on app-server |
 | queueManage / respondInteraction | ✅ | ExitPlanMode and AskUserQuestion reverse request cards |
 | respondProviderHeaders | ✅ | provider_headers captcha card (see the Captcha Bridge section below) |
-| getUsage / listModels | ✅ | dynamic model catalog (desktop registry preferred) |
+| getUsage / listModels | ✅ | dynamic model catalog (desktop refreshed copy > registry > seed) |
 | fileAttachments | ✅ | app-server v4 attachment upload |
 | fork | ✅ | app-server only (see the Fork Capability section) |
 | getTools / getCommands | ❌ | builtin tool set is fixed; commands list is P2 |
 
 ## Model catalog
 
-`bigmodel/GLM-5.3-Flash` (default), `bigmodel/GLM-5.3`, `bigmodel/GLM-5-Turbo` (three seed fallback tiers); the catalog defers to the **desktop registry dynamically** (`buildZcodeCatalogRefs`), with the zai channel sharing the same structure. The model channel determines the credential chain (bigmodel/zai use two separate OAuth tokens) and the endpoint (`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`).
+Catalog source priority (`buildZcodeCatalogRefs`, the zai channel is symmetric): **desktop-refreshed copy** (`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json` — downloaded and kept current automatically by the desktop's CDN lease, so newly released Zhipu models appear without waiting) > desktop registry (`~/.zcode/v2/config.json` — only rewritten on provider-upsert events like login/settings, so it lags behind) > three seed fallback tiers. The model channel determines the credential chain (bigmodel/zai use two separate OAuth tokens) and the endpoint (`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`).
 
 ## Feature management (extman features)
 
