@@ -8,6 +8,7 @@
 //   node tools/sync-desktop.mjs --latest                     # latest GitHub release
 //   node tools/sync-desktop.mjs --tag pi-web-desktop-v0.1.0  # a specific release
 //   node tools/sync-desktop.mjs --latest --out /tmp/desktop.json --dist
+//   node tools/sync-desktop.mjs --latest --check   # exit 1 when the public copy is stale
 //
 // Env: GITHUB_TOKEN (optional, raises GitHub API limits),
 //      AITI_RELEASE_REPO (default aiti-ai/aiti-ai).
@@ -81,6 +82,25 @@ async function main() {
   }
 
   const out = opt("--out") || join(PUBLIC_DIR, "desktop.json");
+  if (has("--check")) {
+    // Same document, any key order: this guards against a release whose
+    // assets were re-uploaded (same tag, new sha256) while aiti.pw kept the
+    // old copy - the update center then rejects every download.
+    const stable = (value) => {
+      if (Array.isArray(value)) return value.map(stable);
+      if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stable(value[key])]));
+      return value;
+    };
+    let current = null;
+    try { current = JSON.parse(readFileSync(out, "utf8")); } catch { /* missing counts as stale */ }
+    if (JSON.stringify(stable(current)) !== JSON.stringify(stable(manifest))) {
+      console.error(`desktop.json is stale: ${out} does not match ${source}`);
+      console.error("run: node tools/sync-desktop.mjs " + args.filter((arg) => arg !== "--check").join(" "));
+      process.exit(1);
+    }
+    console.log(`desktop.json is in sync with ${source}`);
+    return;
+  }
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`desktop.json <- ${source} (${Object.keys(manifest.channels).length} channel(s))`);

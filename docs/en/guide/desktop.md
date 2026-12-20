@@ -95,6 +95,31 @@ usr/lib/pi-web-desktop/aiti-desktop-widget --app usr/lib/pi-web-desktop/app.json
 2. No usable instance → it starts one with the machine's Bun or Node (port 30141 by default), or guides you through installing pi-web
 3. The window then shows the usual pi-web page; closing can hide to the tray and a second launch reuses the open window
 
+
+## Launcher console
+
+The main window is the launcher: runtime and pi-web versions plus the device name at the top, five blocks below.
+
+| Area | What it does |
+|---|---|
+| Service | Local pi-web status, port and PID; start / stop / restart / open; log tail (refresh, copy) |
+| Instances | Add, edit, remove, enter and stop local or remote instances; running instances are detected |
+| Updates | Launcher / shell / pi-web version comparison; check, download + sha256 verify, apply; stable / next channel |
+| Doctor | One click checks runtime, pi-web, port, state directory, app.json, desktop version, network and login autostart; each row has a fix and the report can be copied |
+| Settings | Runtime preference, default port, start at login, update channel, language, device name |
+
+- With no Node/Bun, the Doctor runtime row becomes an install guide: automatic where it can, a command where elevation is needed.
+- Start at login starts the local server only, never a window.
+- The device name shows up as `desktop@hostname` (the prefix is editable) in the device-pair list.
+- Installs and updates appear at the top with progress, log and a Cancel button.
+
+## Tray
+
+Right-click the tray icon: Show / Hide, Launcher, Start server / Stop server / Restart server, Check updates, Quit.
+Labels follow the system language (`app.json` carries the dictionaries).
+
+Started from the desktop menu, closing the window only hides to the tray and the server keeps running; the tray's Quit really ends it. The service items are executed by the launcher - the shell never kills processes itself.
+
 ## Updates
 
 The desktop app and the pi-web server **update independently**, with no shared version:
@@ -146,3 +171,7 @@ Sessions and configuration do not live in the install directory, so uninstalling
 - **The tray icon is gone**: Linux needs `libayatana-appindicator3`, or the desktop environment hides the tray.
 - **I want to connect to a remote pi-web**: `pi-web-desktop --url https://your-host/` (a non-local address enables remote mode with reduced capabilities).
 - **Where are the logs**: `<state>/logs/`. On Linux `~/.local/state/pi-web-desktop`, macOS `~/Library/Application Support/pi-web-desktop`, Windows `%LOCALAPPDATA%\pi-web-desktop`.
+- **Update download fails (sha256 mismatch)**: the published manifest does not match the assets on GitHub (they were re-uploaded). Check again; if it persists, install manually from [GitHub Releases](https://github.com/aiti-ai/aiti-ai/releases).
+- **Port already in use**: the Doctor's "Server port" row names the process; change the default port or stop it.
+- **I want a detailed report**: Doctor → "Copy report" produces a redacted Markdown summary.
+

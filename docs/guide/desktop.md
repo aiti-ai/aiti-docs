@@ -93,6 +93,32 @@ usr/lib/pi-web-desktop/aiti-desktop-widget --app usr/lib/pi-web-desktop/app.json
 2. 没有可用实例 → 用本机的 Bun 或 Node 拉起一个（默认端口 30141）；缺少 pi-web 时引导安装
 3. 窗口打开后就是平常的 pi-web 页面；关窗可以退到托盘，再次启动会复用已有窗口
 
+
+## 启动器控制台
+
+主窗口是启动器：顶部是运行时与 pi-web 版本、设备名，下面分五块。
+
+| 区 | 能做什么 |
+|---|---|
+| 服务 | 本机 pi-web 的运行状态、端口、PID；启动 / 停止 / 重启 / 打开；日志尾部（刷新、复制） |
+| 实例 | 本地与远程实例的增删改、进入、停止；自动发现正在运行的实例 |
+| 更新 | 启动器 / 窗口壳 / pi-web 的版本对照；检查、下载并校验（sha256）、应用；stable / next 通道 |
+| Doctor | 一键检查运行时、pi-web、端口、状态目录、app.json、桌面版本、网络、开机自启；每项带修复入口，可复制报告 |
+| 设置 | 运行时偏好、默认端口、开机自启、更新通道、语言、设备名 |
+
+- 缺少 Node/Bun 时，Doctor 的运行时项变成安装引导：能自动下载的自动装，需要提权的只给命令。
+- 开机自启只启动本机服务，不打开窗口。
+- 设备名会显示成 `desktop@主机名`（前缀可改），出现在设备互连的设备列表里。
+- 安装、更新这类长任务在顶部显示进度、日志与「取消」。
+
+## 托盘
+
+右键托盘图标：显示 / 隐藏、启动器、启动服务 / 停止服务 / 重启服务、检查更新、退出。
+文案跟随系统语言（`app.json` 提供中英文字典）。
+
+从桌面菜单启动时，关闭窗口只是隐藏到托盘，服务继续运行；托盘「退出」才是真正结束。
+服务项由启动器执行，窗口壳不直接杀进程。
+
 ## 更新
 
 桌面端和 pi-web 服务**独立更新**，互不绑定版本：
@@ -144,3 +170,7 @@ pi-web-desktop --update-apply    # 应用（能自动的自动，其余给出命
 - **托盘图标不见了**：Linux 需要 `libayatana-appindicator3`，或者托盘被桌面环境隐藏了。
 - **想连远程 pi-web**：`pi-web-desktop --url https://your-host/`（非本机地址自动进入远程模式，能力受限）。
 - **日志在哪**：`<state>/logs/`。Linux 是 `~/.local/state/pi-web-desktop`，macOS 是 `~/Library/Application Support/pi-web-desktop`，Windows 是 `%LOCALAPPDATA%\pi-web-desktop`。
+- **更新下载失败（sha256 不匹配）**：发布清单与 GitHub 上的资产不一致（资产被重传过）。重新检查更新；仍失败就到 [GitHub Releases](https://github.com/aiti-ai/aiti-ai/releases) 手动安装。
+- **端口被占用**：Doctor 的「服务端口」会指出占用者；换默认端口或停掉那个进程。
+- **想要更详细的报告**：Doctor →「复制报告」，生成脱敏的 Markdown。
+
