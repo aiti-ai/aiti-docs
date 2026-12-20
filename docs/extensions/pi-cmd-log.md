@@ -4,8 +4,8 @@ icon: 📜
 ext:
   id: pi-cmd-log
   name: pi-cmd-log 命令全量日志
-  description: 给 pi 编码代理加命令全量日志——tee 捕获被过滤命令丢弃的输出（每条管道只拦第一个）、保留命令自己重定向到文件的输出（> log / 2>&1，含 cd 后的相对路径）、持久化 pi 截断的长输出 temp file、按会话索引、cmd_log_list 工具列出捕获文件；过滤命令白名单可配置；被 aiti-cmd-log 查看器消费
-  descriptionEn: "Full command output logging for the pi coding agent — tee-captures the stream before the first filter of each pipeline, keeps the files a command redirects its own output into (> log, 2>&1; relative paths after a cd), persists pi's truncation temp files, indexes per session, and a cmd_log_list tool to locate captured outputs. Configurable filter whitelist. Consumed by the aiti-cmd-log viewer. A pi package."
+  description: 给 pi 编码代理加命令全量日志——tee 捕获被过滤命令丢弃的输出（每条管道只拦第一个）、保留命令自己重定向到文件的输出（> log / 2>&1，含 cd 后的相对路径）、持久化 pi 截断的长输出 temp file、按会话索引、cmd_log_list 工具列出捕获文件；过滤命令白名单可配置；被 aiti-cmd-log 查看器消费；/cmd-log TUI 命令可浏览、跟随与打开日志
+  descriptionEn: "Full command output logging for the pi coding agent — tee-captures the stream before the first filter of each pipeline, keeps the files a command redirects its own output into (> log, 2>&1; relative paths after a cd), persists pi's truncation temp files, indexes per session, and a cmd_log_list tool to locate captured outputs. Configurable filter whitelist. Consumed by the aiti-cmd-log viewer. A /cmd-log TUI command browses, follows and opens them. A pi package."
   soul: AI 看到的只是 tail 的尾巴；全量在这里。
   soulEn: "The model sees tail's tail; the full stream lives here."
   type: pi-plugin
@@ -57,9 +57,25 @@ pi 插件，零侵入记录 bash 工具调用的**完整输出**。AI 看到的�
 - **`cmd_log_list` 工具**：列出本会话已捕获的 bash 输出（完成 + 运行中）及磁盘路径；
   AI 用自己的文件读取工具打开。日志头的分隔线已说明如何解析，无需额外 read 工具。
 
-改写用 unbash 真解析，保守策略：heredoc / 进程替换 / `|&` / 管道头即过滤命令 /
+改写用 unbash 真解析，保守策略：进程替换 / `|&` / 管道头即过滤命令 /
 带赋值或重定向前缀的段 / 残缺命令一律不改写（仅索引记录，`wrapped === command` 可识别）；
-**命令替换与反引号已支持**（unbash 给出绝对位置）。
+**命令替换与反引号已支持**（unbash 给出绝对位置）。**heredoc 也已支持**：
+tee 只在插入点位于 heredoc 流之外时插入（第一个 body 之前或最后一个定界符之后），
+会落进 heredoc 内容的插入仍然放弃。
+
+## `/cmd-log`（TUI 命令）
+
+AI 有 `cmd_log_list` 工具，终端里的人有 `/cmd-log`：
+
+- `/cmd-log`：先选条目，再选动作（跟随 / 编辑器打开 / 显示路径）
+- `/cmd-log list [n]`：最近 n 条纯文本（默认 20）
+- `/cmd-log tail [n]`：全屏跟随视图，由 fs.watch 文件变化事件驱动（无轮询），上下键回看，`r` 刷新，`q`/Esc 关闭
+- `/cmd-log open [n]`：在 `$EDITOR` 打开（超过 2 MiB 只读最后 2 MiB，并注明）
+- `/cmd-log path [n]`：显示该条的磁盘路径
+- `<n>` = 列表中的 `#index`，省略 = 最新一条
+- 参数自动补全：输入 `/cmd-log ` 即列出子命令及说明
+
+pi-web 会话里同一份数据由 [aiti-cmd-log](aiti-cmd-log.md) 查看器消费；`/cmd-log` 在任何 pi 运行的地方都可用（包括纯 SSH 终端）。
 
 ## 安装
 

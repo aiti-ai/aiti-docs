@@ -70,7 +70,7 @@ opt-out：`<configDir>/plugin-provision.json` → `{"disabled": true}` 或
 
 ## 集成关系
 
-- **pi-cmd-log**：数据之源（tee 捕获 / 重定向捕获 / 截断转存 / 会话索引 / cmd_log_list 工具）；
+- **pi-cmd-log**：数据之源（tee 捕获 / 重定向捕获 / 截断转存 / 会话索引 / cmd_log_list 工具，以及 /cmd-log TUI 命令）；
 - **aiti-cmd**：running 行按钮经 `aiti-cmd-log.openFullLog` 客户端服务打开跟随窗；
   运行中命令的 full-log API 与实时帧由 aiti-cmd 承载（分段数据含 `segments`）；
 - **捕获配置**：`GET/POST /api/extensions/aiti-cmd-log/capture-commands` 读写

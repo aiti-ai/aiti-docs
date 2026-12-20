@@ -73,7 +73,7 @@ does not include this extension (not in the default bundle yet).
 ## Integrations
 
 - **pi-cmd-log**: the data source (tee capture / truncation persistence /
-  session index / cmd_log_list tool);
+  session index / cmd_log_list tool, plus the /cmd-log TUI command);
 - **aiti-cmd**: running rows open the follow window via the
   `aiti-cmd-log.openFullLog` client service; the full-log API and live frames
   for running commands are served by aiti-cmd (window data carries

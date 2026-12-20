@@ -1,7 +1,7 @@
 ---
 title: pi-cmd-log
 icon: 📜
-description: Full command output logging for the pi coding agent — tee-captures the stream before the first filter of each pipeline, persists pi's truncation temp files, indexes per session, and a cmd_log_list tool to locate captured outputs. Configurable filter whitelist. Consumed by the aiti-cmd-log viewer. A pi package.
+description: Full command output logging for the pi coding agent — tee-captures the stream before the first filter of each pipeline, persists pi's truncation temp files, indexes per session, and a cmd_log_list tool to locate captured outputs. Configurable filter whitelist. Consumed by the aiti-cmd-log viewer; a /cmd-log TUI command browses, follows and opens them. A pi package.
 ---
 
 # pi-cmd-log
@@ -37,11 +37,29 @@ intrusion — the model sees exactly the output it would see without it.
   own file tool. The log header's separator line already explains the format,
   so no extra read tool is needed.
 
-The rewrite uses the unbash AST parser with a conservative policy: heredocs,
-process substitution, `|&`, a pipeline whose head is itself a filter,
+The rewrite uses the unbash AST parser with a conservative policy: process
+substitution, `|&`, a pipeline whose head is itself a filter,
 assignment/redirect-prefixed stages and unparsable input are left untouched
 (still indexed; `wrapped === command` marks them). Command substitution and
-backticks **are** supported (unbash reports absolute positions).
+backticks **are** supported (unbash reports absolute positions), and so are
+heredocs: a tee is inserted only when its position is outside the heredoc
+stream (before the first body or after the last closing delimiter); an
+insertion that would land in the heredoc content is skipped.
+
+## `/cmd-log` (TUI command)
+
+The AI has the `cmd_log_list` tool; the person at the terminal has `/cmd-log`:
+
+- `/cmd-log` — pick an entry, then an action (tail / open / show paths)
+- `/cmd-log list [n]` — newest n entries as plain text (default 20)
+- `/cmd-log tail [n]` — full-screen follow view driven by fs.watch change events (no polling): up/down scroll back, `r` reload, `q`/Esc close
+- `/cmd-log open [n]` — open in `$EDITOR` (last 2 MiB with a note when larger)
+- `/cmd-log path [n]` — the entry's on-disk paths
+- `<n>` = the `#index` from the list; omitted = newest
+- argument completion: typing `/cmd-log ` lists the verbs with their descriptions
+
+In pi-web sessions the same data feeds the [aiti-cmd-log](aiti-cmd-log) viewer;
+`/cmd-log` works anywhere pi runs, plain SSH terminals included.
 
 ## Install
 
