@@ -71,14 +71,14 @@ ext:
 | setPermissionMode | ✅ | app-server 即时生效 |
 | queueManage / respondInteraction | ✅ | ExitPlanMode、AskUserQuestion 反向请求卡 |
 | respondProviderHeaders | ✅ | provider_headers 验证码卡（见下「验证码桥」） |
-| getUsage / listModels | ✅ | 动态模型目录（桌面端刷新副本 > 注册表 > seed） |
+| getUsage / listModels | ✅ | 动态模型目录（coding-plan=桌面刷新副本；基础通道=注册表启用集） |
 | fileAttachments | ✅ | app-server v4 attachment 上传 |
 | fork | ✅ | 仅 app-server（见「fork 能力」节） |
 | getTools / getCommands | ❌ | 内置工具集固定；commands list P2 |
 
 ## 模型目录
 
-目录源优先级（`buildZcodeCatalogRefs`，zai 通道同构）：**桌面端刷新副本**（`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json`，桌面经 CDN lease 自动下载刷新，智谱上新模型即出现）> 桌面端注册表（`~/.zcode/v2/config.json`，仅在登录/设置等 provider-upsert 事件时重写，会滞后）> seed 兜底三档。模型通道决定凭据链（bigmodel/zai 两套 OAuth token 分离）与端点（`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`）。
+目录源按通道分型（`buildZcodeCatalogRefs`，zai 通道同构）：**coding-plan 通道 = 桌面端刷新副本**（`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json`，桌面经 CDN lease 自动下载刷新——桌面套餐选择器渲染的就是它，智谱上新即出现）> 注册表 > seed；**基础通道 = 注册表启用集**（`~/.zcode/v2/config.json` 的 models 表 = 桌面里启用的型号；厂商全量 standard 表不进选择器，未启用的老型号不展示）> 刷新副本（仅无桌面注册表的 headless 机器兜底）> seed。模型通道决定凭据链（bigmodel/zai 两套 OAuth token 分离）与端点（`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`）。
 
 ## 功能管理（extman features）
 
