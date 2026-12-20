@@ -1,61 +1,61 @@
 {
   "channels": {
     "next": {
-      "launcher": "0.1.0",
+      "launcher": "0.1.1",
       "shell": null,
       "minPiWeb": "0.22.0",
       "assets": {
         "darwin-arm64-dmg": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop-0.1.0-arm64.dmg",
-          "sha256": "cdf7048cca62a22b8ccf4e21b05debaa1f7857d211e98f191ffdbc34d289a445"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop-0.1.1-arm64.dmg",
+          "sha256": "e23dd62a643f6eb74821414f28545a4718e3f3b8187e1fcbbd11917f6d5bc223"
         },
         "darwin-x64-dmg": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop-0.1.0-x64.dmg",
-          "sha256": "0186005b3a6986423026935ac525f94edf2a62bc6d6724551d0850f3be7eda29"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop-0.1.1-x64.dmg",
+          "sha256": "7c685ed632e6e6ed6c5a37acc49d59a78fee8f77a96e1522e8d35476cda84963"
         },
         "linux-arm64-deb": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop_0.1.0_arm64.deb",
-          "sha256": "a065ab1dc4d2527fd9361e2a1b192d669d54ea2567ac0b86a582ebb53f3566db"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop_0.1.1_arm64.deb",
+          "sha256": "839d37f04d8bf3ab33e0d5db54c4e0f2678e8d15c5965fc6a45eb20400e2e092"
         },
         "linux-arm64-rpm": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop-0.1.0-1.aarch64.rpm",
-          "sha256": "5d1d7b26df348115a17a593cb86a8f4e5bc106e73c2d06950fc8114a65cd4220"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop-0.1.1-1.aarch64.rpm",
+          "sha256": "db0612e3b2ed381c18ae8624a2dc0597dd005ce391f2fa518b0a432116d7a0db"
         },
         "linux-arm64-tar.gz": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop_0.1.0_arm64.tar.gz",
-          "sha256": "2480d7f33b097ba7ff4782fc46aa00faf3ff01db05c819e93521db1c2ead33c1"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop_0.1.1_arm64.tar.gz",
+          "sha256": "95c874cfebefba4a581d57894ce2f3175dd38f3ad808cf1114266cc88c8ca293"
         },
         "linux-arm64-zip": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop_0.1.0_arm64.zip",
-          "sha256": "ce741387aa12af8d06a9a33d570b83227dbf2a81f270df66de039a11155ac329"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop_0.1.1_arm64.zip",
+          "sha256": "65995b11f1471b96ffd7f0f1c6d5525dd983b25cd62bea9245d5c37a8f2419c6"
         },
         "linux-x64-deb": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop_0.1.0_amd64.deb",
-          "sha256": "9ed1fa69bbf230b4c61454587cea98701db2922dec6c61c8c60ba55754e90a66"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop_0.1.1_amd64.deb",
+          "sha256": "54880d90eb8f710c68bffd0909d7568c90f15b2e491cc37fe0192bc362404125"
         },
         "linux-x64-rpm": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop-0.1.0-1.x86_64.rpm",
-          "sha256": "2169d4671065f85c642095cb84adf6a902dbc610f39b1970712e94c8a4b3ce5c"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop-0.1.1-1.x86_64.rpm",
+          "sha256": "c3771c7330ad6a6545096d077d68ff49e8574bae967212a224d2eee5bfb16bff"
         },
         "linux-x64-appimage": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop_0.1.0_x64.AppImage",
-          "sha256": "4338e4b2574b40044ee6400d44efcf904c9977c4f3ddfd54e154ab7c2f5ec136"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop_0.1.1_x64.AppImage",
+          "sha256": "b8ef7878cc159eda5db72ad0394ffd0822d464d142175a340794d85111159a35"
         },
         "linux-x64-tar.gz": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop_0.1.0_x64.tar.gz",
-          "sha256": "dd9360ce45c95b46e532e8c25b9e5ca9fbb002cb821e8d3df162bc9353a03756"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop_0.1.1_x64.tar.gz",
+          "sha256": "c9ca32525ab38123209c3bb15db07f3b16b1a57d1f8dfbdc177303e5fa27fc3f"
         },
         "linux-x64-zip": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop_0.1.0_x64.zip",
-          "sha256": "166cb82c45b1b4c55223d4b2260aefdf9893a19effa51d9fbddf9a405ce29dda"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop_0.1.1_x64.zip",
+          "sha256": "29d1b9c454f6c29fe81c7e3d233607ac34e7a0d7175ea6c11856c738a8ffec80"
         },
         "win32-arm64-nsis": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop-0.1.0-arm64-setup.exe",
-          "sha256": "fa82a76bbf0c827dcb76be0c6cba0aa848067117f6af4b1ea5f2527e23330f32"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop-0.1.1-arm64-setup.exe",
+          "sha256": "92c129eb76902468a90a4bfba2db0137f3900baa6ad10ed32c69b2da7ee1b6cf"
         },
         "win32-x64-nsis": {
-          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.0/pi-web-desktop-0.1.0-x64-setup.exe",
-          "sha256": "db7a587054a13868b4005437f90dc95f7801e5b2aaa36c45e6d07a67c6e7f1e8"
+          "url": "https://github.com/aiti-ai/aiti-ai/releases/download/pi-web-desktop-v0.1.1/pi-web-desktop-0.1.1-x64-setup.exe",
+          "sha256": "1ccec82fc59b3325c211c88c07bd8173729ce155c8bbad6d029210cb424bc5f9"
         }
       }
     }
