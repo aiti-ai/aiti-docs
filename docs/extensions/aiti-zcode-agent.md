@@ -71,14 +71,14 @@ ext:
 | setPermissionMode | ✅ | app-server 即时生效 |
 | queueManage / respondInteraction | ✅ | ExitPlanMode、AskUserQuestion 反向请求卡 |
 | respondProviderHeaders | ✅ | provider_headers 验证码卡（见下「验证码桥」） |
-| getUsage / listModels | ✅ | 动态模型目录（桌面 resolver 同款：模板 id × enabled 过滤 ∪ 注册表新增） |
+| getUsage / listModels | ✅ | 动态模型目录（桌面 account 套餐供应商 × enabled 过滤；仅 plan 通道） |
 | fileAttachments | ✅ | app-server v4 attachment 上传 |
 | fork | ✅ | 仅 app-server（见「fork 能力」节） |
 | getTools / getCommands | ❌ | 内置工具集固定；commands list P2 |
 
 ## 模型目录
 
-与桌面端 resolver 同款语义（`buildZcodeCatalogRefs`，已对照 4.2.1 app bundle 核验）：**型号宇宙 = 刷新副本的模板 id（按同文件 `templateModelRules` 的 enabled 开关过滤——rev 53 里 bigmodel-standard-api 25 条中 22 条显式禁用，未启用的老型号不进选择器）++ 注册表新增**（`~/.zcode/v2/config.json` 里桌面知道而模板没有的型号，作为个人新增追加在 builtin 之后）；刷新副本（`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json`，桌面 CDN lease 自动刷新）缺失时回落注册表，再回落 seed 三档。coding-plan 与基础通道同一套规则。模型通道决定凭据链（bigmodel/zai 两套 OAuth token 分离）与端点（`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`）。
+与桌面端账号供应商同款（`buildZcodeCatalogRefs`，已对照 4.2.1 app bundle 核验）：桌面的内置阵容只有 **account 套餐供应商**（各家族 individual/team coding-plan + start-plan；standard 模板只是「添加供应商」的备选，桌面默认不提供 API-key 供应商）。目录据此**只列 plan 通道**：模型表 = 刷新副本（`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json`，桌面 CDN lease 自动刷新）里对应 account 供应商的型号列表 ∩ 其 `builtinProviderModelRules` enabled 开关，再并上注册表新增（`~/.zcode/v2/config.json`）；entitlement 以 `coding-plan-cache.json` 门控。**start-plan（体验套餐）即使可用也仅列出并标 `· desktop only`**——它的验证码只能在桌面 GUI 会话通过（3007），pi-web 选择即拦截提示；账号无该套餐时（plan cache 标记 unavailable，如「暂无可用体验套餐」）直接不列。基础 API-key 通道不再合成（旧引用仍可解析）；无刷新副本的机器回落注册表。模型通道决定凭据链（bigmodel/zai 两套 OAuth token 分离）与端点（`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`）。
 
 ## 功能管理（extman features）
 

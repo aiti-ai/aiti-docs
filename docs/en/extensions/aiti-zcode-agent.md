@@ -50,14 +50,14 @@ Zhipu ZCode session backend: drives the official ZCode CLI (`resources/glm/zcode
 | setPermissionMode | ✅ | takes effect immediately on app-server |
 | queueManage / respondInteraction | ✅ | ExitPlanMode and AskUserQuestion reverse request cards |
 | respondProviderHeaders | ✅ | provider_headers captcha card (see the Captcha Bridge section below) |
-| getUsage / listModels | ✅ | dynamic model catalog (desktop resolver semantics: template ids × enabled filter ∪ registry additions) |
+| getUsage / listModels | ✅ | dynamic model catalog (desktop account plan providers × enabled filter; plan channels only) |
 | fileAttachments | ✅ | app-server v4 attachment upload |
 | fork | ✅ | app-server only (see the Fork Capability section) |
 | getTools / getCommands | ❌ | builtin tool set is fixed; commands list is P2 |
 
 ## Model catalog
 
-Same semantics as the desktop resolver (`buildZcodeCatalogRefs`, verified against the 4.2.1 app bundle): **the model universe = the refreshed copy's template ids filtered by the same file's `templateModelRules` enabled flags** (rev 53 explicitly disables 22 of the 25 bigmodel-standard-api ids — tiers the user never enabled never enter the picker) **followed by registry additions** (models the desktop knows via `~/.zcode/v2/config.json` that the template lacks, appended after builtin as personal additions). When the refreshed copy (`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json`, kept current by the desktop's CDN lease) is missing, the registry covers it, then the three seed tiers. Coding-plan and base channels share this one rule. The model channel determines the credential chain (bigmodel/zai use two separate OAuth tokens) and the endpoint (`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`).
+Mirrors the desktop's ACCOUNT providers (`buildZcodeCatalogRefs`, verified against the 4.2.1 app bundle): the desktop's builtin lineup consists only of **account (plan) providers** — individual/team coding-plan and start-plan per family; the standard templates exist merely as "add provider" options and no builtin API-key provider exists. The catalog therefore **lists plan channels only**: each channel's models = the corresponding account provider's model list in the refreshed copy (`~/.zcode/v2/runtime/provider/<plat>/<ver>/endpoint-*/zcode-builtin.json`, kept current by the desktop's CDN lease) intersected with its `builtinProviderModelRules` enabled flags, followed by registry additions (`~/.zcode/v2/config.json`); entitlement is gated by `coding-plan-cache.json`. **start-plan (trial plan) is listed with a `· desktop only` hint even when available** — its captcha can only be solved in a desktop GUI session (3007), so pi-web intercepts selection with a readable message; when the account has no such plan (plan cache marks it unavailable, e.g. "no available trial plan"), it is not listed at all. Base API-key channels are no longer synthesized (old refs stay parseable); machines without the refreshed copy fall back to the registry. The model channel determines the credential chain (bigmodel/zai use two separate OAuth tokens) and the endpoint (`open.bigmodel.cn/api/anthropic` / `api.z.ai/api/anthropic`).
 
 ## Feature management (extman features)
 
