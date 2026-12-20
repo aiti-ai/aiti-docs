@@ -12,7 +12,7 @@ ext:
   soulEn: "One entry point, the whole workbench searchable."
   type: aiti-ext
   category: 聊天增强
-  version: "0.1.2"
+  version: "0.1.3"
   status: active
   author: aiti-ai
   publisher: aiti-ai

@@ -12,7 +12,7 @@ ext:
   soulEn: "The part tail ate is still here."
   type: aiti-ext
   category: 系统工具
-  version: "0.1.7"
+  version: "0.1.8"
   status: active
   author: aiti-ai
   publisher: aiti-ai
