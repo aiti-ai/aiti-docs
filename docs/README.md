@@ -55,7 +55,7 @@ features:
     details: '<span style="white-space:nowrap">npm scope @aiti-ai</span> · <span style="white-space:nowrap">GitHub 组织 aiti-ai</span> · <span style="white-space:nowrap">官网 aiti.pw</span>'
 
 copyright: false
-footer: MIT Licensed | Copyright © 2026 aiti-ai | <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2025116360号-3</a>
+footer: MIT Licensed | Copyright © 2026 aiti-ai | <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2025116360号-3</a> | <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011402058288" target="_blank" rel="noopener noreferrer">京公网安备11011402058288号</a>
 ---
 
 <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px">

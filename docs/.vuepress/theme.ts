@@ -135,10 +135,9 @@ export default hopeTheme({
       ],
       backToHome: "返回首页",
 
-      // Footer (zh): ICP filing number is required for the China-hosted site.
-      // The public security filing (公安备案号) will be appended here once issued.
+      // Footer (zh): ICP and public security filing numbers are required for the China-hosted site.
       footer:
-        'MIT Licensed | Copyright © 2026 aiti-ai | <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2025116360号-3</a>',
+        'MIT Licensed | Copyright © 2026 aiti-ai | <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2025116360号-3</a> | <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011402058288" target="_blank" rel="noopener noreferrer">京公网安备11011402058288号</a>',
 
       // 无障碍
       a11y: {
