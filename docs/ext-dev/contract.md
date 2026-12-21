@@ -132,3 +132,49 @@ declare module ">dev-repo/ext" {
 **控件提示**：给任意元素加 `data-aiti-shortkey="<command>"`，宿主 binder 会把当前键位拼进 `title`，改键/停用后即时更新（不重渲染、扩展 DOM 同样生效）。`aria-keyshortcuts` 仍由组件自己设置（W3C 拼写，可用 `useKeybindingLabel` + `ariaKeyShortcut()`）。
 
 **语义**：四层（核心默认 → 扩展清单 → 运行时 → 用户覆盖，后者赢，命中即止）；用户层支持 `{command, key}` 改键、`{command: "-x"}` 删默认、`{command: "", key}` 吞键、`enabled: false` 停用；用户层存 `~/.pi/agent/pi-web-bindings.json`（原子写 + 锁 + 损坏隔离），同浏览器多标签经 `BroadcastChannel` 同步。**改键 = 移动**：管理器同时写一条覆盖 mac/win/linux 的撤销条目。
+
+## 8. CLI 命令命名空间（`piWeb.cli`）
+
+扩展可以让 `pi-web` 多出终端子命令：在 package.json 声明命名空间，宿主分发 `pi-web <namespace> ...`。纯增项，旧宿主忽略该字段。
+
+```json
+"piWeb": {
+  "protocol": "1.0",
+  "extensions": [{ "id": "my-ext", "entry": "./index.ts" }],
+  "cli": [{ "name": "my-ext", "entry": "./cli.ts", "description": "What the command does" }]
+}
+```
+
+| 字段 | 语义 |
+|---|---|
+| `name` | 命名空间（必填）：`^[a-z][a-z0-9-]{0,23}$`；内置命令名保留：`start` `version` `status` `stop` `open` `update` `pi` `wrapper` |
+| `entry` | 入口文件（必填）：扩展目录内的相对路径，TS/JS/MJS 均可（宿主用 jiti 加载，`.js → .ts` 映射有效） |
+| `description` | 可选，显示在 `pi-web --help` 的扩展命令段 |
+
+**发现与优先级**：`--root <webRoot>` → run record（同端口实例）→ `PI_WEB_EXTENSIONS_DIR` → `~/.pi/web` → bundled 根。同一命名空间多份提供时取优先级最高者，其余候选在 stderr 提示。
+
+**入口契约**：
+
+```ts
+export default async function run(ctx: Ctx): Promise<number | void> { ... }
+// 或 export async function run(ctx) { ... }
+```
+
+- 返回 `number` = 退出码；`undefined` = 0。抛异常 → 宿主打印 `pi-web <ns>: <message>` 并以 1 退出。
+- 入口在 pi-web CLI 进程内执行（不 spawn），**不得调用 `process.exit()`**；stdout/stderr 直接继承。
+- 服务不必启动：命令自行决定是否需要运行实例（见 ctx.running）。
+
+**ctx 字段**：
+
+| 字段 | 语义 |
+|---|---|
+| `namespace` / `argv` | 命名空间名 / 其后的全部原始参数（不做二次解析） |
+| `cwd` / `env` | 进程工作目录与环境（`PI_WEB_EXTENSIONS_DIR` / `PI_WEB_DATA_DIR` 已按目标实例归一） |
+| `port` / `basePath` | 目标端口（`--port` > `$PORT` > 30141）/ 部署子路径（`--base-path` > run record > `$PI_WEB_BASE_PATH` > 空） |
+| `webRoot` / `extensionsRoot` / `dataRoot` | 目标 web 根、扩展目录、数据目录 |
+| `agentDir` | pi agent 目录（settings/sessions/run records） |
+| `piWebVersion` | 当前 pi-web 版本 |
+| `extension` | 声明者：`{ id, dir, version }` |
+| `running` | 应答中的实例：`{ pid, port, basePath, url, alive }`，没有则 `null`（pid 可能为 null：非 launcher 启动、端口探测命中） |
+
+**参考实现**：`extensions/demo/cli.ts`（最小示例：hello/info/echo/fail）与 `extensions/aiti-extman/cli.ts`（`ext` 命名空间：扩展管理）。
