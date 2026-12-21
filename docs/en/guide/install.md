@@ -225,6 +225,8 @@ pi-web pi --model opus "explain this repository"
 |---|---|
 | `pi-web` | start the server (`--help` for all options) |
 | `pi-web pi [args…]` | run the pi CLI bundled with this installation (TUI; arguments pass through) |
+| `pi-web ext …` | manage extensions: list/install/update/enable/disable/reload (see [aiti-extman](/en/extensions/aiti-extman.html); `pi-web ext --help`) |
+| `pi-web <namespace> …` | run a command declared by an installed extension (`pi-web --help` lists the available namespaces) |
 | `pi-web status` | list running servers |
 | `pi-web stop [--port N]` | stop a running server |
 | `pi-web open [--port N]` | open a running server in the browser |

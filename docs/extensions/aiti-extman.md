@@ -47,6 +47,27 @@ pi-web 的扩展管理器扩展：把扩展管理从宿主内置 UI 迁出，业
 
 安装后工具栏出现 🧩 扩展按钮。
 
+## 命令行（`pi-web ext`）
+
+扩展管理也能在终端完成。扩展在 package.json 声明 `piWeb.cli` 注册命令命名空间，宿主 `pi-web <命名空间> …` 分发（内置命令名保留；多个扩展声明同名时按根目录优先级取第一份并提示）。
+
+| 命令 | 作用 |
+|---|---|
+| `pi-web ext list [--json]` | 已装扩展：版本、启停、安装来源 |
+| `pi-web ext install <source>` | 安装/覆盖。来源同面板：`npm:@scope/pkg[@version\|@tag]`、`git:https://…`、GitHub 链接、本地绝对路径；首次装某发布者需 `--trust` |
+| `pi-web ext remove <id>` | 卸载（数据目录保留） |
+| `pi-web ext enable\|disable <id>` | 启停 |
+| `pi-web ext update [<id>\|--all] [--check]` | 检查/更新（npm 看 latest，git 看远端 HEAD） |
+| `pi-web ext reload` | 热重载运行中的实例 |
+| `pi-web ext reconcile` | 共享依赖 + pi plugins 同步 |
+| `pi-web ext plugins [--json]` | 扩展声明的 pi plugins 与 settings.json 现状 |
+| `pi-web ext registry [<query>]` | 在线扩展目录（aiti.pw/extensions.json） |
+| `pi-web ext status [--json]` | 端口 / basePath / 根目录 / 运行状态 |
+
+目标实例：`--port`（默认 `$PORT` 或 30141）、`--base-path`（默认 `$PI_WEB_BASE_PATH`）、`--root <webRoot>`；未指定时按运行记录（run record）→ `PI_WEB_EXTENSIONS_DIR` → `~/.pi/web` 解析。
+
+**离线可用**：服务没启动也能安装/卸载/启停（直接操作部署目录与 `disabled-extensions.json`）；有运行实例（含非 launcher 启动、端口可探测的实例）时命令结束会自动 reload，`--no-reload` 跳过。
+
 ## 发行者与信任（publisher / trust）
 
 每个扩展详情里显示**发行者**：名称 + 可点击的网站（新窗口打开）+ 信任状态 + 信任/撤销按钮。

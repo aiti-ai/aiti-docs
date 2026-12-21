@@ -217,6 +217,8 @@ pi-web pi --model opus "解释一下这个仓库"
 |---|---|
 | `pi-web` | 启动服务（`--help` 看全部选项） |
 | `pi-web pi [args…]` | 用随包内置的 pi 打开终端 TUI（参数原样传给 pi） |
+| `pi-web ext …` | 管理扩展：list/install/update/启停/reload（见 [aiti-extman](/extensions/aiti-extman.html)，`pi-web ext --help`） |
+| `pi-web <namespace> …` | 运行已安装扩展声明的命令（`pi-web --help` 列出当前可用的命名空间） |
 | `pi-web status` | 列出运行中的服务 |
 | `pi-web stop [--port N]` | 停止服务 |
 | `pi-web open [--port N]` | 在浏览器打开运行中的服务 |

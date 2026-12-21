@@ -22,6 +22,27 @@ pi-web's extension manager extension: extension management moves out of the host
 
 After install, a 🧩 Extensions button appears in the toolbar.
 
+## Command line (`pi-web ext`)
+
+Extension management is also available from the terminal. Extensions register a command namespace by declaring `piWeb.cli` in package.json, and the host dispatches `pi-web <namespace> …` (built-in command names stay reserved; when several installed extensions declare the same name the first root wins and a notice is printed).
+
+| Command | Purpose |
+|---|---|
+| `pi-web ext list [--json]` | Installed extensions: version, enabled state, install source |
+| `pi-web ext install <source>` | Install/replace. Same sources as the panel: `npm:@scope/pkg[@version\|@tag]`, `git:https://…`, GitHub links, absolute local paths; `--trust` is required the first time a publisher is used |
+| `pi-web ext remove <id>` | Uninstall (the data directory is kept) |
+| `pi-web ext enable\|disable <id>` | Enable/disable |
+| `pi-web ext update [<id>\|--all] [--check]` | Check/update (npm latest, git remote HEAD) |
+| `pi-web ext reload` | Hot-reload the running instance |
+| `pi-web ext reconcile` | Sync shared dependencies + pi plugin declarations |
+| `pi-web ext plugins [--json]` | pi plugins declared by extensions vs. settings.json |
+| `pi-web ext registry [<query>]` | Online extension catalog (aiti.pw/extensions.json) |
+| `pi-web ext status [--json]` | Port / basePath / roots / running state |
+
+Target instance: `--port` (default `$PORT` or 30141), `--base-path` (default `$PI_WEB_BASE_PATH`), `--root <webRoot>`; otherwise resolved from the run record → `PI_WEB_EXTENSIONS_DIR` → `~/.pi/web`.
+
+**Works offline**: install/remove/enable/disable operate directly on the deployed tree and `disabled-extensions.json` even when the server is stopped; when an instance answers (including instances started outside the launcher) the command ends with an automatic reload, which `--no-reload` skips.
+
 ## Publishers and trust (publisher / trust)
 
 Each extension's details shows the **publisher**: name + clickable website (opens in a new window) + trust status + trust/revoke buttons.
