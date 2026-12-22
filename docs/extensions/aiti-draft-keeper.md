@@ -12,7 +12,7 @@ ext:
   soul: 崩溃可以带走页面，带不走你打到一半的话。
   type: aiti-ext
   category: 聊天增强
-  version: "0.1.19"
+  version: "0.1.20"
   status: active
   author: aiti-ai
   publisher: aiti-ai

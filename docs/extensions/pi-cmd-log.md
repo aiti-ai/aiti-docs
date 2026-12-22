@@ -10,7 +10,7 @@ ext:
   soulEn: "The model sees tail's tail; the full stream lives here."
   type: pi-plugin
   category: pi 插件
-  version: 0.1.18
+  version: 0.1.19
   status: active
   author: aiti-ai
   publisher: aiti-ai
