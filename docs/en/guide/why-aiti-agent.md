@@ -200,7 +200,7 @@ The browser is only a view. Close the tab, lose the network, switch devices — 
 
 ### 3. Input is a workflow
 
-Local favorites / history hits render instantly as ghost text at zero model cost; only a miss goes to the AI continuation (OS dictation or completion plugins can cover part of it, but rarely put completion, commands, drafts and queues into one chain). Typing "model" or "compact" executes a command and returns the cursor to the composer. Press-and-hold gives streaming ASR with hotwords. Drafts are shared per session and survive crashes. The queue is persisted server-side: reorder, steer, take back to edit, and decide item by item after a restart. See [aiti-ai-input](/en/extensions/aiti-ai-input.md), [aiti-draft-keeper](/en/extensions/aiti-draft-keeper.md), [aiti-queue-keeper](/en/extensions/aiti-queue-keeper.md).
+Local favorites / history hits render instantly as ghost text at zero model cost; only a miss goes to the AI continuation (OS dictation or completion plugins can cover part of it, but rarely put completion, commands, drafts and queues into one chain). Typing "model" or "compact" executes a command and returns the cursor to the composer. Press-and-hold gives streaming ASR with hotwords. Drafts are shared per session and survive crashes, and the next session's draft can keep being written beside the old one (draft pad). The queue is persisted server-side: reorder, steer, take back to edit, and decide item by item after a restart. See [aiti-ai-input](/en/extensions/aiti-ai-input.md), [aiti-draft-keeper](/en/extensions/aiti-draft-keeper.md), [aiti-session-draft](/en/extensions/aiti-session-draft.md), [aiti-queue-keeper](/en/extensions/aiti-queue-keeper.md).
 
 ### 4. Messages are interface objects
 
