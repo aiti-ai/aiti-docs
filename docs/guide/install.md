@@ -195,6 +195,17 @@ aiti Web 启动时自动把**第一方 pi 插件**预配进你的 pi 设置（�
 
 细节：声明先行（安装失败时声明保留，pi 自身启动对账自动重试，离线自愈）；维护者机器手工管理本地副本、不经此流程；`AITI_SKIP_PI_PLUGINS=1` 可整体跳过。
 
+<a id="pi-runtime"></a>
+
+## Pi 运行时（随包内置）
+
+Web、TUI（`pi-web pi`）与 attach / spawn 后端跑的都是随 aiti Web 打包的同一份 pi 运行时，**不单独安装，也不能单独升级**：版本由 aiti Web 的构建决定。
+
+- 想升级 pi 运行时 → **升级 aiti Web**（见[更新](./update.md)），新版本会带上它支持的 pi。
+- 更新中心「Pi runtime」一行标 `bundled`、并提示上游版本更新时，含义是「上游 pi 比你当前构建支持的更新」——升级 aiti Web 即可，不要在机器上另装一个全局 pi。
+- 若同一行显示的是系统 / 镜像安装（`path`）或你通过 `PI_WEB_PI_CLI` 指定的 pi（`env`），那份 pi 不由 aiti Web 管理，就地升级对应安装即可。
+- 只有想给别的脚本 / 工具一个独立的 `pi` 命令时，才需要全局安装 pi CLI（`npm install -g @earendil-works/pi-coding-agent`）。
+
 ## 本地 TUI（`pi-web pi`）
 
 想在终端里跑 pi TUI 时，用随包内置的这份，而不是系统里另装的那份：

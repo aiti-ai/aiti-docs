@@ -203,6 +203,17 @@ On startup aiti Web auto-provisions **first-party pi plugins** into your pi sett
 
 Details: declarations persist before install (a failed install self-heals on the next pi startup via pi's own reconcile); maintainer machines manage local copies manually and skip this path; set `AITI_SKIP_PI_PLUGINS=1` to opt out entirely.
 
+<a id="pi-runtime"></a>
+
+## Pi runtime (bundled)
+
+The Web app, the TUI (`pi-web pi`) and the attach / spawn backends all run the same pi runtime bundled with aiti Web. It is **not installed separately and cannot be upgraded on its own** — its version is decided by the aiti Web build.
+
+- To upgrade the pi runtime, **upgrade aiti Web** (see [Update](./update.md)); the new build brings the pi it supports.
+- When the update center's “Pi runtime” row shows `bundled` with a newer upstream version, it means “upstream pi is newer than this build supports” — upgrade aiti Web; do not install a separate global pi.
+- If the same row reports a system / image install (`path`) or a pi you pointed at with `PI_WEB_PI_CLI` (`env`), that pi is not managed by aiti Web — upgrade the matching install in place.
+- Install the pi CLI globally (`npm install -g @earendil-works/pi-coding-agent`) only if you want a standalone `pi` command for other scripts and tools.
+
 ## Local TUI (`pi-web pi`)
 
 For a terminal pi TUI, run the one bundled with this installation instead of a separate global pi:
