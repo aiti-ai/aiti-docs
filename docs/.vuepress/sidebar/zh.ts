@@ -181,6 +181,7 @@ export const zhSidebar = sidebar({
         "aiti-ai-input.md",
         "aiti-ai-speek.md",
         "aiti-draft-keeper.md",
+        "aiti-session-draft.md",
         "aiti-queue-keeper.md",
         "aiti-plan-first.md",
         "aiti-plan-review.md",
