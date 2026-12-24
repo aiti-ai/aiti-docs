@@ -12,7 +12,7 @@ ext:
   soulEn: "You read in the old session; it keeps the next one ready beside you."
   type: aiti-ext
   category: 聊天增强
-  version: "0.1.3"
+  version: "0.1.4"
   status: active
   author: aiti-ai
   publisher: aiti-ai
