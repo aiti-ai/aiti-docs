@@ -200,7 +200,7 @@ tags: [guide, comparison, positioning]
 
 ### 3. 输入是工作流
 
-本地收藏 / 历史命中即灰字直出（零模型），未命中才走 AI 续写（系统听写 / 补全插件能补一部分，但很少把补全、命令、草稿、队列做进同一条链）；打「模型」「压缩」直接执行命令并回到输入流；按住说话有流式 ASR 与热词；草稿按会话共享、崩溃可恢复，下一条新会话的草稿还能在旧会话旁边接着写（草稿台）；队列在服务端持久化，能排序、插队、取回编辑、重启后逐条决议。见 [aiti-ai-input](/extensions/aiti-ai-input.md)、[aiti-draft-keeper](/extensions/aiti-draft-keeper.md)、[aiti-session-draft](/extensions/aiti-session-draft.md)、[aiti-queue-keeper](/extensions/aiti-queue-keeper.md)。
+本地收藏 / 历史命中即灰字直出（零模型），未命中才走 AI 续写（系统听写 / 补全插件能补一部分，但很少把补全、命令、草稿、队列做进同一条链）；打「模型」「压缩」直接执行命令并回到输入流；按住说话有流式 ASR 与热词；草稿按会话共享、崩溃可恢复，下一条新会话的内容还能在旧会话旁边接着写（新会话面板）；队列在服务端持久化，能排序、插队、取回编辑、重启后逐条决议。见 [aiti-ai-input](/extensions/aiti-ai-input.md)、[aiti-draft-keeper](/extensions/aiti-draft-keeper.md)、[aiti-session-draft](/extensions/aiti-session-draft.md)、[aiti-queue-keeper](/extensions/aiti-queue-keeper.md)。
 
 ### 4. 消息是界面对象
 
