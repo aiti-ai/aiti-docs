@@ -99,7 +99,7 @@ OPENAI_API_KEY=<网关 token>
 ## Token 与用量
 
 - **签发**：浏览器面板（工具栏「网关」）→ Token 页签；明文只显示一次，落盘只存 `sha256(salt+token)`；也可让 AI 在会话里代签。
-- **携带**：`Authorization: Bearer` / `x-api-key` / `?token=` 三种。
+- **携带**：`Authorization: Bearer` / `x-api-key` / `x-goog-api-key`（仅请求头；不接受 URL 查询参数凭据）。
 - **吊销**：立即生效；即使把 token 全吊销，端点也不会自动变回开放（要回到开放得显式删 `tokens.json`）。
 - **用量归类**：每个 token 带 `subject`——`external`（客户端自己没有统计，如脚本、qoderclicn）计入 AI 用量总账；`agent`（claude / zcode 这类自己落盘 token 的）只进「网关」维度，避免同一笔消耗算两遍。
 - **管理面免 token**：面板与 `/admin/*` 信任 pi-web 自身登录（代理/隧道已认证），不会让操作者反复粘贴 token。

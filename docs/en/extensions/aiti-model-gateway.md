@@ -74,7 +74,7 @@ OPENAI_API_KEY=<gateway token>
 ## Tokens and usage
 
 - **Issue**: browser panel (toolbar "Gateway") → Tokens tab; the plaintext is shown once, only `sha256(salt+token)` is persisted. The AI can also issue one in a session on your behalf.
-- **Carry**: `Authorization: Bearer` / `x-api-key` / `?token=`.
+- **Carry**: `Authorization: Bearer` / `x-api-key` / `x-goog-api-key` (request headers only; URL query credentials are refused).
 - **Revoke**: immediate; revoking every token does not reopen the endpoint (returning to open mode requires deleting `tokens.json`).
 - **Accounting**: each token has a `subject` — `external` (clients without their own stats, e.g. scripts or qoderclicn) counts into the AI usage totals, while `agent` (claude / zcode and friends, which journal their own tokens) only shows in the gateway dimension, so the same spend is never counted twice.
 - **Admin needs no token**: the panel and `/admin/*` trust the pi-web login itself (the proxy/tunnel already authenticated the operator), so nothing has to be pasted repeatedly.

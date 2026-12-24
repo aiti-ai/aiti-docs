@@ -304,7 +304,7 @@ AI 忙的时候可以先把想法排上，而且队列本身是可操作的：
 
 - **导出面**：`/v1/chat/completions`（流式 / 非流式、`tools` 函数调用、多模态图片输入）、`/v1/messages`（Anthropic Messages 协议，Claude Code 直连）、`/v1/models`（含 `?all=1` 全量）、`/v1/images/generations`（宿主图像模型 + `response_format: b64_json|url`）。
 - **管理面**：浏览器面板（工具栏「网关」）四区——概览 / Token（签发即显示一次明文、可吊销、带用途分类）/ 别名 / 用量；同机管理面信任 pi-web 登录，不用再拿 token 过闸。
-- **token 语义**：`Authorization: Bearer` / `x-api-key` / `?token=` 三种携带；`subject` 决定用量归属（`external` 计入总账，`agent` 只进网关维度）。
+- **token 语义**：`Authorization: Bearer` / `x-api-key` / `x-goog-api-key`（仅请求头）；`subject` 决定用量归属（`external` 计入总账，`agent` 只进网关维度）。
 - **外部 agent 联动**：ACP 批量层给全部 ACP 后端注入「pi 模型」分组与启动 env，`aiti-claude-code-agent` / `aiti-omp-agent` 单独适配（omp 走 `PI_MODELS_JSON` 网关目录），运行中切换按各后端声明的能力位提示。
 - **不写文件优先**：优先纯 env（`ANTHROPIC_BASE_URL` / `OPENAI_BASE_URL` + token）注入；必须落配置的形态（codex 的 `CODEX_HOME`、claude 的隔离 `CLAUDE_CONFIG_DIR`）也只写临时/缓存目录，不动用户原配置。
 

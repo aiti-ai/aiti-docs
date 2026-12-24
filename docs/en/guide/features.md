@@ -303,7 +303,7 @@ A leaner model list (filtered to what you need), sticky rotation across multiple
 
 - **Export surface**: `/v1/chat/completions` (streaming / non-streaming, `tools` function calling, multimodal image input), `/v1/messages` (Anthropic Messages — Claude Code connects directly), `/v1/models` (with `?all=1` for the full catalog), `/v1/images/generations` (host image models, `response_format: b64_json|url`).
 - **Admin surface**: a browser panel (toolbar "Gateway") with four tabs — overview / tokens (plaintext shown once at issue time, revocable, with a usage subject) / aliases / usage; the admin side trusts the pi-web login on the same host, so no token has to be pasted.
-- **Token semantics**: `Authorization: Bearer` / `x-api-key` / `?token=`; `subject` decides accounting (`external` counts into the totals, `agent` only into the gateway dimension).
+- **Token semantics**: `Authorization: Bearer` / `x-api-key` / `x-goog-api-key` (headers only); `subject` decides accounting (`external` counts into the totals, `agent` only into the gateway dimension).
 - **External agent wiring**: the ACP batch layer injects the "pi models" group and the spawn env into every ACP backend, `aiti-claude-code-agent` / `aiti-omp-agent` are adapted individually (omp gets a gateway-shaped `PI_MODELS_JSON`), and mid-session switching follows each backend's declared capability bit.
 - **Env-first, no file writes**: prefer pure env injection (`ANTHROPIC_BASE_URL` / `OPENAI_BASE_URL` + token); the forms that must write config (codex's `CODEX_HOME`, claude's isolated `CLAUDE_CONFIG_DIR`) only touch temp/cache directories and never the user's own configuration.
 
