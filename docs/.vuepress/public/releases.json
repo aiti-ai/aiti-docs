@@ -1,15 +1,61 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T04:53:21.986Z",
+  "generatedAt": "2026-12-24T22:54:36.624Z",
   "channels": {
     "stable": {
-      "tag": "v0.24.1-aiti.1",
-      "version": "0.24.1-aiti.1"
+      "tag": "v0.25.0-aiti.1",
+      "version": "0.25.0-aiti.1"
     },
     "next": null
   },
-  "count": 22,
+  "count": 24,
   "releases": [
+    {
+      "tag": "v0.25.0-aiti.1",
+      "version": "0.25.0-aiti.1",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.25.0-aiti.1",
+      "compareUrl": null,
+      "highlights": [
+        "**合并上游 pi-web v0.25.0（2026-12-24）**：长思考、长工具卡、压缩摘要与代码块可按语言就地折叠，代码块标题粘顶；toast 可手动关闭；minimap 预览从当前阅读轮次打开；搜索命中跨页加载；扩展提问等待时保留输入框内容并暂停排队/引导；另有多项聊天、会话、搜索、文件与模型修复和性能优化",
+        "**新会话面板（New Session Pad）**：支持就地编辑工作区、模型与后端，可分离（detach）发送；复用工作区选择菜单；草稿缩略图打开统一图片查看器；默认窗口调整为 720×420",
+        "**桌面端（pi-web-desktop）**：主窗口新增「登录时启动」开关，登录后在后台启动本机 pi-web 服务（不开窗、不安装依赖），可随时关闭",
+        "**Fork 修复**：命令日志在运行中命令结束时保持完整日志视图；终端与文件夹路径支持 `~` 并校验 shell 工作目录；全部标签页切换菜单顶部增加「关闭同族」；加固扩展 API 鉴权、归档校验、编辑器预览与模型网关；精简 noVNC 资产并对齐第三方许可声明；aiti-updater 0.1.14（两阶段启动、稳健就绪探测、浮动+停靠启动窗口）"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**Upstream pi-web v0.25.0 merge (2026-12-24)**: fold long thinking, tool cards, compaction summaries and code blocks in place (code blocks by language) with sticky headers; dismiss toasts by hand; the minimap preview opens at the turn being read; search hits load across pages; the composer keeps your text while an extension question waits; plus many chat, session, search, file and model fixes and performance improvements.",
+          "**New Session Pad**: edit the workspace, model and backend in place, or detach the prompt; reuse the workspace picker menu; draft thumbnails open the unified image viewer; default pad window is 720×420.",
+          "**Desktop (pi-web-desktop)**: a Start at login checkbox in the home window starts the local pi-web server in the background at login (no window, no install), and can be turned off at any time.",
+          "**Fork fixes**: the command log keeps the full log view rendering when a running command ends; terminal and folder paths expand `~` and validate the shell working directory; close family at the top of the all-tabs menu; hardened extension API authorization, archive validation, editor previews and model gateway auth; trimmed noVNC assets with aligned vendor license notices; aiti-updater 0.1.14 with two-phase launch, robust ready detection and a float+dock launch window."
+        ],
+        "sections": []
+      }
+    },
+    {
+      "tag": "v0.24.1-aiti.2",
+      "version": "0.24.1-aiti.2",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.24.1-aiti.2",
+      "compareUrl": null,
+      "highlights": [
+        "TightVNC 远程桌面：服务端改为按需下载并按托管 INI 配置启动，主端口读取更准确。",
+        "合并上游 2026-12-23 更新：界面语言包懒加载、聊天记录显示条目标签、队列消息的图片可随 Recall/Stop 返回，以及多项聊天/搜索性能优化。",
+        "会话草稿支持 IME 安全编辑与附件上传；@ 建议弹窗不再遮挡输入框操作行。",
+        "若干修复：右侧面板关闭、Android 返回键、文件树刷新、qoder agent 槽位注册等。"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "TightVNC remote desktop: the server is downloaded on demand and started from the managed INI, with the main port read accurately.",
+          "Upstream 2026-12-23 merge: lazy i18n packs, entry labels in the chat transcript, images returned on queue Recall/Stop, plus chat and search performance work.",
+          "Session drafts: IME-safe editing and attachment uploads; the @-suggest popup no longer covers the composer action row.",
+          "Fixes across the right panel, Android back navigation, the file tree refresh and qoder agent slot registration."
+        ],
+        "sections": []
+      }
+    },
     {
       "tag": "v0.24.1-aiti.1",
       "version": "0.24.1-aiti.1",
