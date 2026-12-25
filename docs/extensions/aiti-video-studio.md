@@ -38,6 +38,15 @@ agent 改完 `scene.json`，面板通过场景监听自动平滑跟随。详见 
 
 **中文旁白自带多音字消歧**：旁白合成前经 [tts-polyphone](tts-polyphone.md) 改写为同音同调替身字（`一行代码` 读 háng、`行数` 读 háng、`第一百行` 读 háng），字幕与屏幕文字保持原文——详见[旁白多音字消歧](#旁白多音字消歧-pronounce)。
 
+## 功能导览视频
+
+<video controls preload="metadata" playsinline poster="https://video.aiti.pw/feature-tour-showcase/poster.jpg" style="width:100%;border-radius:12px">
+  <source src="https://video.aiti.pw/feature-tour-showcase/video.mp4" type="video/mp4">
+  <track kind="captions" src="https://video.aiti.pw/feature-tour-showcase/subtitles.zh-CN.vtt" srclang="zh-CN" label="中文" default>
+</video>
+
+[视频页](https://video.aiti.pw/feature-tour-showcase/) · [英文版](https://video.aiti.pw/en/feature-tour-showcase/) · [源素材与 scene.json](https://github.com/aiti-ai/aiti-videos/tree/main/videos/feature-tour-showcase/zh-CN)
+
 ## 安装
 
 🟡 内测中，暂不提供 npm 包，也不随发行版预装。当前从实验区源码部署到 **dev 实例** 后 reload 生效；生产实例需显式确认。

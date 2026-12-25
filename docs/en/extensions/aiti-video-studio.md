@@ -15,6 +15,15 @@ description: Deterministic scene.json replay to demo video — browser/desktop c
 Scenes are deterministic `scene.json` scripts. Video Studio records them, adds TTS
 narration and composes a final video; runtime recording and composing do not call AI.
 
+## Feature tour video
+
+<video controls preload="metadata" playsinline poster="https://video.aiti.pw/en/feature-tour-showcase/poster.jpg" style="width:100%;border-radius:12px">
+  <source src="https://video.aiti.pw/en/feature-tour-showcase/video.mp4" type="video/mp4">
+  <track kind="captions" src="https://video.aiti.pw/en/feature-tour-showcase/subtitles.en-US.vtt" srclang="en-US" label="English" default>
+</video>
+
+[Video page](https://video.aiti.pw/en/feature-tour-showcase/) · [中文版](https://video.aiti.pw/feature-tour-showcase/) · [Source assets & scene.json](https://github.com/aiti-ai/aiti-videos/tree/main/videos/feature-tour-showcase/en-US)
+
 ## Pronunciation disambiguation (pronounce)
 
 Chinese polyphones (行 = háng "row" / xíng "walk") have no pronunciation-markup channel in the
