@@ -45,7 +45,7 @@ agent 改完 `scene.json`，面板通过场景监听自动平滑跟随。详见 
   <track kind="captions" src="https://video.aiti.pw/feature-tour-showcase/subtitles.zh-CN.vtt" srclang="zh-CN" label="中文" default>
 </video>
 
-[视频页](https://video.aiti.pw/feature-tour-showcase/) · [英文版](https://video.aiti.pw/en/feature-tour-showcase/) · [源素材与 scene.json](https://github.com/aiti-ai/aiti-videos/tree/main/videos/feature-tour-showcase/zh-CN)
+[视频页](https://video.aiti.pw/feature-tour-showcase/) · [英文版](https://video.aiti.pw/en/feature-tour-showcase/) · [源素材与 scene.json（zip 直下）](https://video.aiti.pw/feature-tour-showcase/feature-tour-showcase-zh-CN-source.zip)
 
 ## 安装
 

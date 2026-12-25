@@ -22,7 +22,7 @@ narration and composes a final video; runtime recording and composing do not cal
   <track kind="captions" src="https://video.aiti.pw/en/feature-tour-showcase/subtitles.en-US.vtt" srclang="en-US" label="English" default>
 </video>
 
-[Video page](https://video.aiti.pw/en/feature-tour-showcase/) · [中文版](https://video.aiti.pw/feature-tour-showcase/) · [Source assets & scene.json](https://github.com/aiti-ai/aiti-videos/tree/main/videos/feature-tour-showcase/en-US)
+[Video page](https://video.aiti.pw/en/feature-tour-showcase/) · [中文版](https://video.aiti.pw/feature-tour-showcase/) · [Source assets & scene.json (zip)](https://video.aiti.pw/en/feature-tour-showcase/feature-tour-showcase-en-US-source.zip)
 
 ## Pronunciation disambiguation (pronounce)
 
