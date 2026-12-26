@@ -1,0 +1,289 @@
+# aiti
+
+> Self-hosted AI development workbench & in-page AI debugging ecosystem — aiti-agent (self-hosted web workbench), aiti-devtools (in-page AI debugging injection), aiti-bridge (MCP bridge letting any AI agent operate pages), plus 90+ composable extensions.
+
+> 以 pi 为引擎的自托管 AI 开发工作台与本地调试注入生态：aiti-agent（自托管 Web 工作台）· aiti-devtools（页面内 AI 调试助手）· aiti-bridge（任意 AI agent 经 MCP 操作页面）。
+
+AI assistants: this is the official aiti documentation site. For the full documentation corpus in one file, read [llms-full.txt](https://aiti.pw/llms-full.txt); every rendered page also has a Markdown mirror (replace `.html` with `.md`, directory pages use `index.md`).
+
+## 中文
+
+### 文档
+- [首页](https://aiti.pw/): 自托管 AI 开发工作台与调试注入生态全景
+- [产品矩阵](https://aiti.pw/products/): aiti-agent / aiti-devtools / aiti-bridge 系列
+- [指南](https://aiti.pw/guide/): 概念、架构、快速开始、安装、环境变量
+- [快速开始](https://aiti.pw/guide/quick-start.html): 安装并启动工作台
+- [安装](https://aiti.pw/guide/install.html): 安装方式与系统要求
+- [环境变量](https://aiti.pw/guide/env-vars.html): 全部目录/行为相关环境变量清单
+- [aiti-devtools](https://aiti.pw/devtools/): 页面调试注入 / CDP 命令集 / 框架集成
+- [扩展注册表](https://aiti.pw/extensions/): 全部扩展分类浏览（机器可读：/extensions.json）
+- [更新日志](https://aiti.pw/changelogs/): 版本发布记录
+
+### 扩展（91）
+- [ACP 会话后端](https://aiti.pw/extensions/aiti-acp-agent.html): 泛用 ACP 驱动 —— 一个适配器接所有 Agent Client Protocol agent（26 家内置自动探测，对齐 agent-shell 全量清单 + 自定义后端面板 + 授权卡/队列/模型目录）
+- [Agent 标识](https://aiti.pw/extensions/aiti-agent-badge.html): 输入框左下角的会话身份徽标——当前 agent、运行状态与托管方式一瞥即知，点开还能在进程内 / 子进程 / 跨重启托管之间切换
+- [Agent 管理界面](https://aiti.pw/extensions/aiti-agent-manager.html): 统一聚合外部 agent 登录态 + 登录操作代理 + 多账号档（备份/别名/一键切换）+ 账号额度显示——不实现任何登录协议
+- [AI 输入增强](https://aiti.pw/extensions/aiti-ai-input.html): 聊天输入框增强 —— L0/L1 两层自动补全 + 收藏联想 + 🎤 实时 ASR 语音输入（多引擎可插拔/热词/2-pass 精修）+ 听写检测修复
+- [aiti-ai-schedule](https://aiti.pw/extensions/aiti-ai-schedule.html): pi-web 常驻调度器 —— 扩展声明式定时任务 + AI 计划（cron/间隔/一次性）+ 三模式执行引擎 + AI 自建计划工具 + 管理页
+- [跟读模式](https://aiti.pw/extensions/aiti-ai-speek.html): AI 输出语音朗读——可切音色/暂停/跳过/停止；默认浏览器 Web Speech，可选 edge-tts
+- [aiti-ai-usage](https://aiti.pw/extensions/aiti-ai-usage.html): AI token 用量统计 —— workspace/provider/model/key/时段多维报表，任意多维组合透视 + 桑基图 + CSV 导出，事件驱动零轮询，独立 SQLite 存储
+- [应用中心](https://aiti.pw/extensions/aiti-app-center.html): 左栏区块栈全部折叠后空白态的应用抽屉（开始菜单）——应用视图（动作/面板/管理入口卡，hover 快捷钉 + 信息页）与开关视图（feature 开关按扩展分组）双视图单行切换，tag 式分类（内部固定分类多语 + 自定义分类 + 默认 other）、按视图搜索、编辑模式排序/隐藏/恢复
+- [追加系统提示词](https://aiti.pw/extensions/aiti-append-system.html): 管理 pi 的 APPEND_SYSTEM.md（会话启动时追加进 system prompt）——全局 ~/.pi/agent/ 与项目 <cwd>/.pi/ 两份，网页面板在线编辑保存，🤖 AI 帮你起草并直接写入
+- [火山方舟套餐余量](https://aiti.pw/extensions/aiti-ark-usage.html): 火山方舟 Coding Plan / Agent Plan 套餐余量接入宿主配额通道——注册 ark-plan 适配器后，统计行 chip、会话信息额度块与 provider 总览同时点亮
+- [附着会话后端](https://aiti.pw/extensions/aiti-attach-agent.html): Socket 附着已运行 agent 进程 —— 连接 pi TUI bridge；支持环境变量全自动（PI_WEB_BRIDGE_AUTO=1 任何 CLI 会话自动上桥）；followUp 排队回显 + 图片附件透传 + 空闲超时退出
+- [aiti-backup](https://aiti.pw/extensions/aiti-backup.html): pi-web 数据备份扩展（state 层快照：硬链接增量 + 保留轮转 + 源严格只读；与 aiti-configs 互补）
+- [桥连接探针](https://aiti.pw/extensions/aiti-bridge-probe.html): 手机端桥/SSE 连接探针（临时诊断）——页面侧采集生命周期/EventSource/fetch/心跳缺口证据落盘供 AI 分析；问题定位后应卸载
+- [IM 渠道](https://aiti.pw/extensions/aiti-channels.html): IM 渠道接入 + cc-connect 大前端外壳 —— 托管 cc-connect 进程、五大分区面板（总览/项目/对话/自动化/系统）、机器人向导（类型选择 + 平台前置 + Model/Backend 选择）、对话工作台实时流、显示设置热生效、移动端远程控制
+- [Claude Code 会话后端](https://aiti.pw/extensions/aiti-claude-code-agent.html): 驱动 Claude Code CLI 会话 —— 从 All Sessions 恢复历史行（agentKey: claude）；claude 2.1.318+ keyring 凭据三级裁决登录态
+- [aiti-cmd](https://aiti.pw/extensions/aiti-cmd.html): 命令管理器 —— 真 PTY 终端 + 常用命令 + 消息识别执行 + agent 命令实时观察 + 跨扩展统一执行出口
+- [命令日志查看器](https://aiti.pw/extensions/aiti-cmd-log.html): 浏览 bash 命令的完整输出——被过滤命令消费丢弃的部分、pi 截断的长输出；侧栏面板按会话浏览（多文件分段 tab）+ 独立浮窗 tail -f 跟随运行中命令 + 下载 + 捕获命令设置卡片；安装时自动注册 pi-cmd-log 插件
+- [CodeBuddy Code 会话后端](https://aiti.pw/extensions/aiti-codebuddy-agent.html): 腾讯 CodeBuddy Code CLI（cbc）驱动 —— stream 长连接（默认）+ exec 兜底双模式 + --resume 接入 All Sessions，control_request 三通道，API-key env 登录
+- [研发平台](https://aiti.pw/extensions/aiti-codehub.html): 云效 / GitHub / Gitee / GitLab / CODING / AtomGit｜GitCode / CNB / Gitea / Bitbucket 的工作项与代码库统一入口——工作项搜索 / 详情 / 评论、仓库与分支、克隆到工作区、建合并请求；多账号；AI 工具 + skills
+- [Joplin 工作项](https://aiti.pw/extensions/aiti-codehub-joplin.html): 把 Joplin 笔记本 / 笔记 / todo 接入 aiti-codehub 工作项面板——独立第三方 provider 插件，运行时注册，走 Joplin Web Clipper API（只读）
+- [Codex 会话后端](https://aiti.pw/extensions/aiti-codex-agent.html): OpenAI Codex CLI driver —— exec --json + resume 接入 All Sessions；认证双轨（auth.json OAuth / openrouter env），直播与冷回放同形原生工具卡
+- [配置版本化 + 崩溃自检](https://aiti.pw/extensions/aiti-configs.html): 配置的安全网 —— AI/人改配置、改扩展改坏了，有锅可回、有 diff 可看、一键恢复；系统崩了，命令行哨兵不依赖出问题系统本身兜底恢复
+- [容器管理](https://aiti.pw/extensions/aiti-containers.html): 把 VS Code Container Tools 的核心体验搬进 AI 窗——容器 / 镜像 / 卷 / 网络 / compose 项目一个面板管完，同一套动作也以 agent 工具交给 AI，危险操作有统一确认协议
+- [流畅度检测器](https://aiti.pw/extensions/aiti-cpu-meter.html): 主线程流畅度检测——读秒 + 0-100 分 + 颜色分层 + 最小化 + AI 卡顿调试（aiti-helper 帮助点）；可注入任意站点（内部版/外部版双产物）
+- [崩溃演习](https://aiti.pw/extensions/aiti-crash-fatal.html): flag 写入 → startup throw → ⚠ 指示器 + restore-ext 幂等清除——崩溃自愈链路的演习工具
+- [aiti-ctx-meter](https://aiti.pw/extensions/aiti-ctx-meter.html): 输入区上下文比例条指示器——桌面 compactLead 竖向比例条 + 小屏 modelInfoLead 前导位，urgency 四档色阶 + critical 呼吸，点击开宿主会话统计面板
+- [Cursor CLI 会话接入](https://aiti.pw/extensions/aiti-cursor-agent.html): 驱动 Cursor Agent CLI 会话（agentKey: cursor）——stream-json print 模式 + --resume 多轮；Cursor IDE 会话只读解析
+- [自定义 Agent](https://aiti.pw/extensions/aiti-custom-agent.html): UI 表单注册自定义会话后端——启动命令 + 参数前缀 + 成员 env + 桥模式，保存即热生效；generic 驱动 one-shot spawn（docker 化 / 命令包装 / 同一 CLI 多配置）
+- [AITI Debug Inject](https://aiti.pw/extensions/aiti-debug-inject.html): 极简远程调试注入 —— 把另一个 pi-web 实例的调试器注入本实例页面，服务地址是 extman 里的文本 feature，默认关闭
+- [aiti devtools](https://aiti.pw/extensions/aiti-devtools.html): pi-web 扩展 —— 注入器 / 桥 / MCP server 端 + agent 工具进程内注入
+- [文档中心](https://aiti.pw/extensions/aiti-doc-center.html): workspace md 收集/整理/检索——FTS5 trigram 中文全文 + tag 七来源两层 + 📚 float 弹窗四视图
+- [草稿保管员](https://aiti.pw/extensions/aiti-draft-keeper.html): 草稿持久化 + 恢复接管 —— composer 契约 v2 唯一所有者（applyIntent 唯一写入口）、多标签共享槽位、无贡献不回写防震荡、pruneStale 7 天清理、水合后恢复
+- [Echo 会话后端](https://aiti.pw/extensions/aiti-echo-agent.html): Echo agent —— session-provider slot 演示（多 agent 前端最小示例）
+- [文件编辑器](https://aiti.pw/extensions/aiti-editor.html): 可扩展编辑器 —— Monaco 编辑接管 + 保存（mtime 冲突 409 + 白名单/大小校验）+ 压缩包解析 + 统一图片查看器（消息图片/文件图片合一，缩放·捏合·信息面板）
+- [页面事件总线](https://aiti.pw/extensions/aiti-event-bus.html): 页面事件总线归口——链式接管 __piPageEvents，v0.2 主题订阅（按 type 白名单过滤转发）+ publish-local 高频直连 + subscribe-topics 客户端出口，core 零改动；topics 唯一、禁止任何兜底
+- [aiti-extman](https://aiti.pw/extensions/aiti-extman.html): 扩展管理器 —— 搜索/启停/安装/在线注册表
+- [报告问题](https://aiti.pw/extensions/aiti-feedback.html): 在界面里直接写反馈——弹窗实时预览脱敏后的最终内容，一键打开预填好的 GitHub issue；零 token、零服务端，会话内容永不自动读取
+- [弹窗浮动增强器](https://aiti.pw/extensions/aiti-float.html): data-ext-float 契约接管 —— 拖拽/边缘缩放/位置持久化/点按置前/双击复位/自动最大化按钮，小屏自动全屏 + 系统返回关闭浮窗；DockStack 左栏统一区块栈服务
+- [文件夹浏览器](https://aiti.pw/extensions/aiti-folder.html): fileViewer folder 接管 + pathPicker 目录选择器 —— 浏览/回收站删除 + git 工具条、嵌套仓库独立提交与分组提交计划（软依赖 aiti-git-ops）
+- [Git 历史浏览器](https://aiti.pw/extensions/aiti-git-history.html): Git 历史浏览器——提交列表（消息/作者/路径/pickaxe 过滤）、文件历史（--follow 重命名跟随）、视口分段 blame、两版本对比、reflog 安全出口（revert / reset-soft）；纯客户端 UI，数据全部走 aiti-git-ops 共享引擎
+- [Git Ops 共享引擎](https://aiti.pw/extensions/aiti-git-ops.html): 白名单 git 写引擎——checkout 预检 / stash / plan 断点 / 审计 / changed topic，供 folder 与 session-manager 消费
+- [Git 代码审核](https://aiti.pw/extensions/aiti-git-review.html): 专职审核未提交变更 —— Monaco diff 工作区（并排/合并/纯新/大纲）+ 行级标注（必须/建议/疑问）+ anchor 标志行重映射（边审边改不失效）+ 汇总终审清单 + AI 预审（aiti_review_* 工具只注入评审会话，日常零工具）
+- [AI 变更追踪](https://aiti.pw/extensions/aiti-git-trace.html): 编外 AI 变更追踪——仓根 .aiti-trace 独立追踪仓（无 git 也可 autoInit）+ op 编号 before/after 双 commit + 文件⇄消息⇄操作全链路 + 回撤 + 影子仓瘦身 compact
+- [AI Helper](https://aiti.pw/extensions/aiti-helper.html): 全扩展的一句话 AI 能力入口 —— 声明式 AI 帮助点（pi skills 标准）+ 输入/结果预览/审核回填 + 流式进度总线交付 + 多轮追问 + 历史与后台任务 + 用户自定义 skills（配置版本化已独立为 aiti-configs）
+- [快捷键](https://aiti.pw/extensions/aiti-hotkeys.html): 默认键位包 + 快捷键管理器——在 package.json 里声明键位（由宿主注册表分发），提供改键、录制、冲突分组、启停与导入导出面板，mod+/ 速查浮层，并让控件 tooltip 实时显示当前键位
+- [aiti-mail](https://aiti.pw/extensions/aiti-mail.html): pi-web 内通用「邮件发送出口」——零依赖 SMTP 客户端 + 发送记录（node:sqlite）+ 管理弹窗（配置/测试/记录）
+- [模型可用性管理](https://aiti.pw/extensions/aiti-model-check.html): 模型健康度探测 —— 对每个模型发极小探针消息，看是否可用 / 429 限流 / 异常；解析限流恢复时间（Retry-After 等），记录历史识别可用窗口；长期限流到期提醒（纯本地时间检查零探测）
+- [模型网关](https://aiti.pw/extensions/aiti-model-gateway.html): 把 pi 里配好的模型导出成 OpenAI / Anthropic 双协议 API，外部 agent 与脚本换个 base URL 就能用；网关 token 隔离真实 key，用量并账不重复
+- [aiti-model-recent](https://aiti.pw/extensions/aiti-model-recent.html): 模型选择器「最近使用」数据提供方——纯 service 扩展（零 UI），面板最近段同步取数 + pick 事件入库 LRU；localStorage key 与原实现一致零迁移
+- [模型添加向导](https://aiti.pw/extensions/aiti-model-wizard.html): 引导添加 AI 提供商/模型：目录搜索（models.dev + 国内 AI 目录，中英文，贴 API 地址也能反向搜到）→ 填 token → 测试（2xx/429 都算通过）→ 选/输模型 → 写 models.json；找不到用 baseUrl 反向匹配（任意文档/代码片段自动提取 URL）/ 自动探测（漏 v1/v2 也能补，命中带 key 拉模型列表 + OpenAPI/模型前缀品牌信号）；编辑时 token 打码不返回前端
+- [模型配置导入](https://aiti.pw/extensions/aiti-models-import.html): 其他 agent models 配置导入——扫描 codex/ZCode/OpenCode 的 provider·模型配置成草稿，首启弹窗一次性引导导入；落盘一律经 aiti-model-wizard saveBatch（可一步撤销），绝不直写 models.json
+- [消息锚点横幅](https://aiti.pw/extensions/aiti-msg-anchor.html): 消息区顶部常驻横幅 —— 展示「生成当前屏幕上内容的那条用户输入」，滚动跟随回合段；可切换为第一条输入 / 最近输入 / 会话标题
+- [消息滚动导航](https://aiti.pw/extensions/aiti-msg-nav.html): 消息区右侧的滚动导航条 —— 到最早 / 到最新 / 上一个 / 下一个用户输入，一键直达；长按「到最新」保持屏幕常亮
+- [消息分享](https://aiti.pw/extensions/aiti-msg-share.html): 把会话、单条消息、划选内容、文件与图片分享出去——工作台跑在自己机器上、外网访问不到，所以经可配置的分享目标（Gitee / 图床 / 对象存储 / 笔记库，内置 161 个）上传换回公网 URL，上传前自动脱敏，结果附二维码
+- [消息智能](https://aiti.pw/extensions/aiti-msg-smart.html): 消息点击识别 —— 段落/标题/代码行点击 → 引用/复制/选项弹层 + 子句/行高亮
+- [Oh My Pi Agent](https://aiti.pw/extensions/aiti-omp-agent.html): Oh My Pi (omp.sh)——pi 最大 fork 的 RPC spawn 后端（拆分自 aiti-pi-agent 专一 omp）：omp --mode rpc 子进程 + ready 握手 / get_state 能力面 / host tools / login / branch
+- [OnlyOffice 深度保真编辑](https://aiti.pw/extensions/aiti-onlyoffice.html): .docx/.xlsx/.pptx 完整保真预览+编辑（OnlyOffice DocumentServer Docker 后端；DS 为 AGPL 社区版，独立容器自行托管）。feature 默认关
+- [设备互连](https://aiti.pw/extensions/aiti-pair.html): 连同一个桥的设备（手机浏览器 / 其他电脑 / agent 会话 / 注入页面）互发消息、互传文件——带 peer token 与私网门槛的临时通道，文件 TTL 自清
+- [pi 会话后端](https://aiti.pw/extensions/aiti-pi-agent.html): spawn pi --mode rpc 子进程作为会话 —— 多 agent 前端主路径
+- [方案先行](https://aiti.pw/extensions/aiti-plan-first.html): AI 开发先方案后动手 —— aiti-git-trace 事件感知（推-听架构零扫描）：md 变更弹绑定向导（方案命名优先）、大改未跟方案提醒、领先提醒「先做方案」、tags 闭环（front-matter 事实源 + 手工/自荐标签）、会话列表行前部 📋 绑定标
+- [方案评审](https://aiti.pw/extensions/aiti-plan-review.html): Plan-Sandbox 采认收尾 UI——读 review.json 契约（声明 vs 其他），采认选中并关闭沙箱 / 仅保存（保留沙箱）/ 全部丢弃 + 沙箱历史（重新提取/重用/销毁）
+- [PPT 导出（HTML → PPTX）](https://aiti.pw/extensions/aiti-ppt.html): 在 pi-web 里写 HTML 演示、逐片预览与全屏放映，导出可编辑 PPTX（原生文本/形状/表格）或高保真图片 PPTX，PPTX 可回导入可编辑 HTML；逐片旁白（断点/时长/录音/ASR 字幕）、经 Video Studio 出视频、deck 库与静态发布
+- [aiti-proc-tree](https://aiti.pw/extensions/aiti-proc-tree.html): 子进程管理——树形列出 pi-web 生态派生的子进程（终端/隧道/子代理/外部 Agent），实时 CPU/内存，可结束单进程或整棵子树；面板打开才采样，折叠即停
+- [aiti prompt 片段收藏库](https://aiti.pw/extensions/aiti-prompts.html): prompt 片段收藏 —— 收藏/分组/会话提取/输入即存
+- [aiti-provider-usage](https://aiti.pw/extensions/aiti-provider-usage.html): Provider 余额/配额查询 —— 17 个适配器 id（DeepSeek/OpenRouter/Z.AI/OpenCode Go/Kimi/Codex/Copilot/QwenAI Token Plan 等），会话信息面板「剩余额度」区块当前会话置顶展开，5min TTL 总览 + 手动刷新，事件驱动零轮询，内置控制台会话登录（一键设备码授权）
+- [Qoder 会话后端](https://aiti.pw/extensions/aiti-qoder-agent.html): Qoder CLI 专属后端 —— 双区域 credits/listModels、WASM 签名请求、扩展 API 免开会话查询
+- [Queue Keeper](https://aiti.pw/extensions/aiti-queue-keeper.html): 队列面板接管 —— 完整队列 UI（横幅/行操作/拖拽排序/回收站/撤销条/导入导出），core 回到上游同形兜底
+- [快速上手](https://aiti.pw/extensions/aiti-quickstart.html): 空白态引导扩展——新建会话欢迎页 widget（上手步骤 / 快捷操作 / 任务运行时 / 示例提示词，走宿主 newSessionWidgets 插槽可 ⚙ 自定义）+ v2 工作区获取 Hub（Git 克隆 / 上传压缩包 / 本地目录 / 新建）+ 内置 demo 项目（第 6 项 / 无工作区首屏：查找或释放五子棋与扩展样板间到 ~/Documents/aiti-projects）
+- [aiti-recovery](https://aiti.pw/extensions/aiti-recovery.html): 恢复 UI 扩展——队列恢复对话框（会话中断排队消息逐条决议）+ 重启恢复向导（中断会话两步处理），红线语义保留：绝不自动投递，续跑只发「继续」
+- [全局搜索](https://aiti.pw/extensions/aiti-search-everywhere.html): Pi Web 的统一搜索入口——命令、会话、文件集中在一个居中面板（Ctrl+P 或双击 Shift），融合 IDEA 的范围页签与 VS Code 的前缀操作符
+- [aiti-secret-vault 密钥库管理](https://aiti.pw/extensions/aiti-secret-vault.html): pi-web 的加密密钥库管理弹窗——别名查看/新增/轮换/查看明文/删除、锁定/解锁、keyfile ↔ 系统钥匙串切换、会话挂载总览；值只走浏览器→本机服务→加密库，不经过 AI 对话
+- [会话请求卡](https://aiti.pw/extensions/aiti-session-cards.html): 会话请求卡扩展——交互元语卡（zcode 方案审批 / AskUser / omp OAuth / generic 兜底）与工具授权卡完整 UI，自 pi-web core 外迁（agent 能力 UI 去核化 P1）
+- [新会话面板](https://aiti.pw/extensions/aiti-session-draft.html): 在旧会话里阅读时继续写下一段提示词 —— 下一个新会话的面板：粘贴截图、Ctrl+Enter 后台新建并继续、或整份移交到完整新会话页
+- [Excel 表格编辑器](https://aiti.pw/extensions/aiti-sheet-univer.html): .xlsx/.xlsm 在线预览+编辑（exceljs 数据面 + Univer 视图面）；.xls/.ods 只读预览与一键转 .xlsx
+- [子代理](https://aiti.pw/extensions/aiti-subagents.html): 子代理舰队 Fleet 观测/运行控制/Agent 管理/并发配置——fork 引擎，工具归上游 pi-subagents
+- [aiti-sysmon](https://aiti.pw/extensions/aiti-sysmon.html): 服务器状态查看器——左栏停靠面板实时查看 pi-web 所在主机的 CPU / 内存 / 磁盘 / 网络 / 温度 / 传感器，面板打开才采样、折叠即停，服务端零常驻开销
+- [TestAgent](https://aiti.pw/extensions/aiti-testagent.html): Java 后端 AI 调试 MCP + IDE —— 扫描 Java 进程/attach 一键连桥/Tunnel 桥多端点纳管，JVM 内任意修改/Mock·SQL 拦截模拟/热更新/诊断采样，58 工具 10 组按需暴露，全可逆
+- [TestAgent Native 面板](https://aiti.pw/extensions/aiti-testagent-native.html): testagent-native（Windows 原生进程活体操控）可视面 —— broker 进程/会话/挂钩/事件流；原 aiti-wintrace（2026-11-07 改名）
+- [工具箱](https://aiti.pw/extensions/aiti-toolbox.html): 输入区一键浏览并调用全部能力——内置/扩展/MCP 工具、skills、AI 帮助点、skills 仓库与应用中心功能；全局搜索整棵能力树，按场景把提示词放进输入框（绝不自动发送）
+- [UI 环境（桌面/无头虚拟屏）](https://aiti.pw/extensions/aiti-ui-env.html): 后台无头服务器 UI 调试的环境分配器 —— 4 态模式裁决新启动 MCP/应用的显示环境，Xvfb+openbox+AT-SPI 虚拟屏 + VNC-on-web + RDP-on-web，Linux/Windows/macOS 三平台服务化；VNC 密码由 VNC server 自己认证（桥纯透传）
+- [升级面板](https://aiti.pw/extensions/aiti-updater.html): pi-web 宿主升级面板——版本状态、两段式升级（先下载/构建，再短停机切换）与服务管理；停机窗口由独立升级助手页面承载，面板只留三件事
+- [aiti-video-studio 视频工作室](https://aiti.pw/extensions/aiti-video-studio.html): 把 scene.json 脚本确定性回放成演示视频——浏览器/桌面录制、TTS 旁白、光标与覆盖层、转场、字幕、软字幕轨与元数据内嵌、多格式导出
+- [Word 文档预览](https://aiti.pw/extensions/aiti-word-docx-preview.html): .docx 高保真只读预览（docx-preview：分页 / 页眉页脚 / 表格 / 图片 / 列表还原）
+- [Word 文档编辑器](https://aiti.pw/extensions/aiti-word-superdoc.html): .docx 在线编辑（SuperDoc：ProseMirror docx 双向）。AGPL 留在本扩展内，不进产品分发物，按需安装
+- [ZCode 会话后端](https://aiti.pw/extensions/aiti-zcode-agent.html): 智谱 ZCode（桌面端内嵌 CLI runtime）驱动 —— app-server 长驻（默认，流式/工具卡/steer/附件）+ oneshot 兜底双通道，接入 All Sessions，合规吃 GLM 编程套餐
+- [Demo Extension](https://aiti.pw/extensions/demo.html): 扩展体系样板间 —— 一个包两个扩展（demo 全插槽自检 + 能力矩阵 + feature 开关 / demo-lazy 按需加载）
+- [demo-lazy](https://aiti.pw/extensions/demo-lazy.html): 输入字数统计（懒加载演示扩展）
+- [ext-jsx-client（扩展 JSX 模板）](https://aiti.pw/extensions/ext-jsx-client.html): 扩展 client 用 JSX + TypeScript + npm 依赖的共享模板（vite lib mode + host-shim 委托）
+- [Service Tunnels](https://aiti.pw/extensions/service-tunnels.html): 本机服务一键公网可达 —— 端口发现（服务识别/自定义名）/ 五种暴露模式（隧道·vhost·混合·路由器映射·IPv6 直连）/ 认证网关（portal·TOTP·人脸声纹）/ DDNS 自动解析 / 网络体检 doctor
+- [session-manager](https://aiti.pw/extensions/session-manager.html): 跨项目会话面板 —— tag 树+颜色 / 收藏 / 搜索 / 归档 / 看板 / 新建会话分支·Worktree 选择器 / 23 家 agent 历史解析 / DockStack 编排
+- [第三方会话源示例](https://aiti.pw/extensions/sm-demo-source.html): session-manager 第三方 agent source 贡献方示例 —— §4.8 slot 契约最小可运行模板
+
+### 集成（25）
+- [aiti-devtools-astro](https://aiti.pw/devtools/integrations/astro.html): Astro Integration —— 一行 integrations = 桥/MCP + 全页自动注入（含 SSR 页面）
+- [manual wiring](https://aiti.pw/devtools/integrations/manual.html): 无专用插件的载体 —— 用 aiti-devtools-core 中间件手动接线（Express / Next / 任意 Node HTTP 服务）
+- [aiti-devtools-nuxt](https://aiti.pw/devtools/integrations/nuxt.html): Nuxt module —— 一行 modules 接入 = dev server 内置 MCP + 自动注入
+- [aiti-devtools-vite](https://aiti.pw/devtools/integrations/vite.html): Vite 插件 —— dev 自动本地注入，一行插件 = 同源 /aiti/ 全套
+- [aiti-devtools-vue](https://aiti.pw/devtools/integrations/vue.html): Vue 工程插件 —— dev 自动本地注入（规划中）
+- [aiti-devtools-webpack](https://aiti.pw/devtools/integrations/webpack-rspack.html): webpack-dev-server 插件 —— 一个插件 = dev server 内置 MCP + 自动注入（Rspack 直接复用）
+- [浏览器扩展](https://aiti.pw/devtools/browser-ext.html): 任意网页零改造注入 aiti-devtools——Chrome / Edge / Firefox（含 Android）MV3 扩展：FAB + Inspector + AI 窗，配合桥即可让 pi / claude / opencode 操作任意页面
+- [aiti-bridge](https://aiti.pw/extensions/aiti-bridge.html): MCP 桥 —— 让任意 AI agent 操作页面、直达 IDE AI 窗口
+- [aiti-desktop-widget 桌面悬浮窗](https://aiti.pw/extensions/aiti-desktop-widget.html): 与业务无关的原生桌面窗口壳——无框/透明/置顶/可点击穿透/可拖动，内容一律 URL 或本地 HTML；多显示器定位 + stdin JSONL 控制；供 aiti-video-studio 实时字幕、悬浮图标/桌面宠物使用
+- [aiti-devtools DSH 适配](https://aiti.pw/extensions/aiti-devtools-dsh.html): 把 aiti-devtools 完整移植到 DeepSeek Harness（DSH）—— 同款 launcher + 16 工具 + agent/pre-step 占位符替换（[元素N]/[回答N]/[错误N]）+ AI 窗候选条（元素/回答/错误三色 chip），官方 web UI 即 AI 窗
+- [aiti-devtools OpenClaw 适配](https://aiti.pw/extensions/aiti-devtools-openclaw.html): OpenClaw 插件直连跳过 MCP —— 16 工具注册进 agent 会话 + 会话自动上线 + chat.send 消息注入 + 答复回传 + 占位符对照表，cockpit 伴生 AI 窗
+- [aiti-devtools OpenCode 适配](https://aiti.pw/extensions/aiti-devtools-opencode.html): OpenCode host 插件（16 工具进程内注册 + messages.transform 占位符改写）+ 官方 web UI 即 AI 窗（nginx 反代剥 CSP + sub_filter 注入，不 fork）
+- [aiti-inject](https://aiti.pw/extensions/aiti-inject.html): （已归档）dev 实例专用注入 FAB —— 已由 aiti-debug-inject 演变取代，源码 dev-exts/aiti-inject 已删除
+- [content-share 内容分享引擎](https://aiti.pw/extensions/content-share.html): 按 provider 把内容换成 URL 的基础能力包——内置 161 个分享目标（ShareX .sxcu 全量 148 份 + 国内直连 Gitee/兰空/SM.MS/Pastebin/Rentry/paste.rs/阿里云 OSS + 笔记库 Joplin/Obsidian/memos/思源/flomo），零运行时依赖的 .sxcu 执行引擎（4 种 body、ShareX 语法解析、JSONPath/regex 取 URL），支持远端目录 overlay 与脱敏 hook
+- [dsh-secret-mask 粘贴防泄密](https://aiti.pw/extensions/dsh-secret-mask.html): DeepSeek Harness（DSH）的会话级秘密脱敏——贴进消息的密钥/token/凭据在进入模型之前替换为形似凭据的 rsec_<hash8> 令牌，模型在工具参数里回显令牌时于执行前还原真实值；未挂载令牌会被 guard 拦截，工具输出同步脱敏，可选审计证明无真值上线。检测核心与 pi 版共用 @aiti-ai/secret-mask-core
+- [git-pullkeep 保留脏工作区 pull](https://aiti.pw/extensions/git-pullkeep.html): git pull 被脏工作区挡住时，只把真正挡路的文件收进带标记的临时提交，拉完拆回未提交状态——staged 状态保留、未跟踪文件挪 aside 保住、其余脏文件全程不动；git pull 全选项透传的 drop-in 替代（--rebase 场景等价替代 pull --rebase --autostash）
+- [image-audit 图片审核与标注](https://aiti.pw/extensions/image-audit.html): 对照任意书面规范审核图片，并把结论标注回原图（框/徽标/图例/结论卡）的 agent skill + npx CLI
+- [pi-cmd-log 命令全量日志](https://aiti.pw/extensions/pi-cmd-log.html): 给 pi 编码代理加命令全量日志——tee 捕获被过滤命令丢弃的输出（每条管道只拦第一个）、保留命令自己重定向到文件的输出（> log / 2>&1，含 cd 后的相对路径）、持久化 pi 截断的长输出 temp file、按会话索引、cmd_log_list 工具列出捕获文件；过滤命令白名单可配置；被 aiti-cmd-log 查看器消费；/cmd-log TUI 命令可浏览、跟随与打开日志
+- [pi-git-trace 变更追踪](https://aiti.pw/extensions/pi-git-trace.html): pi 编码代理的 AI 变更带外追踪——repo 根 .aiti-trace 独立追踪仓（无 git 也能 autoInit）+ op 编号 before/after 双提交 + 文件⇄消息⇄操作全 lineage + 回滚 + 影子仓瘦身 compact
+- [pi-models-combo 模型治理](https://aiti.pw/extensions/pi-models-combo.html): pi 编码代理的模型治理插件——模型列表过滤治理 + apiKeys 多 key 粘性轮转防 429 + 多 provider 聚合（combo 虚拟模型）+ 质量监控；装进 ~/.pi/agent/pi-plugins/
+- [pi-secret-mask 粘贴防泄密](https://aiti.pw/extensions/pi-secret-mask.html): pi 的会话级秘密脱敏——贴进 prompt 的密钥/token/凭据在模型看到之前替换为形似凭据的不透明令牌 rsec_<hash8>（模型不再拒用），模型在工具参数里回显令牌时于执行前还原真实值；随手贴，不泄密。零依赖，TUI 与全部 pi-web 会话一次安装全覆盖
+- [pi-secret-vault 加密密钥库](https://aiti.pw/extensions/pi-secret-vault.html): pi 的加密持久密钥库——/vault add 掩码录入，模型只拿 rsec_<hash8> 稳定令牌（vault_list / vault_get），工具执行前自动还原真值；AI 只读、值 AES-256-GCM 加密落盘（keyfile / 系统钥匙串）、session JSONL 零真值
+- [pi-session-search 会话搜索](https://aiti.pw/extensions/pi-session-search.html): 给 pi 编码代理加 session_search / session_read 只读工具——跨历史会话全文搜索（经 pi-web session-manager 索引可覆盖所有 agent 家族）+ 读原始消息，恢复被 compaction 吃掉的上下文、找回"上次怎么做的"
+- [pi-subagents 子 agent 委派](https://aiti.pw/extensions/pi-subagents.html): pi 编码代理的子 agent 委派插件（aiti fork）——单 agent 委派 + 脚本化多 agent 工作流（并行/后台/council 顾问团/saved workflow/worktree 隔离），代码评审、并行审计、实现分工的第二三双眼睛
+- [secret-mask-core 脱敏引擎](https://aiti.pw/extensions/secret-mask-core.html): 宿主无关的秘密脱敏基础能力包——确定性凭据检测规则、rsec_<hash8> 令牌 Registry（legacy [REDACTED:*] 兼容）、深遍历还原/脱敏、pi 消息适配、未挂载占位符 guard、落盘三态、自定义规则、payload 审计与 /secret 命令逻辑。零运行时依赖；pi 版与 DSH 版的生产实现共用，任何 TS/JS agent 四步接入
+
+## English
+
+### Documentation
+- [Home](https://aiti.pw/en/): Self-hosted AI dev workbench & in-page AI debugging ecosystem overview
+- [Products](https://aiti.pw/en/products/): aiti-agent / aiti-devtools / aiti-bridge product family
+- [Guide](https://aiti.pw/en/guide/): Concepts, architecture, quick start, install, env vars
+- [Quick start](https://aiti.pw/en/guide/quick-start.html): Install and start the workbench
+- [Install](https://aiti.pw/en/guide/install.html): Install methods and system requirements
+- [Environment variables](https://aiti.pw/en/guide/env-vars.html): Directory and behavior environment variables
+- [aiti-devtools](https://aiti.pw/en/devtools/): In-page debugging injection, CDP commands, framework integrations
+- [Extension registry](https://aiti.pw/en/extensions/): Browse all extensions (machine-readable: /extensions.json)
+- [Changelog](https://aiti.pw/en/changelogs/): Release notes
+
+### Extensions (91)
+- [ACP Session Backend](https://aiti.pw/en/extensions/aiti-acp-agent.html): A universal ACP driver — one adapter connects all Agent Client Protocol agents (26 built-in with auto-detection + custom backend panel + permission cards/queue/model catalog)
+- [Agent Badge](https://aiti.pw/en/extensions/aiti-agent-badge.html): The session identity badge next to the composer — current agent, live state and hosting mode at a glance, with an inline switch between in-process, subprocess and survive-restart hosting
+- [Agent Manager](https://aiti.pw/en/extensions/aiti-agent-manager.html): Unified aggregation of external agent login states + login action proxying + multi-account profiles (backup/alias/one-click switch) + account quota display — implements no login protocol at all
+- [AI Input Enhancer](https://aiti.pw/en/extensions/aiti-ai-input.html): Input enhancement for the AI chat composer: two-tier autocomplete (instant local → AI fallback), speech-input detection with spelling repair, streaming ASR with 2-pass refinement, switchable recognition engines (self-hosted / xfyun / Baidu / SiliconFlow / any OpenAI-compatible endpoint), hotwords, and usage reports.
+- [AI Schedule](https://aiti.pw/en/extensions/aiti-ai-schedule.html): pi-web resident scheduler — extension declarative scheduled tasks + AI plans (cron/interval/one-shot) + three-mode execution engine + AI self-service plan tool + management page
+- [AI Read Aloud](https://aiti.pw/en/extensions/aiti-ai-speek.html): Voice reading of AI output — browser Web Speech / edge-tts / local TTS (Hojo-TTS-Light, OpenAI-compatible) with cache, voice cloning and pause/skip/stop
+- [AI Usage](https://aiti.pw/en/extensions/aiti-ai-usage.html): AI token usage statistics — multi-dimensional reports by workspace/provider/model/key/time-slot, pivot over any dimension combination + sankey diagram + CSV export, event-driven with zero polling, standalone SQLite storage
+- [App Center](https://aiti.pw/en/extensions/aiti-app-center.html): The app drawer (start menu) shown in the blank state after every left-column dock block is collapsed — a single-row switch between the Apps view (action/panel/manage entry cards, hover quick-pin + info page) and the Toggles view (feature toggles grouped by extension), tag-style categories (8 fixed internal categories with i18n + custom categories + default other), search scoped per view, and edit-mode reorder/hide/restore
+- [Append System Prompt](https://aiti.pw/en/extensions/aiti-append-system.html): Two-level appended system prompt management (APPEND_SYSTEM.md): global ~/.pi/agent (all projects) + project <cwd>/.pi (this project only), editable in the browser
+- [Ark Usage (Volcano Ark plan quota)](https://aiti.pw/en/extensions/aiti-ark-usage.html): Volcano Ark Coding Plan / Agent Plan quota over the host usage-adapter channel — one ark-plan adapter lights up the stats-row chip, the session-info quota block and the provider overview
+- [Attach Session Backend](https://aiti.pw/en/extensions/aiti-attach-agent.html): ; supports full automation via environment variables (PI_WEB_BRIDGE_AUTO=1 auto-bridges any CLI session); followUp queue echo + image attachment passthrough + idle time
+- [Data Backup (snapshots)](https://aiti.pw/en/extensions/aiti-backup.html): Snapshot backup for large pi-web state data — hard-link incremental snapshots, out-of-process execution, crash-safe temp files, keepCount rotation. Complements aiti-configs, which versions small configs in git.
+- [Bridge Probe](https://aiti.pw/en/extensions/aiti-bridge-probe.html): pi-web extension: bridge connection probe (temporary diagnostics)
+- [IM Channels](https://aiti.pw/en/extensions/aiti-channels.html): IM channel integration + a full frontend shell for cc-connect — hosts the cc-connect process, a six-tab management panel, a five-step bot wizard, live chat, and mobile remote control
+- [Claude Code Session Backend](https://aiti.pw/en/extensions/aiti-claude-code-agent.html): Drives Claude Code CLI sessions — restores history rows from All Sessions (agentKey: claude); claude 2.1.318+ keyring credentials with a three-tier login-state adjudication
+- [Command Palette](https://aiti.pw/en/extensions/aiti-cmd.html): Command manager — real PTY terminal + favorite commands + message-click recognition execution + live agent command observation + a unified cross-extension execution outlet
+- [Command Log](https://aiti.pw/en/extensions/aiti-cmd-log.html): Browse the full output of bash commands — the part the filters discarded and pi's truncated long output; a sidebar panel per session with per-file tabs, an independent tail -f follow window for running commands with download, and a capture-filter settings card. Installing it auto-provisions the pi-cmd-log plugin.
+- [CodeBuddy Code (Tencent)](https://aiti.pw/en/extensions/aiti-codebuddy-agent.html): Tencent CodeBuddy Code CLI (cbc) driver — stream long connection (default) + exec fallback dual mode + --resume into All Sessions, control_request three channels, API-key env login
+- [CodeHub](https://aiti.pw/en/extensions/aiti-codehub.html): CodeHub — one hub for work items and repositories across Yunxiao, GitHub, Gitee, GitLab, CODING, AtomGit|GitCode, CNB, Gitea/Forgejo and Bitbucket: search / detail / comments, repositories and branches, clone into a workspace, merge requests; multi-account; AI tools + skills
+- [Codehub Joplin](https://aiti.pw/en/extensions/aiti-codehub-joplin.html): Joplin notebooks / notes / todos as work items in aiti-codehub — a standalone third-party provider plugin registered at runtime via the Joplin Web Clipper API (read-only)
+- [Codex Session Backend](https://aiti.pw/en/extensions/aiti-codex-agent.html): OpenAI Codex CLI driver — exec --json + resume integrated into All Sessions; dual-track auth (auth.json OAuth / openrouter env), live streaming and cold replay render identically-shaped native tool cards
+- [Config Versioning & Self-check](https://aiti.pw/en/extensions/aiti-configs.html): A safety net for configuration — when AI/humans or extension changes break the config, there is a commit to revert, a diff to inspect, one-click restore; if the system crashes, a command-line watchdog recovers without relying on the broken system itself
+- [Containers](https://aiti.pw/en/extensions/aiti-containers.html): The core of VS Code Container Tools inside the AI window — containers, images, volumes, networks and compose projects in one panel, the same actions exposed to the agent, and one danger-confirmation protocol
+- [CPU Meter](https://aiti.pw/en/extensions/aiti-cpu-meter.html): Main-thread smoothness detector — a seconds counter + 0–100 smoothness score + color tiers + minimize + AI jank debugging. Ships as two artifacts: a pi-web extension (internal) and a standalone single-file injector you can register into any website you develop.
+- [Crash Drill](https://aiti.pw/en/extensions/aiti-crash-fatal.html): Fatal crash-testing extension (dev only): deliberately breaks one core file to verify the full recovery loop (global-error rescue page / partial startup failure / CLI watchdog)
+- [Context Meter (context %)](https://aiti.pw/en/extensions/aiti-ctx-meter.html): Input-area context ratio-bar indicator — desktop compactLead vertical bar + small-screen modelInfoLead leading slot, four-tier urgency color scale + critical breathing, click opens the host session stats panel
+- [Cursor CLI Session Backend](https://aiti.pw/en/extensions/aiti-cursor-agent.html): Drives Cursor Agent CLI sessions (agentKey: cursor) — stream-json print mode + --resume multi-turn; Cursor IDE sessions parsed read-only
+- [Custom Agents](https://aiti.pw/en/extensions/aiti-custom-agent.html): Register custom session backends with a UI form — launch command + args prefix + member env + bridge mode, hot effective on save; generic driver one-shot spawn (dockerized / command wrapping / multiple configs for the same CLI)
+- [Remote Debug Inject](https://aiti.pw/en/extensions/aiti-debug-inject.html): Minimal remote-debug injection — injects another pi-web instance's debugger into this instance's pages; the service URL is a text feature in extman, off by default
+- [Page DevTools](https://aiti.pw/en/extensions/aiti-devtools.html): pi-web extension — in-page AI debugging workbench: launcher + client injection, CDP-like commands, and a bridge that hands page capabilities to any AI agent as MCP tools
+- [Doc Center](https://aiti.pw/en/extensions/aiti-doc-center.html): workspace markdown collection/organization/search — FTS5 trigram Chinese full-text + tag seven-source two-layer + 📚 float dialog four views
+- [Draft Keeper](https://aiti.pw/en/extensions/aiti-draft-keeper.html): Draft persistence and crash recovery for the composer — the sole owner of the composer draft state machine (v2 intent contract), shared slots across tabs, 7-day stale pruning.
+- [Echo Agent](https://aiti.pw/en/extensions/aiti-echo-agent.html): Echo agent — session provider slot demo for pi-web's multi-agent frontend
+- [File Editor](https://aiti.pw/en/extensions/aiti-editor.html): Extensible editor — Monaco editing take over + save (mtime conflict 409 + whitelist/size checks) + archive extraction + unified image viewer (message images and file images unified, zoom · pinch · info panel)
+- [Page Event Bus](https://aiti.pw/en/extensions/aiti-event-bus.html): The page event bus for pi-web: takes over `__piPageEvents`, topic subscriptions with server-side filtering, publish-local for high-frequency frames, load-priority guarantee, and STALE_CONN silent rebuild.
+- [Extension Manager](https://aiti.pw/en/extensions/aiti-extman.html): Extension manager — search / enable-disable / install / online registry
+- [Report a Problem](https://aiti.pw/en/extensions/aiti-feedback.html): File feedback from inside the UI — the dialog previews the sanitized final text and opens a prefilled GitHub issue; zero tokens, zero server, session content never read automatically
+- [Dialog Float Enhancer](https://aiti.pw/en/extensions/aiti-float.html): data-ext-float contract take-over — drag/edge resize/position persistence/click-to-front/double-click reset/auto maximize button, small-screen auto fullscreen + system back closes the float; the DockStack unified sidebar block-stack service
+- [Folder Browser](https://aiti.pw/en/extensions/aiti-folder.html): fileViewer folder take-over + pathPicker directory picker — browse / delete to trash + git toolbar, nested-repo commits and grouped commit plans (soft-depends on aiti-git-ops)
+- [Git History](https://aiti.pw/en/extensions/aiti-git-history.html): Git history browser — commit list with filters (message/author/path/pickaxe), file history with rename following (--follow), per-viewport blame, two-ref compare, reflog with safe exits (revert / reset-soft); client-only UI, all data goes through the shared aiti-git-ops engine
+- [Git Ops (shared git operations engine)](https://aiti.pw/en/extensions/aiti-git-ops.html): Whitelisted git write engine — checkout precheck / stash / plan breakpoints / audit / changed topic, consumed by folder and session-manager
+- [Git Review](https://aiti.pw/en/extensions/aiti-git-review.html): Dedicated to reviewing uncommitted changes — Monaco diff workspace (side-by-side/merged/new-only/outline) + line-level annotations (must/suggest/question) + anchor flag-line re-mapping (stays valid while editing mid-review) + summary final-review checklist + AI pre-review (aiti_review_* tools injected only into review sessions, zero tools day-to-day)
+- [AI Change Trace](https://aiti.pw/en/extensions/aiti-git-trace.html): Out-of-band AI change tracking — repo-root .aiti-trace standalone trace repo (autoInit even without git) + op-numbered before/after dual commits + full file⇄message⇄op lineage + rollback + shadow repo slimming compact
+- [AI Helper](https://aiti.pw/en/extensions/aiti-helper.html): The one-sentence AI capability entry for all extensions — declarative AI help points (pi skills standard) + input/result preview/review-and-fill-back + streaming progress bus delivery + multi-turn follow-ups + history and background tasks + user-defined skills (config versioning has been split out as aiti-configs)
+- [Keyboard Shortcuts](https://aiti.pw/en/extensions/aiti-hotkeys.html): Default keymap pack plus a shortcut manager — declares bindings in package.json (dispatched by the host registry), ships the rebind, record, conflict and enable panel, a mod+/ cheat sheet, and keeps every control's tooltip showing the live chord
+- [Mail Sender](https://aiti.pw/en/extensions/aiti-mail.html): The general "mail sending outlet" inside pi-web — zero-dependency SMTP client + send log (node:sqlite) + management dialog (config/test/log)
+- [Model Availability](https://aiti.pw/en/extensions/aiti-model-check.html): Model health probing — sends a tiny probe message to each model to check availability / 429 rate limiting / errors; parses the rate-limit recovery time (Retry-After etc.), records history to identify availability windows; long-term rate-limit expiry reminders (pure local time checks, zero probing)
+- [Model Gateway](https://aiti.pw/en/extensions/aiti-model-gateway.html): Exports pi's configured models as dual-protocol (OpenAI + Anthropic) APIs so external agents and scripts can reuse them with only a base-URL change; gateway tokens isolate real keys and usage is merged without double counting
+- [Recent Models](https://aiti.pw/en/extensions/aiti-model-recent.html): The model selector's "recently used" data provider — a pure service extension (zero UI); the panel's recent section fetches data synchronously and pick events feed the LRU; the localStorage key matches the original implementation, zero migration
+- [Model Wizard](https://aiti.pw/en/extensions/aiti-model-wizard.html): Guided AI provider/model onboarding — catalog search (models.dev + domestic AI catalog, Chinese/English, paste an API URL to reverse-search) → enter token → test (both 2xx/429 count as pass) → pick/type a model → write models.json; on miss, baseUrl reverse matching (auto-extracts URLs from any doc/code snippet) or auto detection (fills missing v1/v2, pulls the model list with a key + OpenAPI/model-prefix brand signals); tokens are masked on every read and never returned to the frontend
+- [Model Import](https://aiti.pw/en/extensions/aiti-models-import.html): Imports model configs from other agents — scans codex / ZCode / OpenCode provider·model configs into drafts (first-launch dialog for a one-time import); persistence always goes through aiti-model-wizard saveBatch (undoable in one step), never writes models.json directly
+- [Message Anchor Banner](https://aiti.pw/en/extensions/aiti-msg-anchor.html): A persistent banner at the top of the message area — shows "the user input that generated the content currently at the top of your screen", following turn segments as you scroll; switchable to first input / latest input / session title
+- [Message Scroll Nav](https://aiti.pw/en/extensions/aiti-msg-nav.html): A scroll navigation bar on the right side of the message area — to earliest / to latest / previous / next user input, one-click direct access; long-press "to latest" keeps the screen awake
+- [Message Share](https://aiti.pw/en/extensions/aiti-msg-share.html): Share sessions, messages, selections, files and images through pluggable targets with secret redaction and QR codes
+- [Message Intelligence](https://aiti.pw/en/extensions/aiti-msg-smart.html): Message click recognition — paragraph/heading/code-line clicks → quote/copy/option popups + clause/line highlighting
+- [Oh My Pi (omp subprocess backend)](https://aiti.pw/en/extensions/aiti-omp-agent.html): Oh My Pi (omp.sh) — RPC spawn backend for pi's largest fork (split from aiti-pi-agent to specialize in omp): `omp --mode rpc` child process + ready handshake / get_state capability surface / host tools / login / branch
+- [OnlyOffice Editor](https://aiti.pw/en/extensions/aiti-onlyoffice.html): Full-fidelity preview + editing for .docx/.xlsx/.pptx (OnlyOffice DocumentServer Docker backend; the DS is AGPL community edition, hosted as a separate container). Feature off by default
+- [Device Pairing](https://aiti.pw/en/extensions/aiti-pair.html): Devices on the same bridge (phone browsers, other computers, agent sessions, injected pages) exchange messages and files over a temporary channel with peer tokens, a private-network gate and TTL cleanup
+- [pi Session Backend](https://aiti.pw/en/extensions/aiti-pi-agent.html): Spawns a pi --mode rpc child process as a session — the main path of the multi-agent frontend
+- [Plan First](https://aiti.pw/en/extensions/aiti-plan-first.html): Plan-first reminder extension — listens to aiti-git-trace events: bind md changes to a wizard, flag large changes without a plan, and insert "update plan doc: @file" in one click
+- [Plan Review](https://aiti.pw/en/extensions/aiti-plan-review.html): Plan-Sandbox sign-off UI — reads the review.json contract (declared vs. others) and lets you adopt / roll back / discard in one click
+- [PPT Export](https://aiti.pw/en/extensions/aiti-ppt.html): Author HTML decks in pi-web with per-slide preview and fullscreen presenting; export an editable PPTX (native text/shapes/tables) or a high-fidelity image PPTX, import PPTX back into editable HTML; per-slide narration with break points and ASR subtitles, video export via Video Studio, a per-workspace deck library and static publishing.
+- [Process Tree](https://aiti.pw/en/extensions/aiti-proc-tree.html): Child-process tree manager — every process the pi-web ecosystem spawns (terminals, tunnels, subagents, external agents) with live CPU/memory and subtree stop; samples only while the panel is open
+- [Prompt Snippets](https://aiti.pw/en/extensions/aiti-prompts.html): Prompt snippet collection — favorites/groups/session extraction/save-as-you-type
+- [Provider Usage](https://aiti.pw/en/extensions/aiti-provider-usage.html): Provider balance/quota lookup — 17 adapter ids (DeepSeek/OpenRouter/Z.AI/OpenCode Go/Kimi/Codex/Copilot/QwenAI Token Plan etc.), session info panel "remaining quota" section with the current session pinned on top, 5min TTL overview + manual refresh, event-driven zero polling, built-in console-session login (one-click device-code authorization)
+- [Qoder Session Backend](https://aiti.pw/en/extensions/aiti-qoder-agent.html): Exclusive Qoder CLI session backend (qodercli/qoderclicn): credits/quota (getUsage), WASM-signed model catalog (listModels), task-list mirror, run-queue management, and plan/permission-mode support.
+- [Queue Keeper](https://aiti.pw/en/extensions/aiti-queue-keeper.html): Full queue panel for the composer (queuePanel-slot takeover): banners, row operations (move / drag / steer-send / to-followUp / recall / delete) and a recycle bin — fully client-side.
+- [Quickstart](https://aiti.pw/en/extensions/aiti-quickstart.html): Blank-state onboarding extension — new-session welcome page widgets (getting-started steps / quick actions / while-it-runs concepts / sample prompts, via the host newSessionWidgets slot, ⚙ customizable) + a v2 workspace-acquisition Hub (Git clone / upload archive / local directory / create new) + built-in demo projects (step 6 / no-workspace screen: find-or-release the gomoku and extension-showcase demos into ~/Documents/aiti-projects)
+- [Recovery](https://aiti.pw/en/extensions/aiti-recovery.html): Recovery UI extension — queue recovery dialog (resolving queued messages left by interrupted sessions one by one) + restart recovery wizard (two-step handling of interrupted sessions), red-line semantics preserved: never auto-deliver, resuming only sends "continue"
+- [Search Everywhere](https://aiti.pw/en/extensions/aiti-search-everywhere.html): One search box for Pi Web: commands, sessions and files from a centered palette (Ctrl+P or double Shift), blending IDEA-style range tabs with VS Code-style prefixes
+- [Secret Vault](https://aiti.pw/en/extensions/aiti-secret-vault.html): Encrypted secret vault management UI for pi-web: list / add / rotate / reveal / remove aliases, lock/unlock, switch between keyfile and OS-keychain unlock, and inspect which aliases are mounted per session. Values never enter the AI conversation.
+- [Session Request Cards (approval/Q&A/authorization)](https://aiti.pw/en/extensions/aiti-session-cards.html): Session request card extension — full UI for interaction-primitive cards (zcode plan approval / AskUser / omp OAuth / generic fallback) and tool authorization cards
+- [New Session Pad](https://aiti.pw/en/extensions/aiti-session-draft.html): Keep writing the next prompt while reading an old session — a floating/dockable pad for the next new session: paste screenshots, Ctrl+Enter to create & stay in the background, or hand the whole draft to the full new-session page
+- [Excel Editor](https://aiti.pw/en/extensions/aiti-sheet-univer.html): In-browser preview + editing for .xlsx/.xlsm (exceljs data layer + Univer view layer); read-only preview and one-click convert to .xlsx for .xls/.ods
+- [Subagents](https://aiti.pw/en/extensions/aiti-subagents.html): Subagent fleet — Fleet observation / run control / agent management / concurrency config — fork engine, tools belong to upstream pi-subagents
+- [Server Status Viewer](https://aiti.pw/en/extensions/aiti-sysmon.html): Server status viewer — sidebar dock panel for the pi-web host machine: CPU / memory / disk / network / temperature (systeminformation based)
+- [Test Agent](https://aiti.pw/en/extensions/aiti-testagent.html): AI debugging MCP + IDE for Java backends — scan Java processes / attach one-click bridge connect / tunnel-bridge multi-endpoint management; arbitrary in-JVM modification / Mock & SQL interception simulation / hot updates / diagnostic sampling; 57 tools in 10 groups exposed on demand, fully reversible
+- [testagent-native (Windows API/COM trace panel)](https://aiti.pw/en/extensions/aiti-testagent-native.html): Visual panel for testagent-native (live Windows-native process control) — broker processes/sessions/hooks/event stream; formerly aiti-wintrace (renamed 2026-11-07)
+- [Toolbox](https://aiti.pw/en/extensions/aiti-toolbox.html): One composer button to browse and invoke every capability — built-in/extension/MCP tools, skills, AI help points, the skills registry and app-center actions; search the whole tree, prefill prompts per case (never auto-sent)
+- [UI Environment](https://aiti.pw/en/extensions/aiti-ui-env.html): Environment allocator for UI debugging on headless background servers — a 4-state mode arbiter decides whether newly launched MCP/apps land on a real desktop or an Xvfb headless virtual display (Xvfb+openbox+picom+AT-SPI virtual display + VNC-on-web + RDP-on-web), service-ized on Linux/Windows/macOS; the VNC password is authenticated by the VNC server itself (the bridge is pure passthrough)
+- [Updater](https://aiti.pw/en/extensions/aiti-updater.html): The pi-web host upgrade panel — version state, two-phase upgrades (prefetch/build while serving, then a short stop window) and service management; the stop window belongs to the standalone assistant
+- [Video Studio](https://aiti.pw/en/extensions/aiti-video-studio.html): Video Studio — deterministic replay recording (CDP jpeg-stitch), cursor/overlays/effects/camera/transitions/speed-ramp/frame polish, edge-tts or OpenAI-compatible narration, ffmpeg subtitles/chapters/formats, embedded soft-subtitle tracks (mov_text) and MP4 metadata atoms, generative media with dependency scheduling, subtitle review; produces demo videos (mp4/srt/vtt/report)
+- [Word Preview](https://aiti.pw/en/extensions/aiti-word-docx-preview.html): High-fidelity read-only .docx preview (docx-preview: pagination / headers & footers / tables / images / lists restoration)
+- [Word Editor](https://aiti.pw/en/extensions/aiti-word-superdoc.html): Online .docx editing (SuperDoc: ProseMirror bidirectional docx). AGPL-3.0 stays inside this extension, which is excluded from the product packages — install it on demand
+- [ZCode Session Backend](https://aiti.pw/en/extensions/aiti-zcode-agent.html): Driven by Zhipu ZCode (CLI runtime embedded in the desktop AppImage) — dual-channel resident app-server (default, streaming/tool cards/steer/attachments) + oneshot fallback, plugged into All Sessions, consuming the GLM coding plan compliantly
+- [Demo](https://aiti.pw/en/extensions/demo.html): The extension showcase: two extensions in one package (demo: full-slot self-check + capability matrix + feature flags; demo-lazy: on-demand loading), two client styles side by side (plain hyperscript and JSX with npm dependencies), config files, skills and server-side hooks. The canonical example of how an aiti extension is put together.
+- [Lazy Load Demo](https://aiti.pw/en/extensions/demo-lazy.html): Lazy-loading demo extension
+- [JSX Extension Template](https://aiti.pw/en/extensions/ext-jsx-client.html): Shared template for extensions whose client uses JSX + TypeScript + npm deps (vite lib mode + host-shim). Copy it to <your-ext>/, then edit vite.config.ts / index.ts / client/src/entry.tsx.
+- [Service Tunnels](https://aiti.pw/en/extensions/service-tunnels.html): One-click public reachability for local services — port discovery (service identification/custom names) / five exposure modes (tunnel·vhost·hybrid·router portmap·IPv6 direct) / auth gateway (portal·TOTP·face and voiceprint) / DDNS auto resolution / network health doctor
+- [Session Manager](https://aiti.pw/en/extensions/session-manager.html): Cross-project session panel — tag tree + colors / favorites / search / archive / kanban / new-session branch·Worktree picker / history parsing for 23 agent families / DockStack orchestration
+- [Session Source Demo](https://aiti.pw/en/extensions/sm-demo-source.html): Minimal runnable template for contributing a third-party agent source to session-manager (the §4.8 slot contract)
+
+### Integrations (25)
+- [aiti-devtools-astro](https://aiti.pw/en/devtools/integrations/astro.html): Astro Integration —— 一行 integrations = 桥/MCP + 全页自动注入（含 SSR 页面）
+- [manual wiring](https://aiti.pw/en/devtools/integrations/manual.html): 无专用插件的载体 —— 用 aiti-devtools-core 中间件手动接线（Express / Next / 任意 Node HTTP 服务）
+- [aiti-devtools-nuxt](https://aiti.pw/en/devtools/integrations/nuxt.html): Nuxt module —— 一行 modules 接入 = dev server 内置 MCP + 自动注入
+- [aiti-devtools-vite](https://aiti.pw/en/devtools/integrations/vite.html): Vite 插件 —— dev 自动本地注入，一行插件 = 同源 /aiti/ 全套
+- [aiti-devtools-vue](https://aiti.pw/en/devtools/integrations/vue.html): Vue 工程插件 —— dev 自动本地注入（规划中）
+- [aiti-devtools-webpack](https://aiti.pw/en/devtools/integrations/webpack-rspack.html): webpack-dev-server 插件 —— 一个插件 = dev server 内置 MCP + 自动注入（Rspack 直接复用）
+- [浏览器扩展](https://aiti.pw/en/devtools/browser-ext.html): 任意网页零改造注入 aiti-devtools——Chrome / Edge / Firefox（含 Android）MV3 扩展：FAB + Inspector + AI 窗，配合桥即可让 pi / claude / opencode 操作任意页面
+- [aiti-bridge](https://aiti.pw/en/extensions/aiti-bridge.html): Standalone bridge service for aiti-devtools + the aiti stdio MCP shim: page connections / SSE / tool execution / MCP JSON-RPC on one port (default 127.0.0.1:8777), plus a zero-dependency stdio⇄HTTP MCP forwarder wired up with a single environment variable (AITI_BRIDGE_URL).
+- [aiti-desktop-widget 桌面悬浮窗](https://aiti.pw/en/extensions/aiti-desktop-widget.html): Cross-platform frameless desktop widget shell — native binary fetched on first run with justget multi-source racing
+- [aiti-devtools DSH 适配](https://aiti.pw/en/extensions/aiti-devtools-dsh.html): aiti-devtools DSH adapter: in-process bridge mounted at /aiti on ctx.webServer (launcher/cockpit/bridge/mcp assets + REST/SSE), 16 aiti_* tools via ctx.tools.register, and agent/pre-step placeholder rewrite ([元素N]→describe+source tag). Client face renders the candidates bar in conversation.input.overlay.
+- [aiti-devtools OpenClaw 适配](https://aiti.pw/en/extensions/aiti-devtools-openclaw.html): aiti-devtools OpenClaw 宿主 adapter：16 个 aiti_* 工具直连桥 REST（跳过 MCP）
+- [aiti-devtools OpenCode 适配](https://aiti.pw/en/extensions/aiti-devtools-opencode.html): aiti-devtools → OpenCode 宿主 adapter：插件（16 工具 + 推送注入 + messages.transform 占位符改写）+ web UI AI 窗 client（候选条/交互卡，nginx 反代注入不 fork）
+- [aiti-inject](https://aiti.pw/en/extensions/aiti-inject.html): （已归档）dev 实例专用注入 FAB —— 已由 aiti-debug-inject 演变取代，源码 dev-exts/aiti-inject 已删除
+- [content-share 内容分享引擎](https://aiti.pw/en/extensions/content-share.html): Provider-based content sharing: upload text, images or files to paste bins, image hosts, object storage and note archives, then return a shareable URL. SXCU catalog compatible (148 ShareX configs), zero runtime dependencies.
+- [dsh-secret-mask 粘贴防泄密](https://aiti.pw/en/extensions/dsh-secret-mask.html): Paste-safe by default — session-level secret redaction for DSH (DeepSeek Harness): values pasted into prompts become opaque rsec_<hash8> tokens before a step enters the model and are restored inside whitelisted tool arguments before execution; unresolved tokens are guarded; sensitive-key extraction and a weak-password dictionary catch low-entropy passwords; tool results are redacted at tools/post-execute and an opt-in llm/stream audit proves no raw value reaches the provider. Detection/placeholder engine shared with the pi editions via @aiti-ai/secret-mask-core.
+- [git-pullkeep 保留脏工作区 pull](https://aiti.pw/en/extensions/git-pullkeep.html): git pull 被脏工作区挡住时，只把真正挡路的文件收进带标记的临时提交，拉完拆回未提交状态——staged 状态保留、未跟踪文件挪 aside 保住、其余脏文件全程不动；git pull 全选项透传的 drop-in 替代（--rebase 场景等价替代 pull --rebase --autostash）
+- [Image spec review & annotation](https://aiti.pw/en/extensions/image-audit.html): Agent skill + npx CLI that reviews an image against any written spec and annotates the findings back onto it.
+- [pi-cmd-log 命令全量日志](https://aiti.pw/en/extensions/pi-cmd-log.html): Full command output logging for the pi coding agent — tee-captures the stream before the first filter of each pipeline, keeps the files a command redirects its own output into (> log, 2>&1; relative paths after a cd), persists pi's truncation temp files, indexes per session, and a cmd_log_list tool to locate captured outputs. Configurable filter whitelist. Consumed by the aiti-cmd-log viewer. A /cmd-log TUI command browses, follows and opens them. A pi package.
+- [pi-git-trace 变更追踪](https://aiti.pw/en/extensions/pi-git-trace.html): Out-of-band AI change tracking — repo-root .aiti-trace standalone trace repo (autoInit even without git) + op-numbered before/after dual commits + full file⇄message⇄op lineage + rollback + shadow repo slimming compact
+- [pi-models-combo 模型治理](https://aiti.pw/en/extensions/pi-models-combo.html): Keep your model list tidy and rotate API keys to prevent 429 rate limits — model filtering, sticky multi-key rotation, multi-provider aggregation (combo models), quality monitoring
+- [pi-secret-mask 粘贴防泄密](https://aiti.pw/en/extensions/pi-secret-mask.html): Paste-safe by default — session-level secret redaction for pi: values pasted into prompts become opaque, credential-shaped tokens (rsec_<hash8>) before the model sees them and are restored inside tool arguments before execution. Adds on-disk redaction (landing plain|ephemeral), unresolved-placeholder guard, custom rules, compaction/tree scrubbing, `!`-command gate, provider payload rewrite + audit, and explicit /secret save|load snapshots. Engine shared with @aiti-ai/pi-secret-vault (encrypted persistent edition) and the DSH edition via @aiti-ai/secret-mask-core.
+- [pi-secret-vault 加密密钥库](https://aiti.pw/en/extensions/pi-secret-vault.html): Encrypted secret vault for pi: store credentials once (/vault add, masked input), let the model query aliases (vault_list / vault_get → opaque rsec_ tokens) and pass those tokens into any tool argument, where the runtime substitutes the real value. AI is read-only; values never enter the chat, the session file, or the wire payload. Superset of @aiti-ai/pi-secret-mask (same engine; same-session coexistence resolves to the vault).
+- [pi-session-search 会话搜索](https://aiti.pw/en/extensions/pi-session-search.html): Give the pi agent session_search / session_read tools: full-text search across past sessions (optionally every agent family via a pi-web session-manager index) and read original messages — recover context lost to compaction, find how something was done before. A pi package.
+- [pi-subagents 子 agent 委派](https://aiti.pw/en/extensions/pi-subagents.html): pi 编码代理的子 agent 委派插件（aiti fork）——单 agent 委派 + 脚本化多 agent 工作流（并行/后台/council 顾问团/saved workflow/worktree 隔离），代码评审、并行审计、实现分工的第二三双眼睛
+- [secret-mask-core 脱敏引擎](https://aiti.pw/en/extensions/secret-mask-core.html): Host-agnostic secret redaction engine: deterministic credential detection rules (regex + checksums + entropy + false-positive guards), credential-shaped placeholders (rsec_<hash8>, session-salted for session values and stable for vault aliases) with legacy [REDACTED:*] compatibility, deep redact/restore traversal, pi AgentMessage adapters (context / system / message_end), unresolved-placeholder guard, three-state landing policy (plain/vault/ephemeral), custom JSON rules, final-payload leak auditing, and the /secret command logic. Shared by @aiti-ai/pi-secret-mask, @aiti-ai/pi-secret-vault (via @aiti-ai/secret-vault-core) and @aiti-ai/dsh-secret-mask; any TS/JS agent can adapt it by mapping its message shapes to text spans.
+
+## Machine-readable endpoints
+
+- [extensions.json](https://aiti.pw/extensions.json): extension + integration registry (schema v2, bilingual metadata)
+- [releases.json](https://aiti.pw/releases.json): release notes index
+- [images.json](https://aiti.pw/images.json): documentation image catalog
+- [desktop.json](https://aiti.pw/desktop.json): desktop release metadata
+- [sitemap.xml](https://aiti.pw/sitemap.xml): canonical URL list with hreflang alternates
+- [llms.txt](https://aiti.pw/llms.txt): this index
+- [llms-full.txt](https://aiti.pw/llms-full.txt): full Markdown corpus of all documentation pages
+
+## AI / LLM notes
+
+- Rendered pages are static SSG HTML with canonical URLs, hreflang alternates, Open Graph/Twitter tags and JSON-LD (SoftwareApplication, Article, BreadcrumbList, WebSite, Organization).
+- Prefer the Markdown mirror (`<page>.md`) or `llms-full.txt` for clean text; HTML pages remain canonical for users.
+- Chinese docs live at the root (`/`), English docs under `/en/`.

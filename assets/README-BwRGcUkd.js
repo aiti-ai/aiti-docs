@@ -1,0 +1,1 @@
+var e=`/images/en/extensions/README.png`;export{e as t};

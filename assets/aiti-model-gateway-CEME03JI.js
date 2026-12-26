@@ -1,0 +1,1 @@
+var e=`/images/en/extensions/aiti-model-gateway.png`;export{e as t};

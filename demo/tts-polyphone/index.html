@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tts-polyphone · 中文多音字朗读纠正</title>
+<style>
+  :root {
+    --ink: #1d2733; --dim: #5b6b7d; --accent: #0f6f6b; --accent2: #b3541e;
+    --paper: #f6f4ee; --card: #ffffff; --line: #d9d2c4;
+    --mono: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 17px; line-height: 1.7;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header {
+    padding: 56px 24px 40px; text-align: center;
+    background: linear-gradient(180deg, #10201f 0%, #173836 100%); color: #f2efe6;
+  }
+  header .kicker { font-size: 14px; letter-spacing: 0.35em; color: #9ec5bd; margin-bottom: 12px; }
+  header h1 { font-size: 52px; font-weight: 800; }
+  header .sub { font-size: 20px; margin-top: 10px; color: #d8e4df; }
+  header .pinyin { margin-top: 16px; font-size: 17px; color: #86b0a6; font-family: var(--mono); }
+  header .npmrow {
+    margin-top: 22px; display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.07); border: 1px solid #2e524d; border-radius: 10px;
+    padding: 12px 24px; font-family: var(--mono); font-size: 15px;
+  }
+  header .npmrow .pkg { color: #9ec5bd; }
+  header .npmrow .cmd { color: #e8f0ec; }
+  header .npmrow b { color: #ffd166; }
+
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+  section { margin-bottom: 56px; }
+  h2 { font-size: 28px; color: var(--accent); margin-bottom: 18px; }
+  h2 small { font-size: 15px; color: var(--dim); font-weight: 400; margin-left: 10px; }
+  .desc { color: var(--dim); margin-bottom: 18px; font-size: 15px; }
+
+  /* demo cards */
+  .demo-list { display: flex; flex-direction: column; gap: 14px; }
+  .demo-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 22px; display: flex; align-items: center; gap: 16px;
+  }
+  .demo-card .display { flex: 1; font-size: 20px; font-weight: 600; }
+  .demo-card .spoken-tag {
+    display: none; font-size: 13px; color: var(--accent); font-family: var(--mono);
+    background: #eef6f4; border-radius: 6px; padding: 2px 8px; margin-left: 8px;
+  }
+  .demo-card.show-spoken .spoken-tag { display: inline; }
+  .demo-card .play-btn {
+    width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--accent);
+    background: var(--card); color: var(--accent); font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .demo-card .play-btn:hover { background: var(--accent); color: #fff; }
+  .demo-card .play-btn:disabled { opacity: 0.4; cursor: wait; }
+  .demo-card .play-btn.playing { background: var(--accent); color: #fff; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.6; } }
+
+  /* built-in rules table */
+  .rules-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .rules-table th { text-align: left; padding: 8px 12px; border-bottom: 2px solid var(--line); color: var(--dim); font-weight: 600; }
+  .rules-table td { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .rules-table .arrow { color: var(--accent); font-weight: 700; }
+  .rules-table .note { color: var(--dim); font-size: 13px; font-family: var(--mono); }
+  .rules-table .tag { display: inline-block; font-size: 12px; background: #eef6f4; color: var(--accent); border-radius: 4px; padding: 1px 6px; font-family: var(--mono); }
+
+  /* toggle */
+  .toggle-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 14px; }
+  .toggle-row label { cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .toggle-row input { accent-color: var(--accent); }
+
+  /* integration code blocks */
+  .code-block {
+    background: #10201f; color: #d9e8df; border-radius: 10px;
+    padding: 18px 24px; font-family: var(--mono); font-size: 14px; line-height: 1.8;
+    overflow-x: auto; white-space: pre; margin: 14px 0;
+  }
+  .code-block .cm { color: #5a8a80; }
+  .code-block .kw { color: #ffd166; }
+  .code-block .str { color: #a3d9a5; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .grid2 .cell { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+  .grid2 .cell b { display: block; margin-bottom: 6px; }
+  .grid2 .cell small { color: var(--dim); }
+
+  footer { text-align: center; padding: 40px 0 60px; color: var(--dim); font-size: 14px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">AITI · TTS 前置处理</div>
+  <h1>tts-polyphone</h1>
+  <div class="sub">中文多音字朗读纠正 · 同音同调改写</div>
+  <div class="pinyin">一行代码 → yī háng，不再读成 yī xíng</div>
+  <div class="npmrow">
+    <span class="pkg">npm i @aiti-ai/tts-polyphone</span>
+    <span class="cmd">$ echo "一行代码" | npx -y @aiti-ai/tts-polyphone → <b>一航代码</b></span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══ 交互演示 ══ -->
+  <section id="playground">
+    <h2>在线试听 <small>点击 🔊 朗读（使用浏览器内置语音，替身字改写实时生效）</small></h2>
+
+    <div class="toggle-row">
+      <label>
+        <input type="checkbox" id="showSpoken" checked>
+        播放时显示口播文本（替身字）
+      </label>
+    </div>
+
+    <div class="demo-list" id="demoList">
+      <!-- populated by JS -->
+    </div>
+
+    <p class="desc" style="margin-top:14px">
+      🔊 朗读使用浏览器内置 Web Speech API（免费、无需 key）。中文多音字在合成前经
+      <a href="https://www.npmjs.com/package/@aiti-ai/tts-polyphone">@aiti-ai/tts-polyphone</a>
+      改写为同音同调替身字——发音正确，<b>屏幕文字始终是原文</b>。
+      需要浏览器安装中文语音包（系统自带，无需额外安装）。
+    </p>
+  </section>
+
+  <!-- ══ 内置默认表 ══ -->
+  <section id="rules">
+    <h2>内置默认表 <small>22 条 · 来自社区纠错词表</small></h2>
+    <table class="rules-table">
+      <thead><tr><th>原文</th><th></th><th>替身</th><th>读音</th><th>来源</th></tr></thead>
+      <tbody id="rulesBody"></tbody>
+    </table>
+    <p class="desc" style="margin-top:12px">
+      完整表（22 条）由 <code>@aiti-ai/tts-polyphone</code> 内置，来自
+      <a href="https://github.com/wxxxcxx/azure-tts-lexicon-cn">azure-tts-lexicon-cn</a>（MIT）和
+      <a href="https://github.com/PaddlePaddle/PaddleSpeech">PaddleSpeech polyphonic.yaml</a>（Apache-2.0），
+      离线转换、逐条人工审核。专有名词读错时按上方用法添加自定义规则。
+    </p>
+  </section>
+
+  <!-- ══ 集成 ══ -->
+  <section id="integrate">
+    <h2>接入你的管线</h2>
+
+    <div class="grid2">
+      <div class="cell">
+        <b>Node.js / 浏览器</b>
+        <small>npm install → import { applyPolyphone }</small>
+      </div>
+      <div class="cell">
+        <b>CLI / 管线</b>
+        <small>npx -y @aiti-ai/tts-polyphone（支持 -i / -f / -o / --rules）</small>
+      </div>
+      <div class="cell">
+        <b>Java</b>
+        <small>pw.aiti:tts-polyphone（Maven Central，零依赖）</small>
+      </div>
+      <div class="cell">
+        <b>Rust</b>
+        <small>tts-polyphone（crates.io，fancy-regex + serde）</small>
+      </div>
+    </div>
+
+    <p class="desc" style="margin-top:14px">在任何 TTS 调用之前插入一行：</p>
+    <div class="code-block"><span class="cm">// 在 TTS 合成前改写文本（屏幕显示原文，发音自动纠正）</span>
+<span class="kw">import</span> { applyPolyphone } <span class="kw">from</span> <span class="str">"@aiti-ai/tts-polyphone"</span>;
+
+<span class="kw">const</span> displayText = <span class="str">"一行代码快速演示"</span>;  <span class="cm">// 屏幕显示</span>
+<span class="kw">const</span> spokenText  = applyPolyphone(displayText); <span class="cm">// → "一航代码快速演示"</span>
+<span class="kw">const</span> audio = textToSpeech(spokenText);           <span class="cm">// 朗读发音正确 ✓</span></div>
+
+    <p class="desc">适用于任何 TTS 引擎（edge-tts / Azure / ElevenLabs / HoJo / Qwen3 / Web Speech）——
+      改写发生在引擎之前，引擎无感知。</p>
+  </section>
+
+</main>
+
+<footer>
+  <a href="https://www.npmjs.com/package/@aiti-ai/tts-polyphone">npm</a> ·
+  <a href="https://github.com/aiti-ai/aiti-ai/tree/main/packages/tts-polyphone">GitHub</a> ·
+  <a href="https://aiti.pw">aiti.pw</a>
+  — MIT License
+</footer>
+
+<!-- ══ 库（内联，无 CDN 依赖；也可改为 esm.sh 加载）═══ -->
+<script type="module">
+// ── engine（内联自 @aiti-ai/tts-polyphone index.mjs + defaults.mjs）──
+const DEFAULT_RULES = [
+  { from: "老本行", to: "老本航", note: "hang2 (azure)" },
+  { from: "布行", to: "布航", note: "hang2 (azure)" },
+  { from: "干一行爱一行", to: "干一航爱一航", note: "hang2 (azure)" },
+  { from: "行了", to: "形了", note: "xing2 (azure)" },
+  { from: "还口", to: "环口", note: "huan2 (azure)" },
+  { from: "重复", to: "崇复", note: "chong2 (azure)" },
+  { from: "湖泊", to: "湖坡", note: "po1 (paddle)" },
+  { from: "地壳", to: "地峭", note: "qiao4 (paddle)" },
+  { from: "曝光", to: "爆光", note: "bao4 (paddle)" },
+  { from: "对称", to: "对衬", note: "chen4 (paddle)" },
+  { from: "刹车", to: "杀车", note: "sha1 (paddle)" },
+  { from: "朝鲜", to: "朝显", note: "xian3 (paddle)" },
+  { from: "中标", to: "众标", note: "zhong4 (paddle)" },
+  { from: "抗住", to: "扛住", note: "kang2 (paddle)" },
+  { from: "弹力", to: "谈力", note: "tan2 (paddle)" },
+  { from: "一行(?=(人|人马|队伍))", to: "一形", regex: true, note: "xing2 — people (only exception)" },
+  { from: "(?<!言)一行", to: "一航", regex: true, note: "hang2 — default (言 excluded for 一言一行)" },
+  { from: "(?<=第)([0-9０-９零〇一二两三四五六七八九十百千万亿]+)\\s*行", to: "$1航", regex: true, note: "hang2 — 第N行" },
+  { from: "([0-9０-９零〇一二两三四五六七八九十百千万亿]+)\\s*行(?=[，。；、！？.!,;\\n]|$)", to: "$1航", regex: true, note: "hang2 — N行 final" },
+  { from: "行(?=\\s*[0-9０-９零〇一二两三四五六七八九十百千万亿]+\\s*列)", to: "航", regex: true, note: "hang2 — N行M列" },
+  { from: "行(?=(数|号|间距|距|首|尾|高|宽))", to: "航", regex: true, note: "hang2 — structural 行X" },
+];
+
+function applyRules(text, rules) {
+  let out = String(text ?? "");
+  if (!out) return out;
+  for (const r of rules) {
+    if (!r || !r.from || typeof r.to !== "string") continue;
+    if (r.regex) {
+      try { out = out.replace(new RegExp(r.from, "g"), r.to); } catch { /* skip */ }
+    } else if (out.includes(r.from)) {
+      out = out.split(r.from).join(r.to);
+    }
+  }
+  return out;
+}
+
+function applyPolyphone(text, opts) {
+  if (!text) return text;
+  const useDefaults = !(opts && opts.useDefaults === false);
+  const userRules = (opts && opts.rules) || [];
+  const merged = [...(useDefaults ? DEFAULT_RULES : []), ...userRules];
+  return applyRules(text, merged);
+}
+
+// ── demo playground ──
+const DEMOS = [
+  { original: "一行代码快速演示，中标了。", label: "中标读 zhòng" },
+  { original: "我们一行人出发去湖泊边考察。", label: "一行人读 xíng / 湖泊读 pō" },
+  { original: "行数统计和行间距设置在第3行。", label: "行数/行间距 读 háng" },
+  { original: "第一百行，三千行，一百二十三行。", label: "中文数字行数读 háng" },
+  { original: "抗住了高并发，刹车踩得很稳。", label: "káng / shā" },
+  { original: "曝光过度，弹力不足，对称性良好。", label: "bào / tán / chèn" },
+];
+
+function speak(text, btn) {
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "zh-CN";
+  u.rate = 0.9;
+  const voices = speechSynthesis.getVoices().filter(v => v.lang.startsWith("zh"));
+  if (voices.length) u.voice = voices[0];
+  if (btn) { btn.classList.add("playing"); btn.disabled = true; }
+  u.onend = () => { if (btn) { btn.classList.remove("playing"); btn.disabled = false; } };
+  speechSynthesis.speak(u);
+}
+
+function initPlayground() {
+  const list = document.getElementById("demoList");
+  if (!list) return;
+  for (const d of DEMOS) {
+    const card = document.createElement("div");
+    card.className = "demo-card";
+    card.dataset.original = d.original;
+    card.innerHTML = `
+      <div class="display">${d.original}</div>
+      <span class="spoken-tag"></span>
+      <button class="play-btn" title="朗读改写后文本">🔊</button>`;
+    const btn = card.querySelector(".play-btn");
+    const spokenTag = card.querySelector(".spoken-tag");
+    const displayEl = card.querySelector(".display");
+    btn.addEventListener("click", () => {
+      const original = card.dataset.original;
+      const spoken = applyPolyphone(original);
+      const showSpoken = document.getElementById("showSpoken")?.checked ?? true;
+      if (showSpoken) {
+        displayEl.textContent = spoken;
+        spokenTag.textContent = "口播";
+        spokenTag.style.display = "inline";
+        card.classList.add("show-spoken");
+        setTimeout(() => {
+          displayEl.textContent = original;
+          card.classList.remove("show-spoken");
+        }, 3000);
+      }
+      speak(spoken, btn);
+    });
+    list.appendChild(card);
+  }
+}
+
+function initRulesTable() {
+  const body = document.getElementById("rulesBody");
+  if (!body) return;
+  for (const r of DEFAULT_RULES) {
+    const tr = document.createElement("tr");
+    const fromHtml = r.regex ? `<span class="tag">regex</span> ${r.from}` : r.from;
+    tr.innerHTML = `<td>${fromHtml}</td><td class="arrow">→</td><td>${r.to}</td><td class="note">${r.note || ""}</td><td class="note">${r.note?.match(/azure|paddle/i)?.[0] || ""}</td>`;
+    body.appendChild(tr);
+  }
+}
+
+initPlayground();
+initRulesTable();
+
+// voices warm-up (Chrome lazy-loads)
+speechSynthesis.getVoices();
+</script>
+
+</body>
+</html>

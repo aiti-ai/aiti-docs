@@ -1,0 +1,1 @@
+var e=`/images/shared/ext-tui-panel.png`;export{e as t};

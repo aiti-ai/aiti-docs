@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-26T15:38:02.897Z",
+  "source": {
+    "repo": "aiti-ai/aiti-ai",
+    "commit": "2259c09c7ef90bc915859eef276e069611c72353",
+    "dirty": false,
+    "hash": "a12c7120013cc89ee006aacde9dc183b3d1e9e224035ae699eb62125fdd88664"
+  },
+  "demos": [
+    {
+      "id": "gomoku-vue-demo",
+      "name": "五子棋 · aiti-devtools 演示",
+      "nameEn": "Gomoku · aiti-devtools demo",
+      "dir": "gomoku-vue-demo",
+      "file": "gomoku-vue-demo.zip",
+      "size": 36078,
+      "sha256": "2434626a6b97d8ccdb184e37d07957a1c38cefe495e5f6b19877708746afc1e7",
+      "version": "0.1.0"
+    },
+    {
+      "id": "aiti-extension-demo",
+      "name": "扩展样板间 · aiti-ai 扩展体系",
+      "nameEn": "Extension showcase · aiti-ai extensions",
+      "dir": "aiti-extension-demo",
+      "file": "aiti-extension-demo.zip",
+      "size": 95277,
+      "sha256": "a2963e4ec0d20221d87043a9ee2449ee650aeb0f8599fa0a4252f1854b02ed5b",
+      "version": "0.3.7"
+    }
+  ]
+}
