@@ -106,7 +106,7 @@ ffmpeg -hide_banner -list_devices true -f dshow -i dummy
 8. CLI 可先用：
 
 ```bash
-node cli/aiti-video-studio.mjs audio-devices --json
+pi-web vs audio-devices --json
 ```
 
 确认设备名后再录制。
@@ -342,13 +342,15 @@ AI 回答后 runner 会校验目标状态；不满足则把失败原因 + 重读
 
 ## CLI
 
+CLI 通过 pi-web 的扩展 CLI 机制注册为 `pi-web vs`（`piWeb.cli` → `cli/pi-web-cli.mjs`）：
+
 ```bash
-node cli/aiti-video-studio.mjs check  ./demo
-node cli/aiti-video-studio.mjs record ./demo
-node cli/aiti-video-studio.mjs compose ./demo --run <runId>
-node cli/aiti-video-studio.mjs doctor
-node cli/aiti-video-studio.mjs audio-devices
-node cli/aiti-video-studio.mjs vault-list
+pi-web vs check  ./demo
+pi-web vs record ./demo
+pi-web vs compose ./demo --run <runId>
+pi-web vs doctor
+pi-web vs audio-devices
+pi-web vs vault-list
 ```
 
 `--ai-url` 可直接指向 pi-web 导出的：
@@ -358,6 +360,12 @@ node cli/aiti-video-studio.mjs vault-list
 ```
 
 无需外部 OpenAI 网关。
+
+需要绕过 pi-web 启动器时，可直接执行 CLI JS（`GET /api/extensions/aiti-video-studio/cli-info` 返回部署路径）：
+
+```bash
+node <extDir>/cli/aiti-video-studio.mjs check ./demo
+```
 
 ## 数据
 

@@ -176,13 +176,15 @@ session; macOS requires Screen Recording permission.
 
 ## CLI
 
+The CLI is registered as the pi-web extension command `pi-web vs` (`piWeb.cli` → `cli/pi-web-cli.mjs`):
+
 ```bash
-node cli/aiti-video-studio.mjs check  ./demo
-node cli/aiti-video-studio.mjs record ./demo
-node cli/aiti-video-studio.mjs compose ./demo
-node cli/aiti-video-studio.mjs doctor
-node cli/aiti-video-studio.mjs audio-devices
-node cli/aiti-video-studio.mjs vault-list
+pi-web vs check  ./demo
+pi-web vs record ./demo
+pi-web vs compose ./demo
+pi-web vs doctor
+pi-web vs audio-devices
+pi-web vs vault-list
 ```
 
 `--ai-url` can point at the in-process pi-web endpoint:
@@ -192,3 +194,9 @@ node cli/aiti-video-studio.mjs vault-list
 ```
 
 No external OpenAI-compatible gateway is required.
+
+To run without the pi-web launcher, execute the CLI JS directly (`GET /api/extensions/aiti-video-studio/cli-info` returns the deployed path):
+
+```bash
+node <extDir>/cli/aiti-video-studio.mjs check ./demo
+```
