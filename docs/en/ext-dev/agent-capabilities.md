@@ -5,8 +5,7 @@ can do through `SessionCapabilities`. The host and the frontend read those decla
 which controls to offer and how to degrade; they never branch on an agent's name.
 
 This page is edited by hand from the audit output of
-`aiti-ai/scripts/audit-agent-capabilities.mjs --matrix`. The internal working copy lives in the
-pi-work repository.
+`aiti-ai/scripts/audit-agent-capabilities.mjs --matrix`.
 
 ## Capability groups
 

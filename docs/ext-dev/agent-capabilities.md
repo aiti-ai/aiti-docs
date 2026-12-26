@@ -3,8 +3,7 @@
 pi-web 的会话后端（`aiti-ai` 仓的 `extensions/aiti-*-agent`）通过 `SessionCapabilities`
 声明自己支持哪些操作。宿主和前端只依据声明决定按钮与降级路径，不在代码里按 agent 名字分支。
 
-本页由 `aiti-ai/scripts/audit-agent-capabilities.mjs --matrix` 的审计结果整理，人工编辑；
-内部工作版在 pi-work 仓。
+本页由 `aiti-ai/scripts/audit-agent-capabilities.mjs --matrix` 的审计结果整理，人工编辑。
 
 ## 能力分类
 

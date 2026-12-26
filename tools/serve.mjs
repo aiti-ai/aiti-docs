@@ -26,6 +26,7 @@ const TYPES = {
   ".ico": "image/x-icon",
   ".webp": "image/webp",
   ".txt": "text/plain; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
   ".woff2": "font/woff2",
   ".woff": "font/woff",

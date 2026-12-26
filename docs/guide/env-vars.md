@@ -144,7 +144,7 @@ node scripts/audit-isolated-dirs.mjs --app <产物目录>   # 审已安装的产
 
 它用一次性 HOME + 一次性 `PI_*` 根起一个真实实例，然后断言一次性 HOME 下**零写入**；
 任何绕过变量的路径都会以文件形式出现在那里并让命令失败。发布用的容器冒烟里已作为
-第 7 步执行（见 `pi-work` 的 `scripts/docker/piweb-test`）。
+第 7 步执行。
 
 ## 8. 相关
 

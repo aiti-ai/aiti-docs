@@ -144,8 +144,7 @@ node scripts/audit-isolated-dirs.mjs --app <app-dir>    # audit an installed art
 
 It starts a real instance with a throwaway HOME and a throwaway `PI_*` root, then asserts the
 throwaway HOME saw **zero writes**; any path that bypasses the variables shows up there as a
-file and fails the command. The release container smoke already runs it as step 7 (see
-`pi-work`'s `scripts/docker/piweb-test`).
+file and fails the command. The release container smoke already runs it as step 7.
 
 ## 8. Related
 

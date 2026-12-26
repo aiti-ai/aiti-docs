@@ -29,6 +29,12 @@ pnpm docs:build    # 产物在 docs/.vuepress/dist
 
 核心配置参照 `justdb/justdb-docs` 的 VuePress 结构（`docs/.vuepress/config.ts` + `theme.ts` + navbar/sidebar 拆分），使用 `vuepress-theme-hope`，含 Mermaid、代码高亮、全文搜索（slimsearch）、SEO 插件。
 
+## SEO 与 AI 可发现性
+
+- 每页输出 canonical、`hreflang`（自引用 + 对端语言 + `x-default`）、Open Graph / Twitter 卡片与 JSON-LD（`SoftwareApplication` / `Article` / `BreadcrumbList` / `WebSite` + `Organization`），中英扩展页均带本地化的 `SoftwareApplication`。
+- 构建产物包含 `robots.txt`（AI 搜索/抓取机器人全部允许）、`sitemap.xml`、`llms.txt`（双语索引 + 机器可读端点）、`llms-full.txt`（全量文档 Markdown 语料）与逐页 `.md` 镜像（`<page>.md`，页头带 `<link rel="alternate" type="text/markdown">`）。
+- `llms.txt` / `llms-full.txt` / `.md` 镜像与 `robots.txt` 均在构建期生成/复制到 `docs/.vuepress/dist/`，`edgeone.json` 为 `.md` / `.txt` 配置了正确 MIME 与缓存头。
+
 ## 部署
 
 推送到 `main` 后由 `.github/workflows/deploy.yml` 自动构建并发布到两个目标（同一份构建）：
