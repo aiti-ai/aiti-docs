@@ -47,6 +47,15 @@ agent 改完 `scene.json`，面板通过场景监听自动平滑跟随。详见 
 
 [视频页](https://video.aiti.pw/feature-tour-showcase/) · [英文版](https://video.aiti.pw/en/feature-tour-showcase/) · [源素材与 scene.json](https://video.aiti.pw/feature-tour-showcase/?source=1)
 
+### 3D 代码影片与在线交互示例
+
+`surface: "film"` + Three.js 纯代码渲染的紫禁城中轴线——同一套场景源码同时产出确定性录制的影片与可自由浏览的在线版本：
+
+- 黄昏版影片：[video.aiti.pw/forbidden-city-3d/](https://video.aiti.pw/forbidden-city-3d/) · [English](https://video.aiti.pw/en/forbidden-city-3d/)
+- 雪景版影片：[video.aiti.pw/forbidden-city-snow/](https://video.aiti.pw/forbidden-city-snow/) · [English](https://video.aiti.pw/en/forbidden-city-snow/)
+- 在线 3D 探索（自由视角、地标信息、黄昏/雪景切换）：[demo.aiti.pw/forbidden-city-3d/](https://demo.aiti.pw/forbidden-city-3d/)
+- 全部演示视频与源素材：[video.aiti.pw](https://video.aiti.pw/)
+
 ## 安装
 
 🟡 内测中，暂不提供 npm 包，也不随发行版预装。当前从实验区源码部署到 **dev 实例** 后 reload 生效；生产实例需显式确认。

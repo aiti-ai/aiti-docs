@@ -24,6 +24,15 @@ narration and composes a final video; runtime recording and composing do not cal
 
 [Video page](https://video.aiti.pw/en/feature-tour-showcase/) · [中文版](https://video.aiti.pw/feature-tour-showcase/) · [Source assets & scene.json](https://video.aiti.pw/en/feature-tour-showcase/?source=1)
 
+### 3D code-rendered films and interactive explorer
+
+A procedural Forbidden City model built with `surface: "film"` + Three.js — one scene source drives both the deterministic rendered films and a free-camera web explorer:
+
+- Dusk film: [video.aiti.pw/en/forbidden-city-3d/](https://video.aiti.pw/en/forbidden-city-3d/) · [中文](https://video.aiti.pw/forbidden-city-3d/)
+- Snow film: [video.aiti.pw/en/forbidden-city-snow/](https://video.aiti.pw/en/forbidden-city-snow/) · [中文](https://video.aiti.pw/forbidden-city-snow/)
+- Interactive 3D explorer (free camera, landmark cards, dusk/snow toggle): [demo.aiti.pw/forbidden-city-3d/?lang=en](https://demo.aiti.pw/forbidden-city-3d/?lang=en)
+- All demo videos and source assets: [video.aiti.pw](https://video.aiti.pw/en/)
+
 ## Pronunciation disambiguation (pronounce)
 
 Chinese polyphones (行 = háng "row" / xíng "walk") have no pronunciation-markup channel in the
