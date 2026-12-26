@@ -74,6 +74,51 @@ Full slot tables → [slot reference](/en/ext-dev/slots.md).
 | `registerTopicItem(topic, item)` | Publish a topic item (indirect coupling between extensions; topic id and payload are defined by the consumer — the core does not interpret content); returns a disposer |
 | `getTopicItems(topic)` | Synchronously read all items of a topic (consumers call at interaction time) |
 
+### Topic contracts (consumer-defined; the core does not interpret item content)
+
+Shipped topic contracts (topic id and payload are defined/owned by the consumer extension; the core only stores items):
+
+| topic | Consumer | Item contract |
+|---|---|---|
+| `msg-url-action` | aiti-msg-smart link confirmation panel | `{ id, label, title?, icon?, type?, order?, match(url, info), onClick(url, info) }` (details below) |
+| `msg-file-action` | aiti-msg-smart file action row | `{ id, label, title?, icon?, type?, order?, match(abs, isDir), onClick(abs, isDir) }` |
+| `msg-popover-top-action` | aiti-msg-smart popover top row | `{ id, label, title?, icon?, onClick(text, cwd) }` |
+| `msg-popover-action` | aiti-msg-smart paragraph action providers | `{ id, recognize(text, ctx) }` (may return an array or a Promise) |
+| `inline-code-action` | aiti-msg-smart inline-code popup | `{ id, recognize(text, ctx) }` (may return an array or a Promise) |
+
+#### `msg-url-action` (link confirmation panel action)
+
+For http/https links in messages, aiti-msg-smart's confirmation panel reads `ctx.getTopicItems("msg-url-action")` and renders every matched item as a button (after Copy / Open link, before Back). The provider owns the button semantics and whatever UI follows the click.
+
+| Field | Required | Notes |
+|---|---|---|
+| `id` | yes | Item id (button key, `data-msg-smart-url-action` value) |
+| `label` | yes | Button text (providers should translate it; falls back to `id`) |
+| `title` | no | Tooltip |
+| `icon` / `type` | no | Same as other topics: `{ svg }` block / semantic icon name / short text; `type` acts as the fallback |
+| `order` | no | Ascending button order, default 50; ties keep registration order |
+| `match(url, info)` | no | false or a thrown error hides the button for that link; omitted = match |
+| `onClick(url, info)` | yes | Click handler; the consumer closes its own link popover after calling it, and the provider is responsible for the follow-up UI |
+
+`info` is generic link metadata (no business semantics):
+`{ href, host, port, protocol, pathname, search, hash, local, kind }`; `local` marks loopback / private / link-local / mDNS (local or LAN) addresses.
+
+Example (service-tunnels contributes the Expose button and opens its own URL expose dialog on click):
+
+```ts
+ctx.registerTopicItem?.("msg-url-action", {
+  id: "service-tunnels-expose",
+  label: translate("st.urlExpose.action"), // 公开 / Expose
+  title: translate("st.urlExpose.title"),
+  order: 20,
+  match: (url, info) => !!info?.local && /^https?:\/\//i.test(url),
+  onClick: (url) => openUrlExpose(url),
+});
+```
+
+- Timing / degradation: a provider registers when its client loads (e.g. service-tunnels has `clientImmediately: true`); the consumer does not poll — before registration the button is simply absent; malformed items / throwing callbacks are skipped.
+- The consumer knows nothing about the provider's follow-up UI (msg-smart has no dependency on service-tunnels); providers can register their own dialog through the host `dialogs` slot (e.g. service-tunnels' `UrlExposeDialog`).
+
 The services spec and host capability services (`pi-web.ui` / `pi-web.composer` /
 `pi-web.newSession`…) → [extension services guide](/en/guide/ext-services.md).
 

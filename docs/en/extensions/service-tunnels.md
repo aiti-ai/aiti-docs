@@ -24,7 +24,7 @@ Service port discovery and tunnels (**the full implementation ships self-contain
 - **expose**: expose a local port as an http / https / tcp tunnel (schema-driven parameters, e.g. provider / site / host suffix)
 - **tunnel-start / tunnel-stop / tunnel-stop-all**: tunnel start/stop management
 - Exposure entry binding (addBinding) is proxied uniformly by the extension middleware (vhost passthrough)
-- **Link integration with aiti-msg-smart**: links in chat messages ask for confirmation first; local/LAN addresses can be exposed right there (all five modes) with the resulting URL shown back (it still goes through this extension's status / expose API)
+- **Link integration with aiti-msg-smart (msg-url-action)**: this extension registers the 「公开 / Expose」 item in the `msg-url-action` topic (local/LAN links only); clicking it opens this extension's own URL expose dialog (reusing the same `AuthExposeSection` as the Service ports page: five modes, auth/tunnel/params, presets last-used/save-as/delete, result URLs composed with the original link's path/query/hash); msg-smart has no dependency on this extension
 
 ### 3. Self-exposure (Self)
 

@@ -71,6 +71,51 @@ client bundle `default export function register(ctx)` 收到的上下文。
 | `registerTopicItem(topic, item)` | 发布话题条目（扩展间间接耦合；主题 id 与载荷由消费方定义，core 不解释）；返回 disposer |
 | `getTopicItems(topic)` | 同步读某话题全部条目（消费方交互时调） |
 
+### 话题契约（消费方定义；core 不解释条目内容）
+
+已落地的话题契约（主题 id 与载荷由消费方定义/维护，core 只存条目）：
+
+| topic | 消费方 | 条目契约 |
+|---|---|---|
+| `msg-url-action` | aiti-msg-smart 的链接确认面板 | `{ id, label, title?, icon?, type?, order?, match(url, info), onClick(url, info) }`（详述见下） |
+| `msg-file-action` | aiti-msg-smart 的文件动作行 | `{ id, label, title?, icon?, type?, order?, match(abs, isDir), onClick(abs, isDir) }` |
+| `msg-popover-top-action` | aiti-msg-smart 弹层顶行 | `{ id, label, title?, icon?, onClick(text, cwd) }` |
+| `msg-popover-action` | aiti-msg-smart 段落动作 provider | `{ id, recognize(text, ctx) }`（可返回动作数组或 Promise） |
+| `inline-code-action` | aiti-msg-smart 行内代码弹层 | `{ id, recognize(text, ctx) }`（可返回动作数组或 Promise） |
+
+#### `msg-url-action`（链接确认面板动作）
+
+aiti-msg-smart 在消息里的 http/https 链接确认面板读取 `ctx.getTopicItems("msg-url-action")`，把匹配到的条目渲染为按钮（在「复制 / 打开链接」之后、「返回」之前）；provider 自己拥有按钮语义与点击后的 UI。
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `id` | 是 | 条目 id（按钮 key、`data-msg-smart-url-action` 属性值） |
+| `label` | 是 | 按钮文字（建议 provider 用自身 i18n 翻译；缺省回退 `id`） |
+| `title` | 否 | tooltip |
+| `icon` / `type` | 否 | 同其他 topic：`{ svg }` 块 / 语义图标名 / 短文本；`type` 兜底 |
+| `order` | 否 | 按钮排序升序，缺省 50；同序保持注册顺序 |
+| `match(url, info)` | 否 | 返回 false 或抛异常 → 该链接不显示此按钮；缺省视为匹配 |
+| `onClick(url, info)` | 是 | 点击回调；消费方调用后先关闭自己的链接弹层，后续 UI 由 provider 负责 |
+
+`info` 为通用链接元数据（不含业务语义）：
+`{ href, host, port, protocol, pathname, search, hash, local, kind }`；`local` 表示 loopback / private / link-local / mDNS 等本机/局域网地址。
+
+示例（service-tunnels 提供「公开」按钮，点击后打开自己的 URL 公开弹窗）：
+
+```ts
+ctx.registerTopicItem?.("msg-url-action", {
+  id: "service-tunnels-expose",
+  label: translate("st.urlExpose.action"), // 公开 / Expose
+  title: translate("st.urlExpose.title"),
+  order: 20,
+  match: (url, info) => !!info?.local && /^https?:\/\//i.test(url),
+  onClick: (url) => openUrlExpose(url),
+});
+```
+
+- 时序/降级：provider 客户端加载完成即注册（例如 service-tunnels `clientImmediately: true`）；消费方不轮询，未注册时只是不显示对应按钮；非法条目/抛错按跳过处理。
+- 消费方对 provider 的后续 UI 一无所知（msg-smart 不依赖 service-tunnels）；provider 可自行用宿主 `dialogs` slot 注册自己的弹窗（如 service-tunnels 的 `UrlExposeDialog`）。
+
 服务规范与宿主能力服务（`pi-web.ui` / `pi-web.composer` / `pi-web.newSession`…）→
 [扩展服务与跨扩展调用规范](/guide/ext-services.md)。
 

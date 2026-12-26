@@ -43,22 +43,20 @@ pi-web 的 **消息点击智能**：聊天里任何一段文本，点击即可�
 - **识别器**（features 可启停，extman 管理）：
   - `recognizer.question`：封闭问句 → 是/否、A/B 选项按钮（引用预填）
   - `recognizer.file`：文件/目录路径 → 📂打开 + 📁定位（存在性校验，404 静默）；cwd 未命中时还会拿同一消息里点名的目录做候选（尾斜杠目录、文件路径的 dirname、无扩展名路径；最多 6 个 hint，懒探测、并行、记忆化），候选顺序 cwd → 消息目录 → 外部根 → 自身文件名，打开标题显示解析出的完整路径（消息扫描上限 200k 字符）
-  - `recognizer.url`：http/https 链接 → 🔗 链接确认（不直接跳转）；本机/内网地址可一键经 service-tunnels 暴露
+  - `recognizer.url`：http/https 链接 → 🔗 链接确认（不直接跳转）；动作按钮由 `msg-url-action` 主题 provider 提供（如 service-tunnels 的「公开」）
   - `recognizer.summary`：任意段落 → 复制全文 / 引用全文
   - `recognizer.selection`：划选文字 → 弹层复制 / 引用回复（当前会话）/ 新会话引用
   - `recognizer.fileExternalRoots`：主 cwd 未命中时经 aiti-git-trace 的会话识别仓/关注路径跨仓分辨文件（可选依赖）
 - **user 消息**：气泡内固定 💬 引用（操作区，不检测段落点击）
 
-## 链接确认与快速暴露（service-tunnels）
+## 链接确认与外部链接动作（msg-url-action）
 
 消息里的 http/https 链接不再直接跳转：点一下先出现确认区，完整 URL 平铺显示（含账号密码时只遮密码，复制仍是完整链接），再点「打开」才会新窗口打开。
 
-- **本机 / 内网地址**（loopback、`10/8`、`172.16/12`、`192.168/16`、link-local、`*.local`、单标签主机名、IPv6 ULA/链路本地）会多一个「暴露」按钮。
-- **暴露参数面板**复用 service-tunnels 的能力模型：五种方式全列（tunnel / proxy / both / portmap / ipv6）、协议、隧道、认证 provider、站点、端口、Base Path、隧道与 provider 的动态参数、路由器映射、IPv6 地址、是否允许下载隧道工具。
-- **无认证或 tcp 暴露**必须勾选风险确认；私网 IP 需要勾选「确认该地址属于本机」。
-- 暴露完成后会把结果 URL 拼回原链接的 path/query/hash 展示（Base Path 不重复、保留 `?tk=` token），点结果 URL 同样要二次确认。
-- 已暴露的端口会列出并可直接停止；面板里也能一键打开 service-tunnels 完整界面做高级配置。
-- service-tunnels 未安装时链接确认照常可用，只是没有暴露入口（`optionalDependsOn`，非硬依赖）。
+- 确认面板内置：复制 / 打开链接 / 返回。
+- 其它动作通过 `msg-url-action` 主题扩展点挂入：provider 定义 `label/title/icon/order/match/onClick`，msg-smart 只渲染匹配到的按钮并转发点击，然后关闭自己的弹层（后续 UI 归 provider）。
+- 例：service-tunnels 注册了「公开」按钮（仅本机/内网地址显示），点击后打开 service-tunnels 自己的 URL 公开弹窗——公开表单、方案（上次使用/另存/删除）、认证/隧道/参数/结果 URL 等全部归 service-tunnels 实现（复用其「服务端口」页同一表单组件）。
+- **msg-smart 不依赖 service-tunnels**：未安装/未启用时链接确认照常可用，只是没有公开按钮（topic 为空）。`msg-url-action` 契约见扩展开发文档 `ext-dev/client-api.md`。
 
 ## 架构（与 core 的边界）
 
@@ -70,12 +68,12 @@ pi-web 的 **消息点击智能**：聊天里任何一段文本，点击即可�
      (p/li/tr/h1-h6 + pre 行)              浮层定位：tr/pre fixed 跟随滚动
      host-api: openFile/revealDir/appendText 子句高亮 / 点击行高亮
      tip 视觉契约（hint 文案由扩展提供）     内联 code 点击复制（事件委托）
-                                            URL 确认 → service-tunnels expose（可选）
+                                            URL 确认 + msg-url-action 外部动作（可选）
 ```
 
 core 不持有任何识别/决策/UI 文案（i18n hint 也移出）；新增可点场景（如标题）= 扩展声明 `tags` 即生效。
 
-动作 provider 扩展点：其他扩展可注册 `msg-popover-action` / `inline-code-action` 主题，向弹层追加动作（如 aiti-cmd 命令）。
+动作 provider 扩展点：其他扩展可注册 `msg-popover-action` / `inline-code-action` / `msg-url-action` 等主题，向弹层/链接确认面板追加动作（如 aiti-cmd 命令、service-tunnels 公开按钮）。
 
 ## AI 自管理能力
 
@@ -88,8 +86,8 @@ ai:
     - 排查「点段落没反应」：扩展 loaded/enabled（/api/extensions/status）+ core 是否含 registerParagraphClick（生产构建落后则不可用）
     - 新增可点语义块：core CLICKABLE_TAGS 候选内 + 扩展 ph.tags 声明（不写死 core 业务）
     - 弹层定位：tr/pre 走 portal fixed（扩展自管 anchorRect + scroll 跟随）；p/li/h 走 in-flow sibling
-    - 快速暴露内部地址：消息里的 http://127.0.0.1 / 内网 IP → 点链接 → 暴露 → 选方式/隧道/认证 → 结果 URL 可复制或二次确认打开
-  storage_dir: 无（无服务端存储；仅一个 resolve-roots 只读 API，进程内消费 aiti-git-trace 出口供跨仓分辨；optionalDependsOn aiti-git-trace / service-tunnels）
+    - 快速公开内部地址：消息里的 http://127.0.0.1 / 内网 IP → 点链接 → 公开按钮（service-tunnels 经 msg-url-action 提供）→ 在其弹窗选方式/隧道/认证 → 结果 URL 可复制或二次确认打开
+  storage_dir: 无（无服务端存储；仅一个 resolve-roots 只读 API，进程内消费 aiti-git-trace 出口供跨仓分辨；optionalDependsOn aiti-git-trace）
   page: 聊天消息段落/代码块直接点击
 ```
 
