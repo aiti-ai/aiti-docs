@@ -114,14 +114,6 @@ Declared in the `ai` section of `index.ts` (pi skills standard: `skills/index.js
 
 - Plan document: internal design document
 
-**Install the agent skill individually** (skills.sh ecosystem, works with any coding agent):
-
-```sh
-npx skills add aiti-ai/aiti-ai --skill ui-env-setup -a claude-code
-```
-
-Use without installing: `npx skills use aiti-ai/aiti-ai@ui-env-setup`.
-
 ## Upstream and licenses
 
 - [noVNC](https://github.com/novnc/noVNC) (MPL-2.0) — the browser VNC client; `lib/vendor/novnc` ships with the package and keeps its license text; [simple-keyboard](https://github.com/hodgef/simple-keyboard) (MIT) — the on-screen keyboard

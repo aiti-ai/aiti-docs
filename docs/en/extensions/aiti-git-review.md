@@ -41,14 +41,6 @@ aiti_review_summarize        # summary final-review checklist
 
 > Full design: internal plan document
 
-**Install the agent skill individually** (skills.sh ecosystem, works with any coding agent):
-
-```sh
-npx skills add aiti-ai/aiti-ai --skill pre-review -a claude-code
-```
-
-Use without installing: `npx skills use aiti-ai/aiti-ai@pre-review`.
-
 ## Upstream and licenses
 
 - [Monaco Editor](https://github.com/microsoft/monaco-editor) (MIT) — editor and diff views of the review workspace; shares the AMD assets already shipped by aiti-editor instead of bundling its own copy
