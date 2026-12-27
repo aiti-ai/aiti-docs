@@ -172,6 +172,7 @@ export const zhSidebar = sidebar({
         "aiti-sheet-univer.md",
         "aiti-word-docx-preview.md",
         "aiti-word-superdoc.md",
+        "aiti-drawio-selfhost.md",
         // 聊天增强
         "aiti-subagents.md",
         "aiti-ai-schedule.md",

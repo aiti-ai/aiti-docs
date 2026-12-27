@@ -172,6 +172,7 @@ export const enSidebar = sidebar({
         "aiti-sheet-univer.md",
         "aiti-word-docx-preview.md",
         "aiti-word-superdoc.md",
+        "aiti-drawio-selfhost.md",
         // Chat enhancements
         "aiti-subagents.md",
         "aiti-ai-schedule.md",

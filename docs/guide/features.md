@@ -446,6 +446,9 @@ Monaco 编辑接管 + 保存（mtime 冲突 409、白名单与大小校验）、
 #### Word 三档体验
 `aiti-word-docx-preview` 做高保真只读预览（分页 / 页眉页脚 / 表格 / 图片 / 列表还原）；`aiti-word-superdoc` 用 SuperDoc（ProseMirror docx 双向）在线编辑并保持格式；`aiti-onlyoffice` 接 OnlyOffice DocumentServer，实现 Word / Excel / PPT 完整保真预览与编辑（AGPL 社区版，默认关闭）。三档按需安装，重度办公用 OnlyOffice，轻量查看用预览版。
 
+#### draw.io 图表（`aiti-drawio-selfhost`）
+`.drawio`（draw.io / diagrams.net）图表默认只读预览（分页 / 缩放 / 图层 / 灯箱），可切完整 draw.io 编辑器做可视化编辑并保存回原文件（mtime 冲突 409 提示，覆盖 / 重载 / 取消）；外部修改经 watch 自动刷新，预览 / 编辑切换保留未保存缓冲。官方 draw.io 33.0.9 静态运行时（Apache-2.0，约 49MB，SHA-256 锁定）随扩展包携带、由扩展自有路由同源提供——完全离线，无 Docker / Java，运行期零外网请求；默认单发，不随主包 / 镜像 / 归档分发。
+
 #### 文档中心（`aiti-doc-center`）
 自动收集 workspace 里的 Markdown 文档，FTS5 trigram 中文全文检索 + 七来源两层 tag 体系 + 四视图浮窗；支持 smart 排序、tag 重命名导出、按文档反查「哪些会话写过它」——资料不再靠翻目录。
 

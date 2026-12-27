@@ -444,6 +444,9 @@ Monaco editing with save (mtime conflict 409, allowlist and size checks), diff v
 #### Word, three tiers
 `aiti-word-docx-preview` provides high-fidelity read-only preview (pagination / headers and footers / tables / images / list restoration); `aiti-word-superdoc` uses SuperDoc (ProseMirror docx round-trip) for online editing that preserves formatting; `aiti-onlyoffice` connects to OnlyOffice DocumentServer for fully faithful Word / Excel / PPT preview and editing (AGPL community edition, off by default). Install tiers as needed: OnlyOffice for heavy office work, the preview build for lightweight viewing.
 
+#### draw.io diagrams (`aiti-drawio-selfhost`)
+`.drawio` (draw.io / diagrams.net) diagrams open in read-only preview by default (pages / zoom / layers / lightbox), switchable to the full draw.io editor for visual editing and save back to the file (409 conflict bar with overwrite / reload / cancel); external changes refresh over watch, and switching preview/edit keeps the unsaved buffer. The official draw.io 33.0.9 static runtime (Apache-2.0, ~49MB, SHA-256 pinned) ships in the extension package and is served same-origin by the extension's own route — fully offline, no Docker / Java, zero external requests at runtime; standalone by default, not bundled in the main package, images or archives.
+
 #### Document center (`aiti-doc-center`)
 Automatically collects Markdown documents in the workspace, with FTS5 trigram Chinese full-text search, a two-level tag system from seven sources and four floating views; it supports smart sorting, tag rename/export and reverse lookup of "which sessions wrote this document" — no more digging through directories.
 
