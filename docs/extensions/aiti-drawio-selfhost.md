@@ -18,6 +18,7 @@ ext:
   publisher: aiti-ai
   website: https://aiti.pw
   repo: ""
+  npm: "@aiti-ai/aiti-drawio-selfhost"
   install: |
     # 默认单发：不随 @aiti-ai/pi-web 主包、Docker 镜像与发行归档分发
     # 部署到 ~/.pi/web/extensions/aiti-drawio-selfhost/ 后 reload
