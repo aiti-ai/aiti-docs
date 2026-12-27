@@ -12,11 +12,12 @@ ext:
   soulEn: "Write the script, get the film in one click."
   type: extension
   category: 媒体
-  version: "0.18.0"
+  version: "0.18.5"
   status: beta
   author: aiti-ai
   publisher: aiti-ai
   website: https://aiti.pw
+  npm: "@aiti-ai/aiti-video-studio"
   license: MIT
   tags: [video, demo, recording, playwright, tts, desktop, overlay, ffmpeg, transcribe, asr, subtitles, speech, ai]
 ---
