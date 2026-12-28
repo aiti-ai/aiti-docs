@@ -1,15 +1,38 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-27T04:00:33.897Z",
+  "generatedAt": "2026-12-28T03:56:50.520Z",
   "channels": {
     "stable": {
-      "tag": "v0.25.0-aiti.3",
-      "version": "0.25.0-aiti.3"
+      "tag": "v0.26.1-aiti.1",
+      "version": "0.26.1-aiti.1"
     },
     "next": null
   },
-  "count": 25,
+  "count": 26,
   "releases": [
+    {
+      "tag": "v0.26.1-aiti.1",
+      "version": "0.26.1-aiti.1",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.26.1-aiti.1",
+      "compareUrl": null,
+      "highlights": [
+        "**合并上游 pi-web v0.26.0 与 v0.26.1**：桌面端新增 Phone Access from Anywhere（EasyTier 虚拟网络 + 一次性登录码 + 二维码，beta）；子代理运行中进度可在 `get_subagent_result` 中查看；Markdown 预览新增目录大纲与标题锚点滚动；手机端可在聊天记录内右滑打开会话列表；终端新增系统主题选项；文件重命名兼容输入法回车与取消键；修复非法日期显示、斜杠命令气泡残留、只读安装目录启动与 SSE 重连后会话读取等问题",
+        "**VPN 网络接入（service-tunnels 0.7.0）**：提供方按组展示并置顶 VPN 组（EasyTier 第一、Tailscale 可选），覆盖 Ports / 服务管理 / 手机访问卡；新增 Tailscale 提供方：CLI 状态探测、节点与 MagicDNS 信息、健康提示、Serve/Funnel 规则列表与停止、登录链接、Quick expose（Serve/Funnel + HTTPS 端口 + 同端口防覆盖）、连接后停止（断开 tailnet）以及权限不足时的一键「运行修复」终端会话；EasyTier 手机接入（手机卡片 / 二维码 / setup 页 / portal 账号）接入手机访问卡；下载开关即时刷新工具状态缓存；统一使用「公开」等中文文案并修复重复原因与过期登录提示",
+        "**扩展与编辑器**：aiti-editor 支持 `.drawio`，新增默认单发的自托管静态运行时扩展 `aiti-drawio-selfhost`（只读预览、可切内嵌编辑器可视化编辑与冲突处理、外部刷新保持未保存内容）；aiti-video-studio 修复 iframe 内与跨页导航后的脱敏、ffmpeg/libass 顶部字幕对齐为准；修复 Docker 布局下 `reconcile-deps` 根解析；优化移动端 InfoSheet 滚动与 TUI 扩展面板卡片（独立滚动 body、渐隐/滚动条提示、压缩固定操作区、完整 widget key 与 11px 终端）；技能目录新增五份技能文档与 README 总览；GitHub Actions 迁移到 Node 24",
+        "**CLI 与构建**：CLI 启动器交接给 Bun 时转发停止信号，避免遗留进程；清理 next-server 入口测试夹具；修复输入法重命名、重复 i18n key 等细节"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**Upstream pi-web v0.26.0 and v0.26.1 merged**: the desktop app adds Phone Access from Anywhere (EasyTier virtual network, one-time login code and QR code, beta); `get_subagent_result` shows a running child's progress; the Markdown preview gains a table of contents and heading-anchor scrolling; mobile opens Sessions with a right swipe in the chat transcript; the terminal adds a system theme option; file rename keeps Enter/Escape with the IME; fixes invalid date rendering, leftover slash-command bubbles, starting from a read-only install and session reads after an SSE reconnect",
+          "**VPN network access (service-tunnels 0.7.0)**: providers are grouped with a pinned VPN group (EasyTier first, Tailscale optional) across Ports, Service management and the mobile access card; new Tailscale provider with CLI status, node and MagicDNS info, health hints, Serve/Funnel rule list and stop, login link, Quick expose (Serve/Funnel + HTTPS port + same-port conflict guard), a Stop control that disconnects Tailscale, and a one-click Run fix terminal session for permission errors; EasyTier phone access (phone card, QR code, setup page, portal account) wired into the mobile access card; toggling downloads now invalidates the tool-status cache immediately; unified Chinese wording and fixed duplicate reasons and stale login notices",
+          "**Extensions and editors**: aiti-editor supports `.drawio` through the new standalone self-hosted runtime extension `aiti-drawio-selfhost` (read-only preview, embedded visual editor with conflict handling, external refresh keeps unsaved edits); aiti-video-studio applies redaction inside iframes and after frame navigation and aligns ffmpeg/libass top-bar subtitles; `reconcile-deps` resolves its root in the Docker layout; the mobile InfoSheet improves scrolling and TUI extension widget cards (independent scrolling body, fade/scrollbar cues, compact pinned action grid, full widget keys and 11px terminal text); five skill guides and READMEs join the skills catalog; GitHub Actions move to Node 24",
+          "**CLI and build**: the CLI launcher forwards stop signals when it hands off to Bun; next-server entry test fixtures are cleaned up; IME-aware file rename and a duplicate i18n key fix"
+        ],
+        "sections": []
+      }
+    },
     {
       "tag": "v0.25.0-aiti.3",
       "version": "0.25.0-aiti.3",
