@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29",
+  "items": [
+    {
+      "id": "playwright",
+      "name": "playwright",
+      "title": {
+        "en": "Playwright",
+        "zh": "Playwright 浏览器自动化"
+      },
+      "description": {
+        "en": "Drive a real browser through Playwright's accessibility tree: navigate, click, fill forms, take snapshots and verify end-to-end flows. Uses the system Chrome/Chromium; npm and browser downloads use the detected mirror.",
+        "zh": "通过 Playwright 无障碍树驱动真实浏览器：导航、点击、填表、快照与端到端验证。默认使用本机 Chrome/Chromium；npm 包与浏览器下载会自动走检测到的国内镜像。"
+      },
+      "category": {
+        "en": "Browser automation",
+        "zh": "浏览器自动化"
+      },
+      "homepage": "https://github.com/microsoft/playwright-mcp",
+      "auth": "none",
+      "install": { "kind": "npm", "playwright": true },
+      "server": {
+        "command": "npx",
+        "args": ["-y", "@playwright/mcp@0.0.88"]
+      }
+    },
+    {
+      "id": "chrome-devtools",
+      "name": "chrome-devtools",
+      "title": {
+        "en": "Chrome DevTools",
+        "zh": "Chrome DevTools"
+      },
+      "description": {
+        "en": "Inspect a live Chrome browser: console messages, network requests, performance traces, screenshots and Lighthouse checks. Useful for debugging frontend and runtime issues.",
+        "zh": "检查运行中的 Chrome：控制台日志、网络请求、性能追踪、截图与 Lighthouse 检查。适合排查前端与运行时问题。"
+      },
+      "category": {
+        "en": "Browser debugging",
+        "zh": "浏览器调试"
+      },
+      "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "auth": "none",
+      "install": { "kind": "npm" },
+      "server": {
+        "command": "npx",
+        "args": ["-y", "chrome-devtools-mcp@1.17.0"]
+      }
+    },
+    {
+      "id": "github",
+      "name": "github",
+      "title": {
+        "en": "GitHub",
+        "zh": "GitHub"
+      },
+      "description": {
+        "en": "Work with GitHub repositories, pull requests, issues, Actions and code search through GitHub's official remote MCP server. Requires a GitHub personal access token.",
+        "zh": "通过 GitHub 官方远程 MCP 服务器操作仓库、Pull Request、Issue、Actions 与代码搜索。需要填写 GitHub 个人访问令牌。"
+      },
+      "category": {
+        "en": "Source control",
+        "zh": "代码托管"
+      },
+      "homepage": "https://github.com/github/github-mcp-server",
+      "auth": "token",
+      "install": { "kind": "http" },
+      "server": {
+        "type": "http",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "headers": {
+          "Authorization": "Bearer YOUR_GITHUB_TOKEN"
+        }
+      }
+    },
+    {
+      "id": "dbhub",
+      "name": "dbhub",
+      "title": {
+        "en": "DBHub (databases)",
+        "zh": "DBHub（多数据库）"
+      },
+      "description": {
+        "en": "Query and inspect PostgreSQL, MySQL, SQLite, ClickHouse, MongoDB and other databases through one token-efficient MCP server. Requires a database connection string; use a read-only account for production databases.",
+        "zh": "通过一个精简的 MCP 服务器查询和查看 PostgreSQL、MySQL、SQLite、ClickHouse、MongoDB 等数据库。需要填写数据库连接串；生产库请使用只读账号。"
+      },
+      "category": {
+        "en": "Database",
+        "zh": "数据库"
+      },
+      "homepage": "https://github.com/bytebase/dbhub",
+      "auth": "config",
+      "install": { "kind": "npm" },
+      "server": {
+        "command": "npx",
+        "args": ["-y", "@bytebase/dbhub@2.9.0"],
+        "env": {
+          "DSN": "YOUR_DATABASE_DSN"
+        }
+      }
+    },
+    {
+      "id": "mongodb",
+      "name": "mongodb",
+      "title": {
+        "en": "MongoDB",
+        "zh": "MongoDB"
+      },
+      "description": {
+        "en": "Query and manage MongoDB or Atlas databases with MongoDB's official MCP server. Runs read-only by default; requires a MongoDB connection string.",
+        "zh": "使用 MongoDB 官方 MCP 服务器查询和管理 MongoDB / Atlas 数据库。默认只读运行；需要填写 MongoDB 连接串。"
+      },
+      "category": {
+        "en": "Database",
+        "zh": "数据库"
+      },
+      "homepage": "https://github.com/mongodb-js/mongodb-mcp-server",
+      "auth": "token",
+      "install": { "kind": "npm" },
+      "server": {
+        "command": "npx",
+        "args": ["-y", "mongodb-mcp-server@3.6.0", "--readOnly"],
+        "env": {
+          "MDB_MCP_CONNECTION_STRING": "YOUR_MONGODB_URI"
+        }
+      }
+    },
+    {
+      "id": "gitlab",
+      "name": "gitlab",
+      "title": {
+        "en": "GitLab",
+        "zh": "GitLab"
+      },
+      "description": {
+        "en": "Work with GitLab projects, merge requests, issues, pipelines and wikis. Runs read-only by default; requires a GitLab personal access token (and API URL for self-hosted instances).",
+        "zh": "操作 GitLab 项目、合并请求、Issue、Pipeline 与 Wiki。默认只读；需要填写 GitLab 个人访问令牌（自建实例还需填写 API 地址）。"
+      },
+      "category": {
+        "en": "Source control",
+        "zh": "代码托管"
+      },
+      "homepage": "https://github.com/zereight/gitlab-mcp",
+      "auth": "token",
+      "install": { "kind": "npm" },
+      "server": {
+        "command": "npx",
+        "args": ["-y", "@zereight/mcp-gitlab@3.5.4", "--permission-mode=readonly"],
+        "env": {
+          "GITLAB_PERSONAL_ACCESS_TOKEN": "YOUR_GITLAB_TOKEN",
+          "GITLAB_API_URL": "https://gitlab.com/api/v4",
+          "GITLAB_DISABLE_VERSION_CHECK": "true"
+        }
+      }
+    },
+    {
+      "id": "kubernetes",
+      "name": "kubernetes",
+      "title": {
+        "en": "Kubernetes",
+        "zh": "Kubernetes"
+      },
+      "description": {
+        "en": "Inspect and operate Kubernetes or OpenShift clusters using your local kubeconfig. Has write access by default: use a read-only kubeconfig/RBAC or enable read_only in its config; no extra credentials are stored in mcp.json.",
+        "zh": "使用本机 kubeconfig 查看和操作 Kubernetes / OpenShift 集群。默认可写：请使用只读的 kubeconfig/RBAC，或在配置中开启 read_only；不会在 mcp.json 中保存额外凭据。"
+      },
+      "category": {
+        "en": "DevOps",
+        "zh": "运维"
+      },
+      "homepage": "https://github.com/containers/kubernetes-mcp-server",
+      "auth": "none",
+      "install": { "kind": "npm" },
+      "server": {
+        "command": "npx",
+        "args": ["-y", "kubernetes-mcp-server@0.2.0"]
+      }
+    }
+  ]
+}
