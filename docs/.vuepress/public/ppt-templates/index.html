@@ -271,6 +271,7 @@
       modalSourceLabel: "来源与许可",
       downloadHtml: "下载模板 HTML",
       downloadDesign: "设计规范",
+      downloadDesignMd: "下载 design.md",
       downloadDesignEn: "Design guide",
       license: "许可证",
       openSource: "查看上游仓库",
@@ -309,6 +310,7 @@
       modalSourceLabel: "Source & license",
       downloadHtml: "Download template HTML",
       downloadDesign: "Design guide",
+      downloadDesignMd: "Download design.md",
       downloadDesignEn: "设计规范",
       license: "License",
       openSource: "Upstream repository",
@@ -641,17 +643,22 @@
     aHtml.textContent = tr.downloadHtml;
     const aDesign = document.createElement("a");
     aDesign.className = "btn";
-    aDesign.href = "./" + mt.design;
+    aDesign.href = (state.lang === "en" ? "/en" : "") + "/guide/ppt-templates/" + m.id + ".html";
     aDesign.target = "_blank";
     aDesign.rel = "noreferrer";
     aDesign.textContent = tr.downloadDesign;
+    const aDesignMd = document.createElement("a");
+    aDesignMd.className = "btn";
+    aDesignMd.href = "./" + mt.design;
+    aDesignMd.download = "";
+    aDesignMd.textContent = tr.downloadDesignMd;
     const aLicense = document.createElement("a");
     aLicense.className = "btn";
     aLicense.href = "./" + (m.license || (m.id + "/LICENSE.txt"));
     aLicense.target = "_blank";
     aLicense.rel = "noreferrer";
     aLicense.textContent = tr.license;
-    actions.append(aSite, aHtml, aDesign, aLicense);
+    actions.append(aSite, aHtml, aDesign, aDesignMd, aLicense);
 
     $("modalMask").hidden = false;
     document.body.style.overflow = "hidden";

@@ -43,6 +43,11 @@ export const zhSidebar = sidebar({
         "ext-lazy-loading.md",
         "demo-projects.md",
         "origin.md",
+        {
+          text: "PPT 模板设计规范",
+          icon: "palette",
+          link: "/guide/ppt-templates/",
+        },
       ],
     },
     {

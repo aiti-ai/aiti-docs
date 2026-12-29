@@ -181,6 +181,9 @@ function main() {
   for (const name of ["index.html", "player.js", "player.css", "README.md", "README.en.md", "SOURCES.md", "SOURCES.en.md"]) {
     if (!existsSync(path.join(ROOT, name))) err(`missing ${name}`);
   }
+  const docsRoot = path.resolve(ROOT, "..", "..", "..");
+  const docsPlugin = path.join(docsRoot, ".vuepress", "plugins", "ppt-template-docs.ts");
+  if (!existsSync(docsPlugin)) err("missing docs/.vuepress/plugins/ppt-template-docs.ts");
   const gallery = path.join(ROOT, "index.html");
   if (existsSync(gallery) && statSync(gallery).size < 2000) err("index.html gallery page is too small");
   const sources = existsSync(path.join(ROOT, "SOURCES.md")) ? readFileSync(path.join(ROOT, "SOURCES.md"), "utf8") : "";

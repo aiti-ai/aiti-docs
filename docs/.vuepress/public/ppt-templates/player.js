@@ -23,6 +23,7 @@
   var btnEn = document.getElementById("plLangEn");
   var homeLink = document.getElementById("plHome");
   var dlLink = document.getElementById("plDownload");
+  var designLink = document.getElementById("plDesign");
   var nameEl = document.getElementById("plName");
   var metaEl = document.getElementById("plMeta");
 
@@ -39,6 +40,7 @@
     zh: {
       home: "← 模板库",
       download: "下载 HTML",
+      design: "设计规范",
       full: "全屏 (F)",
       autoStart: "自动播放 (A)",
       autoStop: "暂停自动播放 (A)",
@@ -51,6 +53,7 @@
     en: {
       home: "← Template library",
       download: "Download HTML",
+      design: "Design guide",
       full: "Fullscreen (F)",
       autoStart: "Auto play (A)",
       autoStop: "Pause auto play (A)",
@@ -85,6 +88,10 @@
     homeLink.href = state.lang === "en" ? "../?lang=en" : "../";
     dlLink.textContent = t.download;
     dlLink.href = "./" + htmlFile();
+    if (designLink) {
+      designLink.textContent = t.design;
+      designLink.href = (state.lang === "en" ? "/en" : "") + "/guide/ppt-templates/" + ID + ".html";
+    }
     btnFull.title = t.full;
     btnFull.setAttribute("aria-label", t.full);
     btnPrev.title = t.prev;

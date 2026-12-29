@@ -6,6 +6,7 @@ ready for preview, AI content filling and PPTX export. Templates are available
 in Chinese (`template.ppt.html`) and English (`template.en.ppt.html`).
 
 - Gallery page: <https://aiti.pw/ppt-templates/> (search, tag filters, slide-by-slide live preview/present, download)
+- Rendered design guide pages: <https://aiti.pw/guide/ppt-templates/<id>.html> (English: <https://aiti.pw/en/guide/ppt-templates/<id>.html>); raw `design*.md` is kept for download only
 - Standalone player site per template: <https://aiti.pw/ppt-templates/<id>/> (e.g. <https://aiti.pw/ppt-templates/blue-professional/>) with zh/en switch, prev/next, autoplay, fullscreen, keyboard and touch navigation
 - Machine catalog: <https://aiti.pw/ppt-templates/index.json>
 - On-demand loading: opening the New deck dialog fetches `index.json` and thumbnails;
@@ -82,6 +83,8 @@ node ../aiti-ai/skills/ppt-deck/scripts/export.mjs docs/.vuepress/public/ppt-tem
 ## Standalone player sites
 
 Run `node tools/build-ppt-template-sites.mjs` to regenerate each `<id>/index.html` from `meta.json`; each site loads the shared `player.js` / `player.css` plus the template HTML in its folder.
+
+The design-guide pages are compiled at build time by a VuePress plugin (`docs/.vuepress/plugins/ppt-template-docs.ts`) that reads each `design.md` / `design.en.md` directly into virtual routes (`/guide/ppt-templates/<id>.html` and `/en/guide/ppt-templates/<id>.html`); no Markdown is duplicated into the docs source tree.
 
 ## License and attribution
 

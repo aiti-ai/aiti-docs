@@ -43,6 +43,11 @@ export const enSidebar = sidebar({
         "ext-lazy-loading.md",
         "demo-projects.md",
         "origin.md",
+        {
+          text: "PPT template design guides",
+          icon: "palette",
+          link: "/en/guide/ppt-templates/",
+        },
       ],
     },
     {

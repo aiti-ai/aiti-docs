@@ -7,6 +7,7 @@
 **中文 / 英文双语版本**（占位 HTML、预览图、设计规范与元数据）。
 
 - 画廊页面：<https://aiti.pw/ppt-templates/>（可搜索/按标签筛选/逐页在线预览播放/全屏演示并下载模板）
+- 设计规范 HTML 页：<https://aiti.pw/guide/ppt-templates/<id>.html>（英文 <https://aiti.pw/en/guide/ppt-templates/<id>.html>）；原始 `design.md` 仅保留下载，不再作为查看入口
 - 每套模板的独立播放站：<https://aiti.pw/ppt-templates/<id>/>（如 <https://aiti.pw/ppt-templates/blue-professional/>，支持中英切换、翻页、自动播放、全屏、键盘/触摸导航）
 - 机器目录：<https://aiti.pw/ppt-templates/index.json>
 - 扩展按需加载：打开「新建演示」时只拉 `index.json` 与缩略图；选择模板后才拉所需语言的 `template*.ppt.html` 与 `design*.md`，并缓存在本地。
@@ -75,6 +76,7 @@ node ../aiti-ai/skills/ppt-deck/scripts/export.mjs docs/.vuepress/public/ppt-tem
 ## 维护
 
 - 独立播放站：运行 `node tools/build-ppt-template-sites.mjs` 可按 `meta.json` 重新生成各 `<id>/index.html`（读取共享 `player.js` / `player.css` 与本目录模板文件）。
+- 设计规范 HTML 页：由 VuePress 插件 `docs/.vuepress/plugins/ppt-template-docs.ts` 在构建期直接读取各 `design.md` / `design.en.md` 生成虚拟路由（`/guide/ppt-templates/<id>.html` 与 `/en/guide/ppt-templates/<id>.html`），不复制 Markdown 到 docs 源目录。
 
 ## 许可与署名
 
