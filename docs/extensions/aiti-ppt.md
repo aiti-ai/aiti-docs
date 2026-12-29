@@ -78,7 +78,7 @@ npm i -g @aiti-ai/aiti-ppt     # 或放入 pi-web 扩展层
 
 - 模板为**中英双语**：`template.ppt.html` / `template.en.ppt.html`、`design.md` / `design.en.md`、`preview.png` / `preview.en.png`，元数据含 `descriptionEn` / `tagsEn`；新建时按所选语言生成项目并给 AI 对应的设计规范。
 
-- 模板画廊：<https://aiti.pw/ppt-templates/>（可搜索/筛选/预览并下载）；机器目录 `index.json`；每套模板含 `template.ppt.html`、`design.md`、`preview.png`、`LICENSE.txt`（另附英文版）。
+- 模板画廊：<https://aiti.pw/ppt-templates/>（可搜索/筛选/逐页预览播放/全屏演示并下载）；机器目录 `index.json`；每套模板含 `template.ppt.html`、`design.md`、`preview.png`、`LICENSE.txt`（另附英文版）。
 - 来源：`beautiful-html-templates`、`slide-forge`、`minimal-elegant-ppt-skill`（MIT）与 `li-talk-skills`（Apache-2.0），逐套保留上游许可证与修改说明（见目录内 `SOURCES.md`）。
 - 按需加载：打开新建弹窗时才拉取目录与缩略图，选中模板后才拉取模板 HTML 与设计规范；本地缓存，离线仍可用已缓存模板或「空白 + AI」。
 - 可用 `AITI_PPT_TEMPLATES_DIR` / `AITI_PPT_TEMPLATES_BASE` / `AITI_PPT_TEMPLATES_CACHE` 覆盖目录、远端基址与缓存目录；CLI：`node skills/ppt-deck/scripts/templates.mjs get <id> --lang zh|en --out deck.ppt.html`。

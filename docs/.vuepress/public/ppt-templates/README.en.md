@@ -5,7 +5,7 @@ Template catalog for the **New deck** flow in `aiti-ppt`. Every template is
 ready for preview, AI content filling and PPTX export. Templates are available
 in Chinese (`template.ppt.html`) and English (`template.en.ppt.html`).
 
-- Gallery page: <https://aiti.pw/ppt-templates/> (search, filter by tag, preview, download)
+- Gallery page: <https://aiti.pw/ppt-templates/> (search, tag filters, slide-by-slide live preview/present, download)
 - Machine catalog: <https://aiti.pw/ppt-templates/index.json>
 - On-demand loading: opening the New deck dialog fetches `index.json` and thumbnails;
   `template*.ppt.html` and `design*.md` are fetched only when a template is chosen.
@@ -16,7 +16,7 @@ in Chinese (`template.ppt.html`) and English (`template.en.ppt.html`).
 
 ```text
 ppt-templates/
-  index.html              # static gallery page (reads index.json; zh/en switch)
+  index.html              # static gallery page (reads index.json; zh/en switch + live slide preview/present)
   index.json              # machine-readable catalog (extension / CLI)
   README.md               # Chinese docs
   README.en.md            # English docs

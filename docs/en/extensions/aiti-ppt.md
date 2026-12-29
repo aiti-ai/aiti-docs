@@ -58,7 +58,7 @@ npm i -g @aiti-ai/aiti-ppt     # or place into the pi-web extension layer
 
 - Templates are **bilingual**: `template.ppt.html` / `template.en.ppt.html`, `design.md` / `design.en.md`, `preview.png` / `preview.en.png`, and metadata includes `descriptionEn` / `tagsEn`; creating a deck picks the chosen language and hands the matching design guide to AI.
 
-- Gallery: <https://aiti.pw/ppt-templates/> (search, filter, preview and download); machine catalog `index.json`; each template ships `template.ppt.html`, `design.md`, `preview.png`, `LICENSE.txt` (plus English variants).
+- Gallery: <https://aiti.pw/ppt-templates/> (search, tag filters, slide-by-slide preview/present, download); machine catalog `index.json`; each template ships `template.ppt.html`, `design.md`, `preview.png`, `LICENSE.txt` (plus English variants).
 - Sources: `beautiful-html-templates`, `slide-forge`, `minimal-elegant-ppt-skill` (MIT) and `li-talk-skills` (Apache-2.0); per-template upstream license and modification notes are kept in `LICENSE.txt` and `SOURCES.md`.
 - On-demand loading: opening the new-deck dialog fetches the catalog and thumbnails; selecting a template fetches its HTML and design guide only when needed, with local caching. Offline still supports cached templates or blank + AI.
 - Overrides: `AITI_PPT_TEMPLATES_DIR`, `AITI_PPT_TEMPLATES_BASE`, `AITI_PPT_TEMPLATES_CACHE`; CLI: `node skills/ppt-deck/scripts/templates.mjs get <id> --lang zh|en --out deck.ppt.html`.
