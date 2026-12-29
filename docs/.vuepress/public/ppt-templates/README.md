@@ -75,6 +75,7 @@ node ../aiti-ai/skills/ppt-deck/scripts/export.mjs docs/.vuepress/public/ppt-tem
 ## 维护
 
 - 独立播放站：运行 `node tools/build-ppt-template-sites.mjs` 可按 `meta.json` 将 `tools/ppt-template-player/` 的播放器内嵌进各 `template*.ppt.html`，并生成各 `<id>/index.html` 重定向页。
+- 内嵌播放器脚本信任：若有人修改了模板里的 `data-aiti-player` 脚本，validator 会计算实际 hash；不在 `tools/ppt-template-player/trusted-hashes.json` 时不会直接拒绝——交互终端会询问是否接受（输入 y 即记录新 hash）；非交互环境会打印 `--trust-player-hash <hash>` 命令，确认接受后执行即可把新 hash 记入信任列表。
 - 设计规范 HTML 页：由 VuePress 插件 `docs/.vuepress/plugins/ppt-template-docs.ts` 在构建期直接读取各 `design.md` / `design.en.md` 生成虚拟路由（`/guide/ppt-templates/<id>.html` 与 `/en/guide/ppt-templates/<id>.html`），不复制 Markdown 到 docs 源目录。
 
 ## 许可与署名

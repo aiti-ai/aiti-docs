@@ -6,21 +6,43 @@
  * BASIC HTML constraints (1920x1080 .slide blocks, readable text, banned CSS)
  * and preview images. No external dependencies.
  *
+ * Player script trust: each template embeds a marked data-aiti-player block.
+ * Its computed content hash must be listed in tools/ppt-template-player/trusted-hashes.json.
+ * Unknown hashes are NOT silently rejected: in an interactive terminal the validator
+ * asks whether to accept the new hash; if accepted it is appended to the trust file.
+ * Non-interactive runs fail with the exact --trust-player-hash <hash> command, so an
+ * agent can ask the user and then record acceptance.
+ *
  * Usage:
  *   node tools/validate-ppt-templates.mjs [--root <dir>] [--json]
+ *        [--trust-file <path>] [--trust-player-hash <sha256>]...
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const rootArg = args.indexOf("--root");
+const trustFileArg = args.indexOf("--trust-file");
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ROOT = rootArg >= 0 && args[rootArg + 1]
   ? path.resolve(args[rootArg + 1])
   : path.join(REPO, "docs", ".vuepress", "public", "ppt-templates");
 const JSON_OUT = args.includes("--json");
+const TRUST_FILE = trustFileArg >= 0 && args[trustFileArg + 1]
+  ? path.resolve(args[trustFileArg + 1])
+  : path.join(REPO, "tools", "ppt-template-player", "trusted-hashes.json");
+const EXPLICIT_TRUST_HASHES = [];
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === "--trust-player-hash" && args[i + 1]) EXPLICIT_TRUST_HASHES.push(String(args[++i]).toLowerCase());
+}
+for (const h of EXPLICIT_TRUST_HASHES) {
+  if (!/^[0-9a-f]{64}$/.test(h)) {
+    console.error(`[ppt-templates] invalid --trust-player-hash: ${h}`);
+    process.exit(2);
+  }
+}
 
 const ALLOWED_LICENSES = new Set(["MIT", "Apache-2.0", "CC0-1.0", "CC-BY-4.0"]);
 const ID_RE = /^[a-z0-9][a-z0-9-]{1,48}$/;
@@ -41,10 +63,35 @@ const BANNED_CSS = [
 const errors = [];
 const warnings = [];
 const info = { root: ROOT, templates: 0, ids: [] };
+const untrustedPlayerHashes = new Map(); // hash -> Set<template label>
+
+function loadTrustFile() {
+  try {
+    const parsed = JSON.parse(readFileSync(TRUST_FILE, "utf8"));
+    const hashes = Array.isArray(parsed) ? parsed : parsed.hashes;
+    return { version: 1, hashes: Array.isArray(hashes) ? hashes.filter((h) => typeof h === "string" && /^[0-9a-f]{64}$/.test(h)) : [] };
+  } catch {
+    return { version: 1, hashes: [] };
+  }
+}
+
+function saveTrustFile(trust) {
+  const unique = [...new Set(trust.hashes)];
+  writeFileSync(TRUST_FILE, JSON.stringify({ version: trust.version || 1, hashes: unique }, null, 2) + "\n");
+  return unique;
+}
 
 function err(msg) { errors.push(msg); }
 function warn(msg) { warnings.push(msg); }
 function sha256File(file) { return createHash("sha256").update(readFileSync(file)).digest("hex"); }
+
+let trustedHashes = loadTrustFile();
+if (EXPLICIT_TRUST_HASHES.length) {
+  const next = new Set(trustedHashes.hashes);
+  for (const h of EXPLICIT_TRUST_HASHES) next.add(h);
+  trustedHashes = { version: 1, hashes: saveTrustFile({ version: 1, hashes: [...next] }) };
+  for (const h of EXPLICIT_TRUST_HASHES) console.log(`[ppt-templates] recorded trusted player hash ${h} -> ${TRUST_FILE}`);
+}
 
 function checkHtmlVariant(id, label, file, expectLang) {
   if (!existsSync(file)) { err(`${id}: missing ${label}`); return; }
@@ -63,9 +110,13 @@ function checkHtmlVariant(id, label, file, expectLang) {
   if (!styleMatch || !scriptMatch) { err(`${id}: ${label} player block missing marked style/script`); return; }
   const hashMatch = /data-aiti-player-hash="([0-9a-f]{64})"/i.exec(block);
   if (!hashMatch) err(`${id}: ${label} player block missing data-aiti-player-hash`);
-  else {
-    const expected = createHash("sha256").update(styleMatch[1].trim() + "\n" + scriptMatch[1].trim()).digest("hex");
-    if (expected !== hashMatch[1]) err(`${id}: ${label} player block hash mismatch`);
+  const actualHash = createHash("sha256").update(styleMatch[1].trim() + "\n" + scriptMatch[1].trim()).digest("hex");
+  if (hashMatch && hashMatch[1] !== actualHash && !trustedHashes.hashes.includes(actualHash)) {
+    warn(`${id}: ${label} declared data-aiti-player-hash is stale (declared ${hashMatch[1].slice(0, 12)}…, actual ${actualHash.slice(0, 12)}…)`);
+  }
+  if (!trustedHashes.hashes.includes(actualHash)) {
+    if (!untrustedPlayerHashes.has(actualHash)) untrustedPlayerHashes.set(actualHash, new Set());
+    untrustedPlayerHashes.get(actualHash).add(`${id}/${label}`);
   }
   const html = fullHtml.replace(/<!-- aiti-ppt-player:start -->[\s\S]*?<!-- aiti-ppt-player:end -->/g, "");
 
@@ -174,7 +225,37 @@ function checkTemplate(meta, indexIds) {
   }
 }
 
-function main() {
+async function resolveUntrustedHashes() {
+  if (!untrustedPlayerHashes.size) return;
+  const interactive = process.stdin.isTTY && process.stdout.isTTY && !JSON_OUT && !process.env.CI;
+  if (interactive) {
+    const { createInterface } = await import("node:readline/promises");
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    try {
+      for (const [hash, refs] of untrustedPlayerHashes) {
+        const list = [...refs].slice(0, 4).join(", ") + (refs.size > 4 ? `, … (${refs.size} files)` : "");
+        const answer = await rl.question(`New embedded player script hash ${hash}\n  used by: ${list}\nAccept this new script and record it as trusted? [y/N] `);
+        if (/^y(es)?$/i.test(answer.trim())) {
+          const next = [...new Set([...trustedHashes.hashes, hash])];
+          trustedHashes = { version: 1, hashes: saveTrustFile({ version: 1, hashes: next }) };
+          console.log(`[ppt-templates] recorded trusted player hash ${hash}`);
+        } else {
+          err(`untrusted player script hash ${hash} rejected by user (used by ${list})`);
+        }
+      }
+    } finally {
+      rl.close();
+    }
+    for (const hash of [...untrustedPlayerHashes.keys()]) if (trustedHashes.hashes.includes(hash)) untrustedPlayerHashes.delete(hash);
+    return;
+  }
+  for (const [hash, refs] of untrustedPlayerHashes) {
+    const list = [...refs].slice(0, 4).join(", ") + (refs.size > 4 ? `, … (${refs.size} files)` : "");
+    err(`untrusted player script hash ${hash} (used by ${list}); review it and, if acceptable, run: node tools/validate-ppt-templates.mjs --trust-player-hash ${hash}`);
+  }
+}
+
+async function main() {
   const indexPath = path.join(ROOT, "index.json");
   if (!existsSync(indexPath)) { err(`missing ${indexPath}`); return; }
   let index;
@@ -218,16 +299,18 @@ function main() {
       if (m.id !== t.id || m.name !== t.name || m.nameEn !== t.nameEn) err(`${t.id}: meta.json differs from index.json`);
     } catch (e) { err(`${t.id}: meta.json parse failed: ${e.message}`); }
   }
+  await resolveUntrustedHashes();
 }
 
-main();
-const result = { ok: errors.length === 0, ...info, errors, warnings };
-if (JSON_OUT) console.log(JSON.stringify(result, null, 2));
-else {
-  console.log(`[ppt-templates] root: ${ROOT}`);
-  console.log(`[ppt-templates] templates: ${info.templates}`);
-  for (const w of warnings) console.log("  warn: " + w);
-  for (const e of errors) console.log("  error: " + e);
-  console.log(result.ok ? "OK" : `FAILED (${errors.length} error(s))`);
-}
-process.exit(result.ok ? 0 : 1);
+main().then(() => {
+  const result = { ok: errors.length === 0, ...info, errors, warnings };
+  if (JSON_OUT) console.log(JSON.stringify(result, null, 2));
+  else {
+    console.log(`[ppt-templates] root: ${ROOT}`);
+    console.log(`[ppt-templates] templates: ${info.templates}`);
+    for (const w of warnings) console.log("  warn: " + w);
+    for (const e of errors) console.log("  error: " + e);
+    console.log(result.ok ? "OK" : `FAILED (${errors.length} error(s))`);
+  }
+  process.exit(result.ok ? 0 : 1);
+}).catch((e) => { console.error("[ppt-templates] fatal:", e); process.exit(2); });

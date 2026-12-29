@@ -34,6 +34,13 @@ const PLAYER_DIR = path.join(HERE, "ppt-template-player");
 const PLAYER_CSS = readFileSync(path.join(PLAYER_DIR, "player.css"), "utf8").trim();
 const PLAYER_JS = readFileSync(path.join(PLAYER_DIR, "player.js"), "utf8").trim();
 const PLAYER_HASH = createHash("sha256").update(PLAYER_CSS + "\n" + PLAYER_JS).digest("hex");
+const TRUST_FILE = path.join(PLAYER_DIR, "trusted-hashes.json");
+function loadTrustedHashes() {
+  try {
+    const parsed = JSON.parse(readFileSync(TRUST_FILE, "utf8"));
+    return Array.isArray(parsed.hashes) ? parsed.hashes : [];
+  } catch { return []; }
+}
 
 const MARKER_RE = /\n?<!-- aiti-ppt-player:start -->[\s\S]*?<!-- aiti-ppt-player:end -->\n?/g;
 
@@ -137,6 +144,9 @@ function main() {
   }
   index.generated_at = new Date().toISOString();
   writeFileSync(indexPath, JSON.stringify(index, null, 2) + "\n");
+  if (!loadTrustedHashes().includes(PLAYER_HASH)) {
+    console.log(`[ppt-template-sites] note: new player hash ${PLAYER_HASH} is not in tools/ppt-template-player/trusted-hashes.json — review the script and run the validator to accept it`);
+  }
   console.log(`[ppt-template-sites] updated ${index.templates.length} templates with player hash ${PLAYER_HASH.slice(0, 12)} -> ${ROOT}`);
 }
 

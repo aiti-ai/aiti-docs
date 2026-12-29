@@ -83,7 +83,8 @@ node ../aiti-ai/skills/ppt-deck/scripts/export.mjs docs/.vuepress/public/ppt-tem
 
 Run `node tools/build-ppt-template-sites.mjs` to embed the player from `tools/ppt-template-player/` into each `template*.ppt.html` and regenerate the redirect `<id>/index.html` pages from `meta.json`.
 
-The design-guide pages are compiled at build time by a VuePress plugin (`docs/.vuepress/plugins/ppt-template-docs.ts`) that reads each `design.md` / `design.en.md` directly into virtual routes (`/guide/ppt-templates/<id>.html` and `/en/guide/ppt-templates/<id>.html`); no Markdown is duplicated into the docs source tree.
+- Embedded player script trust: if someone edits a template's `data-aiti-player` script, the validator computes the actual hash and never silently rejects an unknown one — an interactive terminal asks whether to accept it (answering y records the new hash in `tools/ppt-template-player/trusted-hashes.json`); non-interactive runs print `--trust-player-hash <hash>`, which records the accepted hash and continues validation.
+- The design-guide pages are compiled at build time by a VuePress plugin (`docs/.vuepress/plugins/ppt-template-docs.ts`) that reads each `design.md` / `design.en.md` directly into virtual routes (`/guide/ppt-templates/<id>.html` and `/en/guide/ppt-templates/<id>.html`); no Markdown is duplicated into the docs source tree.
 
 ## License and attribution
 
