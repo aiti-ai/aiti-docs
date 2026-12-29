@@ -1,0 +1,69 @@
+{
+  "id": "coral-cream",
+  "name": "珊瑚黑",
+  "nameEn": "Coral Cream",
+  "description": "近黑封面 + 奶油纸内页 + 珊瑚红强调色，杂志感强的大标题风格。",
+  "descriptionEn": "Near-black cover, cream inner pages and a coral accent; bold magazine-style headlines.",
+  "tags": [
+    "创意",
+    "杂志",
+    "高对比",
+    "混合"
+  ],
+  "tagsEn": [
+    "Creative",
+    "Magazine",
+    "High Contrast",
+    "Mixed"
+  ],
+  "scheme": "mixed",
+  "palette": {
+    "bg": "#F5F0E8",
+    "surface": "#FFFFFF",
+    "ink": "#1A1A1A",
+    "muted": "#6B6B6B",
+    "accent": "#E85D5D",
+    "accent2": "#1A1A1A",
+    "line": "#DCD4C6"
+  },
+  "fonts": {
+    "heading": "sans",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "coral-cream/preview.png",
+  "previewEn": "coral-cream/preview.en.png",
+  "html": "coral-cream/template.ppt.html",
+  "htmlEn": "coral-cream/template.en.ppt.html",
+  "design": "coral-cream/design.md",
+  "designEn": "coral-cream/design.en.md",
+  "license": "coral-cream/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "commit": "e5e204fb1f3b",
+    "upstreamPath": "templates/coral",
+    "modified": true
+  },
+  "sha256": {
+    "html": "646f07c3f25c7e538229b4dfd0f0a09a2560f481d34e27b07c9854e077cb596e",
+    "htmlEn": "c494ee219066661f4eb6ad88080191fdb9b19e1b0fb3a4753e27a8324f47fcbe",
+    "design": "20f1de744cd9e1580192e7cfed28ecdfdec784dac66d96eb6a04783737db1c25",
+    "designEn": "a96b76d6345e6f1e563f13cb6fdbab99a9c21a5237feab588cba637e8075a4f8",
+    "preview": "f90a2c9fffd448dad0c62d85e6cc13004a1eaf1200569a33d6282d4482d2a515",
+    "previewEn": "08aad8f4574d9e93a14bc0ff3cb29aa71ac81efd6d64d56933cafcc0c90683d0"
+  }
+}

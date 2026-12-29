@@ -1,0 +1,69 @@
+{
+  "id": "studio-yellow",
+  "name": "高压工作室",
+  "nameEn": "Studio Yellow",
+  "description": "近黑底 + 电光黄巨字，高对比的创意工作室/设计提案风。",
+  "descriptionEn": "Near-black canvas with oversized electric yellow type; high-contrast design studio and creative pitch style.",
+  "tags": [
+    "设计",
+    "工作室",
+    "高对比",
+    "深色"
+  ],
+  "tagsEn": [
+    "Design",
+    "Studio",
+    "High Contrast",
+    "Dark"
+  ],
+  "scheme": "dark",
+  "palette": {
+    "bg": "#1C1C1C",
+    "surface": "#242422",
+    "ink": "#F5D200",
+    "muted": "#A8A27A",
+    "accent": "#F5D200",
+    "accent2": "#F5D200",
+    "line": "#3B3A32"
+  },
+  "fonts": {
+    "heading": "sans",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "studio-yellow/preview.png",
+  "previewEn": "studio-yellow/preview.en.png",
+  "html": "studio-yellow/template.ppt.html",
+  "htmlEn": "studio-yellow/template.en.ppt.html",
+  "design": "studio-yellow/design.md",
+  "designEn": "studio-yellow/design.en.md",
+  "license": "studio-yellow/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "commit": "e5e204fb1f3b",
+    "upstreamPath": "templates/studio",
+    "modified": true
+  },
+  "sha256": {
+    "html": "3503951354c743495132b595b2711a5ca69cc8f316b159471470cb466aea5d97",
+    "htmlEn": "8c85649d642b96db4cde5c2a8ae16cdd8e273d47eb9a035649df172796bbae0e",
+    "design": "914b20c8771a01fe6a4357ff527648b2ed4ba246417b660aeee79e34b331e961",
+    "designEn": "2b540150dfdd92e112869e7de52f6c1805aeb94d2e3c07b71edd70264a49056b",
+    "preview": "9a571c588fc2060cfc3e94bcc4cc20dbace5c3affa69c68baadd5472e3559434",
+    "previewEn": "9ba559a5c6e5d46014040b852d1efadc9d56dd70268f69ff0c7e8fca7fc55de1"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "soft-editorial",
+  "name": "柔和编辑",
+  "nameEn": "Soft Editorial",
+  "description": "暖纸底搭配鼠尾草绿、腮红粉与柠檬黄，衬线标题的杂志编辑风。",
+  "descriptionEn": "Warm paper with sage, blush and lemon accents; a magazine-editorial style led by serif headlines.",
+  "tags": [
+    "编辑",
+    "杂志",
+    "柔和",
+    "浅色"
+  ],
+  "tagsEn": [
+    "Editorial",
+    "Magazine",
+    "Soft",
+    "Light"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#F2EEDF",
+    "surface": "#FBF8EE",
+    "ink": "#2A241B",
+    "muted": "#6E665A",
+    "accent": "#9BAF4E",
+    "accent2": "#E1A4C2",
+    "line": "#DAD3C0"
+  },
+  "fonts": {
+    "heading": "serif",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "soft-editorial/preview.png",
+  "previewEn": "soft-editorial/preview.en.png",
+  "html": "soft-editorial/template.ppt.html",
+  "htmlEn": "soft-editorial/template.en.ppt.html",
+  "design": "soft-editorial/design.md",
+  "designEn": "soft-editorial/design.en.md",
+  "license": "soft-editorial/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "commit": "e5e204fb1f3b",
+    "upstreamPath": "templates/soft-editorial",
+    "modified": true
+  },
+  "sha256": {
+    "html": "3bfb112204e67553876bee21127b4540f257b5114d0298be1c487830b0a83c7c",
+    "htmlEn": "e5341adb288d41cf5ef56a31f6cdb4d2e87b6f7a1343b42ed86705bfd1458a3e",
+    "design": "939122ad30a24b2f3b0209db307c9d4ddb837dda9a63a4db0828f3258c14b6c1",
+    "designEn": "fec726c0bfda8a69f5e01d6fe909032a90601c0c5bb6804c5f114dd37932ff86",
+    "preview": "2b5e93f1ab9521c05d18530cf433cb2bf85ebd77e4a1a13b2c9d6fb8831872d3",
+    "previewEn": "983b3b71fa4dfb883938450774c7f733a896a8d0584ca931ace8dcbcb8416bd7"
+  }
+}

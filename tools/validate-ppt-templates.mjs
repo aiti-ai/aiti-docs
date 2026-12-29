@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+/**
+ * Validate the bilingual PPT template catalog under docs/.vuepress/public/ppt-templates.
+ *
+ * Checks index schema, required zh/en files, sha256 hashes, license whitelist,
+ * BASIC HTML constraints (1920x1080 .slide blocks, readable text, banned CSS)
+ * and preview images. No external dependencies.
+ *
+ * Usage:
+ *   node tools/validate-ppt-templates.mjs [--root <dir>] [--json]
+ */
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const args = process.argv.slice(2);
+const rootArg = args.indexOf("--root");
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = rootArg >= 0 && args[rootArg + 1]
+  ? path.resolve(args[rootArg + 1])
+  : path.join(REPO, "docs", ".vuepress", "public", "ppt-templates");
+const JSON_OUT = args.includes("--json");
+
+const ALLOWED_LICENSES = new Set(["MIT", "Apache-2.0", "CC0-1.0", "CC-BY-4.0"]);
+const ID_RE = /^[a-z0-9][a-z0-9-]{1,48}$/;
+const BANNED_HTML = [
+  [/<script\b/i, "script element"],
+  [/backdrop-filter/i, "backdrop-filter"],
+  [/clip-path/i, "clip-path"],
+  [/mix-blend-mode/i, "mix-blend-mode"],
+  [/conic-gradient/i, "conic-gradient"],
+  [/position\s*:\s*(fixed|sticky)/i, "position fixed/sticky"],
+];
+const BANNED_CSS = [
+  [/\b\d+(?:\.\d+)?vw\b/i, "vw unit"],
+  [/\b\d+(?:\.\d+)?vh\b/i, "vh unit"],
+  [/transform\s*:\s*(?:translate|scale|skew|matrix)/i, "transform translate/scale"],
+  [/inset\s+-?[\d.]+(?:px|em|rem)?\s+-?[\d.]+(?:px|em|rem)?\s+-?[\d.]+(?:px|em|rem)?\s+[^;]*\binset\b/i, "inset box-shadow"],
+];
+const errors = [];
+const warnings = [];
+const info = { root: ROOT, templates: 0, ids: [] };
+
+function err(msg) { errors.push(msg); }
+function warn(msg) { warnings.push(msg); }
+function sha256File(file) { return createHash("sha256").update(readFileSync(file)).digest("hex"); }
+
+function checkHtmlVariant(id, label, file, expectLang) {
+  if (!existsSync(file)) { err(`${id}: missing ${label}`); return; }
+  const st = statSync(file);
+  if (st.size < 2000) { err(`${id}: ${label} too small (${st.size} bytes)`); return; }
+  const html = readFileSync(file, "utf8");
+  if (!new RegExp(`<html\\s+lang="${expectLang}"`, "i").test(html)) err(`${id}: ${label} must declare lang="${expectLang}"`);
+  const slideCount = (html.match(/<section\b[^>]*class="[^"]*\bslide\b/g) || []).length;
+  if (slideCount < 8) err(`${id}: ${label} expected at least 8 .slide sections, got ${slideCount}`);
+  if (!/\.slide\s*\{[^}]*width:\s*1920px/s.test(html) || !/\.slide\s*\{[^}]*height:\s*1080px/s.test(html)) {
+    err(`${id}: ${label} .slide must declare 1920px x 1080px`);
+  }
+  if (!/position:\s*relative/.test(html) || !/overflow:\s*hidden/.test(html)) err(`${id}: ${label} needs position:relative and overflow:hidden`);
+  if (!/data-layout="/.test(html)) err(`${id}: ${label} missing data-layout attributes`);
+  if (!/data-pptx-notes="/.test(html)) warn(`${id}: ${label} has no data-pptx-notes speaker notes`);
+  for (const [re, banned] of BANNED_HTML) if (re.test(html)) err(`${id}: ${label} banned HTML/CSS: ${banned}`);
+  for (const [re, banned] of BANNED_CSS) if (re.test(html)) err(`${id}: ${label} banned CSS: ${banned}`);
+  if (/https?:\/\//.test(html.replace(/<!--[\s\S]*?-->/g, ""))) err(`${id}: ${label} must not reference external URLs`);
+  if (!/(Microsoft YaHei|Noto Sans CJK SC|PingFang SC|Noto Serif CJK SC|Songti SC)/.test(html)) warn(`${id}: ${label} has no CJK font fallback`);
+  if (expectLang === "en" && /[\u4e00-\u9fff]{8,}/.test(html.replace(/<!--[\s\S]*?-->/g, ""))) {
+    warn(`${id}: ${label} contains long Chinese text (not fully localized?)`);
+  }
+}
+
+function checkPng(id, label, file) {
+  if (!existsSync(file)) { err(`${id}: missing ${label}`); return; }
+  const st = statSync(file);
+  if (st.size < 1000) { err(`${id}: ${label} too small (${st.size} bytes)`); return; }
+  const b = readFileSync(file);
+  if (!(b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47)) err(`${id}: ${label} is not a PNG`);
+}
+
+function checkTemplate(meta, indexIds) {
+  const id = meta.id;
+  if (!ID_RE.test(id || "")) { err(`bad template id: ${id}`); return; }
+  if (!indexIds.delete(id)) err(`${id}: duplicate or missing in index`);
+  for (const key of ["name", "nameEn", "description", "descriptionEn"]) {
+    if (typeof meta[key] !== "string" || !meta[key].trim()) err(`${id}: missing ${key}`);
+  }
+  for (const key of ["tags", "tagsEn"]) {
+    if (!Array.isArray(meta[key]) || !meta[key].length) err(`${id}: ${key} must be a non-empty array`);
+  }
+  if (!meta.palette || !meta.palette.bg || !meta.palette.accent || !meta.palette.ink) err(`${id}: palette incomplete`);
+  if (!meta.source || !meta.source.repo || !meta.source.license) { err(`${id}: source.repo/license missing`); return; }
+  if (!ALLOWED_LICENSES.has(meta.source.license)) err(`${id}: license not allowed: ${meta.source.license}`);
+  if (!meta.source.commit || !meta.source.upstreamPath) warn(`${id}: source commit/upstreamPath not recorded`);
+
+  const dir = path.join(ROOT, id);
+  const files = {
+    html: path.join(dir, "template.ppt.html"),
+    htmlEn: path.join(dir, "template.en.ppt.html"),
+    design: path.join(dir, "design.md"),
+    designEn: path.join(dir, "design.en.md"),
+    preview: path.join(dir, "preview.png"),
+    previewEn: path.join(dir, "preview.en.png"),
+    license: path.join(dir, "LICENSE.txt"),
+  };
+  if (meta.html !== `${id}/template.ppt.html`) err(`${id}: meta.html must be ${id}/template.ppt.html`);
+  if (meta.htmlEn !== `${id}/template.en.ppt.html`) err(`${id}: meta.htmlEn must be ${id}/template.en.ppt.html`);
+  if (meta.design !== `${id}/design.md`) err(`${id}: meta.design must be ${id}/design.md`);
+  if (meta.designEn !== `${id}/design.en.md`) err(`${id}: meta.designEn must be ${id}/design.en.md`);
+  if (meta.preview !== `${id}/preview.png`) err(`${id}: meta.preview must be ${id}/preview.png`);
+  if (meta.previewEn !== `${id}/preview.en.png`) err(`${id}: meta.previewEn must be ${id}/preview.en.png`);
+
+  checkHtmlVariant(id, "template.ppt.html", files.html, "zh-CN");
+  checkHtmlVariant(id, "template.en.ppt.html", files.htmlEn, "en");
+  checkPng(id, "preview.png", files.preview);
+  checkPng(id, "preview.en.png", files.previewEn);
+
+  const designs = [
+    ["design.md", files.design, ["## 颜色角色", "## 来源与许可", "template.ppt.html"]],
+    ["design.en.md", files.designEn, ["## Color roles", "## Source and license", "template.en.ppt.html"]],
+  ];
+  for (const [label, file, needles] of designs) {
+    if (!existsSync(file)) { err(`${id}: missing ${label}`); continue; }
+    if (statSync(file).size < 200) err(`${id}: ${label} too small`);
+    const text = readFileSync(file, "utf8");
+    for (const n of needles) if (!text.includes(n)) err(`${id}: ${label} missing section/text: ${n}`);
+  }
+  if (existsSync(files.designEn) && /[\u4e00-\u9fff]{8,}/.test(readFileSync(files.designEn, "utf8"))) {
+    warn(`${id}: design.en.md contains long Chinese text`);
+  }
+
+  if (!existsSync(files.license)) err(`${id}: missing LICENSE.txt`);
+  else {
+    const lic = readFileSync(files.license, "utf8");
+    if (statSync(files.license).size < 200) err(`${id}: LICENSE.txt too small`);
+    if (!/MIT License|Apache License/i.test(lic)) err(`${id}: LICENSE.txt does not contain a recognized license text`);
+    if (meta.source.license === "Apache-2.0" && !/NOTICE/i.test(lic)) err(`${id}: Apache-2.0 template must include NOTICE attribution`);
+  }
+
+  if (!meta.sha256) warn(`${id}: no sha256 block in meta.json`);
+  else {
+    const expected = {
+      html: files.html, htmlEn: files.htmlEn, design: files.design, designEn: files.designEn,
+      preview: files.preview, previewEn: files.previewEn,
+    };
+    for (const [key, file] of Object.entries(expected)) {
+      if (!meta.sha256[key]) { err(`${id}: sha256.${key} missing`); continue; }
+      if (existsSync(file) && meta.sha256[key] !== sha256File(file)) err(`${id}: sha256.${key} mismatch`);
+    }
+  }
+}
+
+function main() {
+  const indexPath = path.join(ROOT, "index.json");
+  if (!existsSync(indexPath)) { err(`missing ${indexPath}`); return; }
+  let index;
+  try { index = JSON.parse(readFileSync(indexPath, "utf8")); }
+  catch (e) { err(`index.json parse failed: ${e.message}`); return; }
+  if (index.schema_version !== 1) err(`index.schema_version must be 1`);
+  if (index.default_locale !== "zh") err(`index.default_locale must be "zh"`);
+  if (!Array.isArray(index.locales) || !index.locales.includes("zh") || !index.locales.includes("en")) {
+    err(`index.locales must include zh and en`);
+  }
+  if (!Array.isArray(index.templates) || !index.templates.length) { err(`index.templates empty`); return; }
+  if (index.template_count !== index.templates.length) err(`index.template_count=${index.template_count} but templates.length=${index.templates.length}`);
+  info.templates = index.templates.length;
+  info.ids = index.templates.map((t) => t.id);
+  const indexIds = new Set(index.templates.map((t) => t.id));
+  index.templates.forEach((t) => checkTemplate(t, indexIds));
+  if (indexIds.size) err(`index has entries without meta validation: ${[...indexIds].join(", ")}`);
+
+  for (const name of ["README.md", "README.en.md", "SOURCES.md", "SOURCES.en.md"]) {
+    if (!existsSync(path.join(ROOT, name))) err(`missing ${name}`);
+  }
+  const sources = existsSync(path.join(ROOT, "SOURCES.md")) ? readFileSync(path.join(ROOT, "SOURCES.md"), "utf8") : "";
+  const sourcesEn = existsSync(path.join(ROOT, "SOURCES.en.md")) ? readFileSync(path.join(ROOT, "SOURCES.en.md"), "utf8") : "";
+  for (const repo of new Set(index.templates.map((t) => t.source.repo))) {
+    if (!sources.includes(repo)) err(`SOURCES.md does not mention ${repo}`);
+    if (!sourcesEn.includes(repo)) err(`SOURCES.en.md does not mention ${repo}`);
+  }
+  const diskDirs = readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  for (const d of diskDirs) if (!index.templates.some((t) => t.id === d)) warn(`directory not in index: ${d}`);
+
+  for (const t of index.templates) {
+    const mp = path.join(ROOT, t.id, "meta.json");
+    if (!existsSync(mp)) { err(`${t.id}: missing meta.json`); continue; }
+    try {
+      const m = JSON.parse(readFileSync(mp, "utf8"));
+      if (m.id !== t.id || m.name !== t.name || m.nameEn !== t.nameEn) err(`${t.id}: meta.json differs from index.json`);
+    } catch (e) { err(`${t.id}: meta.json parse failed: ${e.message}`); }
+  }
+}
+
+main();
+const result = { ok: errors.length === 0, ...info, errors, warnings };
+if (JSON_OUT) console.log(JSON.stringify(result, null, 2));
+else {
+  console.log(`[ppt-templates] root: ${ROOT}`);
+  console.log(`[ppt-templates] templates: ${info.templates}`);
+  for (const w of warnings) console.log("  warn: " + w);
+  for (const e of errors) console.log("  error: " + e);
+  console.log(result.ok ? "OK" : `FAILED (${errors.length} error(s))`);
+}
+process.exit(result.ok ? 0 : 1);

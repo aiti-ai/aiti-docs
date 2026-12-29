@@ -25,6 +25,8 @@ never blocking the host event loop.
 - **Import back**: convert `.pptx` back into editable HTML and keep editing in pi-web.
 - **Per-slide narration**: each slide gets narration text (`[[pause 1.5]]` break points, total-duration control) and live recording; ASR can transcribe recordings into subtitles (via `aiti-ai-speek` / `aiti-ai-input` services when installed).
 - **AI repair**: imported/exported artifacts can be handed to the chat agent together with the toolkit docs so AI can fix layout details.
+- **New deck**: create from a curated template, from an AI instruction, or pick a template then add an AI instruction. Templates load on demand from the public static catalog; AI hand-offs include the template design guide and the `ppt-deck` skill rules.
+- **Bilingual templates**: every template ships Chinese and English placeholder HTML, previews, design guides and metadata; the New deck dialog switches between 中文 and English.
 - **Deck library**: per-workspace presentation library.
 - **Video export**: deck → demo video through [aiti-video-studio](/en/extensions/aiti-video-studio.html) (when installed).
 - **Static publishing**: publish a deck as a static site (GitHub Pages / EdgeOne).
@@ -48,9 +50,18 @@ npm i -g @aiti-ai/aiti-ppt     # or place into the pi-web extension layer
 
 ## Usage
 
-1. Ask AI in chat to draft a deck (e.g. "turn this release into a seven-slide HTML deck"), or open the extension panel's **PPT** entry and upload/select a `.ppt.html` deck;
+1. Ask AI in chat to draft a deck (e.g. "turn this release into a seven-slide HTML deck"), or open the extension panel's **PPT** entry and click **New deck**: choose a curated open-source template (18 presets, or leave blank), optionally enter an AI instruction, and create the project for direct editing or AI generation; you can also upload/select a `.ppt.html` deck;
 2. Preview slide by slide, edit, and record narration;
 3. Export `editable` / `image` PPTX and download it; or import back, export video, or publish a static site.
+
+## Template library
+
+- Templates are **bilingual**: `template.ppt.html` / `template.en.ppt.html`, `design.md` / `design.en.md`, `preview.png` / `preview.en.png`, and metadata includes `descriptionEn` / `tagsEn`; creating a deck picks the chosen language and hands the matching design guide to AI.
+
+- Catalog: <https://aiti.pw/ppt-templates/> (`index.json` plus per-template `template.ppt.html`, `design.md`, `preview.png`, `LICENSE.txt`).
+- Sources: `beautiful-html-templates`, `slide-forge`, `minimal-elegant-ppt-skill` (MIT) and `li-talk-skills` (Apache-2.0); per-template upstream license and modification notes are kept in `LICENSE.txt` and `SOURCES.md`.
+- On-demand loading: opening the new-deck dialog fetches the catalog and thumbnails; selecting a template fetches its HTML and design guide only when needed, with local caching. Offline still supports cached templates or blank + AI.
+- Overrides: `AITI_PPT_TEMPLATES_DIR`, `AITI_PPT_TEMPLATES_BASE`, `AITI_PPT_TEMPLATES_CACHE`; CLI: `node skills/ppt-deck/scripts/templates.mjs get <id> --lang zh|en --out deck.ppt.html`.
 
 After import/export the extension hands the artifacts and toolkit docs to the chat agent — one
 sentence like "align the table on slide 3" is enough for AI to take over the layout fix.

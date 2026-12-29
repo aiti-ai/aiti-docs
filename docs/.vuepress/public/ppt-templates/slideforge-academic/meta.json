@@ -1,0 +1,69 @@
+{
+  "id": "slideforge-academic",
+  "name": "学术严谨",
+  "nameEn": "Academic",
+  "description": "冷静灰蓝 + 衬线标题 + 严谨结构，适合研究汇报、课程与数据报告。",
+  "descriptionEn": "Calm gray-blue palette with serif headings and rigorous structure for research, teaching and data reports.",
+  "tags": [
+    "学术",
+    "研究",
+    "严谨",
+    "浅色"
+  ],
+  "tagsEn": [
+    "Academic",
+    "Research",
+    "Rigorous",
+    "Light"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#FFFFFF",
+    "surface": "#F4F6F8",
+    "ink": "#22252A",
+    "muted": "#6B7280",
+    "accent": "#34508C",
+    "accent2": "#B4552D",
+    "line": "#DDE3EA"
+  },
+  "fonts": {
+    "heading": "serif",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "slideforge-academic/preview.png",
+  "previewEn": "slideforge-academic/preview.en.png",
+  "html": "slideforge-academic/template.ppt.html",
+  "htmlEn": "slideforge-academic/template.en.ppt.html",
+  "design": "slideforge-academic/design.md",
+  "designEn": "slideforge-academic/design.en.md",
+  "license": "slideforge-academic/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/fanquanpp/slide-forge",
+    "license": "MIT",
+    "commit": "4d6bf3ea06e8",
+    "upstreamPath": "generator/themes.py#academic",
+    "modified": true
+  },
+  "sha256": {
+    "html": "4d9572019f0c6a9dfb261b8a90546c7976da1d3c0d7f552ae6324d737631323f",
+    "htmlEn": "71479732a67a8863966d9c7589caff8ef3b9eabf40cb68a7f652fa7f9b293430",
+    "design": "90511e74cd8f223a8d35e471e11fa7ff179126bf668692d9d11fd822fab9f80e",
+    "designEn": "f03e8d5b16a51fd08d28e5ca0a52a96fe2027d9631270b22ee02b9cf31e22d63",
+    "preview": "f7f66fd0fc82a6e2a917ad34744c260a50447991a4d09b12dfd731546acb52fa",
+    "previewEn": "bfdfcb2142af2750ea09acf0e22924c1eb65604badb5aeb1cf0c5b6ee6cd8bfe"
+  }
+}

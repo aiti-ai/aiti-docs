@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="generator" content="aiti-ppt template slideforge-luxury" />
+<title>轻奢金黑 · aiti-ppt 模板</title>
+<style>
+:root {
+  --bg: #14120F;
+  --surface: #1E1B16;
+  --ink: #F5EFE3;
+  --muted: #A79B84;
+  --accent: #C9A227;
+  --accent-ink: #14120F;
+  --accent2: #E8D9B5;
+  --line: #2E2A22;
+  --soft: #1D1A15;
+  --radius: 4px;
+  --font-heading: Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --font-body: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  --font-mono: Consolas, Menlo, "Noto Sans CJK SC", monospace;
+  --section-bg: #1E1B16;
+  --section-ink: #E8D9B5;
+  --section-muted: #A79B84;
+  --cover-bg: #14120F;
+  --cover-ink: #F5EFE3;
+  --cover-muted: #A79B84;
+  --closing-bg: #1E1B16;
+  --closing-ink: #E8D9B5;
+  --closing-muted: #A79B84;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #d8d8dc; }
+body { font-family: var(--font-body); }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.15; }
+.slide {
+  width: 1920px; height: 1080px; position: relative; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  padding: 92px 112px 128px; font-family: var(--font-body);
+}
+.kicker { font-family: var(--font-mono); font-size: 28px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.kicker-row { display: flex; align-items: center; gap: 20px; margin-bottom: 26px; }
+.accent-line { width: 72px; height: 8px; background: var(--accent); display: block; }
+.title { font-size: 68px; letter-spacing: -1px; margin-bottom: 22px; }
+.subtitle { font-size: 36px; color: var(--muted); line-height: 1.5; }
+.head { margin-bottom: 52px; }
+.slide-footer {
+  position: absolute; left: 112px; right: 112px; bottom: 44px; display: flex;
+  justify-content: space-between; align-items: center;
+  font-family: var(--font-mono); font-size: 24px; color: var(--muted); letter-spacing: 1px;
+}
+.deco-corner { position: absolute; pointer-events: none; }
+.decor-corner .deco-corner { top: 0; right: 0; width: 240px; height: 16px; background: var(--accent); }
+.decor-line .deco-corner { top: 56px; right: 112px; width: 260px; height: 2px; background: var(--line); }
+.decor-bar .deco-corner { top: 0; left: 0; width: 100%; height: 12px; background: var(--accent); }
+.decor-none .deco-corner { display: none; }
+
+/* Cover */
+.layout-cover { background: var(--cover-bg); color: var(--cover-ink); padding: 0 120px; display: flex; align-items: center; }
+.layout-cover .kicker { color: var(--accent); }
+.layout-cover h1 { font-size: 116px; line-height: 1.08; letter-spacing: -2px; margin-bottom: 36px; }
+.cover-body { position: relative; z-index: 2; max-width: 1180px; }
+.cover-sub { font-size: 40px; line-height: 1.5; color: var(--cover-muted); max-width: 1040px; }
+.cover-meta { margin-top: 60px; display: flex; font-family: var(--font-mono); font-size: 28px; color: var(--cover-muted); letter-spacing: 1px; }
+.cover-meta span { padding-right: 28px; margin-right: 28px; border-right: 2px solid var(--cover-muted); }
+.cover-meta span:last-child { border-right: none; margin-right: 0; }
+.cover-mark { position: absolute; z-index: 1; }
+.cover-mark span, .cover-mark small { font-size: 24px; }
+.cover-frame-deco { position: absolute; inset: 42px; border: 2px solid var(--line); display: none; }
+.cover-deco { position: absolute; display: none; }
+
+.cover-split .cover-mark {
+  right: 0; top: 0; bottom: 0; width: 430px; background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.cover-split .cover-mark span { font-family: var(--font-heading); font-weight: 800; font-size: 280px; color: var(--accent-ink); line-height: 1; }
+.cover-split .cover-mark small { display: none; }
+.cover-split .cover-body { max-width: 1140px; }
+.cover-split h1 { font-size: 104px; }
+
+.cover-editorial { align-items: flex-start; padding-top: 130px; }
+.cover-editorial .cover-mark { top: 0; right: 0; width: 560px; height: 300px; background: var(--accent); display:flex; align-items:center; justify-content:center; }
+.cover-editorial .cover-mark span { font-size: 120px; color: var(--accent-ink); font-family: var(--font-heading); font-weight: 700; }
+.cover-editorial .cover-mark small { display: none; }
+.cover-editorial .cover-body { margin-top: 140px; max-width: 1480px; }
+.cover-editorial h1 { font-size: 124px; }
+.cover-editorial .cover-meta { border-top: 2px solid var(--cover-ink); padding-top: 28px; margin-top: 48px; display: flex; }
+.cover-editorial .cover-meta span { border-right: none; padding-right: 44px; margin-right: 0; }
+
+.cover-poster { align-items: flex-end; padding-bottom: 150px; }
+.cover-poster h1 { font-size: 142px; line-height: 1.02; letter-spacing: -3px; }
+.cover-poster .cover-sub { font-size: 40px; max-width: 1200px; }
+.cover-poster .cover-mark { right: 112px; bottom: 76px; text-align: right; }
+.cover-poster .cover-mark span { font-family: var(--font-heading); font-size: 220px; font-weight: 800; color: var(--accent); line-height: 1; }
+.cover-poster .cover-mark small { display: none; }
+.cover-poster .cover-body { max-width: 1500px; }
+
+.cover-center { justify-content: center; text-align: center; }
+.cover-center .cover-frame-deco { display: block; }
+.cover-center .cover-body { max-width: 1320px; padding: 0 80px; }
+.cover-center h1 { font-size: 108px; }
+.cover-center .cover-sub { margin: 0 auto; }
+.cover-center .cover-meta { justify-content: center; }
+.cover-center .cover-mark { left: 0; right: 0; bottom: 64px; text-align: center; }
+.cover-center .cover-mark span { display: none; }
+.cover-center .cover-mark small { font-family: var(--font-mono); font-size: 24px; letter-spacing: 6px; color: var(--cover-muted); }
+
+.cover-grid .cover-body { max-width: 1120px; }
+.cover-grid .cover-mark {
+  right: 112px; top: 170px; width: 470px; height: 560px;
+  background: var(--surface); border: 3px solid var(--cover-ink);
+  box-shadow: 18px 18px 0 var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.cover-grid .cover-mark span { font-family: var(--font-heading); font-size: 190px; font-weight: 800; color: var(--accent); }
+.cover-grid .cover-mark small { display: none; }
+.cover-grid h1 { font-size: 100px; }
+
+.cover-frame { align-content: center; }
+.cover-frame .cover-frame-deco { display: block; border: 3px solid var(--cover-ink); inset: 36px; }
+.cover-frame .cover-body { padding: 0 80px; max-width: 1320px; }
+.cover-frame h1 { font-size: 112px; }
+.cover-frame .cover-mark { right: 120px; bottom: 96px; }
+.cover-frame .cover-mark span { font-family: var(--font-heading); font-size: 160px; font-weight: 700; color: var(--accent); line-height: 1; }
+.cover-frame .cover-mark small { display: none; }
+
+.cover-band .cover-deco { display: block; left: 0; top: 0; bottom: 0; width: 40px; background: var(--accent); }
+.cover-band .cover-body { margin-left: 36px; max-width: 1320px; }
+.cover-band h1 { font-size: 112px; }
+.cover-band .cover-mark { right: 112px; bottom: 88px; }
+.cover-band .cover-mark span { font-family: var(--font-heading); font-size: 170px; font-weight: 700; color: var(--accent); line-height: 1; }
+.cover-band .cover-mark small { display: none; }
+
+/* Agenda */
+.agenda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 64px; margin-top: 26px; }
+.agenda-item { display: flex; gap: 34px; padding: 30px 0 28px; border-top: 2px solid var(--line); }
+.agenda-num { font-family: var(--font-mono); font-size: 34px; font-weight: 700; color: var(--accent); min-width: 76px; padding-top: 4px; }
+.agenda-item h3 { font-size: 46px; margin-bottom: 10px; }
+.agenda-item p { font-size: 30px; line-height: 1.45; color: var(--muted); }
+
+/* Section */
+.layout-section { background: var(--section-bg); color: var(--section-ink); display: flex; align-items: center; }
+.layout-section .deco-corner, .layout-section .slide-footer { display: none; }
+.section-wrap { display: flex; align-items: center; gap: 80px; max-width: 1650px; }
+.section-num { font-family: var(--font-heading); font-size: 260px; font-weight: 800; line-height: 0.9; color: var(--section-muted); min-width: 330px; }
+.section-copy h2 { font-size: 92px; margin-bottom: 26px; }
+.section-copy p { font-size: 38px; line-height: 1.5; color: var(--section-muted); max-width: 1040px; }
+.section-kicker { font-family: var(--font-mono); font-size: 28px; letter-spacing: 3px; color: var(--section-muted); margin-bottom: 20px; text-transform: uppercase; }
+
+/* Bullets */
+.bullets-grid { display: flex; gap: 64px; align-items: flex-start; }
+.bullet-list { flex: 1 1 62%; list-style: none; }
+.bullet-list li { display: flex; gap: 28px; padding: 26px 0; border-bottom: 2px solid var(--line); }
+.bullet-list li:last-child { border-bottom: none; }
+.bullet-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); margin-top: 18px; flex-shrink: 0; }
+.bullet-list b { display: block; font-size: 40px; font-weight: 700; margin-bottom: 8px; }
+.bullet-list p { font-size: 30px; line-height: 1.45; color: var(--muted); }
+.aside-card { flex: 0 0 440px; background: var(--soft); border-left: 10px solid var(--accent); padding: 44px 40px; border-radius: var(--radius); }
+.aside-card .kicker { margin-bottom: 22px; }
+.aside-card p { font-size: 34px; line-height: 1.55; }
+
+/* Cards */
+.cards-grid { display: flex; gap: 28px; margin-top: 12px; }
+.card { flex: 1; padding: 44px 40px; display: flex; flex-direction: column; min-height: 540px; }
+.card-kicker { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 26px; letter-spacing: 2px; }
+.card h3 { font-size: 48px; margin-bottom: 22px; }
+.card p { font-size: 31px; line-height: 1.55; color: var(--muted); }
+.cards-soft .card { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+.cards-outline .card { background: transparent; border: 2px solid var(--line); border-radius: var(--radius); }
+.cards-filled .card { background: var(--surface); border-radius: var(--radius); }
+.cards-top .card { background: var(--surface); border-top: 10px solid var(--accent); border-radius: 0; }
+.cards-hard .card { background: var(--surface); border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--accent); border-radius: 0; }
+
+/* Compare */
+.compare-grid { display: flex; gap: 36px; margin-top: 12px; }
+.compare-panel { flex: 1; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 44px 46px; min-height: 560px; }
+.compare-label { display: inline-block; font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 24px; letter-spacing: 2px; }
+.compare-panel h3 { font-size: 52px; margin-bottom: 26px; }
+.compare-list { list-style: none; }
+.compare-list li { font-size: 32px; line-height: 1.45; padding: 18px 0; border-top: 2px solid var(--line); display: flex; gap: 18px; }
+.compare-list li:last-child { border-bottom: 2px solid var(--line); }
+.compare-list .mark { color: var(--accent); font-weight: 700; }
+
+/* Metrics */
+.metrics-grid { display: flex; gap: 28px; margin-top: 8px; }
+.metric { flex: 1; background: var(--surface); border-top: 10px solid var(--accent); padding: 46px 40px; min-height: 430px; border-radius: var(--radius); }
+.metric-value { font-family: var(--font-heading); font-size: 112px; font-weight: 700; color: var(--accent); line-height: 1.05; margin-bottom: 22px; }
+.metric-label { font-size: 34px; font-weight: 700; margin-bottom: 12px; }
+.metric-desc { font-size: 27px; line-height: 1.45; color: var(--muted); }
+.metrics-note { margin-top: 38px; font-size: 26px; color: var(--muted); }
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 31px; }
+.data-table th { background: var(--accent); color: var(--accent-ink); text-align: left; padding: 26px 30px; font-size: 30px; font-weight: 700; }
+.data-table td { padding: 26px 30px; border-bottom: 2px solid var(--line); }
+.data-table tr.alt td { background: var(--soft); }
+.data-table td:first-child { font-weight: 700; }
+
+/* Timeline */
+.timeline { display: flex; gap: 22px; margin-top: 24px; }
+.step { flex: 1; }
+.step-top { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+.step-dot { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.step-line { flex: 1; height: 4px; background: var(--line); }
+.step:last-child .step-line { background: transparent; }
+.step-num { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+.step h3 { font-size: 44px; margin-bottom: 16px; }
+.step p { font-size: 29px; line-height: 1.5; color: var(--muted); }
+
+/* Closing */
+.layout-closing { background: var(--closing-bg); color: var(--closing-ink); display: flex; flex-direction: column; justify-content: center; }
+.layout-closing .deco-corner, .layout-closing .slide-footer { display: none; }
+.layout-closing .kicker { color: var(--closing-muted); }
+.layout-closing h2 { font-size: 132px; margin-bottom: 30px; }
+.layout-closing .closing-sub { font-size: 40px; color: var(--closing-muted); line-height: 1.5; max-width: 1200px; }
+.closing-meta { margin-top: 64px; display: flex; gap: 48px; font-family: var(--font-mono); font-size: 28px; color: var(--closing-muted); }
+</style>
+</head>
+<body class="decor-corner">
+<section class="slide layout-cover cover-frame" data-layout="cover" data-pptx-notes="封面：替换主标题、副标题、演讲者与日期">
+  <div class="cover-frame-deco"></div>
+  <div class="cover-deco"></div>
+  <div class="cover-body">
+    <div class="kicker">PRESENTATION · 2026</div>
+    <h1>在此输入演示标题</h1>
+    <p class="cover-sub">用一句话说明主题、受众与核心价值</p>
+    <div class="cover-meta"><span>演讲者 / 团队</span><span>部门名称</span><span>2026.12</span></div>
+  </div>
+  <div class="cover-mark"><span>01</span><small>COVER</small></div>
+</section>
+<section class="slide layout-agenda" data-layout="agenda" data-pptx-notes="目录：列出本次分享的 3–4 个主要章节">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">AGENDA</span></div><h2 class="title">本次分享的四个部分</h2><p class="subtitle">先给听众一张清晰的地图</p></div>
+  <div class="agenda-grid">
+    <div class="agenda-item"><span class="agenda-num">01</span><div><h3>背景与目标</h3><p>为什么现在要讲这件事，目标是什么</p></div></div>
+    <div class="agenda-item"><span class="agenda-num">02</span><div><h3>核心方案</h3><p>关键思路、方法与设计取舍</p></div></div>
+    <div class="agenda-item"><span class="agenda-num">03</span><div><h3>实践与数据</h3><p>真实案例、指标与效果验证</p></div></div>
+    <div class="agenda-item"><span class="agenda-num">04</span><div><h3>下一步计划</h3><p>后续行动、里程碑与协作方式</p></div></div>
+  </div>
+  <div class="slide-footer"><span>轻奢金黑 · 模板占位演示 · 请替换为真实内容</span><span>02 / 10</span></div>
+</section>
+<section class="slide layout-section" data-layout="section" data-pptx-notes="章节页：用大编号和一句话引入下一个部分">
+  <div class="section-wrap">
+    <div class="section-num">01</div>
+    <div class="section-copy">
+      <div class="section-kicker">PART ONE</div>
+      <h2>背景与目标</h2>
+      <p>用一句话说明这个章节要回答的问题，以及听众为什么需要关心。</p>
+    </div>
+  </div>
+</section>
+<section class="slide layout-bullets" data-layout="bullets" data-pptx-notes="要点页：最多 4 个要点，每点一行标题加一行说明">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">KEY POINTS</span></div><h2 class="title">三个关键要点</h2><p class="subtitle">每页只讲清一件事，把证据放到下一点</p></div>
+  <div class="bullets-grid">
+    <ul class="bullet-list">
+      <li><span class="bullet-dot"></span><div><b>要点一：先说结论</b><p>用一句可复述的话概括，再补充必要背景与证据。</p></div></li>
+      <li><span class="bullet-dot"></span><div><b>要点二：给出依据</b><p>用数据、案例或对比支撑判断，避免堆砌形容词。</p></div></li>
+      <li><span class="bullet-dot"></span><div><b>要点三：落到行动</b><p>明确下一步由谁、在什么时间、完成什么结果。</p></div></li>
+    </ul>
+    <div class="aside-card">
+      <div class="kicker">TAKEAWAY</div>
+      <p>把这一页最想让听众记住的一句话，放在这里作为收束。</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>轻奢金黑 · 模板占位演示 · 请替换为真实内容</span><span>04 / 10</span></div>
+</section>
+<section class="slide layout-cards" data-layout="cards" data-pptx-notes="卡片页：用 3 张卡片并列说明三个策略、模块或产品能力">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">FRAMEWORK</span></div><h2 class="title">三个核心模块</h2><p class="subtitle">并列关系用卡片，有先后关系改用流程或时间线</p></div>
+  <div class="cards-grid cards-outline">
+    <div class="card"><div class="card-kicker">01 / 策略</div><h3>卡片标题一</h3><p>用 2–3 行说明这一项的核心观点、证据或动作，保持三张卡片信息量均衡。</p></div>
+    <div class="card"><div class="card-kicker">02 / 执行</div><h3>卡片标题二</h3><p>每张卡片只放一个重点；需要对比时把关键差异写成同一维度。</p></div>
+    <div class="card"><div class="card-kicker">03 / 结果</div><h3>卡片标题三</h3><p>用具体结果验证前面的判断，必要时把数字留给下一页数据页。</p></div>
+  </div>
+  <div class="slide-footer"><span>轻奢金黑 · 模板占位演示 · 请替换为真实内容</span><span>05 / 10</span></div>
+</section>
+<section class="slide layout-compare" data-layout="compare" data-pptx-notes="对比页：左右两栏比较两个方案、对象或前后变化">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">COMPARE</span></div><h2 class="title">方案对比</h2><p class="subtitle">保持两栏维度一致，让差异一眼可见</p></div>
+  <div class="compare-grid">
+    <div class="compare-panel">
+      <div class="compare-label">方案 A</div>
+      <h3>先描述对象</h3>
+      <ul class="compare-list">
+        <li><span class="mark">—</span><span>维度一：相同口径下的表现</span></li>
+        <li><span class="mark">—</span><span>维度二：成本、效率或体验</span></li>
+        <li><span class="mark">—</span><span>维度三：风险与适用边界</span></li>
+      </ul>
+    </div>
+    <div class="compare-panel">
+      <div class="compare-label">方案 B</div>
+      <h3>再描述对象</h3>
+      <ul class="compare-list">
+        <li><span class="mark">—</span><span>维度一：相同口径下的表现</span></li>
+        <li><span class="mark">—</span><span>维度二：成本、效率或体验</span></li>
+        <li><span class="mark">—</span><span>维度三：风险与适用边界</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer"><span>轻奢金黑 · 模板占位演示 · 请替换为真实内容</span><span>06 / 10</span></div>
+</section>
+<section class="slide layout-metrics" data-layout="metrics" data-pptx-notes="数据页：3 个关键指标，务必替换为真实数字并写清口径">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">METRICS</span></div><h2 class="title">关键数据一览</h2><p class="subtitle">用少量指标讲清结果，避免把表格直接搬上来</p></div>
+  <div class="metrics-grid">
+    <div class="metric"><div class="metric-value">87%</div><div class="metric-label">核心指标一</div><div class="metric-desc">同比提升 12 个百分点，说明口径与统计周期。</div></div>
+    <div class="metric"><div class="metric-value">3.2×</div><div class="metric-label">核心指标二</div><div class="metric-desc">效率或规模变化，补充对比基线。</div></div>
+    <div class="metric"><div class="metric-value">12 项</div><div class="metric-label">核心指标三</div><div class="metric-desc">覆盖范围或完成数量，注明数据来源。</div></div>
+  </div>
+  <div class="metrics-note">以上为模板占位数据，请替换为真实指标与口径。</div>
+  <div class="slide-footer"><span>轻奢金黑 · 模板占位演示 · 请替换为真实内容</span><span>07 / 10</span></div>
+</section>
+<section class="slide layout-table" data-layout="table" data-pptx-notes="表格页：最多 5 行 4 列，表头简短，结论放最后一列">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">MATRIX</span></div><h2 class="title">方案对照表</h2><p class="subtitle">把复杂比较收进一张表，控制在 5 行以内</p></div>
+  <table class="data-table">
+    <tr><th>维度</th><th>方案 A</th><th>方案 B</th><th>结论</th></tr>
+    <tr><td>成本</td><td>中等，一次性投入</td><td>较低，按量计费</td><td>按规模选择</td></tr>
+    <tr class="alt"><td>效率</td><td>流程自动化程度高</td><td>依赖人工协作</td><td>A 更适合</td></tr>
+    <tr><td>风险</td><td>迁移成本可控</td><td>长期维护压力大</td><td>需评估周期</td></tr>
+    <tr class="alt"><td>适用场景</td><td>标准化、规模化</td><td>灵活、小团队</td><td>分阶段推进</td></tr>
+  </table>
+  <div class="slide-footer"><span>轻奢金黑 · 模板占位演示 · 请替换为真实内容</span><span>08 / 10</span></div>
+</section>
+<section class="slide layout-timeline" data-layout="timeline" data-pptx-notes="时间线页：3–5 个阶段，写清动作、产出与时间点">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">ROADMAP</span></div><h2 class="title">实施路线图</h2><p class="subtitle">四个阶段推进，每个阶段都有明确产出</p></div>
+  <div class="timeline">
+    <div class="step"><div class="step-top"><span class="step-dot"></span><span class="step-line"></span></div><div class="step-num">PHASE 01</div><h3>调研</h3><p>明确问题、用户与现有约束，产出需求清单。</p></div>
+    <div class="step"><div class="step-top"><span class="step-dot"></span><span class="step-line"></span></div><div class="step-num">PHASE 02</div><h3>设计</h3><p>确定方案与关键指标，完成原型与评审。</p></div>
+    <div class="step"><div class="step-top"><span class="step-dot"></span><span class="step-line"></span></div><div class="step-num">PHASE 03</div><h3>实施</h3><p>按里程碑交付，持续验证质量与体验。</p></div>
+    <div class="step"><div class="step-top"><span class="step-dot"></span><span class="step-line"></span></div><div class="step-num">PHASE 04</div><h3>复盘</h3><p>对照目标复盘数据，沉淀方法论与下一步。</p></div>
+  </div>
+  <div class="slide-footer"><span>轻奢金黑 · 模板占位演示 · 请替换为真实内容</span><span>09 / 10</span></div>
+</section>
+<section class="slide layout-closing" data-layout="closing" data-pptx-notes="结束页：感谢、联系方式或下一步行动">
+  <div class="deco-corner"></div>
+  <div class="kicker">THANK YOU</div>
+  <h2>谢谢观看</h2>
+  <p class="closing-sub">欢迎交流与反馈，期待下一步一起把想法变成结果。</p>
+  <div class="closing-meta"><span>联系方式：name@example.com</span><span>项目地址 / 二维码占位</span></div>
+</section>
+</body>
+</html>

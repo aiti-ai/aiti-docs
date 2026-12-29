@@ -12,7 +12,7 @@ ext:
   soulEn: "Decks and PPTX, finally speaking both ways."
   type: extension
   category: 媒体
-  version: "0.1.1"
+  version: "0.1.2"
   status: active
   author: aiti-ai
   publisher: aiti-ai
@@ -44,6 +44,7 @@ ext:
 - **逐片旁白**：每片配旁白文本（`[[pause 1.5]]` 断点、总时长控制）、现场录音；
   ASR 可把录音转成字幕（走 `aiti-ai-speek` / `aiti-ai-input` 服务，装了才有）。
 - **AI 修复**：导入/导出的产物可与工具包文档一起交给聊天 agent，让 AI 修版式细节。
+- **新建演示**：支持「仅模板」「仅 AI 指令」「选择模板 + AI 指令」三种方式；模板库按需从公开静态目录加载，AI 生成会同时带上模板设计规范与 `ppt-deck` skill 约束。
 - **deck 库**：按工作区保存的演示库。
 - **视频导出**：deck → 演示视频，走 [aiti-video-studio](aiti-video-studio.md)（装了才有）。
 - **静态发布**：deck 发布为静态站点（GitHub Pages / EdgeOne）。
@@ -67,10 +68,20 @@ npm i -g @aiti-ai/aiti-ppt     # 或放入 pi-web 扩展层
 
 ## 使用
 
-1. 在聊天里让 AI 起草一份演示（"把这次发布要点做成一页七片的 HTML 演示"），或直接打开
-   扩展面板的 **PPT** 入口上传/选择 `.ppt.html` deck；
+1. 在聊天里让 AI 起草一份演示（"把这次发布要点做成一页七片的 HTML 演示"），或打开
+   扩展面板的 **PPT** 入口点 **新建演示**：选择开源模板（18 套预设，可留空用空白模板）、
+   可选输入 AI 指令，创建后可直接编辑或交给 AI 生成；也可以直接上传/选择 `.ppt.html` deck；
 2. 逐片预览、改稿、配音旁白；
 3. 导出 `editable` / `image` PPTX 下载；或回导入、出视频、发静态站。
+
+## 模板库
+
+- 模板为**中英双语**：`template.ppt.html` / `template.en.ppt.html`、`design.md` / `design.en.md`、`preview.png` / `preview.en.png`，元数据含 `descriptionEn` / `tagsEn`；新建时按所选语言生成项目并给 AI 对应的设计规范。
+
+- 模板目录：<https://aiti.pw/ppt-templates/>（`index.json` + 每套模板的 `template.ppt.html`、`design.md`、`preview.png`、`LICENSE.txt`）。
+- 来源：`beautiful-html-templates`、`slide-forge`、`minimal-elegant-ppt-skill`（MIT）与 `li-talk-skills`（Apache-2.0），逐套保留上游许可证与修改说明（见目录内 `SOURCES.md`）。
+- 按需加载：打开新建弹窗时才拉取目录与缩略图，选中模板后才拉取模板 HTML 与设计规范；本地缓存，离线仍可用已缓存模板或「空白 + AI」。
+- 可用 `AITI_PPT_TEMPLATES_DIR` / `AITI_PPT_TEMPLATES_BASE` / `AITI_PPT_TEMPLATES_CACHE` 覆盖目录、远端基址与缓存目录；CLI：`node skills/ppt-deck/scripts/templates.mjs get <id> --lang zh|en --out deck.ppt.html`。
 
 导入/导出完成后，扩展会把产物与工具包文档一起递给聊天 agent，一句"把第 3 页的表格
 对齐"就能让 AI 接手修版式。
