@@ -6,7 +6,8 @@
 1920×1080 `.ppt.html` 版式库，可直接用于预览、AI 填充与 PPTX 导出；每套模板提供
 **中文 / 英文双语版本**（占位 HTML、预览图、设计规范与元数据）。
 
-- 公共入口：<https://aiti.pw/ppt-templates/index.json>
+- 画廊页面：<https://aiti.pw/ppt-templates/>（可搜索/按标签筛选/查看预览并下载模板）
+- 机器目录：<https://aiti.pw/ppt-templates/index.json>
 - 扩展按需加载：打开「新建演示」时只拉 `index.json` 与缩略图；选择模板后才拉所需语言的 `template*.ppt.html` 与 `design*.md`，并缓存在本地。
 - 许可证与来源见 [`SOURCES.md`](./SOURCES.md) / [`SOURCES.en.md`](./SOURCES.en.md) 与各模板目录下的 `LICENSE.txt`。
 
@@ -14,6 +15,7 @@
 
 ```text
 ppt-templates/
+  index.html              # 模板画廊网页（静态，读取 index.json；支持中英切换）
   index.json              # 机器可读目录（扩展/CLI 读取；含 locale 与双语字段）
   README.md               # 中文说明
   README.en.md            # 英文说明

@@ -29,6 +29,6 @@ remain with their respective authors.
 
 ## Maintenance
 
-- Catalog: `index.json` (rebuilt from each `<id>/meta.json`).
+- Catalog: `index.json` (rebuilt from each `<id>/meta.json`); gallery page: `index.html` (<https://aiti.pw/ppt-templates/>).
 - Structure validation: `node tools/validate-ppt-templates.mjs`.
 - Conventions and adding templates: see `README.md` / `README.en.md`.

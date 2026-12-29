@@ -169,9 +169,11 @@ function main() {
   index.templates.forEach((t) => checkTemplate(t, indexIds));
   if (indexIds.size) err(`index has entries without meta validation: ${[...indexIds].join(", ")}`);
 
-  for (const name of ["README.md", "README.en.md", "SOURCES.md", "SOURCES.en.md"]) {
+  for (const name of ["index.html", "README.md", "README.en.md", "SOURCES.md", "SOURCES.en.md"]) {
     if (!existsSync(path.join(ROOT, name))) err(`missing ${name}`);
   }
+  const gallery = path.join(ROOT, "index.html");
+  if (existsSync(gallery) && statSync(gallery).size < 2000) err("index.html gallery page is too small");
   const sources = existsSync(path.join(ROOT, "SOURCES.md")) ? readFileSync(path.join(ROOT, "SOURCES.md"), "utf8") : "";
   const sourcesEn = existsSync(path.join(ROOT, "SOURCES.en.md")) ? readFileSync(path.join(ROOT, "SOURCES.en.md"), "utf8") : "";
   for (const repo of new Set(index.templates.map((t) => t.source.repo))) {

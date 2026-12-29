@@ -30,6 +30,6 @@
 
 ## 维护
 
-- 目录索引：`index.json`（按各 `<id>/meta.json` 重建）。
+- 目录索引：`index.json`（按各 `<id>/meta.json` 重建）；画廊页：`index.html`（<https://aiti.pw/ppt-templates/>）。
 - 结构校验：`node tools/validate-ppt-templates.mjs`。
 - 模板规范与新增流程：见 `README.md`（English: `README.en.md`）。
