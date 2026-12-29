@@ -38,6 +38,7 @@ ppt-templates/
 ## 模板约定
 
 - 每套模板 10 页标准版式：`cover / agenda / section / bullets / cards / compare / metrics / table / timeline / closing`，每页带 `data-layout` 与 `data-pptx-notes`。
+- 模板 HTML 文件头遵循 [.ppt.html 演示格式规范](https://aiti.pw/guide/ppt-html-spec.html)：第一行 byte-0 标记 `<!-- aiti-ppt-deck:1 -->`，`<!DOCTYPE html>` 后带版本化 AI 格式提示注释 `<!-- aiti-ppt-deck-ai:1 ... -->`（指向完整规范，不要删除或改动该注释）。
 - 所有 `.slide` 固定 `1920×1080`、`position: relative; overflow: hidden;`，只用固定 px；不使用 `vw/vh`、`transform` 动画、`backdrop-filter`、`clip-path`、`mix-blend-mode`、`conic-gradient`、内阴影或 `position: fixed/sticky`。
 - 不引用外部图片或字体；字体使用系统字体栈（含 CJK 与 web-safe fallback）。模板只在 `data-aiti-player` 标记块内包含内嵌播放器 style/script，静态工具模式（`?static=1`）下该块显示为 `none` 且脚本不执行。
 - 元数据双语：`name` / `nameEn`、`description` / `descriptionEn`、`tags` / `tagsEn`；文件成对：`template.ppt.html` / `template.en.ppt.html`、`design.md` / `design.en.md`、`preview.png` / `preview.en.png`。

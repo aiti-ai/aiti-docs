@@ -42,6 +42,7 @@ export const enSidebar = sidebar({
         "ext-data.md",
         "ext-lazy-loading.md",
         "demo-projects.md",
+        "ppt-html-spec.md",
         "origin.md",
         {
           text: "PPT template design guides",

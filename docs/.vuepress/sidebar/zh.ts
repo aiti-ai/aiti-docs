@@ -42,6 +42,7 @@ export const zhSidebar = sidebar({
         "ext-data.md",
         "ext-lazy-loading.md",
         "demo-projects.md",
+        "ppt-html-spec.md",
         "origin.md",
         {
           text: "PPT 模板设计规范",

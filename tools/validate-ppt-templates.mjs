@@ -98,6 +98,15 @@ function checkHtmlVariant(id, label, file, expectLang) {
   const st = statSync(file);
   if (st.size < 2000) { err(`${id}: ${label} too small (${st.size} bytes)`); return; }
   const fullHtml = readFileSync(file, "utf8");
+  if (!fullHtml.startsWith("<!-- aiti-ppt-deck:1 -->")) err(`${id}: ${label} must start with the aiti-ppt-deck:1 byte-0 marker`);
+  const hintMatch = /<!-- aiti-ppt-deck-ai:1\b[\s\S]*?-->/.exec(fullHtml);
+  if (!hintMatch) {
+    err(`${id}: ${label} missing the AI authoring note (<!-- aiti-ppt-deck-ai:1 ... -->)`);
+  } else {
+    if (!hintMatch[0].includes("https://aiti.pw/guide/ppt-html-spec.html")) err(`${id}: ${label} AI hint missing the full spec link`);
+    const doctypeAt = fullHtml.search(/<!doctype\s+html/i);
+    if (doctypeAt < 0 || hintMatch.index < doctypeAt) err(`${id}: ${label} AI hint must follow <!DOCTYPE html>`);
+  }
   if (!new RegExp(`<html\\s+lang="${expectLang}"`).test(fullHtml)) err(`${id}: ${label} must declare lang="${expectLang}"`);
   if (!fullHtml.includes(`data-aiti-template-id="${id}"`)) err(`${id}: ${label} missing data-aiti-template-id="${id}"`);
   if (!fullHtml.includes(`data-aiti-template-lang="${expectLang === "en" ? "en" : "zh"}"`)) err(`${id}: ${label} missing data-aiti-template-lang`);
@@ -119,20 +128,22 @@ function checkHtmlVariant(id, label, file, expectLang) {
     untrustedPlayerHashes.get(actualHash).add(`${id}/${label}`);
   }
   const html = fullHtml.replace(/<!-- aiti-ppt-player:start -->[\s\S]*?<!-- aiti-ppt-player:end -->/g, "");
+  // HTML comments (AI hint, player markers) are not rendered/exported: strip them before content checks.
+  const clean = html.replace(/<!--[\s\S]*?-->/g, "");
 
-  const slideCount = (html.match(/<section\b[^>]*class="[^"]*\bslide\b/g) || []).length;
+  const slideCount = (clean.match(/<section\b[^>]*class="[^"]*\bslide\b/g) || []).length;
   if (slideCount < 8) err(`${id}: ${label} expected at least 8 .slide sections, got ${slideCount}`);
-  if (!/\.slide\s*\{[^}]*width:\s*1920px/s.test(html) || !/\.slide\s*\{[^}]*height:\s*1080px/s.test(html)) {
+  if (!/\.slide\s*\{[^}]*width:\s*1920px/s.test(clean) || !/\.slide\s*\{[^}]*height:\s*1080px/s.test(clean)) {
     err(`${id}: ${label} .slide must declare 1920px x 1080px`);
   }
-  if (!/position:\s*relative/.test(html) || !/overflow:\s*hidden/.test(html)) err(`${id}: ${label} needs position:relative and overflow:hidden`);
-  if (!/data-layout="/.test(html)) err(`${id}: ${label} missing data-layout attributes`);
-  if (!/data-pptx-notes="/.test(html)) warn(`${id}: ${label} has no data-pptx-notes speaker notes`);
-  for (const [re, banned] of BANNED_HTML) if (re.test(html)) err(`${id}: ${label} banned HTML/CSS: ${banned}`);
-  for (const [re, banned] of BANNED_CSS) if (re.test(html)) err(`${id}: ${label} banned CSS: ${banned}`);
-  if (/https?:\/\//.test(html.replace(/<!--[\s\S]*?-->/g, ""))) err(`${id}: ${label} must not reference external URLs`);
-  if (!/(Microsoft YaHei|Noto Sans CJK SC|PingFang SC|Noto Serif CJK SC|Songti SC)/.test(html)) warn(`${id}: ${label} has no CJK font fallback`);
-  if (expectLang === "en" && /[\u4e00-\u9fff]{8,}/.test(html.replace(/<!--[\s\S]*?-->/g, ""))) {
+  if (!/position:\s*relative/.test(clean) || !/overflow:\s*hidden/.test(clean)) err(`${id}: ${label} needs position:relative and overflow:hidden`);
+  if (!/data-layout="/.test(clean)) err(`${id}: ${label} missing data-layout attributes`);
+  if (!/data-pptx-notes="/.test(clean)) warn(`${id}: ${label} has no data-pptx-notes speaker notes`);
+  for (const [re, banned] of BANNED_HTML) if (re.test(clean)) err(`${id}: ${label} banned HTML/CSS: ${banned}`);
+  for (const [re, banned] of BANNED_CSS) if (re.test(clean)) err(`${id}: ${label} banned CSS: ${banned}`);
+  if (/https?:\/\//.test(clean)) err(`${id}: ${label} must not reference external URLs`);
+  if (!/(Microsoft YaHei|Noto Sans CJK SC|PingFang SC|Noto Serif CJK SC|Songti SC)/.test(clean)) warn(`${id}: ${label} has no CJK font fallback`);
+  if (expectLang === "en" && /[\u4e00-\u9fff]{8,}/.test(clean)) {
     warn(`${id}: ${label} contains long Chinese text (not fully localized?)`);
   }
 }

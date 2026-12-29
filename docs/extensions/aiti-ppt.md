@@ -1,15 +1,15 @@
 ---
-title: aiti-ppt（PPT 导出与放映）
+title: aiti-ppt（HTML 演示工作台）
 icon: 🎞️
 ext:
   id: aiti-ppt
-  name: PPT 导出（HTML → PPTX）
-  nameEn: "PPT Export"
-  description: 在 pi-web 里写 HTML 演示、逐片预览与全屏放映，导出可编辑 PPTX（原生文本/形状/表格）或高保真图片 PPTX，PPTX 可回导入可编辑 HTML；逐片旁白（断点/时长/录音/ASR 字幕）、经 Video Studio 出视频、deck 库与静态发布
-  descriptionEn: "Author HTML decks in pi-web with per-slide preview and fullscreen presenting; export an editable PPTX (native text/shapes/tables) or a high-fidelity image PPTX, import PPTX back into editable HTML; per-slide narration with break points and ASR subtitles, video export via Video Studio, a per-workspace deck library and static publishing."
-  soul: 讲稿和 PPT，从此双向奔赴。
+  name: HTML 演示（编辑 / 放映 / 导出）
+  nameEn: "HTML Presentations"
+  description: 在 pi-web 里用 HTML 写演示、编辑、逐片预览与全屏放映，导出带格式或图片版 PDF、可编辑 PPTX 或高保真图片 PPTX，PPTX 可回导入可编辑 HTML；逐片旁白（断点/时长/录音/ASR 字幕）、经 Video Studio 出视频、deck 库与静态发布
+  descriptionEn: "Author, edit, preview and present HTML decks in pi-web; export formatted or image PDF, editable or high-fidelity image PPTX, import PPTX back into editable HTML; per-slide narration with break points and ASR subtitles, video export via Video Studio, a per-workspace deck library and static publishing."
+  soul: 讲稿和演示，从此双向奔赴。
   iconUrl: "/ext-icons/aiti-ppt.svg"
-  soulEn: "Decks and PPTX, finally speaking both ways."
+  soulEn: "Decks and slides, finally speaking both ways."
   type: extension
   category: 媒体
   version: "0.1.11"
@@ -24,12 +24,14 @@ ext:
   defaultBundled: false
 ---
 
-# aiti-ppt（PPT 导出与放映）
+# aiti-ppt（HTML 演示工作台）
 
-> ❝ **讲稿和 PPT，从此双向奔赴。** ❞
+> ❝ **讲稿和演示，从此双向奔赴。** ❞
 
-`aiti-ppt` 把 pi-web 变成演示工作台：用 HTML 写 `.slide` 区块组稿，逐片预览或全屏放映，
-一键导出 **可编辑 PPTX**（原生文本框、形状、表格）或 **高保真图片 PPTX**（每页整图）；
+> **为什么 HTML 优先？** AI 时代，演示的第一读者越来越多是 AI，而 HTML 是 AI 最擅长读写、也最具表现力的载体：结构、样式与内容同处一个文件，原生承载文字、矢量、布局、动效、音视频与交互；全世界的工程投入都汇聚在 Web 平台。我们的目标是**彻底移除 PPT 作为创作原点的依赖**：HTML 是唯一需要维护的源文件，编辑、预览、演示都在浏览器里完成；带格式/图片版 PDF 与 PPTX、以及经 Video Studio 生成的视频按需导出——它们都只是输出格式，不再是创作工具或工作流中心。
+
+`aiti-ppt` 把 pi-web 变成演示工作台：用 HTML 写 `.slide` 区块组稿，编辑、逐片预览或全屏放映，
+一键导出 **带格式 / 图片版 PDF** 与 **可编辑 / 高保真图片 PPTX**；
 现有的 `.pptx` 也能回导入可编辑 HTML 再改再导。扩展本身只是 UI 与进程边界——
 重活委托给 [`@aiti-ai/ppt-deck`](https://www.npmjs.com/package/@aiti-ai/ppt-deck) 工具包，
 子进程执行，绝不阻塞宿主事件循环。
@@ -40,6 +42,9 @@ ext:
 - **导出 PPTX（两种模式）**
   - `editable`（默认）：dom-to-pptx 转出**原生**文本框/形状/表格，PPT 里可直接改；
   - `image`：逐片截图合成，版式 1:1 高保真。
+- **导出 PDF（两种模式）**
+  - `formatted`（默认）：Chromium 打印，保留可选文本、矢量与链接；
+  - `image`：逐页整图截图合成，还原度最高（文本不可选）；两种模式都自动跳过隐藏页。
 - **回导入**：把 `.pptx` 转回可编辑 HTML，继续在 pi-web 里改。
 - **逐片旁白**：每片配旁白文本（`[[pause 1.5]]` 断点、总时长控制）、现场录音；
   ASR 可把录音转成字幕（走 `aiti-ai-speek` / `aiti-ai-input` 服务，装了才有）。
@@ -48,6 +53,7 @@ ext:
 - **deck 库**：按工作区保存的演示库。
 - **视频导出**：deck → 演示视频，走 [aiti-video-studio](aiti-video-studio.md)（装了才有）。
 - **静态发布**：deck 发布为静态站点（GitHub Pages / EdgeOne）。
+- **文件格式**：`.ppt.html` 开头带 byte-0 deck 标记与给 AI 的版本化格式注释（`<!-- aiti-ppt-deck-ai:1 ... -->`），指向完整规范 [.ppt.html 演示格式规范](/guide/ppt-html-spec.md)。
 
 ## 工具包依赖与查找顺序
 
@@ -72,7 +78,7 @@ npm i -g @aiti-ai/aiti-ppt     # 或放入 pi-web 扩展层
    扩展面板的 **PPT** 入口点 **新建演示**：选择开源模板（18 套预设，可留空用空白模板）、
    可选输入 AI 指令，创建后可直接编辑或交给 AI 生成；也可以直接上传/选择 `.ppt.html` deck；
 2. 逐片预览、改稿、配音旁白；
-3. 导出 `editable` / `image` PPTX 下载；或回导入、出视频、发静态站。
+3. 导出 `editable` / `image` PPTX，或 `formatted` / `image` PDF（`formatted` 保留可选文本/矢量，`image` 逐页截图还原度最高）；也可回导入、出视频、发静态站。
 
 ## 模板库
 

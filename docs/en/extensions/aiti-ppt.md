@@ -1,17 +1,19 @@
 ---
-title: aiti-ppt (PPT export & presenting)
+title: aiti-ppt (HTML presentation workbench)
 icon: 🎞️
-description: Author HTML decks in pi-web with per-slide preview and fullscreen presenting; export an editable PPTX (native text/shapes/tables) or a high-fidelity image PPTX, import PPTX back into editable HTML; per-slide narration with break points and ASR subtitles, video export via Video Studio, a per-workspace deck library and static publishing.
+description: Author, edit, preview and present HTML decks in pi-web; export formatted or image PDF, editable or high-fidelity image PPTX, import PPTX back into editable HTML; per-slide narration with break points and ASR subtitles, video export via Video Studio, a per-workspace deck library and static publishing.
 ---
 
-# aiti-ppt (PPT export & presenting)
+# aiti-ppt (HTML presentation workbench)
 
-> ❝ **Decks and PPTX, finally speaking both ways.** ❞
+> ❝ **Decks and slides, finally speaking both ways.** ❞
 
-`aiti-ppt` turns pi-web into a presentation workbench: write `.slide` blocks as HTML, preview
-slide by slide or present fullscreen, and export an **editable PPTX** (native text boxes, shapes,
-tables) or a **high-fidelity image PPTX** (one full-page image per slide) in one click. Existing
-`.pptx` files can also be imported back into editable HTML, then edited and re-exported. The
+> **Why HTML-first?** In the AI era, a presentation's first reader is increasingly an AI — and HTML is the format AI reads and writes best, as well as the richest presentation surface: structure, style and content in one file, with native support for typography, vector graphics, layout, motion, audio, video and interaction, backed by the world's engineering momentum on the web platform. Our goal is to **remove PowerPoint as the authoring origin**: HTML is the single source file you maintain; editing, previewing and presenting all happen in the browser, while formatted/image PDF, formatted/image PPTX and video (via Video Studio) are exported on demand — all outputs, no longer the authoring tool or the center of the workflow.
+
+`aiti-ppt` turns pi-web into a presentation workbench: write `.slide` blocks as HTML, edit,
+preview slide by slide or present fullscreen, and export **formatted / image PDF** or
+**editable / high-fidelity image PPTX** in one click. Existing `.pptx` files can also be
+imported back into editable HTML, then edited and re-exported. The
 extension itself is only UI and a process boundary — the heavy lifting is delegated to the
 [`@aiti-ai/ppt-deck`](https://www.npmjs.com/package/@aiti-ai/ppt-deck) toolkit in a child process,
 never blocking the host event loop.
@@ -22,6 +24,9 @@ never blocking the host event loop.
 - **Export PPTX (two modes)**
   - `editable` (default): dom-to-pptx produces **native** text boxes / shapes / tables that can be edited directly in PowerPoint;
   - `image`: per-slide screenshots are composited, preserving the layout 1:1.
+- **Export PDF (two modes)**
+  - `formatted` (default): Chromium print-to-PDF keeps selectable text, vectors and links;
+  - `image`: one full-slide screenshot per page, highest fidelity (text not selectable); both skip hidden slides.
 - **Import back**: convert `.pptx` back into editable HTML and keep editing in pi-web.
 - **Per-slide narration**: each slide gets narration text (`[[pause 1.5]]` break points, total-duration control) and live recording; ASR can transcribe recordings into subtitles (via `aiti-ai-speek` / `aiti-ai-input` services when installed).
 - **AI repair**: imported/exported artifacts can be handed to the chat agent together with the toolkit docs so AI can fix layout details.
@@ -30,6 +35,7 @@ never blocking the host event loop.
 - **Deck library**: per-workspace presentation library.
 - **Video export**: deck → demo video through [aiti-video-studio](/en/extensions/aiti-video-studio.html) (when installed).
 - **Static publishing**: publish a deck as a static site (GitHub Pages / EdgeOne).
+- **File format**: `.ppt.html` starts with the byte-0 deck marker and a versioned AI authoring note (`<!-- aiti-ppt-deck-ai:1 ... -->`) linking to the full [.ppt.html Deck Format Specification](/en/guide/ppt-html-spec.md).
 
 ## Toolkit dependency and lookup order
 
@@ -52,7 +58,7 @@ npm i -g @aiti-ai/aiti-ppt     # or place into the pi-web extension layer
 
 1. Ask AI in chat to draft a deck (e.g. "turn this release into a seven-slide HTML deck"), or open the extension panel's **PPT** entry and click **New deck**: choose a curated open-source template (18 presets, or leave blank), optionally enter an AI instruction, and create the project for direct editing or AI generation; you can also upload/select a `.ppt.html` deck;
 2. Preview slide by slide, edit, and record narration;
-3. Export `editable` / `image` PPTX and download it; or import back, export video, or publish a static site.
+3. Export `editable` / `image` PPTX, or `formatted` / `image` PDF (`formatted` keeps selectable text/vectors; `image` screenshots each slide for maximum fidelity); you can also import back, export video, or publish a static site.
 
 ## Template library
 
