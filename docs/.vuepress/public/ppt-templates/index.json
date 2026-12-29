@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T06:11:56.212Z",
+  "generated_at": "2026-12-29T09:48:25.688Z",
   "base_path": "/ppt-templates/",
   "default_locale": "zh",
   "locales": [
@@ -70,10 +70,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "6040a5092dcf7a6e1565d32fc23bbd5e367294e35e44ddf045432bc08eba48a9",
-        "htmlEn": "7bc3b94cea14c9aa6675a26cff1aa92527ba73454954d33eb14f5609e554a48f",
-        "design": "6ca7a2020b8eb87813c43b021bb6780005add98fbcf8f172d97982769397775b",
-        "designEn": "53af2a8381c8673d3263f8c13842cde25f945233375b5f899be4b5a18f8d2032",
+        "html": "37f21be343464b7c8ad55555f250456db4aeb0052196187d13fc29bf578390bc",
+        "htmlEn": "c3a299cac9668edb79a560def50f8b8c6b70a508193926f511f518f773fc2e82",
+        "design": "999f3bdaf5bd751ec141d5df674c63cdb7e0e7fcd94de392145756627cdd7f6f",
+        "designEn": "e71c6448609c9bda8ddc33225e5f1f44af6bf58b28dfffe9265fb369e4e2a89e",
         "preview": "e739749f890507ff3997243e1347f121a9fe16487f5b2f9b887808c8e66bf923",
         "previewEn": "5cd6937fc05ab17f0978f61e7f19803f26fbe0167771422366898aca33c1e199"
       }
@@ -139,10 +139,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "605b9888983d4cfdbfa5c61a19f777a108808caaaf9574b0f3b0645cfbe30d1d",
-        "htmlEn": "1d673887726db9128ac72a70766f6a15bb96e20ba9a42461fb176cb803e1f7d5",
-        "design": "939122ad30a24b2f3b0209db307c9d4ddb837dda9a63a4db0828f3258c14b6c1",
-        "designEn": "fec726c0bfda8a69f5e01d6fe909032a90601c0c5bb6804c5f114dd37932ff86",
+        "html": "906f74a45baebce66fb0087124e0e8259c0d27d017d32ea3036e4be0929e93df",
+        "htmlEn": "8196eeb560f9997789cffdba1b830a65399a69bef25de667774729c30339de85",
+        "design": "90475163d321cc4c4a3f341c4f46aefec07c18a6fd0e15abacc4d323fb989204",
+        "designEn": "875c929ca06340fa8ee14b8860ba874ae5e7f800939fcfde57ef8213117a4f35",
         "preview": "2b5e93f1ab9521c05d18530cf433cb2bf85ebd77e4a1a13b2c9d6fb8831872d3",
         "previewEn": "983b3b71fa4dfb883938450774c7f733a896a8d0584ca931ace8dcbcb8416bd7"
       }
@@ -208,10 +208,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "d3b82faece5873680144e6b2f053b0811eefb691f9605384b139eebd765c432c",
-        "htmlEn": "b6a6112d1337b889c9e2f5f0365500c139b2fc319c2b77f4df54487b2521ce7b",
-        "design": "c850ef9e0e88b5ac79764cec69ff51f8cd9ba506db21f7dc70d4e52e6abbe957",
-        "designEn": "1777d6f0d9e2d2474b623640af9c6eb9a7ab861694a924c31f8e257756d9bd32",
+        "html": "0a1a284fbe73ebef142c035ba326ca25501ca911d2cfeb80bb1044e3b2be3bad",
+        "htmlEn": "a0f1f2e25a7469d2ca143d71e5e75214274ec7dc9d484864b248f5e9a30900f2",
+        "design": "f089b467d98fe7b1fea9e491a7bf5b35250ccec1ba28b57727fa4717bf9fdf33",
+        "designEn": "6bf70244784378fa363df0b9c01b1513909ad69f2bc8620d53beb6143325c24c",
         "preview": "636a4089cec1afd93212541d8f46a1d8ddb93fe5fa19b680a2b3e945266a3f91",
         "previewEn": "e568ec904c91a698879bb5277010c1d309682c3ce25d6f8d7a90662e0e21b121"
       }
@@ -277,10 +277,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "70025dfc6ad0036220bd5631aff304e1ca95155c31d1748caa97af02ab092137",
-        "htmlEn": "c8fbd807d780ddf9c2836440c3c550724dd8f511bd74164626005ea393f3f267",
-        "design": "e9e959da1114f76606ad6edf14092422b86ed132cba573f28c3a46e80038b81d",
-        "designEn": "f3817bb72c2216ebc06d0148f9c78a3bc910d02d618c1f554892887116e61797",
+        "html": "24e36cd080151b47d1fb83ab7c962421397ceaeccbfaba3fbdad0bd8ab286325",
+        "htmlEn": "956297298cc7464280cfb2ee53ced4e584719b870bdc9b191d48ca5ac3194717",
+        "design": "d6aa4fee9dc5415b371ae56573e99e257546f66da3956b1ffaa6927c04800595",
+        "designEn": "669ac772bb327f90e4b23fe24bc9d3cd4a79f91d729aa8d4b5ce0fc70eaa5be8",
         "preview": "1b8f0e922ec1e5f83bc654b13ec2349446ff82705540c90d0b01c142f743a86d",
         "previewEn": "513bb2455cc835ac759407d0b7500c9ac124970309bbdf2d722db6ba9337ac80"
       }
@@ -346,10 +346,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "51dba639f7c23311c6d821b5e398ee2b0bbbd236c4a8f0cbb7851eb3f407d0e1",
-        "htmlEn": "af20294f77734057d044315b49e6d5635bcc19e661c40c5a3ab57161bf9fc7ff",
-        "design": "914b20c8771a01fe6a4357ff527648b2ed4ba246417b660aeee79e34b331e961",
-        "designEn": "2b540150dfdd92e112869e7de52f6c1805aeb94d2e3c07b71edd70264a49056b",
+        "html": "fc8579d97f1458d3064ce6f22f569f6eeb9a34d988053bbf3580f038d46b06d7",
+        "htmlEn": "5bf929a84e58283d562f6a095a0c7261df6c8928e25fc311ae9b296cf16fd76a",
+        "design": "bfb65eceb78a2bd310dab33c397edf16d622fa1af8c291d6a4722c9a8e5fa5f8",
+        "designEn": "78077b2a24716bb216b6d19c66cfee3b8d8e38b3630f566c27aa3c9e87287bb8",
         "preview": "9a571c588fc2060cfc3e94bcc4cc20dbace5c3affa69c68baadd5472e3559434",
         "previewEn": "9ba559a5c6e5d46014040b852d1efadc9d56dd70268f69ff0c7e8fca7fc55de1"
       }
@@ -415,10 +415,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "d8aeee9bedae772e33d24db60c22538ba81338d96cfe2cc9c66b07fd5958746e",
-        "htmlEn": "e0f8a0b4c62b0cdd955449446c2d89e4fce6ca83cd31f8b588cf0a96d9acb3ba",
-        "design": "20f1de744cd9e1580192e7cfed28ecdfdec784dac66d96eb6a04783737db1c25",
-        "designEn": "a96b76d6345e6f1e563f13cb6fdbab99a9c21a5237feab588cba637e8075a4f8",
+        "html": "3f1c5133a2d7f3e92b2d35991f0b2a833c9ad74a1af9cffbae1ab9cc3fc2650d",
+        "htmlEn": "32199865162d7eeb22c787747c40079cef44f395abd78519542234d007d33b43",
+        "design": "0d479c424672ec8b5abd2891b0a978309d766acd752ea4b9bcbfc2f42864bc5f",
+        "designEn": "2dfff7dcd09554d6737ec21f63b567a339fa75b141ce2295b5d6001a2da72909",
         "preview": "f90a2c9fffd448dad0c62d85e6cc13004a1eaf1200569a33d6282d4482d2a515",
         "previewEn": "08aad8f4574d9e93a14bc0ff3cb29aa71ac81efd6d64d56933cafcc0c90683d0"
       }
@@ -484,10 +484,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "eb1ea9ff1aa0e085b48283ac25fab6ff8273b759799f75f487746538d79b32ff",
-        "htmlEn": "b3fb3bae2677043ec5ed948355ecbd11d515d0034a51ac7006f5330aa25a208c",
-        "design": "43a0e84e54542ab4c35d8d284ede4b1ae115f4b14d65bca9f549495467ac7246",
-        "designEn": "a7a3d44f941322d529c60bd9e110c9dd8f34582ab87300bd3a2772a6cbe89c34",
+        "html": "d268e72cfe058b29258c3e14bc93862845ca0c86f70341945320c776c69a7076",
+        "htmlEn": "96c39282416206a68b0a3b344af727265ddf399d93d165e51b382e4cb86a2e07",
+        "design": "ba9e2adb610422ec791a6abd9593ef3c019ded4d6b3a4b31d31a9cc6d5777628",
+        "designEn": "747ed5615f0e6dbd1b11da89281daab6cbf135d01699f26d9f05219164a2289a",
         "preview": "4f5fa4874ce909bad2b8c1023bffad9977601480916050ceb5a5c5dca167826b",
         "previewEn": "b2d53d5db6539e9ede7a6c82107346f8520c28ebdb6348515b66155a2554104f"
       }
@@ -553,10 +553,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "a672a0fef9ad6d4ee29a6dc6de5837d1d2599ed840b7e7cf4dfde84d54ac1631",
-        "htmlEn": "53268b40c0b02a030e1a32d924baacbf0179b1a2ca5811c9b6ca1f35e144f9c5",
-        "design": "bbb8ac26e84a69e60ea2bcfb79f065bd6814121903bb59523db56b9d9c51a2b9",
-        "designEn": "e2106b342828be2f43b60da712e402c31eebff0f0bddfd957c2c1db4dd8bf423",
+        "html": "c5ebb84cc24045538ffda04a8136e9db8c40886a801344c979c52e0517874353",
+        "htmlEn": "631b86f616b67958e1fa2450bb8e94ebb9657d509da0dc200fe80c4345e35830",
+        "design": "05cac9059b24ba985327aa6778b77bf1009e8f26744352c9e6d3a332e72433c9",
+        "designEn": "f3c1fff1c64cbc67ec30aa81553fc01475875e03086d9c4bf963517a96c694c3",
         "preview": "52ee5cf13f7daa65bd0212002d52899f2431ee6e99bdda341d0d18a0ef5b221d",
         "previewEn": "e814b342880fe3286e62dbc88c593671ab99e43cb210e0dca462e836e2794893"
       }
@@ -622,10 +622,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "d27a57de60956b36e311dfb03cab62862209ec8135678c46ed5a20e798a3a0fd",
-        "htmlEn": "84cde2d4b59d79fc22d3e85ac232446b6116af535d7ffcaba6aa9689a2204ef9",
-        "design": "7b4840052c0758352d44b1db4c4cc725fd123e1d6e2b8537aeb4f6c755a0fd80",
-        "designEn": "c12cf7715a97b9d859f3a990c006a849fc559e26ba51dafc960b827189248adc",
+        "html": "a3e71b28a3ec5a8be71d470d78e337c79ccc842fb4c1bc9860766dc33186ab43",
+        "htmlEn": "daf763c0e6b5af9b32693d49a6a344821e35000462b72bc7a31f684ed69d77ee",
+        "design": "f998d8cf22c3ee1e889f8a0013971d7d3db0c8ab7e7eb8fc42a8cb4641e2e122",
+        "designEn": "a18472a472ed832395ed81f3abca595ce266ef9585d0ad2d231c38686f528ddb",
         "preview": "e52438f103f804034bc1b2885c8ee586d9cc476bd516a5111ddab32899dc9bd7",
         "previewEn": "eebac697efc99e59569c8d8472ff8eb80a2b9fa0fa4339bef17179953caeec1a"
       }
@@ -691,10 +691,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "3dba34e13a97aa7de33f6d09d1d5f54e904801694f176aa4153dec487d8a4ecf",
-        "htmlEn": "3932c7ec67673cc2557c8e4dd57dbae246f773c96b8fb2549781fa9cbee54bc4",
-        "design": "faf4147645928b251623bb14e38ce5b4a8d50450936e087c9e202525124d15f3",
-        "designEn": "693122d13b73b82cca8b5049225fa4b6eb9ce8064cc3606c9dcc6c7c12adbd78",
+        "html": "8f92f8570c2070bda2fd05c82338608010efcb7461a13f6654446a1811276cf5",
+        "htmlEn": "8682a4be8f9b14b925b59a400514cbc0aaeb84df1f03ba6fc24a25845d19a5a4",
+        "design": "e374196d03d68253e1e92d8333ed09f18a9bdc9fec829f3dc32101412584c460",
+        "designEn": "856a830030f80ba6731afb76712a7faaa07c866a0d302a8cd597af8e4c30e9d1",
         "preview": "86abb7fb42897520c7f5f95f08f91b819ae9c223941ecc0e957ad68e9c3f09a5",
         "previewEn": "3f44bdadc1be30ecf92bedf2033681fe6d846b8568095a92f7323673ffc6b9d9"
       }
@@ -760,10 +760,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "f3a0319891372fd5a47b1b0ecbb09e453eb43180da02830f8a38ba275134de9f",
-        "htmlEn": "cf51e32e7bfae2c2bf1943ce9d1c332de0b0af8f84bd1c37822fa2243fb43863",
-        "design": "90511e74cd8f223a8d35e471e11fa7ff179126bf668692d9d11fd822fab9f80e",
-        "designEn": "f03e8d5b16a51fd08d28e5ca0a52a96fe2027d9631270b22ee02b9cf31e22d63",
+        "html": "f786a55ebb2aaf7f78d19161ce83e92e4fd7e2d329817812eb994d19cb1964cc",
+        "htmlEn": "29030f4cbd749486291d256370ae8259046af9898fe93849d6352f341f9ea717",
+        "design": "fe4a8d14f7fd40d6cc95c0b58ed705ff9e83cde102da060a5cdbb52db0a7ef05",
+        "designEn": "66ba94a373710497fcc2f58946e0813732d2906efa70106a3de28eb601772cc8",
         "preview": "f7f66fd0fc82a6e2a917ad34744c260a50447991a4d09b12dfd731546acb52fa",
         "previewEn": "bfdfcb2142af2750ea09acf0e22924c1eb65604badb5aeb1cf0c5b6ee6cd8bfe"
       }
@@ -829,10 +829,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "44bda50c95a0292455674b9b68dd2c7bc8b9feb5d98a5e51a17dc4b6fe0d6171",
-        "htmlEn": "c3304c2568094ff5a13c94893797ae7a0bf6703c97077b0e95aefe010d549f58",
-        "design": "f5c3e47ea1f30c18ff191d4ba7d26530fdac3e6f9e0f27ee49cecf68642a5a9a",
-        "designEn": "78ee57ba1198d9034a2189029d6e3f358c670f8c94fa00ccbe306b6c29ad2f30",
+        "html": "8f4a6c1aee89f8b0878d02ef9fd627c95a22ff5dd02a41177644c52e492bf6d2",
+        "htmlEn": "a7afee38389fabfb4f26907998ca02d46ea5c7fe671898803db7339e2c7da058",
+        "design": "1f3e7db577f47eb5ec04ef049b33ab8bfa7e92712f1c171491bec8e8a91a5042",
+        "designEn": "7dd5c470952140eb7c2bb1214527a0fe3a7ef4fcda12cf2b29ef2f6d4179ace9",
         "preview": "e927164f197bbca6d88153c2ddda2692e4ebb85ab0a8100d067bcb543c9b434a",
         "previewEn": "37d998c4f04d96aeacd861172484cf4576660b9beb4ebd8168457473459754ef"
       }
@@ -898,10 +898,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "075e5011b711a69faf1682429b2d0b9edf8e3976e380b7c65c4cd0199b9e55b8",
-        "htmlEn": "ba1bf7a51d7aaa93baa98233b8ac0297969e96edeea637bb4ee55dd6d8b2fe1e",
-        "design": "85c0566dee580d0d92eb9b2700857820f35334c2ad34a5030396dc2b55c281b7",
-        "designEn": "d8d7320af27162028f30285280514ee350113ff6af2cb384ede106715134952f",
+        "html": "cb337fe7336570c586aa8d86f34d054d7acef8220e637d8ef3338a941e87d643",
+        "htmlEn": "7f42c86c217c8c532fc9aa6592987f6fb5b7a7eabf16ec3cd4223f7f986fd931",
+        "design": "256064bea882bb5370d7ba682f75fd61a61e17bb3cf523ba54afd99145697aa7",
+        "designEn": "8901366f759a1d1347d69d31d3141234abbf7bd04e18ddad77efc18d37134690",
         "preview": "368535c7dacac46a574078adc6d9423ab505a598bc53293c4ad018c803d7a51c",
         "previewEn": "5420cec0d77eb7ba75ba8259a0fd4e9a3934fc682ae59a0c5368a83718ca932d"
       }
@@ -967,10 +967,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "cf1f39706b93da3809bf0dfd38a3cb2dd669b5dd29fab291ab8e1cc6cc56a94d",
-        "htmlEn": "73f738b39bd637c96a7815d9db723634ae36b21753c6a4a5133575463fc3bc77",
-        "design": "9eeab747aa503453ad1f86c8c58ef3f80233f4ce57eb3772a7a385647fb4773b",
-        "designEn": "be79209f9acf5309111a42a35adb4936ca0f6d4afa8a4b5f680c3f7beb5b71e6",
+        "html": "4b0c313daad7934fba7b849f5b9068b58d1d8417ab351a13de46f215ce6e2f37",
+        "htmlEn": "e6b96d69feff8ad73e0d3410af0e32700436d70339d7f8b30329f952b9666c8b",
+        "design": "f2456b40b46564f1e4365c484e37260463e06bfce82171b7455f25070aac0941",
+        "designEn": "20e41a538464b3e41374bb47a7712926bfd55a3b3b09944c10a6d438b2c97553",
         "preview": "2f0d6e4fe2dab737c11391d6bfb83bbebc99da6142a8ba24ace63e49a0db14d5",
         "previewEn": "cf064f3df57aad50c00c60ce37ed852921213930c1ccf56186947831c967f705"
       }
@@ -1036,10 +1036,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "402e3dd25b8bf0a5aa0ca339ae010b16b9583c9f7f8d9316403bbe75ff979a98",
-        "htmlEn": "2665c20b435aba519ccc972112f27b122e4a9176a51793b008290f311903cd90",
-        "design": "3320fa2039a8b5a3fce50762a8d7f6ca3ee60e69192bffd74d0220436ff0a4ed",
-        "designEn": "998df8696e49bb1ab5749f791c3c6c5f86830d49f5ec50629fd847211ddc811b",
+        "html": "dbae4551128491d43ffea73fd4e00bed33a626abe1a165a61fe8171eec40d0fd",
+        "htmlEn": "ee71a32b900824fbe53402e60252693c9b8b445ded7a0699193aa9ce5d834b98",
+        "design": "d47656a4042c206c2ae8519bb0d943f94ebfa44ac090a3f3849543946d79d63c",
+        "designEn": "775c2237b4653de37d535d77e424d924771ebd56448abcaeee7f8401e56ddbcd",
         "preview": "0db0f07a33853f841be3256f25838c7d8d605de79a66befd29498f6cceffa29e",
         "previewEn": "feb949c817954decb9d500216413b7afd0bff4c4fbeb07711a4394b631886e51"
       }
@@ -1105,10 +1105,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "44ee94e239f1283d25990ad07b5d419882e48f391ff99eacadcb29dc61f7b7f2",
-        "htmlEn": "922e678d2baa74ea5fd72110f7b54c674711307a6e9f974ff1df3ebc2a9c9778",
-        "design": "9db558128e20785791e9ad32f581f7548fa4bdefb147c22df0500e5440e88098",
-        "designEn": "fe72b8474ab8b3adca56ad15852e75597fabcecb4003dd040994ec853485d921",
+        "html": "5a42ebeb9d19c1e1072280118004a719fb7c42e7baebfa078f9229cebe9ea7dd",
+        "htmlEn": "8a1e8d0caebc3b5451ad2e3859962595fd5153649f9933dde9a9bc96c581098d",
+        "design": "54570eec9bbba9c54ef181e87237bb92d44d82d89a632aab9987c372553d8e1f",
+        "designEn": "d69c1716127ce751b20eb9e295e13f0af0a3aed961c25362f9655ec0570b42b8",
         "preview": "293f8582eb036fc779bc5bc63a0044cbef069f44a48d86598189296f46ab6545",
         "previewEn": "3632330eae47a8cc9af0fa84a79b33981fc9c58182b0760dc555d8c50abbb1ee"
       }
@@ -1174,10 +1174,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "ecb4436cd88025ccb8b2915e91fd5b057e268e8700b46cfce84c3fea073603d5",
-        "htmlEn": "a2adc02dcf393be5387268e88f73110064777a3d51bbb028940b9facacc1979c",
-        "design": "64aff2a54e06ca300b1dd996a34d7c605668ae4d3718bbcc9a65ab3aff8af08e",
-        "designEn": "2e6940da847d5015acc38eb38ad8fbb646341d6d20021fcc0bf073b5ef12f309",
+        "html": "4ae54f65a1e56252dd546ae0e506391d9c913c6b5c34dfabfa5e0f56ee8a6de4",
+        "htmlEn": "1813bdc53acfbac575662affc94839b7b12cf4c7a78fdb9e3fdc09aa09ff3059",
+        "design": "9bafedbfb84b0576eb6ffbb0b6bb6bc7fd1ec4662e343ac636a87ff462f6b242",
+        "designEn": "b7dfc7e5791beb0cf5803f0d9022905839dde3dfeecc387c99df002bc5bca524",
         "preview": "98a5c28b4e98b1c1656a8b5fec94d0d6fcc7d92b97d3fe3f560f5919301c2ad7",
         "previewEn": "9721a135b71aea1212aaa27a50bfbf185aec85dc83d375e89fa021e76fb4c5a1"
       }
@@ -1243,10 +1243,10 @@
         "modified": true
       },
       "sha256": {
-        "html": "d4d8df0bbaa9440da31c9aaddd3ddb687050c9e30548defb159bae08bf047390",
-        "htmlEn": "d4502289751c9fda7e1ea4baae3ef1af730e81e21720a1fe5f2ef09ae2c10381",
-        "design": "7e8ccd85a5ef7a57485e99e0038877dc11c8d458e1e1eb85e9e6685ae19748e9",
-        "designEn": "4e26825a7be53539c1e10a933a4de148336e58be3243b099fc78f9a990bf9cb6",
+        "html": "88f57ada5c374c9d8172754986db74dccc1881bf3e13c2fcd5a263a940241730",
+        "htmlEn": "ae583f9f7aafbd975d22a140808aaf0dc751aa40434fdd15f90e6e411bbf4c58",
+        "design": "d9a2c7f8a1cc8eacdf303e33c4cc57c5496f7067d4427e5b49e6432acc5b7bbe",
+        "designEn": "4a807363057ea62951c6e19f3b809fc59dfce8e51ef787b0c25b33112612f517",
         "preview": "81a8e0f0e618210267afa9b43f64bd9505c0b9847c0fdcfd4ade647025a905cc",
         "previewEn": "ce54ec245b2793d2b12f63d508f07d11dd13c58cc2d64c3e27c7f1f3b86bd8c2"
       }

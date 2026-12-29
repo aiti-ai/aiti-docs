@@ -1,0 +1,30 @@
+/* Built-in template presentation player (scoped; dormant in ?static=1 mode). */
+[data-aiti-player] { display: none !important; }
+html.aiti-player-on, html.aiti-player-on body { margin: 0 !important; padding: 0 !important; width: 100% !important; height: 100% !important; overflow: hidden !important; background: #0b0d12 !important; }
+html.aiti-player-on .slide { position: fixed !important; left: 50% !important; top: 50% !important; margin: 0 !important; transform: translate(-50%, -50%) scale(var(--aiti-play-scale, 1)) !important; transform-origin: center center !important; z-index: 1 !important; }
+html.aiti-player-on #aiti-player-top { display: flex !important; position: fixed; left: 0; right: 0; top: 0; z-index: 20; align-items: center; gap: 12px; padding: 10px 16px; background: linear-gradient(to bottom, rgba(11,13,18,.88), rgba(11,13,18,0)); color: #e5e7eb; font: 13px/1.4 "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Inter, system-ui, Arial, sans-serif; }
+html.aiti-player-on #aiti-player-top * { box-sizing: border-box; }
+html.aiti-player-on #aiti-player-top a, html.aiti-player-on #aiti-player-top button { color: #cbd5e1; text-decoration: none; border: 1px solid #2c3543; background: rgba(17,20,27,.78); border-radius: 8px; padding: 5px 10px; font: inherit; cursor: pointer; white-space: nowrap; }
+html.aiti-player-on #aiti-player-top a:hover, html.aiti-player-on #aiti-player-top button:hover { background: #232c3a; color: #fff; }
+html.aiti-player-on #aiti-player-name { font-weight: 700; font-size: 14px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.aiti-player-on #aiti-player-meta { font-size: 11.5px; color: #94a3b8; white-space: nowrap; }
+html.aiti-player-on .aiti-player-spacer { margin-left: auto; }
+html.aiti-player-on .aiti-player-lang { display: inline-flex; border: 1px solid #2c3543; border-radius: 8px; overflow: hidden; background: rgba(17,20,27,.78); }
+html.aiti-player-on .aiti-player-lang a { border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 5px 8px !important; }
+html.aiti-player-on .aiti-player-lang a + a { border-left: 1px solid #2c3543 !important; }
+html.aiti-player-on .aiti-player-lang a.on { background: #e5e7eb !important; color: #111827 !important; font-weight: 600; }
+html.aiti-player-on #aiti-player-full { width: 30px; padding: 5px 0 !important; text-align: center; }
+html.aiti-player-on #aiti-player-bar { display: flex !important; position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; background: rgba(17,20,27,.86); border: 1px solid #2c3543; box-shadow: 0 8px 30px rgba(0,0,0,.4); color: #cbd5e1; font: 12px/1 "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Inter, system-ui, Arial, sans-serif; max-width: calc(100vw - 20px); }
+html.aiti-player-on #aiti-player-bar button { border: 0; background: transparent; color: #cbd5e1; cursor: pointer; font-size: 15px; line-height: 1; padding: 5px 8px; border-radius: 6px; }
+html.aiti-player-on #aiti-player-bar button:hover { background: #232c3a; color: #fff; }
+html.aiti-player-on #aiti-player-bar button.on { color: #60a5fa; }
+html.aiti-player-on #aiti-player-count { font: 11.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #94a3b8; min-width: 52px; text-align: center; }
+html.aiti-player-on .aiti-player-progress { width: 140px; height: 4px; border-radius: 2px; background: #2c3543; overflow: hidden; }
+html.aiti-player-on .aiti-player-progress > div { height: 100%; width: 0; background: #4f8cff; transition: width .2s ease; }
+html.aiti-player-on #aiti-player-layout { font-size: 11px; color: #94a3b8; min-width: 42px; white-space: nowrap; }
+@media (max-width: 720px) {
+  html.aiti-player-on #aiti-player-top { gap: 8px; padding: 8px 10px; flex-wrap: wrap; }
+  html.aiti-player-on #aiti-player-meta { display: none; }
+  html.aiti-player-on .aiti-player-progress { width: 64px; }
+  html.aiti-player-on #aiti-player-layout { display: none; }
+}

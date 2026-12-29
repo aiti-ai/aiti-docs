@@ -1,15 +1,23 @@
 #!/usr/bin/env node
 /**
- * Generate standalone playable template sites at <template-id>/index.html.
+ * Embed the self-contained presentation player into every template HTML and
+ * generate the per-template redirect page at <id>/index.html.
  *
- * Each page loads the shared ../player.css + ../player.js and the template's
- * own template*.ppt.html inside an iframe, with zh/en switching, prev/next,
- * autoplay, fullscreen, keyboard and touch navigation. The template files
- * themselves stay untouched (no scripts inside them).
+ * - template.ppt.html / template.en.ppt.html stay the single canonical deck
+ *   (all 10 .slide sections + theme CSS); the marked `data-aiti-player` block
+ *   is appended and activates only in normal browser viewing. Tools that run
+ *   the page headlessly open it with `?static=1` and see the plain stacked
+ *   slides exactly as before.
+ * - <id>/index.html redirects to the language-appropriate template file so
+ *   /ppt-templates/<id>/ remains a playable site URL.
+ *
+ * Marker block carries a content hash (data-aiti-player-hash) verified by
+ * tools/validate-ppt-templates.mjs.
  *
  * Usage:
  *   node tools/build-ppt-template-sites.mjs [--root <dir>]
  */
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,70 +29,84 @@ const rootArg = args.indexOf("--root");
 const ROOT = rootArg >= 0 && args[rootArg + 1]
   ? path.resolve(args[rootArg + 1])
   : path.join(REPO, "docs", ".vuepress", "public", "ppt-templates");
+const PLAYER_DIR = path.join(HERE, "ppt-template-player");
 
-function esc(s) {
+const PLAYER_CSS = readFileSync(path.join(PLAYER_DIR, "player.css"), "utf8").trim();
+const PLAYER_JS = readFileSync(path.join(PLAYER_DIR, "player.js"), "utf8").trim();
+const PLAYER_HASH = createHash("sha256").update(PLAYER_CSS + "\n" + PLAYER_JS).digest("hex");
+
+const MARKER_RE = /\n?<!-- aiti-ppt-player:start -->[\s\S]*?<!-- aiti-ppt-player:end -->\n?/g;
+
+function escAttr(s) {
   return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-function render(meta) {
-  const id = esc(meta.id);
-  const name = esc(meta.name);
-  const nameEn = esc(meta.nameEn || meta.name);
-  const desc = esc(meta.description || "");
-  const descEn = esc(meta.descriptionEn || meta.description || "");
-  const preview = esc(`../${meta.previewEn || meta.preview}`);
-  const titleZh = esc(`${meta.name} · aiti PPT 模板`);
-  const titleEn = esc(`${meta.nameEn || meta.name} · aiti PPT template`);
+function playerBlock() {
+  return `<!-- aiti-ppt-player:start -->
+<style data-aiti-player-style="1" data-aiti-player-version="1" data-aiti-player-hash="${PLAYER_HASH}">
+${PLAYER_CSS}
+</style>
+<div id="aiti-player-top" data-aiti-player="1">
+  <a id="aiti-player-home" href="../">←</a>
+  <b id="aiti-player-name"></b>
+  <span id="aiti-player-meta"></span>
+  <span class="aiti-player-spacer"></span>
+  <span class="aiti-player-lang"><a id="aiti-player-lang-zh" href="./template.ppt.html">中文</a><a id="aiti-player-lang-en" href="./template.en.ppt.html?lang=en">English</a></span>
+  <a id="aiti-player-guide" href="#">设计规范</a>
+  <button id="aiti-player-full" type="button">⛶</button>
+</div>
+<div id="aiti-player-bar" data-aiti-player="1">
+  <button id="aiti-player-prev" type="button">‹</button>
+  <button id="aiti-player-auto" type="button">▶</button>
+  <span id="aiti-player-count">– / –</span>
+  <div class="aiti-player-progress"><div id="aiti-player-progress"></div></div>
+  <span id="aiti-player-layout"></span>
+  <button id="aiti-player-next" type="button">›</button>
+</div>
+<script data-aiti-player-script="1" data-aiti-player-version="1" data-aiti-player-hash="${PLAYER_HASH}">
+${PLAYER_JS}
+</script>
+<!-- aiti-ppt-player:end -->
+`;
+}
+
+function injectPlayer(html, id, lang) {
+  let out = html.replace(MARKER_RE, "");
+  const htmlMatch = /<html\b([^>]*)>/i.exec(out);
+  if (!htmlMatch) throw new Error("missing <html> tag");
+  let attrs = htmlMatch[1]
+    .replace(/\sdata-aiti-template-id="[^"]*"/g, "")
+    .replace(/\sdata-aiti-template-lang="[^"]*"/g, "");
+  const tag = `<html${attrs} data-aiti-template-id="${escAttr(id)}" data-aiti-template-lang="${lang}">`;
+  out = out.slice(0, htmlMatch.index) + tag + out.slice(htmlMatch.index + htmlMatch[0].length);
+  const closeIdx = out.lastIndexOf("</body>");
+  if (closeIdx < 0) throw new Error("missing </body>");
+  out = out.slice(0, closeIdx) + "\n" + playerBlock() + out.slice(closeIdx);
+  return out;
+}
+
+function redirectPage(meta) {
+  const zhTitle = `${meta.name} · aiti PPT 模板`;
+  const enTitle = `${meta.nameEn || meta.name} · aiti PPT template`;
+  const desc = meta.description || "";
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${titleZh}</title>
-<meta name="description" content="${descEn || desc}" />
-<meta property="og:title" content="${titleZh}" />
-<meta property="og:description" content="${desc}" />
-<meta property="og:image" content="${preview}" />
-<link rel="icon" href="/favicon.svg" />
-<link rel="stylesheet" href="../player.css" />
+<title>${escAttr(zhTitle)}</title>
+<meta name="description" content="${escAttr(meta.descriptionEn || desc)}" />
+<meta http-equiv="refresh" content="0; url=./template.ppt.html" />
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var en = p.get("lang") === "en" || (!p.has("lang") && navigator.language && !String(navigator.language).toLowerCase().startsWith("zh"));
+  location.replace(en ? "./template.en.ppt.html?lang=en" : "./template.ppt.html");
+})();
+</script>
 </head>
-<body
-  data-id="${id}"
-  data-name="${name}"
-  data-name-en="${nameEn}"
-  data-html="template.ppt.html"
-  data-html-en="template.en.ppt.html"
-  data-title-zh="${titleZh}"
-  data-title-en="${titleEn}">
-<main class="pl-stage" id="plStage">
-  <div class="pl-frame-wrap"><iframe id="plFrame" title="${name}"></iframe></div>
-  <div class="pl-error" id="plError" hidden></div>
-</main>
-
-<header class="pl-top">
-  <a class="pl-home" id="plHome" href="../">← 模板库</a>
-  <div class="pl-title"><b id="plName">${name}</b><small id="plMeta">10 页 · 1920×1080 HTML 模板</small></div>
-  <div class="pl-right">
-    <div class="pl-lang" role="group" aria-label="Language">
-      <button type="button" id="plLangZh">中文</button>
-      <button type="button" id="plLangEn">English</button>
-    </div>
-    <a class="pl-link" id="plDesign" href="/guide/ppt-templates/${id}.html" target="_blank" rel="noreferrer">设计规范</a>
-    <a class="pl-link" id="plDownload" href="./template.ppt.html" download>下载 HTML</a>
-    <button type="button" class="pl-icon" id="plFull" title="全屏 (F)" aria-label="全屏 (F)">⛶</button>
-  </div>
-</header>
-
-<footer class="pl-bar">
-  <button type="button" id="plPrev" aria-label="上一页">‹</button>
-  <button type="button" id="plAuto" aria-label="自动播放">▶</button>
-  <span id="plCount">– / –</span>
-  <div class="pl-progress"><div id="plProgress"></div></div>
-  <span id="plLayout"></span>
-  <button type="button" id="plNext" aria-label="下一页">›</button>
-</footer>
-
-<script src="../player.js"></script>
+<body>
+<p><a href="./template.ppt.html">中文演示站</a> · <a href="./template.en.ppt.html?lang=en">English presentation</a></p>
 </body>
 </html>
 `;
@@ -97,10 +119,25 @@ function main() {
   for (const meta of index.templates || []) {
     const dir = path.join(ROOT, meta.id);
     if (!existsSync(dir)) throw new Error(`template directory missing: ${dir}`);
-    writeFileSync(path.join(dir, "index.html"), render(meta));
-    console.log(`site: ${meta.id}/index.html`);
+    for (const [file, lang] of [["template.ppt.html", "zh"], ["template.en.ppt.html", "en"]]) {
+      const p = path.join(dir, file);
+      if (!existsSync(p)) throw new Error(`missing ${p}`);
+      const out = injectPlayer(readFileSync(p, "utf8"), meta.id, lang);
+      writeFileSync(p, out);
+      if (meta.sha256) meta.sha256[lang === "en" ? "htmlEn" : "html"] = createHash("sha256").update(out).digest("hex");
+    }
+    writeFileSync(path.join(dir, "index.html"), redirectPage(meta));
+    const mp = path.join(dir, "meta.json");
+    if (existsSync(mp)) {
+      const m = JSON.parse(readFileSync(mp, "utf8"));
+      m.sha256 = { ...(m.sha256 || {}), html: meta.sha256?.html, htmlEn: meta.sha256?.htmlEn };
+      writeFileSync(mp, JSON.stringify(m, null, 2) + "\n");
+    }
+    console.log(`site: ${meta.id}/ (template player embedded, index redirect)`);
   }
-  console.log(`[ppt-template-sites] wrote ${index.templates.length} site page(s) -> ${ROOT}`);
+  index.generated_at = new Date().toISOString();
+  writeFileSync(indexPath, JSON.stringify(index, null, 2) + "\n");
+  console.log(`[ppt-template-sites] updated ${index.templates.length} templates with player hash ${PLAYER_HASH.slice(0, 12)} -> ${ROOT}`);
 }
 
 main();

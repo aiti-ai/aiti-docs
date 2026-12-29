@@ -7,7 +7,7 @@ in Chinese (`template.ppt.html`) and English (`template.en.ppt.html`).
 
 - Gallery page: <https://aiti.pw/ppt-templates/> (search, tag filters, slide-by-slide live preview/present, download)
 - Rendered design guide pages: <https://aiti.pw/guide/ppt-templates/<id>.html> (English: <https://aiti.pw/en/guide/ppt-templates/<id>.html>); raw `design*.md` is kept for download only
-- Standalone player site per template: <https://aiti.pw/ppt-templates/<id>/> (e.g. <https://aiti.pw/ppt-templates/blue-professional/>) with zh/en switch, prev/next, autoplay, fullscreen, keyboard and touch navigation
+- Standalone player site per template: <https://aiti.pw/ppt-templates/<id>/> redirects to <https://aiti.pw/ppt-templates/<id>/template.ppt.html> (the template HTML embeds a marked `data-aiti-player` player and plays directly; append `?static=1` for the plain source used by export/validation tools)
 - Machine catalog: <https://aiti.pw/ppt-templates/index.json>
 - On-demand loading: opening the New deck dialog fetches `index.json` and thumbnails;
   `template*.ppt.html` and `design*.md` are fetched only when a template is chosen.
@@ -24,12 +24,11 @@ ppt-templates/
   README.en.md            # English docs
   SOURCES.md              # upstream repos, revisions, licenses, modifications (zh)
   SOURCES.en.md           # same in English
-  player.css / player.js  # shared player styles/script for standalone sites
   <id>/
-    index.html            # standalone player site (zh/en switch, navigation, autoplay, fullscreen)
+    index.html            # redirects to the language-matching template*.ppt.html
     meta.json             # metadata: names/tags/palette/files/sha256/source (zh + en)
-    template.ppt.html     # 10-slide fixed 1920x1080 Chinese placeholder layout kit
-    template.en.ppt.html  # 10-slide fixed 1920x1080 English placeholder layout kit
+    template.ppt.html     # 10-slide Chinese layout kit + embedded presentation player (open directly to play; ?static=1 = plain source)
+    template.en.ppt.html  # 10-slide English layout kit + embedded presentation player
     design.md             # Chinese design guide for AI
     design.en.md          # English design guide for AI
     preview.png           # 2x2 Chinese preview thumbnail (1280x720)
@@ -44,7 +43,7 @@ ppt-templates/
 - Every `.slide` is fixed `1920×1080`, `position: relative; overflow: hidden;` and uses px only;
   no `vw/vh`, `transform` animation, `backdrop-filter`, `clip-path`, `mix-blend-mode`,
   `conic-gradient`, inset shadows or `position: fixed/sticky`.
-- No external images, fonts or scripts; fonts use system stacks with CJK and web-safe fallbacks.
+- No external images or fonts; fonts use system stacks with CJK and web-safe fallbacks. Templates contain only the marked `data-aiti-player` embedded player style/script, which stays hidden and dormant under `?static=1`.
 - Metadata is bilingual: `name` / `nameEn`, `description` / `descriptionEn`, `tags` / `tagsEn`;
   files are paired (`template.ppt.html` / `template.en.ppt.html`, etc.).
 
@@ -82,7 +81,7 @@ node ../aiti-ai/skills/ppt-deck/scripts/export.mjs docs/.vuepress/public/ppt-tem
 
 ## Standalone player sites
 
-Run `node tools/build-ppt-template-sites.mjs` to regenerate each `<id>/index.html` from `meta.json`; each site loads the shared `player.js` / `player.css` plus the template HTML in its folder.
+Run `node tools/build-ppt-template-sites.mjs` to embed the player from `tools/ppt-template-player/` into each `template*.ppt.html` and regenerate the redirect `<id>/index.html` pages from `meta.json`.
 
 The design-guide pages are compiled at build time by a VuePress plugin (`docs/.vuepress/plugins/ppt-template-docs.ts`) that reads each `design.md` / `design.en.md` directly into virtual routes (`/guide/ppt-templates/<id>.html` and `/en/guide/ppt-templates/<id>.html`); no Markdown is duplicated into the docs source tree.
 

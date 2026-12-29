@@ -584,7 +584,7 @@
       setupPlayer(frame);
     };
     frame.onerror = () => { if (token === state.playerToken) playerFail(); };
-    frame.src = "./" + meta.html;
+    frame.src = "./" + meta.html + "?static=1";
     fitPlayer();
   }
 

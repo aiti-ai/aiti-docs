@@ -59,10 +59,10 @@
     "modified": true
   },
   "sha256": {
-    "html": "a382ba9e6cd7e02047c0c079e1a0a5d7983fbd32de094e32f5fbb130478aa610",
-    "htmlEn": "43deefbc91fa8595b99231746b54c1dd019ef7d030d1a6fa787f53d5b7f33fdf",
-    "design": "3320fa2039a8b5a3fce50762a8d7f6ca3ee60e69192bffd74d0220436ff0a4ed",
-    "designEn": "998df8696e49bb1ab5749f791c3c6c5f86830d49f5ec50629fd847211ddc811b",
+    "html": "dbae4551128491d43ffea73fd4e00bed33a626abe1a165a61fe8171eec40d0fd",
+    "htmlEn": "ee71a32b900824fbe53402e60252693c9b8b445ded7a0699193aa9ce5d834b98",
+    "design": "d47656a4042c206c2ae8519bb0d943f94ebfa44ac090a3f3849543946d79d63c",
+    "designEn": "775c2237b4653de37d535d77e424d924771ebd56448abcaeee7f8401e56ddbcd",
     "preview": "0db0f07a33853f841be3256f25838c7d8d605de79a66befd29498f6cceffa29e",
     "previewEn": "feb949c817954decb9d500216413b7afd0bff4c4fbeb07711a4394b631886e51"
   }

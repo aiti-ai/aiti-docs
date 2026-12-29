@@ -8,7 +8,7 @@
 
 - 画廊页面：<https://aiti.pw/ppt-templates/>（可搜索/按标签筛选/逐页在线预览播放/全屏演示并下载模板）
 - 设计规范 HTML 页：<https://aiti.pw/guide/ppt-templates/<id>.html>（英文 <https://aiti.pw/en/guide/ppt-templates/<id>.html>）；原始 `design.md` 仅保留下载，不再作为查看入口
-- 每套模板的独立播放站：<https://aiti.pw/ppt-templates/<id>/>（如 <https://aiti.pw/ppt-templates/blue-professional/>，支持中英切换、翻页、自动播放、全屏、键盘/触摸导航）
+- 每套模板的独立播放站：<https://aiti.pw/ppt-templates/<id>/> 重定向到 <https://aiti.pw/ppt-templates/<id>/template.ppt.html>（模板 HTML 自带标记为 `data-aiti-player` 的播放器，可直接播放；加 `?static=1` 为纯静态源稿，供导出/校验工具使用）
 - 机器目录：<https://aiti.pw/ppt-templates/index.json>
 - 扩展按需加载：打开「新建演示」时只拉 `index.json` 与缩略图；选择模板后才拉所需语言的 `template*.ppt.html` 与 `design*.md`，并缓存在本地。
 - 许可证与来源见 [`SOURCES.md`](./SOURCES.md) / [`SOURCES.en.md`](./SOURCES.en.md) 与各模板目录下的 `LICENSE.txt`。
@@ -23,12 +23,11 @@ ppt-templates/
   README.en.md            # 英文说明
   SOURCES.md              # 上游仓库、版本、许可证与修改说明（中文）
   SOURCES.en.md           # 上游仓库、版本、许可证与修改说明（英文）
-  player.css / player.js  # 独立播放站共享样式与播放器脚本
   <id>/
-    index.html            # 独立播放站（中英切换、翻页、自动播放、全屏）
+    index.html            # 重定向到对应语言的 template*.ppt.html
     meta.json             # 模板元数据（中英名称/描述/标签、色板、文件、hash、来源）
-    template.ppt.html     # 10 页固定 1920×1080 中文版式模板（.slide 区块）
-    template.en.ppt.html  # 10 页固定 1920×1080 英文版式模板
+    template.ppt.html     # 10 页固定 1920×1080 中文模板 + 内嵌播放器（直接打开即演示站点；?static=1 为纯静态源稿）
+    template.en.ppt.html  # 10 页固定 1920×1080 英文模板 + 内嵌播放器
     design.md             # 给 AI 的中文设计规范
     design.en.md          # 给 AI 的英文设计规范
     preview.png           # 2×2 中文版式预览缩略图（1280×720）
@@ -40,7 +39,7 @@ ppt-templates/
 
 - 每套模板 10 页标准版式：`cover / agenda / section / bullets / cards / compare / metrics / table / timeline / closing`，每页带 `data-layout` 与 `data-pptx-notes`。
 - 所有 `.slide` 固定 `1920×1080`、`position: relative; overflow: hidden;`，只用固定 px；不使用 `vw/vh`、`transform` 动画、`backdrop-filter`、`clip-path`、`mix-blend-mode`、`conic-gradient`、内阴影或 `position: fixed/sticky`。
-- 不引用外部图片、字体或脚本；字体使用系统字体栈（含 CJK 与 web-safe fallback）。
+- 不引用外部图片或字体；字体使用系统字体栈（含 CJK 与 web-safe fallback）。模板只在 `data-aiti-player` 标记块内包含内嵌播放器 style/script，静态工具模式（`?static=1`）下该块显示为 `none` 且脚本不执行。
 - 元数据双语：`name` / `nameEn`、`description` / `descriptionEn`、`tags` / `tagsEn`；文件成对：`template.ppt.html` / `template.en.ppt.html`、`design.md` / `design.en.md`、`preview.png` / `preview.en.png`。
 - 中文占位文案为中文示例，英文版为英文示例；AI 按 `design*.md` 保留配色、字体层级与版式语言后替换内容。
 
@@ -75,7 +74,7 @@ node ../aiti-ai/skills/ppt-deck/scripts/export.mjs docs/.vuepress/public/ppt-tem
 
 ## 维护
 
-- 独立播放站：运行 `node tools/build-ppt-template-sites.mjs` 可按 `meta.json` 重新生成各 `<id>/index.html`（读取共享 `player.js` / `player.css` 与本目录模板文件）。
+- 独立播放站：运行 `node tools/build-ppt-template-sites.mjs` 可按 `meta.json` 将 `tools/ppt-template-player/` 的播放器内嵌进各 `template*.ppt.html`，并生成各 `<id>/index.html` 重定向页。
 - 设计规范 HTML 页：由 VuePress 插件 `docs/.vuepress/plugins/ppt-template-docs.ts` 在构建期直接读取各 `design.md` / `design.en.md` 生成虚拟路由（`/guide/ppt-templates/<id>.html` 与 `/en/guide/ppt-templates/<id>.html`），不复制 Markdown 到 docs 源目录。
 
 ## 许可与署名

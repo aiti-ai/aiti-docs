@@ -50,9 +50,25 @@ function checkHtmlVariant(id, label, file, expectLang) {
   if (!existsSync(file)) { err(`${id}: missing ${label}`); return; }
   const st = statSync(file);
   if (st.size < 2000) { err(`${id}: ${label} too small (${st.size} bytes)`); return; }
-  const html = readFileSync(file, "utf8");
-  if (!html.startsWith("<!-- aiti-ppt-deck:")) err(`${id}: ${label} must start with the aiti-ppt-deck marker comment`);
-  if (!new RegExp(`<html\\s+lang="${expectLang}"`, "i").test(html)) err(`${id}: ${label} must declare lang="${expectLang}"`);
+  const fullHtml = readFileSync(file, "utf8");
+  if (!new RegExp(`<html\\s+lang="${expectLang}"`).test(fullHtml)) err(`${id}: ${label} must declare lang="${expectLang}"`);
+  if (!fullHtml.includes(`data-aiti-template-id="${id}"`)) err(`${id}: ${label} missing data-aiti-template-id="${id}"`);
+  if (!fullHtml.includes(`data-aiti-template-lang="${expectLang === "en" ? "en" : "zh"}"`)) err(`${id}: ${label} missing data-aiti-template-lang`);
+
+  const markers = fullHtml.match(/<!-- aiti-ppt-player:start -->[\s\S]*?<!-- aiti-ppt-player:end -->/g) || [];
+  if (markers.length !== 1) { err(`${id}: ${label} must contain exactly one embedded player block`); return; }
+  const block = markers[0];
+  const styleMatch = /<style\b[^>]*data-aiti-player-style="1"[^>]*>([\s\S]*?)<\/style>/i.exec(block);
+  const scriptMatch = /<script\b[^>]*data-aiti-player-script="1"[^>]*>([\s\S]*?)<\/script>/i.exec(block);
+  if (!styleMatch || !scriptMatch) { err(`${id}: ${label} player block missing marked style/script`); return; }
+  const hashMatch = /data-aiti-player-hash="([0-9a-f]{64})"/i.exec(block);
+  if (!hashMatch) err(`${id}: ${label} player block missing data-aiti-player-hash`);
+  else {
+    const expected = createHash("sha256").update(styleMatch[1].trim() + "\n" + scriptMatch[1].trim()).digest("hex");
+    if (expected !== hashMatch[1]) err(`${id}: ${label} player block hash mismatch`);
+  }
+  const html = fullHtml.replace(/<!-- aiti-ppt-player:start -->[\s\S]*?<!-- aiti-ppt-player:end -->/g, "");
+
   const slideCount = (html.match(/<section\b[^>]*class="[^"]*\bslide\b/g) || []).length;
   if (slideCount < 8) err(`${id}: ${label} expected at least 8 .slide sections, got ${slideCount}`);
   if (!/\.slide\s*\{[^}]*width:\s*1920px/s.test(html) || !/\.slide\s*\{[^}]*height:\s*1080px/s.test(html)) {
@@ -110,12 +126,11 @@ function checkTemplate(meta, indexIds) {
   if (meta.preview !== `${id}/preview.png`) err(`${id}: meta.preview must be ${id}/preview.png`);
   if (meta.previewEn !== `${id}/preview.en.png`) err(`${id}: meta.previewEn must be ${id}/preview.en.png`);
   const sitePage = path.join(dir, "index.html");
-  if (!existsSync(sitePage)) err(`${id}: missing standalone site index.html`);
+  if (!existsSync(sitePage)) err(`${id}: missing redirect site index.html`);
   else {
-    if (statSync(sitePage).size < 500) err(`${id}: index.html site page is too small`);
     const site = readFileSync(sitePage, "utf8");
-    if (!site.includes("../player.js") || !site.includes("../player.css") || !site.includes("template.en.ppt.html")) {
-      err(`${id}: index.html site page missing player assets or template references`);
+    if (statSync(sitePage).size < 200 || !site.includes("template.ppt.html") || !site.includes("template.en.ppt.html")) {
+      err(`${id}: index.html must redirect to the template*.ppt.html files`);
     }
   }
 
@@ -178,7 +193,7 @@ function main() {
   index.templates.forEach((t) => checkTemplate(t, indexIds));
   if (indexIds.size) err(`index has entries without meta validation: ${[...indexIds].join(", ")}`);
 
-  for (const name of ["index.html", "player.js", "player.css", "README.md", "README.en.md", "SOURCES.md", "SOURCES.en.md"]) {
+  for (const name of ["index.html", "README.md", "README.en.md", "SOURCES.md", "SOURCES.en.md"]) {
     if (!existsSync(path.join(ROOT, name))) err(`missing ${name}`);
   }
   const docsRoot = path.resolve(ROOT, "..", "..", "..");

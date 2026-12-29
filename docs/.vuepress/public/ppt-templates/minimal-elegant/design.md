@@ -49,6 +49,7 @@
 ## 替换规则
 
 1. 先读本文件与同目录下的 `template.ppt.html`，保持配色、字体角色、圆角、卡片样式与装饰语言。
+   模板内标记为 `data-aiti-player` 的播放器块（style / div / script）由构建脚本生成，直接打开模板即可播放；请保留该块不要修改，只编辑 `.slide` 与主题样式。
 2. 替换每页占位文本；按主题增减页数时复制/删除已有 `.slide`，并保持 `data-layout` 语义。
 3. 保持每个 `.slide` 为 1920×1080、`position: relative; overflow: hidden`；只使用固定 px。
 4. 一页只讲一件事；每页正文不超过 4 个要点；表格不超过 5 行 × 4 列。
