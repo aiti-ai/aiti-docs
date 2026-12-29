@@ -51,6 +51,7 @@ function checkHtmlVariant(id, label, file, expectLang) {
   const st = statSync(file);
   if (st.size < 2000) { err(`${id}: ${label} too small (${st.size} bytes)`); return; }
   const html = readFileSync(file, "utf8");
+  if (!html.startsWith("<!-- aiti-ppt-deck:")) err(`${id}: ${label} must start with the aiti-ppt-deck marker comment`);
   if (!new RegExp(`<html\\s+lang="${expectLang}"`, "i").test(html)) err(`${id}: ${label} must declare lang="${expectLang}"`);
   const slideCount = (html.match(/<section\b[^>]*class="[^"]*\bslide\b/g) || []).length;
   if (slideCount < 8) err(`${id}: ${label} expected at least 8 .slide sections, got ${slideCount}`);
