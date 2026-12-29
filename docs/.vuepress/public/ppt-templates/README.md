@@ -7,6 +7,7 @@
 **中文 / 英文双语版本**（占位 HTML、预览图、设计规范与元数据）。
 
 - 画廊页面：<https://aiti.pw/ppt-templates/>（可搜索/按标签筛选/逐页在线预览播放/全屏演示并下载模板）
+- 每套模板的独立播放站：<https://aiti.pw/ppt-templates/<id>/>（如 <https://aiti.pw/ppt-templates/blue-professional/>，支持中英切换、翻页、自动播放、全屏、键盘/触摸导航）
 - 机器目录：<https://aiti.pw/ppt-templates/index.json>
 - 扩展按需加载：打开「新建演示」时只拉 `index.json` 与缩略图；选择模板后才拉所需语言的 `template*.ppt.html` 与 `design*.md`，并缓存在本地。
 - 许可证与来源见 [`SOURCES.md`](./SOURCES.md) / [`SOURCES.en.md`](./SOURCES.en.md) 与各模板目录下的 `LICENSE.txt`。
@@ -21,7 +22,9 @@ ppt-templates/
   README.en.md            # 英文说明
   SOURCES.md              # 上游仓库、版本、许可证与修改说明（中文）
   SOURCES.en.md           # 上游仓库、版本、许可证与修改说明（英文）
+  player.css / player.js  # 独立播放站共享样式与播放器脚本
   <id>/
+    index.html            # 独立播放站（中英切换、翻页、自动播放、全屏）
     meta.json             # 模板元数据（中英名称/描述/标签、色板、文件、hash、来源）
     template.ppt.html     # 10 页固定 1920×1080 中文版式模板（.slide 区块）
     template.en.ppt.html  # 10 页固定 1920×1080 英文版式模板
@@ -68,6 +71,10 @@ node ../aiti-ai/skills/ppt-deck/scripts/export.mjs docs/.vuepress/public/ppt-tem
 | `default_locale` / `locales` | 默认中文 `zh`；支持 `["zh", "en"]` |
 | `template_count` | 模板数量 |
 | `templates[]` | 模板元数据：`id` / `name` / `nameEn` / `description` / `descriptionEn` / `tags` / `tagsEn` / `scheme` / `palette` / `fonts` / `slideCount` / `layouts` / 中英文件路径 / `source` / `sha256` |
+
+## 维护
+
+- 独立播放站：运行 `node tools/build-ppt-template-sites.mjs` 可按 `meta.json` 重新生成各 `<id>/index.html`（读取共享 `player.js` / `player.css` 与本目录模板文件）。
 
 ## 许可与署名
 

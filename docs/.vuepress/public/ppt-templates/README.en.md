@@ -6,6 +6,7 @@ ready for preview, AI content filling and PPTX export. Templates are available
 in Chinese (`template.ppt.html`) and English (`template.en.ppt.html`).
 
 - Gallery page: <https://aiti.pw/ppt-templates/> (search, tag filters, slide-by-slide live preview/present, download)
+- Standalone player site per template: <https://aiti.pw/ppt-templates/<id>/> (e.g. <https://aiti.pw/ppt-templates/blue-professional/>) with zh/en switch, prev/next, autoplay, fullscreen, keyboard and touch navigation
 - Machine catalog: <https://aiti.pw/ppt-templates/index.json>
 - On-demand loading: opening the New deck dialog fetches `index.json` and thumbnails;
   `template*.ppt.html` and `design*.md` are fetched only when a template is chosen.
@@ -22,7 +23,9 @@ ppt-templates/
   README.en.md            # English docs
   SOURCES.md              # upstream repos, revisions, licenses, modifications (zh)
   SOURCES.en.md           # same in English
+  player.css / player.js  # shared player styles/script for standalone sites
   <id>/
+    index.html            # standalone player site (zh/en switch, navigation, autoplay, fullscreen)
     meta.json             # metadata: names/tags/palette/files/sha256/source (zh + en)
     template.ppt.html     # 10-slide fixed 1920x1080 Chinese placeholder layout kit
     template.en.ppt.html  # 10-slide fixed 1920x1080 English placeholder layout kit
@@ -75,6 +78,10 @@ node ../aiti-ai/skills/ppt-deck/scripts/export.mjs docs/.vuepress/public/ppt-tem
 | `default_locale` / `locales` | `zh` / `["zh", "en"]` |
 | `template_count` | Number of templates |
 | `templates[]` | `id` / `name` / `nameEn` / `description` / `descriptionEn` / `tags` / `tagsEn` / `scheme` / `palette` / `fonts` / `slideCount` / `layouts` / file paths / `source` / `sha256` |
+
+## Standalone player sites
+
+Run `node tools/build-ppt-template-sites.mjs` to regenerate each `<id>/index.html` from `meta.json`; each site loads the shared `player.js` / `player.css` plus the template HTML in its folder.
 
 ## License and attribution
 

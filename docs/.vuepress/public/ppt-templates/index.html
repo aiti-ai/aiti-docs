@@ -253,7 +253,7 @@
       crumb: "/ PPT 模板库",
       extLink: "aiti-ppt 扩展",
       heroTitle: "演示模板库",
-      heroSub: "开源、预先转换好的 1920×1080 HTML 演示模板，中英双语；可直接在 aiti-ppt「新建演示」中使用，交给 AI 填充内容并导出可编辑 PPTX。",
+      heroSub: "开源、预先转换好的 1920×1080 HTML 演示模板，中英双语；点开卡片可在线逐页播放，也可进入独立演示站点，或直接在 aiti-ppt「新建演示」中使用并导出 PPTX。",
       statTemplatesLabel: "套模板",
       statSourcesLabel: "个开源来源",
       statBilingualLabel: "双语占位 / 设计规范 / 预览",
@@ -274,13 +274,14 @@
       downloadDesignEn: "Design guide",
       license: "许可证",
       openSource: "查看上游仓库",
+      openSite: "打开独立播放站",
       close: "关闭",
       prev: "上一页",
       next: "下一页",
       fullscreen: "全屏播放",
       playerLoading: "正在加载在线预览…",
       playerError: "在线预览不可用，请下载模板 HTML 查看。",
-      playerHint: "支持 ‹ › 翻页、方向键切换与全屏播放；预览不修改模板文件。",
+      playerHint: "支持 ‹ › 翻页、方向键切换与全屏播放；也可打开独立演示站点分享或全屏放映。",
       paletteNames: { bg: "背景", surface: "面板", ink: "主文字", muted: "次文字", accent: "强调", accent2: "次强调", line: "分隔线" },
       layoutsLabel: "10 页标准版式：cover / agenda / section / bullets / cards / compare / metrics / table / timeline / closing",
     },
@@ -290,7 +291,7 @@
       crumb: "/ PPT Templates",
       extLink: "aiti-ppt extension",
       heroTitle: "Presentation Template Library",
-      heroSub: "Open-source, pre-converted 1920×1080 HTML presentation templates in Chinese and English. Pick one in aiti-ppt's New deck dialog, let AI fill the content and export an editable PPTX.",
+      heroSub: "Open-source, pre-converted 1920×1080 HTML presentation templates in Chinese and English. Click a card to play slides inline or open a standalone presentation site, or pick it in aiti-ppt's New deck dialog and export an editable PPTX.",
       statTemplatesLabel: "templates",
       statSourcesLabel: "open-source repos",
       statBilingualLabel: "bilingual placeholders / guides / previews",
@@ -311,13 +312,14 @@
       downloadDesignEn: "设计规范",
       license: "License",
       openSource: "Upstream repository",
+      openSite: "Open presentation site",
       close: "Close",
       prev: "Previous slide",
       next: "Next slide",
       fullscreen: "Present",
       playerLoading: "Loading live preview…",
       playerError: "Live preview unavailable — download the template HTML to view it.",
-      playerHint: "Use ‹ › or arrow keys to change slides; present in fullscreen. Preview never edits the template.",
+      playerHint: "Use ‹ › or arrow keys to change slides; present in fullscreen, or open the standalone site to share it.",
       paletteNames: { bg: "Background", surface: "Surface", ink: "Text", muted: "Muted", accent: "Accent", accent2: "Accent 2", line: "Line" },
       layoutsLabel: "10 standard layouts: cover / agenda / section / bullets / cards / compare / metrics / table / timeline / closing",
     },
@@ -626,8 +628,14 @@
 
     const actions = $("modalActions");
     actions.textContent = "";
+    const aSite = document.createElement("a");
+    aSite.className = "btn primary";
+    aSite.href = "./" + m.id + "/" + (state.lang === "en" ? "?lang=en" : "");
+    aSite.target = "_blank";
+    aSite.rel = "noreferrer";
+    aSite.textContent = tr.openSite + " ↗";
     const aHtml = document.createElement("a");
-    aHtml.className = "btn primary";
+    aHtml.className = "btn";
     aHtml.href = "./" + mt.html;
     aHtml.download = "";
     aHtml.textContent = tr.downloadHtml;
@@ -643,7 +651,7 @@
     aLicense.target = "_blank";
     aLicense.rel = "noreferrer";
     aLicense.textContent = tr.license;
-    actions.append(aHtml, aDesign, aLicense);
+    actions.append(aSite, aHtml, aDesign, aLicense);
 
     $("modalMask").hidden = false;
     document.body.style.overflow = "hidden";

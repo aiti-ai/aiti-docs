@@ -109,6 +109,15 @@ function checkTemplate(meta, indexIds) {
   if (meta.designEn !== `${id}/design.en.md`) err(`${id}: meta.designEn must be ${id}/design.en.md`);
   if (meta.preview !== `${id}/preview.png`) err(`${id}: meta.preview must be ${id}/preview.png`);
   if (meta.previewEn !== `${id}/preview.en.png`) err(`${id}: meta.previewEn must be ${id}/preview.en.png`);
+  const sitePage = path.join(dir, "index.html");
+  if (!existsSync(sitePage)) err(`${id}: missing standalone site index.html`);
+  else {
+    if (statSync(sitePage).size < 500) err(`${id}: index.html site page is too small`);
+    const site = readFileSync(sitePage, "utf8");
+    if (!site.includes("../player.js") || !site.includes("../player.css") || !site.includes("template.en.ppt.html")) {
+      err(`${id}: index.html site page missing player assets or template references`);
+    }
+  }
 
   checkHtmlVariant(id, "template.ppt.html", files.html, "zh-CN");
   checkHtmlVariant(id, "template.en.ppt.html", files.htmlEn, "en");
@@ -169,7 +178,7 @@ function main() {
   index.templates.forEach((t) => checkTemplate(t, indexIds));
   if (indexIds.size) err(`index has entries without meta validation: ${[...indexIds].join(", ")}`);
 
-  for (const name of ["index.html", "README.md", "README.en.md", "SOURCES.md", "SOURCES.en.md"]) {
+  for (const name of ["index.html", "player.js", "player.css", "README.md", "README.en.md", "SOURCES.md", "SOURCES.en.md"]) {
     if (!existsSync(path.join(ROOT, name))) err(`missing ${name}`);
   }
   const gallery = path.join(ROOT, "index.html");
