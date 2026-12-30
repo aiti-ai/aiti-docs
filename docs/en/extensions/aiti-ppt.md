@@ -21,6 +21,7 @@ never blocking the host event loop.
 ## Capabilities
 
 - **Preview and present**: per-slide deck preview; fullscreen presenting supports keyboard/wheel navigation, speaker notes and autoplay.
+- **Page setup (custom elements)**: header/footer (`<ppt-header>` / `<ppt-footer>`), background styles (`<ppt-background>`), slide number (`<ppt-page-number>` with `mode=hold/skip`, `start`, `{n}` / `{total}` / `{subtotal}` and zero-padding) configured by attributes with standard CSS styling; the panel applies header/footer/background/page numbers to all / missing / current slides and syncs at edit time. Uploaded background images live in `<stem>-<hash8>.ppt.assets/` (hash-named files + `meta.json`; renames migrate the directory and references).
 - **Export PPTX (two modes)**
   - `editable` (default): dom-to-pptx produces **native** text boxes / shapes / tables that can be edited directly in PowerPoint;
   - `image`: per-slide screenshots are composited, preserving the layout 1:1.

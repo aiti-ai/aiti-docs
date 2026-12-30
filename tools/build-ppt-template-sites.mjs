@@ -65,6 +65,7 @@ ${PLAYER_CSS}
 <div id="aiti-player-bar" data-aiti-player="1">
   <button id="aiti-player-prev" type="button">‹</button>
   <button id="aiti-player-auto" type="button">▶</button>
+  <button id="aiti-player-voice" type="button" style="display:none">🔊</button>
   <span id="aiti-player-count">– / –</span>
   <div class="aiti-player-progress"><div id="aiti-player-progress"></div></div>
   <span id="aiti-player-layout"></span>

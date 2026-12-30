@@ -32,7 +32,7 @@ tags: [guide, ppt, ppt-html, spec, aiti-ppt]
   AI authoring note: this is a .ppt.html slide deck (aiti-ppt v1). Each slide is one .slide
   block, fixed 1920x1080 px (or the imported native size), position:relative; overflow:hidden.
   Use fixed-px layout, real text elements and data-pptx-notes="..." for speaker notes.
-  Images: https (CORS) or data: URI. Narration: aiti-ppt-narration JSON block.
+  Images: https (CORS) or data: URI. Narration: per-slide <ppt-narration> elements.
   Keep this note and the byte-0 deck marker; leave the data-aiti-player block untouched.
   Full spec: https://aiti.pw/guide/ppt-html-spec.html
 -->
@@ -172,47 +172,118 @@ tags: [guide, ppt, ppt-html, spec, aiti-ppt]
 
 ## 4. 旁白（Narration）
 
-旁白嵌在文件末尾的 JSON 块里，放映/发布时不直接渲染在页面上：
+每页的旁白放在该页 `.slide` 内的隐藏自定义元素 `<ppt-narration>` 里（**没有**集中 JSON 块），放映/发布时不渲染：
 
 ```html
-<script type="application/json" id="aiti-ppt-narration">
-{
-  "version": 1,
-  "voice": "zh-CN-XiaoxiaoNeural",
-  "rate": 1,
-  "autoplay": false,
-  "slides": [
-    {
-      "text": "大家好。[[pause 1.5]]今天讲三件事。",
-      "durationMs": 12000,
-      "audio": "deck.ppt.assets/narration-1.mp3",
-      "subtitle": "ASR 识别文本"
-    }
-  ]
-}
-</script>
+<!-- 默认 TTS 来源：按元素内文本合成 -->
+<ppt-narration source="tts" duration="12000" subtitle="ASR 识别文本">大家好。[[pause 1.5]]今天讲三件事。</ppt-narration>
+
+<!-- 用户录制 / 附加音频（优先于 TTS） -->
+<ppt-narration source="record"
+  src="deck-1a2b3c4d.ppt.assets/narration-9a8b7c6d5e4f3a2b.webm"
+  audio-duration="12400" mime="audio/webm" recorded="2026-12-30T08:15:30Z">大家好。[[pause 1.5]]今天讲三件事。</ppt-narration>
 ```
 
-- 断点语法：`[[pause 1.5]]`（秒）、`[[pause 800ms]]`、裸 `[[pause]]` = 1 秒。
-- `durationMs`：该页总展示时长（0 = 跟随语音结束）。
-- `audio`：可选录音音频相对路径（通常放 `<name>.ppt.assets/`）；`subtitle`：可选字幕文本。
-- `autoplay`：可选顶层布尔值，发布站点时自动开始播放。
-- 该块永远不会被渲染进幻灯片画面或发布页面正文。
+- `source`：`tts`（默认，按文本自动生成）| `record`（编辑器内录制）| `upload`（附加本地音频文件）；
+  `record` / `upload` 优先于 TTS；`duration`：本页展示时长（毫秒，0/缺省 = 跟随语音）；
+  `audio-duration`：录制/附加音频实际时长（毫秒）；`mime` / `recorded`：音频 MIME 与时间戳；
+  `subtitle`：可选字幕文本。
+- `src`：相对 deck 的音频路径；录制/附加文件存放在 `<stem>-<hash8>.ppt.assets/narration-<sha1_16>.<ext>`
+  （内容哈希命名、相同内容去重）；TTS 来源不写死 `src`，编辑器可预生成并试听（缓存
+  `tts-<hash>.<ext>` 同目录），发布时由工具生成并物化到发布副本。
+- 元素内文本为解说词，支持断点：`[[pause 1.5]]`（秒）、`[[pause 800ms]]`、裸 `[[pause]]` = 1 秒。
+- 录制不满意可「恢复为 TTS 自动生成」：元素保留文本/时长/字幕并改回 `source="tts"`，旧音频文件移入系统回收站
+  （多页共享同一文件时按引用保护不误删）。
+- 元素由 `scripts/ppt-elements.mjs sync` 归一化（属性顺序、文本转义）并隐藏（`display:none`）；
+  该元素永远不会渲染进幻灯片画面或发布页面正文。
 
-## 5. 模板与内嵌播放器
+
+## 5. 页面元素：页眉页脚 / 背景样式 / 页号 / 旁白
+
+参照 PPTX 的占位符 / 字段模型：**没有集中配置块**，在每页相关位置放自定义元素，属性即配置；
+字体/颜色等样式用标准 CSS（便于可编辑 PPTX 转成原生文本 run）。旧 deck 不加这些元素行为不变。
+
+```html
+<section class="slide">
+  <ppt-background preset="paper" color="#FDFAE7" accent="#1E2BFA" angle="135"></ppt-background>
+  <h1>标题</h1>
+  <ppt-header align="left">2026 产品发布 · {title}</ppt-header>
+  <ppt-footer align="left">Confidential · {date}</ppt-footer>
+  <ppt-footer align="right"><ppt-page-number format="{n:2} / {total:2}"></ppt-page-number></ppt-footer>
+</section>
+```
+
+### 5.1 `<ppt-background>`
+
+- 放在 `.slide` 内第一个子元素；渲染为整页背景层（`position:absolute; inset:0; z-index:-1`）。
+- 属性：`preset` = `solid`（默认）`| gradient | paper | dots | grid | blueprint | glow | image`；
+  `color`（底色）、`accent`（强调色）、`angle`（渐变角度）、`image`（`preset="image"` 的图片 URL 或相对路径）。
+- 不在某页放该元素 = 保留该页原有 CSS 背景。
+- 背景预设为单层 CSS（纯色 / 单层 `linear-gradient` / SVG 瓦片图），可编辑 PPTX 可转换。
+- 同步时把预设解析为元素内联 `style`（保留用户其它内联声明）。
+
+### 5.2 `<ppt-header>` / `<ppt-footer>`
+
+- 页眉（顶部）/ 页脚（底部）文本占位符；属性 `align="left|center|right"`（三分区，默认 left）。
+- 内容支持变量 `{title}`（`<title>` 文本或文件名）与 `{date}`（同步日期 `YYYY-MM-DD`）；同步会替换为实际文本。
+- 样式用标准 CSS（`style` / class）：`font-size`、`color`、`opacity`、`font-family` 等；
+  默认兜底 24px / `#111` / 0.62（按页宽缩放）。
+- 某页不放该元素 = 该页不显示页眉/页脚。
+
+### 5.3 `<ppt-page-number>`
+
+- 页码字段：通常放在 `<ppt-header>` / `<ppt-footer>` 中（继承其位置与样式），也可直接放在 `.slide` 下。
+- 属性：
+  - `format`：显示模板，默认 `{n} / {total}`；变量 `{n}`（别名 `{page}`）、`{total}`（全 deck 计数页数）、
+    `{subtotal}`（当前编号段页数，自最近一次 `start` 重置起算）；支持零填充宽度 `{n:2}` / `{total:2}` / `{subtotal:2}`。
+  - `mode`：`normal`（默认）/ `hold`（显示上一页号、不递增、不计数）/ `skip`（不显示、不计数）。
+  - `start`：本页起把页码重置为该值（开启新编号段；对应 PPTX「起始页码」）。
+- 编号规则：隐藏页（`data-pptx-hidden="1"`）不显示也不计数；**所有可见页默认计数**（即使没有该元素 = 不显示但计数）；
+  显式 `mode="skip"` / `hold` 不计数。元素文本是同步写入的缓存值（如 `02 / 10`），随增删/复制/隐藏页自动更新。
+
+### 5.4 `<ppt-narration>`
+
+- 逐页旁白元素：放在 `.slide` 内（不可见，`display:none`），承载解说词文本（元素内文本）、本页时长、字幕与音频来源，详见第 4 节。
+- 属性：`source`（`tts` 默认 / `record` / `upload`）、`duration`（本页时长 ms）、`audio-duration`（音频时长 ms）、
+  `src`（音频相对路径，录制/附加必填）、`mime`、`recorded`、`subtitle`。
+- 新建页不继承该元素；复制页整页复制元素（多个页共享同一音频文件，清理时按引用保护）；隐藏页不参与播放/导出。
+- 同步时归一化属性顺序与文本转义；`validate` 会警告缺失的音频文件。
+
+### 5.5 同步与导出
+
+- 同步命令（工具包）：`node scripts/ppt-elements.mjs sync deck.ppt.html`；同步会重算页码文本、替换变量、
+  派生背景样式，并在 `<head>` 维护工具生成的 `<style data-ppt-elements="1">` 基础布局样式块（无元素时移除）。
+- aiti-ppt 面板在页面设置应用、页面增删复制隐藏、页保存/整文保存、检测到外部改动时自动同步。
+- 导出 / 发布 / 校验脚本读取时会对临时副本自动同步（不改源文件），输出不会带过期页码。
+- 样式为真实 DOM + 标准 CSS：可编辑 PPTX 中页眉/页脚/页码成为原生文本框，背景转为整页背景形状；PDF/视频/发布站点/直接打开浏览器同样生效。
+
+### 5.6 引用资源目录与重命名
+
+- 每个 `xxxxx.ppt.html` 对应唯一资源目录 `<stem>-<hash8>.ppt.assets/`（`hash8 = sha1(stem)` 前 8 位），
+  存放所有引用文件（背景图 `bg-<sha1_16>.<ext>`、旁白/发布语音等），目录内 `meta.json` 记录源文件名
+  `{"version":1,"source":"xxxxx.ppt.html"}`。
+- 背景图上传：**≤ 64 KB 的小图自动内联为 data URL**（不写文件）；更大的图按内容 hash 命名写入该目录，
+  HTML 中存相对路径（不内联 data URL）。
+- 生成/发布站点时可选「全部内联为 data URL」（`publish.mjs --inline-assets`）：把引用的本地图片/背景/音频等
+  全部内联进 `index.html`，不复制 assets，输出单文件站点。
+- 重命名 deck 时：面板/接口重命名会自动移动资源目录、更新 `meta.json` 并改写 deck 内部引用；
+  外部改名后下次打开该 deck 自动检测迁移。若被引用的目录属于另一个仍存在的 deck（复制场景），
+  只按本 deck 实际引用复制一份到自己的目录，不动原目录。
+
+## 6. 模板与内嵌播放器
 
 开源模板库（<https://aiti.pw/ppt-templates/>）中的 `template*.ppt.html` 在普通浏览器中直接打开即可播放：
 模板 HTML 内嵌一段标记为 `<!-- aiti-ppt-player:start --> … <!-- aiti-ppt-player:end -->` 的自包含播放器块
 （`data-aiti-player="1"`，样式/脚本带 `data-aiti-player-style` / `data-aiti-player-script` 与内容 hash）：
 
-- 直接打开模板：播放器生效，支持中英切换、自动播放、键盘/触摸翻页与全屏。
+- 直接打开模板：播放器生效，支持中英切换、自动播放（读取每页 `<ppt-narration>`：有 `src` 播音频、否则用浏览器朗读文本，支持 `duration`/`audio-duration` 与 `[[pause]]` 断句；无旁白时每页 5 秒）、语音开关（有旁白时显示）、键盘/触摸翻页与全屏。
 - 工具链（validate / preview / export）打开本地 deck 时追加 `?static=1`：播放器休眠，看到纯静态叠放的源稿。
 - **编辑模板时不要修改 `data-aiti-player` 块**；只改 `.slide` 内容与主题 CSS。模板校验器会核对播放器脚本 hash 白名单。
 
 模板通常还带 `data-aiti-template-id` / `data-aiti-template-lang` 属性与 `data-layout` 版式语义；
 每套模板另附 `design.md` / `design.en.md` 设计规范、`preview*.png` 缩略图与 `LICENSE.txt`。
 
-## 6. 工具链与面板行为
+## 7. 工具链与面板行为
 
 工具包：`@aiti-ai/ppt-deck`（源码位于 aiti-ai 的 `skills/ppt-deck/`，另见 npm 包）。
 常用命令（在该目录下执行）：
@@ -225,7 +296,7 @@ node scripts/export.mjs deck.ppt.html --image -o deck-image.pptx # 高保真图�
 node scripts/export-pdf.mjs deck.ppt.html -o deck.pdf           # 带格式 PDF（默认）
 node scripts/export-pdf.mjs deck.ppt.html --image -o deck-image.pdf # 高保真图片 PDF
 node scripts/import.mjs deck.pptx -o deck.ppt.html              # PPTX → HTML
-node scripts/narration.mjs deck.ppt.html --generate --write
+node scripts/narration.mjs deck.ppt.html --json
 node scripts/export.mjs deck.ppt.html -o deck.pptx --template corp.pptx --base-layout "Title Slide"
 node scripts/templates.mjs get blue-professional --lang en --out deck.ppt.html --design-out design.md
 node scripts/publish.mjs deck.ppt.html --out publish-demo --target local
@@ -240,7 +311,7 @@ node scripts/video.mjs deck.ppt.html --out deck.mp4
 - `publish` 生成独立静态站点（`index.html` + `assets/` + `manifest.json`），可用 `--no-voice` 生成静音站。
 - 上传/打开 `.ppt.html` 到 pi-web 的 aiti-ppt 面板：预览/编辑/保存同一文件，外部改动经 `fs.watch` + SSE 自动同步；大 deck 走字节区间懒加载（`/deck/manifest`、`/deck/slides` 等接口），不整文加载。
 
-## 7. 版本与兼容
+## 8. 版本与兼容
 
 | 版本标识 | 当前值 | 含义 |
 |---|---|---|

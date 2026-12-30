@@ -34,7 +34,7 @@ for the pre-converted template library.
   AI authoring note: this is a .ppt.html slide deck (aiti-ppt v1). Each slide is one .slide
   block, fixed 1920x1080 px (or the imported native size), position:relative; overflow:hidden.
   Use fixed-px layout, real text elements and data-pptx-notes="..." for speaker notes.
-  Images: https (CORS) or data: URI. Narration: aiti-ppt-narration JSON block.
+  Images: https (CORS) or data: URI. Narration: per-slide <ppt-narration> elements.
   Keep this note and the byte-0 deck marker; leave the data-aiti-player block untouched.
   Full spec: https://aiti.pw/guide/ppt-html-spec.html
 -->
@@ -174,48 +174,129 @@ Status legend: **safe** = use freely; **caveat** = works with conditions; **bloc
 
 ## 4. Narration
 
-Narration lives in a JSON block at the end of the file and is never rendered into slides:
+Each slide carries its narration in a hidden `<ppt-narration>` element inside the `.slide` (**no** central JSON block); it is never rendered while presenting or publishing:
 
 ```html
-<script type="application/json" id="aiti-ppt-narration">
-{
-  "version": 1,
-  "voice": "zh-CN-XiaoxiaoNeural",
-  "rate": 1,
-  "autoplay": false,
-  "slides": [
-    {
-      "text": "Hello everyone. [[pause 1.5]] Three things today.",
-      "durationMs": 12000,
-      "audio": "deck.ppt.assets/narration-1.mp3",
-      "subtitle": "ASR transcript"
-    }
-  ]
-}
-</script>
+<!-- default TTS source: synthesized from the element text -->
+<ppt-narration source="tts" duration="12000" subtitle="ASR transcript">Hello everyone. [[pause 1.5]] Three things today.</ppt-narration>
+
+<!-- recorded / attached audio (wins over TTS) -->
+<ppt-narration source="record"
+  src="deck-1a2b3c4d.ppt.assets/narration-9a8b7c6d5e4f3a2b.webm"
+  audio-duration="12400" mime="audio/webm" recorded="2026-12-30T08:15:30Z">Hello everyone. [[pause 1.5]] Three things today.</ppt-narration>
 ```
 
-- Break points: `[[pause 1.5]]` (seconds), `[[pause 800ms]]`, bare `[[pause]]` = 1 second.
-- `durationMs`: total on-screen time for that slide (0 = fit to speech end).
-- `audio`: optional recorded audio path (usually under `<name>.ppt.assets/`); `subtitle`: optional subtitle text.
-- `autoplay`: optional top-level boolean that starts a published site in autoplay.
-- The block is never rendered into the slide or the published page body.
+- `source`: `tts` (default, synthesized from the text) | `record` (recorded in the editor) |
+  `upload` (attached local audio); `record`/`upload` win over TTS.
+- `duration`: slide on-screen time in ms (0/absent = fit to speech); `audio-duration`: actual clip
+  length in ms; `mime` / `recorded`: audio metadata; `subtitle`: optional subtitle text.
+- `src`: audio path relative to the deck; recorded/attached clips live in
+  `<stem>-<hash8>.ppt.assets/narration-<sha1_16>.<ext>` (content-addressed, deduplicated). Dynamic
+  TTS omits `src`; the editor can pre-generate/audition TTS (`tts-<hash>.<ext>` cache in the same
+  directory), and publishing materializes TTS clips on the published copy only.
+- Inner text is the narration script; break points: `[[pause 1.5]]` (seconds), `[[pause 800ms]]`,
+  bare `[[pause]]` = 1 second.
+- Restoring TTS keeps text/timing/subtitle and switches `source` back to `tts`; the old clip goes to
+  the system trash (reference-checked so shared clips are never removed).
+- `scripts/ppt-elements.mjs sync` canonicalizes attributes/text and hides the element
+  (`display:none`); it never renders into the slide or published page body.
 
-## 5. Templates and Embedded Player
+
+## 5. Page Elements: Header / Footer / Background / Slide Number / Narration
+
+Following the PPTX placeholder/field model there is **no central config block**: place custom elements
+where they render and configure them through attributes. Typography uses standard CSS so editable PPTX
+export yields native text runs. Decks without these elements are unchanged.
+
+```html
+<section class="slide">
+  <ppt-background preset="paper" color="#FDFAE7" accent="#1E2BFA" angle="135"></ppt-background>
+  <h1>Title</h1>
+  <ppt-header align="left">2026 Launch · {title}</ppt-header>
+  <ppt-footer align="left">Confidential · {date}</ppt-footer>
+  <ppt-footer align="right"><ppt-page-number format="{n:2} / {total:2}"></ppt-page-number></ppt-footer>
+</section>
+```
+
+### 5.1 `<ppt-background>`
+
+- First child of `.slide`; renders a full-bleed background layer (`position:absolute; inset:0; z-index:-1`).
+- Attributes: `preset` = `solid` (default) `| gradient | paper | dots | grid | blueprint | glow | image`;
+  `color`, `accent`, `angle`, `image` (URL or relative path for `preset="image"`).
+- Omit the element on a slide to keep that slide's own CSS background.
+- Presets are single-layer CSS (solid / single `linear-gradient` / SVG tile data URI) so editable PPTX export can convert them.
+- Sync derives inline CSS from the preset (preserving other inline declarations).
+
+### 5.2 `<ppt-header>` / `<ppt-footer>`
+
+- Top / bottom text placeholders; attribute `align="left|center|right"` (three non-overlapping zones, default left).
+- Content supports tokens `{title}` (`<title>` text or file name) and `{date}` (sync date `YYYY-MM-DD`), resolved by sync.
+- Style with standard CSS (`style` / class): `font-size`, `color`, `opacity`, `font-family`, ...; fallback
+  24px / `#111` / 0.62 scaled to the slide width.
+- Absent on a slide = not shown on that slide.
+
+### 5.3 `<ppt-page-number>`
+
+- Slide-number field placed inside `<ppt-header>` / `<ppt-footer>` (inherits position/style) or directly under `.slide`.
+- Attributes:
+  - `format`: display template, default `{n} / {total}`; variables `{n}` (alias `{page}`), `{total}` (all counted
+    slides in the deck), `{subtotal}` (counted slides in the current numbering segment since the last `start` reset);
+    zero-padding width supported as `{n:2}` / `{total:2}` / `{subtotal:2}`.
+  - `mode`: `normal` (default) / `hold` (show the previous number, not counted) / `skip` (hidden, not counted).
+  - `start`: reset the counter to this value at this slide (starts a new numbering segment; PPTX "start numbering at").
+- Numbering rules: hidden slides (`data-pptx-hidden="1"`) are not shown or counted; **every visible slide counts by
+  default** (no element = not displayed but still counted); explicit `mode="skip"` / `hold` do not count. The element
+  text is a cached field value refreshed by sync as slides are added, duplicated, deleted or hidden.
+
+### 5.4 `<ppt-narration>`
+
+- Per-slide narration element: placed inside `.slide` (hidden, `display:none`), holding the script text
+  (inner text), slide duration, subtitle and audio source — see section 4.
+- Attributes: `source` (`tts` default / `record` / `upload`), `duration` (slide ms), `audio-duration`
+  (clip ms), `src` (relative audio path, required for recorded/attached), `mime`, `recorded`, `subtitle`.
+- New slides do not inherit it; duplicating a slide copies the element (shared audio file,
+  reference-safe cleanup); hidden slides are skipped in playback/export.
+- Sync canonicalizes attributes/text; `validate` warns about missing audio files.
+
+### 5.5 Sync and export
+
+- Toolkit command: `node scripts/ppt-elements.mjs sync deck.ppt.html`. Sync refreshes page numbers, replaces tokens,
+  derives background CSS and maintains the generated `<style data-ppt-elements="1">` base layout block in `<head>`
+  (removed when no elements exist).
+- The aiti-ppt panel syncs automatically on page-setup applies, page add/duplicate/delete/hide, slide/full saves and
+  external changes.
+- Export / publish / validate scripts sync a temp copy on read (source untouched), so outputs never carry stale numbers.
+- Real DOM + standard CSS: editable PPTX gets native text boxes for header/footer/page numbers and a full-slide
+  background shape for `<ppt-background>`; PDF, video, published sites and direct browser opening behave the same.
+
+### 5.6 Asset directory and renames
+
+- Each `xxxxx.ppt.html` owns one asset directory `<stem>-<hash8>.ppt.assets/` (`hash8 = first 8 hex of sha1(stem)`)
+  holding all referenced files (background images `bg-<sha1_16>.<ext>`, narration/publish audio, ...) plus a
+  `meta.json` recording the source deck filename (`{"version":1,"source":"xxxxx.ppt.html"}`).
+- Uploaded background images: **small files (≤ 64 KB) are inlined as data URLs** (no file written); larger files
+  are stored hash-named in that directory and the HTML stores relative paths (never inline data URLs).
+- Publishing can inline everything (`publish.mjs --inline-assets`): referenced local images/backgrounds/audio are
+  embedded as data URLs in `index.html` and no assets are copied, producing a single-file site.
+- Renaming a deck moves the directory, updates `meta.json` and rewrites internal references (panel/API rename or
+  automatic migration on next open after an external rename). If the referenced directory belongs to another deck that
+  still exists (copy scenario), only the files this deck references are copied into its own directory.
+
+## 6. Templates and Embedded Player
 
 Templates in the open-source catalog (<https://aiti.pw/ppt-templates/>) play directly when their
 `template*.ppt.html` is opened in a normal browser: the HTML embeds a self-contained player block
 marked `<!-- aiti-ppt-player:start --> … <!-- aiti-ppt-player:end -->` (`data-aiti-player="1"`,
 style/script tagged `data-aiti-player-style` / `data-aiti-player-script` with a content hash):
 
-- Open directly: the player activates with zh/en switching, autoplay, keyboard/touch navigation and fullscreen.
+- Open directly: the player activates with zh/en switching, autoplay (reads each slide's `<ppt-narration>`: plays `src` audio or browser speech for the text, honors `duration`/`audio-duration` and `[[pause]]` markers; 5s default dwell without narration), a voice toggle when narration exists, keyboard/touch navigation and fullscreen.
 - Toolchain (validate / preview / export) opens local decks with `?static=1`: the player is dormant and slides show as plain stacked source.
 - **Do not modify the `data-aiti-player` block when editing templates**; only edit `.slide` content and theme CSS. The template validator checks the player script hash against its trust list.
 
 Templates also carry `data-aiti-template-id` / `data-aiti-template-lang` attributes and `data-layout` semantics;
 each template ships `design.md` / `design.en.md`, `preview*.png` thumbnails and `LICENSE.txt`.
 
-## 6. Tooling and Panel Behavior
+## 7. Tooling and Panel Behavior
 
 Toolkit: `@aiti-ai/ppt-deck` (source under `skills/ppt-deck/` in aiti-ai; also on npm).
 Common commands (run from that directory):
@@ -228,7 +309,7 @@ node scripts/export.mjs deck.ppt.html --image -o deck-image.pptx # high-fidelity
 node scripts/export-pdf.mjs deck.ppt.html -o deck.pdf            # formatted PDF (default)
 node scripts/export-pdf.mjs deck.ppt.html --image -o deck-image.pdf # high-fidelity image PDF
 node scripts/import.mjs deck.pptx -o deck.ppt.html               # PPTX → HTML
-node scripts/narration.mjs deck.ppt.html --generate --write
+node scripts/narration.mjs deck.ppt.html --json
 node scripts/export.mjs deck.ppt.html -o deck.pptx --template corp.pptx --base-layout "Title Slide"
 node scripts/templates.mjs get blue-professional --lang en --out deck.ppt.html --design-out design.md
 node scripts/publish.mjs deck.ppt.html --out publish-demo --target local
@@ -243,7 +324,7 @@ node scripts/video.mjs deck.ppt.html --out deck.mp4
 - `publish` builds a standalone static site (`index.html` + `assets/` + `manifest.json`); `--no-voice` builds a silent site.
 - Opening/uploading a `.ppt.html` in the pi-web aiti-ppt panel previews/edits/saves the same file, follows external edits over `fs.watch` + SSE, and lazy-loads large decks via byte ranges (`/deck/manifest`, `/deck/slides`, …) without loading the whole file.
 
-## 7. Versioning and Compatibility
+## 8. Versioning and Compatibility
 
 | Version token | Current | Meaning |
 |---|---|---|
