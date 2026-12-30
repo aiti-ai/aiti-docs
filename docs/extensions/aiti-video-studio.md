@@ -64,7 +64,7 @@ agent 改完 `scene.json`，面板通过场景监听自动平滑跟随。详见 
 首次使用需要：
 
 - `ffmpeg` / `ffprobe`：优先使用系统 PATH；缺少时可走扩展内的便携下载（Linux/Windows）。
-- Chromium：Playwright 浏览器（桌面录制可选）。
+- Chromium：Playwright 浏览器（桌面录制可选）。浏览器来源按「显式 job 指定 → 会话浏览器设置（`AITI_BROWSER` / `AITI_BROWSER_EXECUTABLE`，即 [aiti-ui-env](aiti-ui-env.md) 的会话环境选择器 → Browser，可选系统 Edge/Chrome、Playwright Chromium/Firefox 或自定义浏览器）→ Playwright 默认」解析；headed/headless 跟随 `AITI_BROWSER_HEADLESS`（会话环境选择器 → Browser window，默认无头）。
 - TTS：`edge-tts`、本地 OpenAI-compatible 服务，或 OpenSSL/厂商 key。
 
 ## 系统音频（应用声音 / 系统声音）

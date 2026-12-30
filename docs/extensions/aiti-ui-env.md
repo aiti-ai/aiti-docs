@@ -61,6 +61,33 @@ ext:
 - **API**：`/api/extensions/aiti-ui-env/{status|set-mode|resolve|run|headless|vnc|vnc-session|vnc-password|vnc-clipboard|rdp|rdp-session|install-status}`
 - **面板**：toolbar 🖥️ → 4 模式单选 + 双环境卡（探测结果）+ VNC 链接 + 🔑 密码 + 安装状态
 
+## 浏览器自定义（会话环境选择器）
+
+composer 输入框旁的显示器图标是「会话环境」选择器，分三段：
+
+- **显示**：跟随默认 / 系统桌面 / 各虚拟屏（`+ 新建虚拟屏`）——上文 4 态裁决的会话级覆盖；
+- **Browser**：跟随默认 / Auto（系统 Edge/Chrome 优先）/ Microsoft Edge / Google Chrome / Chromium（Playwright）/ Firefox（Playwright）/ 已添加的自定义浏览器；底部 `⚙ Custom / download browsers…` 打开「浏览器设置与下载」对话框；
+- **Browser window**：跟随全局 / Show window（Headed，弹出可见窗口，调试用）/ Run in background（Headless，后台运行）。
+
+「浏览器设置与下载」对话框：全局默认浏览器单选、Playwright Chromium/Firefox 一键下载与安装状态
+（含版本兼容校验：Chromium 有最低版本线、Firefox 需补丁版，系统 Firefox 不兼容）、自定义浏览器
+（自动探测路径/版本，或手填路径 + family）、全局「显示浏览器窗口（调试用 / headed）」开关。
+
+**生效语义**
+
+| 场景 | 行为 |
+|---|---|
+| 新会话 | 选择器里改的是暂存值（tooltip 显示「待应用」），随会话创建请求生效 |
+| 已有会话 | 立即写入会话级覆盖，对之后启动的 bash / MCP / 录制 / 导出子进程生效；已打开的浏览器不迁移 |
+| 子进程/分离（survives restarts）会话 | 环境在进程启动时固定——保存后弹「停止进程以应用新环境？」确认框，一键走 agent badge 同款进程级停止（`DELETE /api/sessions/:id/hosting`）；下次使用以新环境重启，运行中的回合会被放弃 |
+
+注入子进程的环境变量：`AITI_BROWSER` / `AITI_BROWSER_EXECUTABLE`（浏览器选择）、
+`PLAYWRIGHT_MCP_BROWSER` / `PLAYWRIGHT_MCP_EXECUTABLE_PATH`（Playwright MCP）、
+`AITI_BROWSER_HEADLESS`（1/0）与 `PLAYWRIGHT_MCP_HEADLESS`（true/false）（headed/headless）。
+
+API：`GET/PUT /api/browser-settings`（全局默认 + 自定义清单 + 全局 headed）、
+`GET/PUT /api/sessions/:id/browser`（会话级 browser + headed）。
+
 ## 虚拟屏栈（Linux）
 
 ```

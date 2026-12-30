@@ -381,7 +381,7 @@ AI 或人改坏配置、改坏扩展时有 diff 可看、有锅可回、一键�
 终端里照常跑 pi TUI，敲一个 `/web` 即把同一会话实时开在浏览器里，双向 IO（prompt / steer / follow-up / abort / 切模型）、排队消息回显、图片附件透传——终端与网页随时交接。
 
 #### 无头服务器图形环境（`aiti-ui-env`）
-给没有显示器的服务器分配虚拟桌面：4 态模式裁决新启动 MCP / 应用的显示环境，Xvfb + openbox + AT-SPI 虚拟屏，VNC-on-web 与 RDP-on-web，Linux / Windows / macOS 三平台服务化；VNC 密码由 VNC server 自己认证，桥只透传。
+给没有显示器的服务器分配虚拟桌面：4 态模式裁决新启动 MCP / 应用的显示环境，Xvfb + openbox + AT-SPI 虚拟屏，VNC-on-web 与 RDP-on-web，Linux / Windows / macOS 三平台服务化；VNC 密码由 VNC server 自己认证，桥只透传。composer 的「会话环境」选择器还能按会话选浏览器（系统 Edge/Chrome、Playwright Chromium/Firefox、自定义）与 Headed/Headless 显示窗口；子进程会话的环境在进程启动时固定，改完选择器会直接询问是否停止进程以重启生效。
 
 #### 远程调试注入（`aiti-debug-inject`）
 把另一个工作台实例的调试器注入本实例页面，方便开发者远程排查线上问题；服务地址是扩展管理里的文本 feature，默认关闭、按需开启。
