@@ -28,7 +28,7 @@ tags: [guide, ppt, ppt-html, spec, aiti-ppt]
 ```html
 <!-- aiti-ppt-deck:1 -->
 <!DOCTYPE html>
-<!-- aiti-ppt-deck-ai:1
+<!-- aiti-ppt-deck-ai:2
   AI authoring note: this is a .ppt.html slide deck (aiti-ppt v1). Each slide is one .slide
   block, fixed 1920x1080 px (or the imported native size), position:relative; overflow:hidden.
   Use fixed-px layout, real text elements and data-pptx-notes="..." for speaker notes.
@@ -39,7 +39,7 @@ tags: [guide, ppt, ppt-html, spec, aiti-ppt]
 <html lang="zh-CN">
 ```
 
-  - 注释版本号为 `aiti-ppt-deck-ai:1`；规范更新时递增版本，写入工具会原地替换旧注释而不是叠加。
+  - 注释版本号为 `aiti-ppt-deck-ai:2`；规范更新时递增版本，写入工具会原地替换旧注释而不是叠加。
   - 注释内容只是摘要与链接，不参与渲染/导出；AI 改稿时应保留它和第 1 行标记。
   - 没有 `<!DOCTYPE html>` 的历史文件，写入工具会把注释放在标记之后作为兜底。
 
@@ -48,7 +48,7 @@ tags: [guide, ppt, ppt-html, spec, aiti-ppt]
 ```html
 <!-- aiti-ppt-deck:1 -->
 <!DOCTYPE html>
-<!-- aiti-ppt-deck-ai:1 ... -->
+<!-- aiti-ppt-deck-ai:2 ... -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
@@ -227,7 +227,7 @@ tags: [guide, ppt, ppt-html, spec, aiti-ppt]
 - 页眉（顶部）/ 页脚（底部）文本占位符；属性 `align="left|center|right"`（三分区，默认 left）。
 - 内容支持变量 `{title}`（`<title>` 文本或文件名）与 `{date}`（同步日期 `YYYY-MM-DD`）；同步会替换为实际文本。
 - 样式用标准 CSS（`style` / class）：`font-size`、`color`、`opacity`、`font-family` 等；
-  默认兜底 24px / `#111` / 0.62（按页宽缩放）。
+  默认兜底 24px / 继承幻灯片文字色（`color: inherit`）/ 0.62（按页宽缩放）；深色封面自动显示浅色文字。
 - 某页不放该元素 = 该页不显示页眉/页脚。
 
 ### 5.3 `<ppt-page-number>`
@@ -316,7 +316,7 @@ node scripts/video.mjs deck.ppt.html --out deck.mp4
 | 版本标识 | 当前值 | 含义 |
 |---|---|---|
 | `<!-- aiti-ppt-deck:1 -->` | 1 | deck 文件类型标记（byte 0） |
-| `<!-- aiti-ppt-deck-ai:1 ... -->` | 1 | AI 作者注释；内容/链接更新时递增 |
+| `<!-- aiti-ppt-deck-ai:2 ... -->` | 2 | AI 作者注释；内容/链接更新时递增 |
 | 规范页面 | 本文 | `https://aiti.pw/guide/ppt-html-spec.html`（中文）/ `https://aiti.pw/en/guide/ppt-html-spec.html`（English） |
 
 - 没有 deck 标记的旧文件仍兼容（按 `*.ppt.html` 文件名识别）；写入/保存工具会补上标记与最新 AI 注释。

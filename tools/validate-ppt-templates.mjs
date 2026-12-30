@@ -99,9 +99,9 @@ function checkHtmlVariant(id, label, file, expectLang) {
   if (st.size < 2000) { err(`${id}: ${label} too small (${st.size} bytes)`); return; }
   const fullHtml = readFileSync(file, "utf8");
   if (!fullHtml.startsWith("<!-- aiti-ppt-deck:1 -->")) err(`${id}: ${label} must start with the aiti-ppt-deck:1 byte-0 marker`);
-  const hintMatch = /<!-- aiti-ppt-deck-ai:1\b[\s\S]*?-->/.exec(fullHtml);
+  const hintMatch = /<!-- aiti-ppt-deck-ai:\d+\b[\s\S]*?-->/.exec(fullHtml);
   if (!hintMatch) {
-    err(`${id}: ${label} missing the AI authoring note (<!-- aiti-ppt-deck-ai:1 ... -->)`);
+    err(`${id}: ${label} missing the AI authoring note (<!-- aiti-ppt-deck-ai:N ... -->)`);
   } else {
     if (!hintMatch[0].includes("https://aiti.pw/guide/ppt-html-spec.html")) err(`${id}: ${label} AI hint missing the full spec link`);
     const doctypeAt = fullHtml.search(/<!doctype\s+html/i);

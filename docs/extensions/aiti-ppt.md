@@ -54,7 +54,7 @@ ext:
 - **deck 库**：按工作区保存的演示库。
 - **视频导出**：deck → 演示视频，走 [aiti-video-studio](aiti-video-studio.md)（装了才有）。
 - **静态发布**：deck 发布为静态站点（GitHub Pages / EdgeOne）。
-- **文件格式**：`.ppt.html` 开头带 byte-0 deck 标记与给 AI 的版本化格式注释（`<!-- aiti-ppt-deck-ai:1 ... -->`），指向完整规范 [.ppt.html 演示格式规范](/guide/ppt-html-spec.md)。
+- **文件格式**：`.ppt.html` 开头带 byte-0 deck 标记与给 AI 的版本化格式注释（`<!-- aiti-ppt-deck-ai:2 ... -->`），指向完整规范 [.ppt.html 演示格式规范](/guide/ppt-html-spec.md)。
 
 ## 工具包依赖与查找顺序
 

@@ -30,7 +30,7 @@ for the pre-converted template library.
 ```html
 <!-- aiti-ppt-deck:1 -->
 <!DOCTYPE html>
-<!-- aiti-ppt-deck-ai:1
+<!-- aiti-ppt-deck-ai:2
   AI authoring note: this is a .ppt.html slide deck (aiti-ppt v1). Each slide is one .slide
   block, fixed 1920x1080 px (or the imported native size), position:relative; overflow:hidden.
   Use fixed-px layout, real text elements and data-pptx-notes="..." for speaker notes.
@@ -41,7 +41,7 @@ for the pre-converted template library.
 <html lang="en">
 ```
 
-  - The comment is versioned `aiti-ppt-deck-ai:1`; when this spec changes the version is bumped and writers replace the old note in place (never stack duplicates).
+  - The comment is versioned `aiti-ppt-deck-ai:2`; when this spec changes the version is bumped and writers replace the old note in place (never stack duplicates).
   - The note is a summary + link only and never renders or exports; AI edits should keep it and the line-1 marker intact.
   - For legacy files without `<!DOCTYPE html>`, writers fall back to placing the note after the marker.
 
@@ -50,7 +50,7 @@ for the pre-converted template library.
 ```html
 <!-- aiti-ppt-deck:1 -->
 <!DOCTYPE html>
-<!-- aiti-ppt-deck-ai:1 ... -->
+<!-- aiti-ppt-deck-ai:2 ... -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -232,7 +232,7 @@ export yields native text runs. Decks without these elements are unchanged.
 - Top / bottom text placeholders; attribute `align="left|center|right"` (three non-overlapping zones, default left).
 - Content supports tokens `{title}` (`<title>` text or file name) and `{date}` (sync date `YYYY-MM-DD`), resolved by sync.
 - Style with standard CSS (`style` / class): `font-size`, `color`, `opacity`, `font-family`, ...; fallback
-  24px / `#111` / 0.62 scaled to the slide width.
+  24px / inherit the slide text color (`color: inherit`) / 0.62 scaled to the slide width (legible on dark covers).
 - Absent on a slide = not shown on that slide.
 
 ### 5.3 `<ppt-page-number>`
@@ -329,7 +329,7 @@ node scripts/video.mjs deck.ppt.html --out deck.mp4
 | Version token | Current | Meaning |
 |---|---|---|
 | `<!-- aiti-ppt-deck:1 -->` | 1 | Deck file-type marker (byte 0) |
-| `<!-- aiti-ppt-deck-ai:1 ... -->` | 1 | AI authoring note; increment when its content/link changes |
+| `<!-- aiti-ppt-deck-ai:2 ... -->` | 2 | AI authoring note; increment when its content/link changes |
 | Spec page | this page | `https://aiti.pw/guide/ppt-html-spec.html` (Chinese) / `https://aiti.pw/en/guide/ppt-html-spec.html` (English) |
 
 - Legacy files without the deck marker remain valid (recognized by `*.ppt.html` file name); writers add the marker and latest AI note on save/import.

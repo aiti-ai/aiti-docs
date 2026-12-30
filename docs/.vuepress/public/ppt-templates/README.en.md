@@ -40,7 +40,7 @@ ppt-templates/
 
 - 10 standard layouts: `cover / agenda / section / bullets / cards / compare / metrics / table / timeline / closing`;
   each slide carries `data-layout` and `data-pptx-notes`.
-- Template HTML headers follow the [.ppt.html Deck Format Specification](https://aiti.pw/guide/ppt-html-spec.html): the first line is the byte-0 marker `<!-- aiti-ppt-deck:1 -->`, and a versioned AI authoring note `<!-- aiti-ppt-deck-ai:1 ... -->` follows `<!DOCTYPE html>` (keep both intact).
+- Template HTML headers follow the [.ppt.html Deck Format Specification](https://aiti.pw/guide/ppt-html-spec.html): the first line is the byte-0 marker `<!-- aiti-ppt-deck:1 -->`, and a versioned AI authoring note `<!-- aiti-ppt-deck-ai:2 ... -->` follows `<!DOCTYPE html>` (keep both intact).
 - Every `.slide` is fixed `1920×1080`, `position: relative; overflow: hidden;` and uses px only;
   no `vw/vh`, `transform` animation, `backdrop-filter`, `clip-path`, `mix-blend-mode`,
   `conic-gradient`, inset shadows or `position: fixed/sticky`.

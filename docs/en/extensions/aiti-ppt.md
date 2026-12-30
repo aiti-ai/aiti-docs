@@ -36,7 +36,7 @@ never blocking the host event loop.
 - **Deck library**: per-workspace presentation library.
 - **Video export**: deck → demo video through [aiti-video-studio](/en/extensions/aiti-video-studio.html) (when installed).
 - **Static publishing**: publish a deck as a static site (GitHub Pages / EdgeOne).
-- **File format**: `.ppt.html` starts with the byte-0 deck marker and a versioned AI authoring note (`<!-- aiti-ppt-deck-ai:1 ... -->`) linking to the full [.ppt.html Deck Format Specification](/en/guide/ppt-html-spec.md).
+- **File format**: `.ppt.html` starts with the byte-0 deck marker and a versioned AI authoring note (`<!-- aiti-ppt-deck-ai:2 ... -->`) linking to the full [.ppt.html Deck Format Specification](/en/guide/ppt-html-spec.md).
 
 ## Toolkit dependency and lookup order
 
