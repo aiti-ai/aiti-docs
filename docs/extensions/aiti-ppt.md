@@ -39,7 +39,7 @@ ext:
 ## 能力
 
 - **预览与放映**：deck 逐片预览；全屏演示支持键盘/滚轮翻页、演讲者备注、自动播放。
-- **页面设置（自定义元素）**：页眉/页脚（`<ppt-header>` / `<ppt-footer>`）、背景样式（`<ppt-background>`）、页码（`<ppt-page-number>`，支持 `mode=hold/skip`、`start`、`{n}`/`{total}`/`{subtotal}` 与零填充）属性即配置，样式用标准 CSS；面板可应用到全部/仅补缺失/仅当前页，编辑时自动同步页码；背景图上传存 `<stem>-<hash8>.ppt.assets/`（hash 命名 + `meta.json`，重命名自动迁移引用）。
+- **页面设置（自定义元素）**：页眉/页脚（`<ppt-header>` / `<ppt-footer>`）、背景样式（`<ppt-background>`）、页码（`<ppt-page-number>`，支持 `mode=hold/skip`、`start`、`{n}`/`{total}`/`{subtotal}` 与零填充）属性即配置，样式用标准 CSS；面板可应用到全部/仅补缺失/仅当前页，编辑时自动同步页码；背景图上传存 `<stem>-<hash8>.ppt.assets/`（hash 命名 + `meta.json`，重命名自动迁移引用）。这些约定对 AI 不是限制：AI 完全也可以按照自己的需求重新组织这些信息（例如内联元素、统一 CSS 或自定义结构），只要最终渲染与导出结果正确即可。
 - **导出 PPTX（两种模式）**
   - `editable`（默认）：dom-to-pptx 转出**原生**文本框/形状/表格，PPT 里可直接改；
   - `image`：逐片截图合成，版式 1:1 高保真。

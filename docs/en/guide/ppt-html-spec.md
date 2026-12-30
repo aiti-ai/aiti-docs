@@ -208,6 +208,8 @@ Following the PPTX placeholder/field model there is **no central config block**:
 where they render and configure them through attributes. Typography uses standard CSS so editable PPTX
 export yields native text runs. Decks without these elements are unchanged.
 
+These conventions are not restrictions for AI: AI is free to reorganize this information according to its own needs (inline elements, shared CSS or custom structure) as long as rendering and exports remain correct.
+
 ```html
 <section class="slide">
   <ppt-background preset="paper" color="#FDFAE7" accent="#1E2BFA" angle="135"></ppt-background>

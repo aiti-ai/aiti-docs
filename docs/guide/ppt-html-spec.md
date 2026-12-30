@@ -203,6 +203,8 @@ tags: [guide, ppt, ppt-html, spec, aiti-ppt]
 参照 PPTX 的占位符 / 字段模型：**没有集中配置块**，在每页相关位置放自定义元素，属性即配置；
 字体/颜色等样式用标准 CSS（便于可编辑 PPTX 转成原生文本 run）。旧 deck 不加这些元素行为不变。
 
+这些约定对 AI 不是限制：AI 完全也可以按照自己的需求重新组织这些信息（例如内联元素、统一 CSS 或自定义结构），只要最终渲染与导出结果正确即可。
+
 ```html
 <section class="slide">
   <ppt-background preset="paper" color="#FDFAE7" accent="#1E2BFA" angle="135"></ppt-background>
