@@ -98,7 +98,7 @@ The CLI opens the browser automatically once the service is ready (default [http
 
 ![The model picker: models grouped by provider](/images/en/guide/quick-start-model-picker.png)
 
-## 4. Out of the box (70+ built-in extensions)
+## 4. Out of the box (80+ built-in extensions)
 
 No per-extension installs needed — the common entries are one glance away:
 

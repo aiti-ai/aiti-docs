@@ -17,7 +17,7 @@ const blockGitPlugin = { name: "@vuepress/plugin-git" };
 export default defineUserConfig({
   base: '/',
   title: 'aiti',
-  description: '自托管 AI 开发工作台（基于 pi-web 增强）——多 agent 同堂 · 60+ 内置扩展 · aiti-agent / aiti-devtools / aiti-bridge',
+  description: '自托管 AI 开发工作台（基于 pi-web 增强）——多 agent 同堂 · 80+ 内置扩展 · aiti-agent / aiti-devtools / aiti-bridge',
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#7c3aed' }],
@@ -103,13 +103,13 @@ export default defineUserConfig({
     '/': {
       lang: 'zh-CN',
       title: 'aiti',
-      description: '自托管 AI 开发工作台（基于 pi-web 增强）——多 agent 同堂 · 60+ 内置扩展 · 模型多 key 轮转 · 终端/VNC/RDP · IM 遥控 · 页面调试注入',
+      description: '自托管 AI 开发工作台（基于 pi-web 增强）——多 agent 同堂 · 80+ 内置扩展 · 模型多 key 轮转 · 终端/VNC/RDP · IM 遥控 · 页面调试注入',
     },
     // 英文镜像（docs/en/）
     '/en/': {
       lang: 'en-US',
       title: 'aiti',
-      description: 'Self-hosted AI dev workbench enhanced from pi-web — all agents in one panel, 60+ built-in extensions, multi-key model rotation, terminal/VNC/RDP, remote-control AI from IM, page-debug injection',
+      description: 'Self-hosted AI dev workbench enhanced from pi-web — all agents in one panel, 80+ built-in extensions, multi-key model rotation, terminal/VNC/RDP, remote-control AI from IM, page-debug injection',
     },
   },
 });

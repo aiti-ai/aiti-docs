@@ -151,7 +151,7 @@ Other forms' extension surfaces are real too; the difference is how far they rea
 | Git review / change lineage | ✅ Diff review + write gate + change-trace repo | ✅ Diff and staging; AI review via plugins | ⚠️ git commands | ❌ | ⚠️ Diff by implementation |
 | Page injection debugging | ✅ aiti-devtools: pick an element, AI operates the page back | ⚠️ Install this project's VS Code extension | ⚠️ Via the MCP bridge | ⚠️ Via the MCP bridge | ⚠️ Via the MCP bridge |
 | Subagents / scheduled tasks | ✅ Fleet panel + resident scheduler | ⚠️ Partial (custom agents / multi-agent windows) | ✅ Subagents / hooks | ⚠️ Via MCP | ⚠️ Implementation-dependent |
-| Extension mechanism | ✅ 60+ bundled extensions + `ctx.services` contracts | ✅ Marketplace + MCP + ACP | ✅ Plugins / skills / hooks / MCP | ⚠️ MCP extensions / connectors | ⚠️ Implementation-dependent |
+| Extension mechanism | ✅ 80+ bundled extensions + `ctx.services` contracts | ✅ Marketplace + MCP + ACP | ✅ Plugins / skills / hooks / MCP | ⚠️ MCP extensions / connectors | ⚠️ Implementation-dependent |
 
 **Takeaway**: the toolchain difference is **breadth versus depth**. IDEs go deeper on editing, debugging and refactoring; the breadth here is the range of things the agent can act on: containers, virtual desktops, tunnels, Office, IM, device pairing — none of which is an IDE's job. Page injection is not exclusive either: any MCP host can use aiti-bridge; here it is simply a built-in panel. The two ⚠️ items (LSP / general debugger) can be partly covered by an MCP server or an extension, but the full IDE experience is still better in an IDE.
 

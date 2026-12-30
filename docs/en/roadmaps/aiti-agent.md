@@ -25,7 +25,7 @@ tags: [roadmap, aiti-agent]
 ## Five Capability Layers (Current State)
 
 ```
-UI layer: unified interface for sessions/services/terminal/desktop/debugging   ← ✅ (60+ extension ecosystem)
+UI layer: unified interface for sessions/services/terminal/desktop/debugging   ← ✅ (80+ extension ecosystem)
 Debug visualization layer: CDP(Chrome) · VNC(desktop) · PTY(terminal)          ← ✅ core (MCP channels + aiti-cmd)
 Exposure layer: service-tunnels (HTTP vhost + TCP tunnel + TOTP)               ← ✅ (standalone open-source repo)
 Execution layer: multi-agent backends (pi + 12 CLIs + ACP) + real workspace/Docker ← ✅
