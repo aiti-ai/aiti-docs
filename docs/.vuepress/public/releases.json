@@ -1,15 +1,45 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-28T03:56:50.520Z",
+  "generatedAt": "2026-12-31T06:44:39.987Z",
   "channels": {
     "stable": {
       "tag": "v0.26.1-aiti.1",
       "version": "0.26.1-aiti.1"
     },
-    "next": null
+    "next": {
+      "tag": "v0.26.1-aiti.3",
+      "version": "0.26.1-aiti.3"
+    }
   },
-  "count": 26,
+  "count": 27,
   "releases": [
+    {
+      "tag": "v0.26.1-aiti.3",
+      "version": "0.26.1-aiti.3",
+      "url": "https://github.com/aiti-ai/aiti-ai/releases/tag/v0.26.1-aiti.3",
+      "compareUrl": null,
+      "highlights": [
+        "**MCP 深度适配 pi-mcp-adapter 与推荐目录**：Settings › MCP 新增推荐 MCP 目录（Playwright 等，打开时按需下载并缓存、可切换安装源/镜像）；自动识别外部 pi-mcp-adapter 适配器，支持后端切换、适配器配置文件编辑（directTools、超时、环境变量、OAuth 等字段）、Doctor 诊断与只读探测；启用推荐项时同步写入 pi-mcp-adapter 配置；chrome-devtools-mcp 的会话浏览器选择翻译为 `--executablePath`/`--headless` 启动参数",
+        "**aiti-ppt 全面升级**：舞台优先工作区与双通道导入/导出；新增基于 GrapesJS 的可视化 Web 编辑器（页面新增/复制/删除/隐藏、双向文件同步、三路历史预览/恢复与冲突合并助手、AI 修改即时生效）；页元素（背景/页眉/页脚/页码）与逐页旁白（TTS / 录制 / 上传 / 清空 / 导出、字幕）；模板目录与新建演示流程（仅模板 / 仅 AI / 模板+AI）；播放器库（内置与自定义主题；站内放映与发布站点可选播放器、语速、语音开关）；PDF 导出（排版/图片两种模式）；全屏横竖屏切换与舞台最大化居中；AI 输入框对齐聊天 composer（附件、图片、输入建议）并优化移动端",
+        "**浏览器环境与 headed/headless**：全局与会话级浏览器选择（探测已安装浏览器、校验版本要求、Chromium/Firefox 一键下载），外部 agent 会话同样注入会话级浏览器环境并支持 MCP Firefox 配对；headed/headless 调试开关覆盖新会话、面板任务与 ppt-deck 启动；会话环境选择器新增显示/后台窗口选项，子进程会话在环境变更后可选择停止旧进程以便下次以新环境启动",
+        "**合并上游 pi-web（v0.26.1 → up/main 58fe5bb159，124 个提交）**：模型选择器供应商折叠（含自定义供应商）、Models 设置默认展开并保留折叠状态、用量配额重置时间；失败回复 Retry 按钮、离线重连提示、停止键二次确认停止；对话搜索键盘导航、Markdown `~/` 链接与图片解析、长对话分块渲染与增量会话列表等大量性能与稳定性改进；桌面端 EasyTier 增加默认节点并支持 QUIC；新增法语界面",
+        "**界面与扩展体验**：侧栏 dock 分组停靠与吸附缩放；aiti-folder 资源管理器式键盘导航；aiti-app-center 二维网格键盘导航与打开即聚焦搜索；对话框统一键盘导航与堆叠 Escape；git-review 版本选择器显示提交车道图；service-tunnels 支持 HTTPS 上游与 vhost 代理，assistant 卡片可停靠右栏；updater 与 service-tunnels 的升级助手合并为单一启动卡；pi-web-desktop / PWA 支持直接打开本地 `*.ppt.html` 与 `scene.json`；provider-usage 改显示剩余配额份额；web cards 与插件流恢复等修复",
+        "**性能与稳定性**：低频扩展客户端懒加载与首屏 JS 裁剪、event-bus 状态摘要推送（移除心跳轮询）、会话/文件/聊天长列表渲染优化与事件流瘦身；ai-schedule 自管理 token 有效期提升至 4 小时，写入次数与任务记忆上限提升"
+      ],
+      "sections": [],
+      "substantive": true,
+      "en": {
+        "highlights": [
+          "**Deep pi-mcp-adapter support and a recommended MCP catalog**: Settings › MCP adds a recommended MCP catalog (Playwright first, downloaded and cached on demand, with selectable install source/mirror); external pi-mcp-adapter configurations are recognized, with backend switching, an adapter config file editor (directTools, timeouts, env vars, OAuth and more), Doctor diagnostics and read-only probe; enabling a recommended server also writes it into the pi-mcp-adapter config; chrome-devtools-mcp session browser choices are translated into `--executablePath` / `--headless` launch arguments",
+          "**aiti-ppt upgrades across the board**: stage-first workspace and dual-channel import/export; a visual web editor built on GrapesJS (add/duplicate/delete/hide pages, bidirectional file sync, three-way history preview/restore, conflict-merge assistant, instant AI edits); deck elements (background, header, footer, page number) and per-slide narration (TTS, recording, upload, clear, export, subtitles); a template catalog and a new-deck flow (template / AI / template+AI); a player library (presets and custom themes; selectable player, speed and voice for in-app presentation and published sites); PDF export (formatted or image mode); a fullscreen landscape/portrait toggle with a centered, maximized stage; the AI composer now matches the chat composer (attachments, images, input suggestions) with compact mobile controls",
+          "**Browser environments and headed/headless**: global and per-session browser selection (detect installed browsers, validate version requirements, one-click Chromium/Firefox download), per-session browser env for external agent sessions with MCP Firefox pairing; the headed/headless debug toggle covers new sessions, panel jobs and ppt-deck launches; the session env picker offers headed/headless window choices and subprocess sessions can stop the old process after an env change so the next run picks it up",
+          "**Upstream pi-web merged (v0.26.1 → up/main 58fe5bb159, 124 commits)**: provider folding in the model selector (including custom providers), Models settings open unfolded and keep what is folded, counted-quota reset times; Retry on failed replies, an offline reconnect notice, second-press stop; keyboard navigation for conversation search, `~/` link and image resolution in Markdown, chunked long-transcript rendering and incremental session lists, plus many more performance and reliability fixes; more default EasyTier nodes and QUIC in the desktop app; a new French locale",
+          "**UI and extension experience**: group-scoped sidebar dock panes with snap resize; Explorer-style keyboard navigation in aiti-folder; 2D grid keyboard navigation and search-on-open in aiti-app-center; unified dialog keyboard navigation and stacked Escape; a commit lane graph in the git-review version picker; service-tunnels HTTPS upstreams on the vhost proxy path and a dockable assistant card; the updater and service-tunnels upgrade assistant merge into one launch card; pi-web-desktop and PWA open local `*.ppt.html` and `scene.json` files directly; provider-usage shows remaining quota shares instead of used percentages; web-card and plugin stream recovery fixes",
+          "**Performance and stability**: lazy-loaded low-frequency extension clients and trimmed first-load JS, event-bus status summaries instead of heartbeat polling, faster long session/file/chat rendering and slimmer event streams; ai-schedule raises its self-manage token TTL to 4 hours along with its write and memory limits"
+        ],
+        "sections": []
+      }
+    },
     {
       "tag": "v0.26.1-aiti.1",
       "version": "0.26.1-aiti.1",
