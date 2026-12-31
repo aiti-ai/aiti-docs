@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "items": [
     {
       "id": "playwright",
@@ -23,7 +23,8 @@
       "server": {
         "command": "npx",
         "args": ["-y", "@playwright/mcp@0.0.88"]
-      }
+      },
+      "adapter": { "directTools": "search" }
     },
     {
       "id": "chrome-devtools",
@@ -46,7 +47,8 @@
       "server": {
         "command": "npx",
         "args": ["-y", "chrome-devtools-mcp@1.17.0"]
-      }
+      },
+      "adapter": { "directTools": "search" }
     },
     {
       "id": "github",
