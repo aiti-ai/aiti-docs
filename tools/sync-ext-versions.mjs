@@ -251,7 +251,7 @@ function probeNpm(name) {
   if (!probeCache.has(name)) {
     probeCache.set(name, (async () => {
       try {
-        const res = await fetch(`https://registry.npmjs.org/${name.replace("/", "%2f")}`, {
+        const res = await fetch(`https://registry.npmjs.org/${name.replaceAll("/", "%2f")}`, {
           headers: { accept: "application/vnd.npm.install-v1+json" },
           signal: AbortSignal.timeout(10_000),
         });

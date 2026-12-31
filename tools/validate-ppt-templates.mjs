@@ -46,6 +46,34 @@ for (const h of EXPLICIT_TRUST_HASHES) {
 
 const ALLOWED_LICENSES = new Set(["MIT", "Apache-2.0", "CC0-1.0", "CC-BY-4.0"]);
 const ID_RE = /^[a-z0-9][a-z0-9-]{1,48}$/;
+
+const PLAYER_START = "<!-- aiti-ppt-player:start -->";
+const PLAYER_END = "<!-- aiti-ppt-player:end -->";
+
+// Remove the embedded player block (markers included) with index scanning, so
+// no partial comment marker can be left behind by a nested comment opener.
+function stripPlayerBlock(html) {
+  const start = html.indexOf(PLAYER_START);
+  if (start === -1) return html;
+  const end = html.indexOf(PLAYER_END, start + PLAYER_START.length);
+  if (end === -1) return html;
+  return html.slice(0, start) + html.slice(end + PLAYER_END.length);
+}
+
+// Strip HTML comments with index scanning: unlike a single regex replace pass,
+// this cannot leave a half-consumed `<!--` sequence behind.
+function stripHtmlComments(html) {
+  let out = "";
+  let pos = 0;
+  for (;;) {
+    const open = html.indexOf("<!--", pos);
+    if (open === -1) return out + html.slice(pos);
+    const close = html.indexOf("-->", open + 4);
+    if (close === -1) return out + html.slice(pos);
+    out += html.slice(pos, open);
+    pos = close + 3;
+  }
+}
 const BANNED_HTML = [
   [/<script\b/i, "script element"],
   [/backdrop-filter/i, "backdrop-filter"],
@@ -127,9 +155,9 @@ function checkHtmlVariant(id, label, file, expectLang) {
     if (!untrustedPlayerHashes.has(actualHash)) untrustedPlayerHashes.set(actualHash, new Set());
     untrustedPlayerHashes.get(actualHash).add(`${id}/${label}`);
   }
-  const html = fullHtml.replace(/<!-- aiti-ppt-player:start -->[\s\S]*?<!-- aiti-ppt-player:end -->/g, "");
+  const html = stripPlayerBlock(fullHtml);
   // HTML comments (AI hint, player markers) are not rendered/exported: strip them before content checks.
-  const clean = html.replace(/<!--[\s\S]*?-->/g, "");
+  const clean = stripHtmlComments(html);
 
   const slideCount = (clean.match(/<section\b[^>]*class="[^"]*\bslide\b/g) || []).length;
   if (slideCount < 8) err(`${id}: ${label} expected at least 8 .slide sections, got ${slideCount}`);
