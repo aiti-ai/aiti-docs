@@ -1,0 +1,69 @@
+{
+  "id": "editorial-forest",
+  "name": "森林编辑",
+  "nameEn": "Editorial Forest",
+  "description": "森林绿 + 灰粉 + 暖奶油的三色编辑系统，人文衬线标题的季度回顾风。",
+  "descriptionEn": "A three-color editorial system of forest green, dusty pink and warm cream with humanist serif headlines.",
+  "tags": [
+    "自然",
+    "编辑",
+    "森林绿",
+    "浅色"
+  ],
+  "tagsEn": [
+    "Nature",
+    "Editorial",
+    "Forest Green",
+    "Light"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#EFE7D4",
+    "surface": "#F7F1E2",
+    "ink": "#1A1A17",
+    "muted": "#6B6558",
+    "accent": "#2E4A2A",
+    "accent2": "#E89CB1",
+    "line": "#D8CEBA"
+  },
+  "fonts": {
+    "heading": "serif",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "editorial-forest/preview.png",
+  "previewEn": "editorial-forest/preview.en.png",
+  "html": "editorial-forest/template.ppt.html",
+  "htmlEn": "editorial-forest/template.en.ppt.html",
+  "design": "editorial-forest/design.md",
+  "designEn": "editorial-forest/design.en.md",
+  "license": "editorial-forest/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "commit": "e5e204fb1f3b",
+    "upstreamPath": "templates/editorial-forest",
+    "modified": true
+  },
+  "sha256": {
+    "html": "f3c76b7fc8236eb9c6a57ead27dcb42bb3b62bb460c560598c432dbca85c0808",
+    "htmlEn": "2c76ac9ec40e64113694e9ef4732e664e67ea60ae6a790092a2d04015cf812e0",
+    "design": "05cac9059b24ba985327aa6778b77bf1009e8f26744352c9e6d3a332e72433c9",
+    "designEn": "f3c1fff1c64cbc67ec30aa81553fc01475875e03086d9c4bf963517a96c694c3",
+    "preview": "52ee5cf13f7daa65bd0212002d52899f2431ee6e99bdda341d0d18a0ef5b221d",
+    "previewEn": "e814b342880fe3286e62dbc88c593671ab99e43cb210e0dca462e836e2794893"
+  }
+}

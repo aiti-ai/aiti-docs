@@ -1,0 +1,69 @@
+{
+  "id": "signal-institution",
+  "name": "机构深蓝",
+  "nameEn": "Signal Institution",
+  "description": "深海军蓝底 + 暖骨白纸 + 哑光金强调色，克制庄重的机构/研究汇报风。",
+  "descriptionEn": "Deep navy canvas, warm bone paper and a muted gold accent; restrained institutional research reporting style.",
+  "tags": [
+    "机构",
+    "研究",
+    "深色",
+    "庄重"
+  ],
+  "tagsEn": [
+    "Institution",
+    "Research",
+    "Dark",
+    "Formal"
+  ],
+  "scheme": "dark",
+  "palette": {
+    "bg": "#1C2644",
+    "surface": "#232F55",
+    "ink": "#E2DCD0",
+    "muted": "#9AA3BC",
+    "accent": "#C8A870",
+    "accent2": "#F0ECE3",
+    "line": "#3A466B"
+  },
+  "fonts": {
+    "heading": "serif",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "signal-institution/preview.png",
+  "previewEn": "signal-institution/preview.en.png",
+  "html": "signal-institution/template.ppt.html",
+  "htmlEn": "signal-institution/template.en.ppt.html",
+  "design": "signal-institution/design.md",
+  "designEn": "signal-institution/design.en.md",
+  "license": "signal-institution/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "commit": "e5e204fb1f3b",
+    "upstreamPath": "templates/signal",
+    "modified": true
+  },
+  "sha256": {
+    "html": "b6c1cc31301e3a0658350bdfd1e43e0e731b73509e9f19587d152a5c51606a51",
+    "htmlEn": "5cd2743469d31455c2b1177bb83db59e383a7b86d2a17e9a0671750aa03a5f57",
+    "design": "f089b467d98fe7b1fea9e491a7bf5b35250ccec1ba28b57727fa4717bf9fdf33",
+    "designEn": "6bf70244784378fa363df0b9c01b1513909ad69f2bc8620d53beb6143325c24c",
+    "preview": "636a4089cec1afd93212541d8f46a1d8ddb93fe5fa19b680a2b3e945266a3f91",
+    "previewEn": "e568ec904c91a698879bb5277010c1d309682c3ce25d6f8d7a90662e0e21b121"
+  }
+}

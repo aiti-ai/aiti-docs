@@ -1,0 +1,69 @@
+{
+  "id": "lit-talk-ink",
+  "name": "水墨国风",
+  "nameEn": "Ink Wash",
+  "description": "宣纸底 + 墨色层次 + 朱砂点题，人文、方法论与仪式感场合的水墨风格。",
+  "descriptionEn": "Rice-paper background with ink tones and cinnabar accents; ink-wash style for humanities, methodology and ceremonial talks.",
+  "tags": [
+    "国风",
+    "水墨",
+    "人文",
+    "浅色"
+  ],
+  "tagsEn": [
+    "Chinese",
+    "Ink Wash",
+    "Humanities",
+    "Light"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#F5EFE2",
+    "surface": "#FBF7EC",
+    "ink": "#1F201D",
+    "muted": "#6B6559",
+    "accent": "#B33A2A",
+    "accent2": "#2A2A28",
+    "line": "#D8CEBC"
+  },
+  "fonts": {
+    "heading": "serif",
+    "body": "serif",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "lit-talk-ink/preview.png",
+  "previewEn": "lit-talk-ink/preview.en.png",
+  "html": "lit-talk-ink/template.ppt.html",
+  "htmlEn": "lit-talk-ink/template.en.ppt.html",
+  "design": "lit-talk-ink/design.md",
+  "designEn": "lit-talk-ink/design.en.md",
+  "license": "lit-talk-ink/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/xiaoli1999/li-talk-skills",
+    "license": "Apache-2.0",
+    "commit": "6f648eca4d86",
+    "upstreamPath": "skills/li-talk-skills (style: ink)",
+    "modified": true
+  },
+  "sha256": {
+    "html": "9657144075e1671565a62fcab24a7dd9544e445fd2aae7316ec0321e1d507447",
+    "htmlEn": "c429fa6d3484a8bc9ca2bd19748057eb1f4f5d07f18714bc7198d6e04765fba5",
+    "design": "54570eec9bbba9c54ef181e87237bb92d44d82d89a632aab9987c372553d8e1f",
+    "designEn": "d69c1716127ce751b20eb9e295e13f0af0a3aed961c25362f9655ec0570b42b8",
+    "preview": "293f8582eb036fc779bc5bc63a0044cbef069f44a48d86598189296f46ab6545",
+    "previewEn": "3632330eae47a8cc9af0fa84a79b33981fc9c58182b0760dc555d8c50abbb1ee"
+  }
+}

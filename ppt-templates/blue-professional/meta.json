@@ -1,0 +1,69 @@
+{
+  "id": "blue-professional",
+  "name": "商务蓝调",
+  "nameEn": "Blue Professional",
+  "description": "暖米纸底 + 电光钴蓝单一强调色，干净克制的现代商务/咨询风格。",
+  "descriptionEn": "Warm cream paper with a single electric cobalt accent; clean, restrained modern business and consulting style.",
+  "tags": [
+    "商务",
+    "咨询",
+    "浅色",
+    "现代"
+  ],
+  "tagsEn": [
+    "Business",
+    "Consulting",
+    "Light",
+    "Modern"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#FDFAE7",
+    "surface": "#F3F0DE",
+    "ink": "#111111",
+    "muted": "#6B6B6B",
+    "accent": "#1E2BFA",
+    "accent2": "#111111",
+    "line": "#D4D1BE"
+  },
+  "fonts": {
+    "heading": "sans",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "blue-professional/preview.png",
+  "previewEn": "blue-professional/preview.en.png",
+  "html": "blue-professional/template.ppt.html",
+  "htmlEn": "blue-professional/template.en.ppt.html",
+  "design": "blue-professional/design.md",
+  "designEn": "blue-professional/design.en.md",
+  "license": "blue-professional/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "commit": "e5e204fb1f3b",
+    "upstreamPath": "templates/blue-professional",
+    "modified": true
+  },
+  "sha256": {
+    "html": "945d41e32cf0a44e42e7392b5fdb50ff2e748bef856d6953625de8595d31242e",
+    "htmlEn": "54895487f941bedf97de9297165336ec5b4eff45f370ba750aed02854d140a7e",
+    "design": "999f3bdaf5bd751ec141d5df674c63cdb7e0e7fcd94de392145756627cdd7f6f",
+    "designEn": "e71c6448609c9bda8ddc33225e5f1f44af6bf58b28dfffe9265fb369e4e2a89e",
+    "preview": "e739749f890507ff3997243e1347f121a9fe16487f5b2f9b887808c8e66bf923",
+    "previewEn": "5cd6937fc05ab17f0978f61e7f19803f26fbe0167771422366898aca33c1e199"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "slideforge-luxury",
+  "name": "轻奢金黑",
+  "nameEn": "Luxury Noir",
+  "description": "近黑底 + 香槟金细线 + 衬线标题，高端品牌与品质方案风格。",
+  "descriptionEn": "Near-black canvas with champagne gold hairlines and serif headings; premium brand and quality proposals.",
+  "tags": [
+    "轻奢",
+    "品牌",
+    "金黑",
+    "深色"
+  ],
+  "tagsEn": [
+    "Luxury",
+    "Brand",
+    "Gold on Black",
+    "Dark"
+  ],
+  "scheme": "dark",
+  "palette": {
+    "bg": "#14120F",
+    "surface": "#1E1B16",
+    "ink": "#F5EFE3",
+    "muted": "#A79B84",
+    "accent": "#C9A227",
+    "accent2": "#E8D9B5",
+    "line": "#2E2A22"
+  },
+  "fonts": {
+    "heading": "serif",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "slideforge-luxury/preview.png",
+  "previewEn": "slideforge-luxury/preview.en.png",
+  "html": "slideforge-luxury/template.ppt.html",
+  "htmlEn": "slideforge-luxury/template.en.ppt.html",
+  "design": "slideforge-luxury/design.md",
+  "designEn": "slideforge-luxury/design.en.md",
+  "license": "slideforge-luxury/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/fanquanpp/slide-forge",
+    "license": "MIT",
+    "commit": "4d6bf3ea06e8",
+    "upstreamPath": "generator/themes.py#luxury",
+    "modified": true
+  },
+  "sha256": {
+    "html": "28da460128a178187070ede8c5389c0967aa81ea32570a19b598f3280aaa210d",
+    "htmlEn": "afdb0059d2898390b0ff59651b4f9a28f5d19bb9d24adf48bdedcc0336b05bd2",
+    "design": "256064bea882bb5370d7ba682f75fd61a61e17bb3cf523ba54afd99145697aa7",
+    "designEn": "8901366f759a1d1347d69d31d3141234abbf7bd04e18ddad77efc18d37134690",
+    "preview": "368535c7dacac46a574078adc6d9423ab505a598bc53293c4ad018c803d7a51c",
+    "previewEn": "5420cec0d77eb7ba75ba8259a0fd4e9a3934fc682ae59a0c5368a83718ca932d"
+  }
+}

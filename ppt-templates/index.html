@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>aiti · PPT 模板库</title>
+<meta name="description" content="Open-source, pre-converted bilingual presentation templates for aiti-ppt: 1920x1080 HTML decks ready for AI authoring and PPTX export." />
+<link rel="icon" href="/favicon.svg" />
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --surface: #ffffff;
+    --surface-2: #faf9f5;
+    --ink: #1f241f;
+    --muted: #6c746d;
+    --line: #dfe2dc;
+    --accent: #315f4d;
+    --accent-soft: #e8efe9;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(24, 36, 28, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Inter, system-ui, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button, input { font: inherit; }
+  .wrap { width: min(1240px, calc(100vw - 40px)); margin: 0 auto; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(244, 242, 236, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; gap: 10px; height: 58px; }
+  .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.3px; text-decoration: none; }
+  .crumb { color: var(--muted); font-size: 13px; }
+  .top-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+  .top-link { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .top-link:hover { color: var(--ink); }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .lang button { border: 0; background: transparent; padding: 5px 10px; font-size: 12px; color: var(--muted); cursor: pointer; }
+  .lang button + button { border-left: 1px solid var(--line); }
+  .lang button.on { background: var(--ink); color: #fff; font-weight: 600; }
+
+  .hero { padding: 54px 0 26px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; }
+  .eyebrow { font-size: 12px; letter-spacing: 2.2px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+  h1 { margin: 0 0 14px; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -1.4px; }
+  .hero p { margin: 0; max-width: 720px; color: var(--muted); font-size: 16px; }
+  .stats { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .stat { display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .stat b { color: var(--ink); font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+
+  .controls { display: flex; flex-direction: column; gap: 10px; padding: 18px 0 22px; }
+  .search { position: relative; width: 100%; max-width: 520px; }
+  .search input {
+    width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 10px;
+    padding: 0 14px 0 38px; background: #fff; color: var(--ink); outline: none;
+  }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search svg { position: absolute; left: 13px; top: 13px; width: 16px; height: 16px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .controls .tags { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .controls .tag { flex-shrink: 0; white-space: nowrap; }
+  .tag {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
+  }
+  .tag:hover { border-color: #b9c7bd; color: var(--ink); }
+  .tag.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; padding-bottom: 48px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    text-align: left; padding: 0; color: inherit;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #c8d4cb; }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .thumb { aspect-ratio: 16 / 9; background: #e9ece7; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .card-name { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; display: flex; align-items: baseline; gap: 8px; }
+  .card-name small { font-weight: 400; font-size: 12px; color: var(--muted); }
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
+  .card-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .chip { font-size: 11px; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
+  .swatches { display: inline-flex; gap: 4px; margin-left: auto; }
+  .sw { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); display: inline-block; }
+  .empty { padding: 48px 0 72px; text-align: center; color: var(--muted); }
+  .error { margin: 24px 0; padding: 16px 18px; border-radius: 10px; background: #fff4f2; border: 1px solid #f2c8c0; color: #8a2d1c; font-size: 14px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 12.5px; }
+  footer .foot-row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); text-decoration: underline; }
+
+  .modal-mask {
+    position: fixed; inset: 0; z-index: 50; background: rgba(20, 26, 22, 0.55);
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-mask[hidden] { display: none; }
+  .modal {
+    background: #fff; border-radius: 16px; width: min(980px, 100%); max-height: calc(100vh - 36px);
+    overflow: auto; box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+  }
+  .modal-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 2; }
+  .modal-head h2 { margin: 0; font-size: 18px; }
+  .modal-head small { color: var(--muted); font-size: 12px; }
+  .modal-close { margin-left: auto; border: 1px solid var(--line); background: #fff; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; color: var(--muted); }
+  .modal-body { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; padding: 18px; }
+  .player { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0b0d12; }
+  .player-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 0; }
+  .player iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: top left; background: #0b0d12; z-index: 1; }
+  .player:fullscreen { width: 100vw; height: 100vh; aspect-ratio: auto; border: none; border-radius: 0; background: #000; }
+  .player-bar { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .player-bar .btn { height: 32px; padding: 0 11px; font-size: 12px; }
+  .pnav { min-width: 34px; padding: 0; font-size: 16px; }
+  .player-count { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--muted); min-width: 54px; }
+  .player-layout { font-size: 11.5px; color: var(--muted); }
+  .player-full { margin-left: auto; }
+  .player-note { margin-top: 8px; font-size: 11.5px; color: var(--muted); min-height: 16px; }
+  .modal-info { display: flex; flex-direction: column; gap: 10px; }
+  .modal-info p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .modal-info .section-label { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-top: 4px; }
+  .palette-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .palette-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px 2px 4px; }
+  .palette-item i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); display: inline-block; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .btn:hover { border-color: #b9c7bd; background: var(--surface-2); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #264c3d; }
+  .modal-meta { font-size: 12px; color: var(--muted); word-break: break-word; }
+
+  @media (max-width: 760px) {
+    .wrap { width: min(100vw - 24px, 1240px); }
+    .hero { grid-template-columns: 1fr; padding-top: 32px; }
+    .stats { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .top-link { display: none; }
+    .modal-body { grid-template-columns: 1fr; }
+    .card-name small { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="https://aiti.pw/">aiti</a>
+    <span class="crumb" id="crumb">/ PPT 模板库</span>
+    <div class="top-right">
+      <a class="top-link" href="https://aiti.pw/extensions/aiti-ppt.html" id="extLink">aiti-ppt 扩展</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="langZh">中文</button>
+        <button type="button" id="langEn">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow" id="eyebrow">PPT-DECK TEMPLATES</div>
+      <h1 id="heroTitle">演示模板库</h1>
+      <p id="heroSub"></p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statTemplates">-</b><span id="statTemplatesLabel"></span></div>
+      <div class="stat"><b id="statSources">-</b><span id="statSourcesLabel"></span></div>
+      <div class="stat"><b>ZH / EN</b><span id="statBilingualLabel"></span></div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="search" type="search" autocomplete="off" />
+    </div>
+    <div class="tags" id="tags"></div>
+  </section>
+
+  <div id="error" class="error" hidden></div>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="empty" id="empty" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span id="footNote"></span>
+    <a href="./index.json" target="_blank" rel="noreferrer">index.json</a>
+    <a href="./README.md" target="_blank" rel="noreferrer" id="footReadme">README</a>
+    <a href="./SOURCES.md" target="_blank" rel="noreferrer" id="footSources">SOURCES</a>
+    <a href="https://github.com/aiti-ai/aiti-docs" target="_blank" rel="noreferrer">GitHub</a>
+  </div>
+</footer>
+
+<div class="modal-mask" id="modalMask" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="modalTitle"></h2>
+        <small id="modalSub"></small>
+      </div>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="player" id="playerStage">
+          <img class="player-poster" id="modalPreview" alt="" />
+          <iframe id="playerFrame" title="Template preview"></iframe>
+        </div>
+        <div class="player-bar">
+          <button type="button" class="btn pnav" id="playerPrev" aria-label="Previous slide">‹</button>
+          <button type="button" class="btn pnav" id="playerNext" aria-label="Next slide">›</button>
+          <span class="player-count" id="playerCount">– / –</span>
+          <span class="player-layout" id="playerLayout"></span>
+          <button type="button" class="btn player-full" id="playerFull">⛶ <span id="playerFullLabel"></span></button>
+        </div>
+        <div class="player-note" id="playerNote"></div>
+      </div>
+      <div class="modal-info">
+        <p id="modalDesc"></p>
+        <div class="section-label" id="modalTagsLabel"></div>
+        <div class="tags" id="modalTags"></div>
+        <div class="section-label" id="modalPaletteLabel"></div>
+        <div class="palette-row" id="modalPalette"></div>
+        <div class="section-label" id="modalLayoutsLabel"></div>
+        <div class="modal-meta" id="modalLayouts"></div>
+        <div class="section-label" id="modalSourceLabel"></div>
+        <div class="modal-meta" id="modalSource"></div>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const I18N = {
+    zh: {
+      htmlLang: "zh-CN",
+      docTitle: "aiti · PPT 模板库",
+      crumb: "/ PPT 模板库",
+      extLink: "aiti-ppt 扩展",
+      heroTitle: "演示模板库",
+      heroSub: "开源、预先转换好的 1920×1080 HTML 演示模板，中英双语；点开卡片可在线逐页播放，也可进入独立演示站点，或直接在 aiti-ppt「新建演示」中使用并导出 PPTX。",
+      statTemplatesLabel: "套模板",
+      statSourcesLabel: "个开源来源",
+      statBilingualLabel: "双语占位 / 设计规范 / 预览",
+      searchPh: "搜索模板：商务 / 学术 / 深色 / 国风…",
+      all: "全部",
+      noMatch: "没有匹配的模板",
+      errorPrefix: "模板目录加载失败：",
+      footNote: "模板已预转换为 1920×1080 固定像素版式库；来源与许可证见各模板 LICENSE.txt 与 SOURCES。",
+      readme: "README",
+      sources: "SOURCES",
+      modalTagsLabel: "标签",
+      modalPaletteLabel: "色板",
+      modalLayoutsLabel: "版式（10 页）",
+      modalLayouts: "cover / agenda / section / bullets / cards / compare / metrics / table / timeline / closing",
+      modalSourceLabel: "来源与许可",
+      downloadHtml: "下载模板 HTML",
+      downloadDesign: "设计规范",
+      downloadDesignMd: "下载 design.md",
+      downloadDesignEn: "Design guide",
+      license: "许可证",
+      openSource: "查看上游仓库",
+      openSite: "打开独立播放站",
+      close: "关闭",
+      prev: "上一页",
+      next: "下一页",
+      fullscreen: "全屏播放",
+      playerLoading: "正在加载在线预览…",
+      playerError: "在线预览不可用，请下载模板 HTML 查看。",
+      playerHint: "支持 ‹ › 翻页、方向键切换与全屏播放；也可打开独立演示站点分享或全屏放映。",
+      paletteNames: { bg: "背景", surface: "面板", ink: "主文字", muted: "次文字", accent: "强调", accent2: "次强调", line: "分隔线" },
+      layoutsLabel: "10 页标准版式：cover / agenda / section / bullets / cards / compare / metrics / table / timeline / closing",
+    },
+    en: {
+      htmlLang: "en",
+      docTitle: "aiti · PPT Template Library",
+      crumb: "/ PPT Templates",
+      extLink: "aiti-ppt extension",
+      heroTitle: "Presentation Template Library",
+      heroSub: "Open-source, pre-converted 1920×1080 HTML presentation templates in Chinese and English. Click a card to play slides inline or open a standalone presentation site, or pick it in aiti-ppt's New deck dialog and export an editable PPTX.",
+      statTemplatesLabel: "templates",
+      statSourcesLabel: "open-source repos",
+      statBilingualLabel: "bilingual placeholders / guides / previews",
+      searchPh: "Search templates: business / academic / dark / ink…",
+      all: "All",
+      noMatch: "No matching templates",
+      errorPrefix: "Failed to load template catalog: ",
+      footNote: "Templates are pre-converted into fixed 1920×1080 layout kits; see each LICENSE.txt and SOURCES for attribution and licenses.",
+      readme: "README",
+      sources: "SOURCES",
+      modalTagsLabel: "Tags",
+      modalPaletteLabel: "Palette",
+      modalLayoutsLabel: "Layouts (10 slides)",
+      modalLayouts: "cover / agenda / section / bullets / cards / compare / metrics / table / timeline / closing",
+      modalSourceLabel: "Source & license",
+      downloadHtml: "Download template HTML",
+      downloadDesign: "Design guide",
+      downloadDesignMd: "Download design.md",
+      downloadDesignEn: "设计规范",
+      license: "License",
+      openSource: "Upstream repository",
+      openSite: "Open presentation site",
+      close: "Close",
+      prev: "Previous slide",
+      next: "Next slide",
+      fullscreen: "Present",
+      playerLoading: "Loading live preview…",
+      playerError: "Live preview unavailable — download the template HTML to view it.",
+      playerHint: "Use ‹ › or arrow keys to change slides; present in fullscreen, or open the standalone site to share it.",
+      paletteNames: { bg: "Background", surface: "Surface", ink: "Text", muted: "Muted", accent: "Accent", accent2: "Accent 2", line: "Line" },
+      layoutsLabel: "10 standard layouts: cover / agenda / section / bullets / cards / compare / metrics / table / timeline / closing",
+    },
+  };
+
+  const state = {
+    data: null,
+    lang: "zh",
+    query: "",
+    tag: "",
+    modalId: null,
+    player: null,
+    playerToken: 0,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const t = () => I18N[state.lang];
+
+  function normalizeLang(v) {
+    return String(v || "").toLowerCase().startsWith("en") ? "en" : "zh";
+  }
+  function detectLang() {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "zh" || q === "en") return q;
+    try {
+      const saved = localStorage.getItem("aiti-ppt-templates-lang");
+      if (saved === "zh" || saved === "en") return saved;
+    } catch { /* storage unavailable */ }
+    try {
+      const nav = String(navigator.language || "").toLowerCase();
+      if (nav && !nav.startsWith("zh")) return "en";
+    } catch { /* navigator unavailable */ }
+    return "zh";
+  }
+  function metaText(m) {
+    const en = state.lang === "en";
+    return {
+      name: en ? (m.nameEn || m.name) : m.name,
+      sub: en ? m.name : (m.nameEn || m.id),
+      desc: en ? (m.descriptionEn || m.description || "") : (m.description || ""),
+      tags: en ? (m.tagsEn || m.tags || []) : (m.tags || []),
+      preview: en ? (m.previewEn || m.preview) : m.preview,
+      html: en ? (m.htmlEn || m.html) : m.html,
+      design: en ? (m.designEn || m.design) : m.design,
+    };
+  }
+  function setText(id, value) { const el = $(id); if (el) el.textContent = value; }
+
+  function applyChrome() {
+    const tr = t();
+    document.documentElement.lang = tr.htmlLang;
+    document.title = tr.docTitle;
+    setText("crumb", tr.crumb);
+    setText("extLink", tr.extLink);
+    setText("heroTitle", tr.heroTitle);
+    setText("heroSub", tr.heroSub);
+    setText("statTemplatesLabel", tr.statTemplatesLabel);
+    setText("statSourcesLabel", tr.statSourcesLabel);
+    setText("statBilingualLabel", tr.statBilingualLabel);
+    $("search").placeholder = tr.searchPh;
+    setText("footNote", tr.footNote);
+    setText("footReadme", tr.readme);
+    setText("footSources", tr.sources);
+    $("footReadme").href = state.lang === "en" ? "./README.en.md" : "./README.md";
+    $("footSources").href = state.lang === "en" ? "./SOURCES.en.md" : "./SOURCES.md";
+    $("extLink").href = state.lang === "en" ? "https://aiti.pw/en/extensions/aiti-ppt.html" : "https://aiti.pw/extensions/aiti-ppt.html";
+    $("langZh").classList.toggle("on", state.lang === "zh");
+    $("langEn").classList.toggle("on", state.lang === "en");
+    $("playerPrev").title = tr.prev;
+    $("playerPrev").setAttribute("aria-label", tr.prev);
+    $("playerNext").title = tr.next;
+    $("playerNext").setAttribute("aria-label", tr.next);
+    setText("playerFullLabel", tr.fullscreen);
+    $("langEn").setAttribute("aria-pressed", String(state.lang === "en"));
+  }
+
+  function allTags() {
+    const set = new Set();
+    for (const m of state.data.templates) for (const tag of metaText(m).tags) set.add(tag);
+    return Array.from(set);
+  }
+  function filtered() {
+    const q = state.query.trim().toLowerCase();
+    return state.data.templates.filter((m) => {
+      const mt = metaText(m);
+      if (state.tag && !mt.tags.includes(state.tag)) return false;
+      if (!q) return true;
+      return [m.id, m.name, m.nameEn || "", m.description || "", m.descriptionEn || "", ...(m.tags || []), ...(m.tagsEn || [])]
+        .join(" ").toLowerCase().includes(q);
+    });
+  }
+
+  function renderTags() {
+    const tr = t();
+    const wrap = $("tags");
+    wrap.textContent = "";
+    const tags = [""].concat(allTags());
+    for (const tag of tags) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tag" + ((state.tag === tag) ? " on" : "");
+      b.textContent = tag || tr.all;
+      b.addEventListener("click", () => { state.tag = tag; renderTags(); renderGrid(); });
+      wrap.appendChild(b);
+    }
+  }
+
+  function renderPalette(m, container) {
+    const tr = t();
+    const keys = ["bg", "surface", "ink", "muted", "accent", "accent2", "line"];
+    container.textContent = "";
+    for (const key of keys) {
+      const value = m.palette && m.palette[key];
+      if (!value) continue;
+      const item = document.createElement("span");
+      item.className = "palette-item";
+      const dot = document.createElement("i");
+      dot.style.background = value;
+      item.appendChild(dot);
+      item.appendChild(document.createTextNode((tr.paletteNames[key] || key) + " " + value));
+      container.appendChild(item);
+    }
+  }
+
+  function renderGrid() {
+    const tr = t();
+    const grid = $("grid");
+    const list = filtered();
+    grid.textContent = "";
+    $("empty").hidden = list.length > 0;
+    if (!list.length) setText("empty", tr.noMatch);
+    for (const m of list) {
+      const mt = metaText(m);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "card";
+      card.setAttribute("aria-label", mt.name);
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      const img = document.createElement("img");
+      img.loading = "lazy";
+      img.src = "./" + mt.preview;
+      img.alt = mt.name;
+      thumb.appendChild(img);
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+      const name = document.createElement("div");
+      name.className = "card-name";
+      name.textContent = mt.name;
+      const small = document.createElement("small");
+      small.textContent = mt.sub;
+      name.appendChild(small);
+      const desc = document.createElement("div");
+      desc.className = "card-desc";
+      desc.textContent = mt.desc;
+      const foot = document.createElement("div");
+      foot.className = "card-foot";
+      for (const tag of mt.tags.slice(0, 3)) {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = tag;
+        foot.appendChild(chip);
+      }
+      const sw = document.createElement("span");
+      sw.className = "swatches";
+      for (const key of ["bg", "accent", "ink", "muted"]) {
+        const color = m.palette && m.palette[key];
+        if (!color) continue;
+        const dot = document.createElement("i");
+        dot.className = "sw";
+        dot.style.background = color;
+        sw.appendChild(dot);
+      }
+      foot.appendChild(sw);
+      body.append(name, desc, foot);
+      card.append(thumb, body);
+      card.addEventListener("click", () => openModal(m.id));
+      grid.appendChild(card);
+    }
+  }
+
+  function fitPlayer() {
+    const stage = $("playerStage");
+    const frame = $("playerFrame");
+    if (!stage || !frame) return;
+    const r = stage.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const scale = Math.min(r.width / 1920, r.height / 1080);
+    const w = 1920 * scale;
+    const h = 1080 * scale;
+    frame.style.transform = "translate(" + (r.width - w) / 2 + "px, " + (r.height - h) / 2 + "px) scale(" + scale + ")";
+  }
+
+  function playerFail() {
+    state.player = null;
+    setText("playerCount", "– / –");
+    setText("playerLayout", "");
+    setText("playerNote", t().playerError);
+    $("playerFrame").hidden = true;
+    $("modalPreview").hidden = false;
+  }
+
+  function setupPlayer(frame) {
+    let doc;
+    try { doc = frame.contentDocument; } catch { playerFail(); return; }
+    if (!doc) { playerFail(); return; }
+    const slides = Array.from(doc.querySelectorAll(".slide"));
+    if (!slides.length) { playerFail(); return; }
+    const displays = slides.map((el) => {
+      try { const d = getComputedStyle(el).display; return d && d !== "none" ? d : "block"; }
+      catch { return "block"; }
+    });
+    slides.forEach((el) => { el.style.display = "none"; });
+    try {
+      doc.documentElement.style.overflow = "hidden";
+      doc.documentElement.style.background = "#0b0d12";
+      if (doc.body) {
+        doc.body.style.margin = "0";
+        doc.body.style.overflow = "hidden";
+        doc.body.style.background = "#0b0d12";
+      }
+    } catch { /* cosmetic only */ }
+    state.player = { doc, slides, displays, index: 0 };
+    $("playerFrame").hidden = false;
+    $("modalPreview").hidden = true;
+    setText("playerNote", t().playerHint);
+    playerShow(0);
+    fitPlayer();
+  }
+
+  function playerShow(index) {
+    const p = state.player;
+    if (!p || !p.slides.length) return;
+    const i = Math.max(0, Math.min(p.slides.length - 1, index));
+    p.index = i;
+    p.slides.forEach((el, idx) => { el.style.display = idx === i ? p.displays[idx] : "none"; });
+    setText("playerCount", (i + 1) + " / " + p.slides.length);
+    const layout = p.slides[i].getAttribute("data-layout") || "";
+    setText("playerLayout", layout ? "· " + layout : "");
+  }
+
+  function playerNavigate(delta) {
+    if (!state.player) return;
+    playerShow(state.player.index + delta);
+  }
+
+  function loadPlayer(meta) {
+    const token = ++state.playerToken;
+    state.player = null;
+    const frame = $("playerFrame");
+    frame.hidden = false;
+    $("modalPreview").hidden = false;
+    setText("playerCount", "– / –");
+    setText("playerLayout", "");
+    setText("playerNote", t().playerLoading);
+    frame.onload = () => {
+      if (token !== state.playerToken) return;
+      setupPlayer(frame);
+    };
+    frame.onerror = () => { if (token === state.playerToken) playerFail(); };
+    frame.src = "./" + meta.html + "?static=1";
+    fitPlayer();
+  }
+
+  function openModal(id) {
+    const m = state.data.templates.find((x) => x.id === id);
+    if (!m) return;
+    state.modalId = id;
+    const tr = t();
+    const mt = metaText(m);
+    setText("modalTitle", mt.name);
+    setText("modalSub", mt.sub + " · " + m.id);
+    setText("modalDesc", mt.desc);
+    const preview = $("modalPreview");
+    preview.src = "./" + mt.preview;
+    preview.alt = mt.name;
+    preview.hidden = false;
+
+    setText("modalTagsLabel", tr.modalTagsLabel);
+    const tagWrap = $("modalTags");
+    tagWrap.textContent = "";
+    for (const tag of mt.tags) {
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      chip.textContent = tag;
+      tagWrap.appendChild(chip);
+    }
+    setText("modalPaletteLabel", tr.modalPaletteLabel);
+    renderPalette(m, $("modalPalette"));
+    setText("modalLayoutsLabel", tr.modalLayoutsLabel);
+    setText("modalLayouts", tr.layoutsLabel);
+    setText("modalSourceLabel", tr.modalSourceLabel);
+    const src = m.source || {};
+    const srcWrap = $("modalSource");
+    srcWrap.textContent = "";
+    const repoLink = document.createElement("a");
+    repoLink.href = src.repo || "#";
+    repoLink.target = "_blank";
+    repoLink.rel = "noreferrer";
+    repoLink.textContent = (src.repo || "").replace(/^https?:\/\//, "");
+    srcWrap.appendChild(document.createTextNode((src.license || "") + " · "));
+    srcWrap.appendChild(repoLink);
+    if (src.commit) srcWrap.appendChild(document.createTextNode(" · " + src.commit));
+
+    const actions = $("modalActions");
+    actions.textContent = "";
+    const aSite = document.createElement("a");
+    aSite.className = "btn primary";
+    aSite.href = "./" + m.id + "/" + (state.lang === "en" ? "?lang=en" : "");
+    aSite.target = "_blank";
+    aSite.rel = "noreferrer";
+    aSite.textContent = tr.openSite + " ↗";
+    const aHtml = document.createElement("a");
+    aHtml.className = "btn";
+    aHtml.href = "./" + mt.html;
+    aHtml.download = "";
+    aHtml.textContent = tr.downloadHtml;
+    const aDesign = document.createElement("a");
+    aDesign.className = "btn";
+    aDesign.href = (state.lang === "en" ? "/en" : "") + "/guide/ppt-templates/" + m.id + ".html";
+    aDesign.target = "_blank";
+    aDesign.rel = "noreferrer";
+    aDesign.textContent = tr.downloadDesign;
+    const aDesignMd = document.createElement("a");
+    aDesignMd.className = "btn";
+    aDesignMd.href = "./" + mt.design;
+    aDesignMd.download = "";
+    aDesignMd.textContent = tr.downloadDesignMd;
+    const aLicense = document.createElement("a");
+    aLicense.className = "btn";
+    aLicense.href = "./" + (m.license || (m.id + "/LICENSE.txt"));
+    aLicense.target = "_blank";
+    aLicense.rel = "noreferrer";
+    aLicense.textContent = tr.license;
+    actions.append(aSite, aHtml, aDesign, aDesignMd, aLicense);
+
+    $("modalMask").hidden = false;
+    document.body.style.overflow = "hidden";
+    loadPlayer(mt);
+    $("modalClose").focus();
+  }
+
+  function closeModal() {
+    state.modalId = null;
+    const stage = $("playerStage");
+    if (document.fullscreenElement === stage && document.exitFullscreen) {
+      try { document.exitFullscreen().catch(() => {}); } catch { /* ignore */ }
+    }
+    state.playerToken++;
+    state.player = null;
+    const frame = $("playerFrame");
+    frame.onload = null;
+    frame.onerror = null;
+    frame.src = "about:blank";
+    $("modalMask").hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  function setLang(lang, persist = true) {
+    state.lang = normalizeLang(lang);
+    if (persist) {
+      try { localStorage.setItem("aiti-ppt-templates-lang", state.lang); } catch { /* ignore */ }
+    }
+    const url = new URL(location.href);
+    if (state.lang === "en") url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    try { history.replaceState(null, "", url.toString()); } catch { /* ignore */ }
+    state.tag = "";
+    applyChrome();
+    if (state.data) {
+      setText("statTemplates", String(state.data.template_count || state.data.templates.length));
+      setText("statSources", String(new Set(state.data.templates.map((m) => m.source && m.source.repo).filter(Boolean)).size));
+      renderTags();
+      renderGrid();
+      if (state.modalId) openModal(state.modalId);
+    }
+  }
+
+  async function load() {
+    try {
+      const res = await fetch("./index.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.templates)) throw new Error("invalid index.json");
+      state.data = data;
+      applyChrome();
+      setText("statTemplates", String(data.template_count || data.templates.length));
+      setText("statSources", String(new Set(data.templates.map((m) => m.source && m.source.repo).filter(Boolean)).size));
+      renderTags();
+      renderGrid();
+    } catch (e) {
+      state.data = { templates: [], template_count: 0 };
+      const err = $("error");
+      err.hidden = false;
+      err.textContent = t().errorPrefix + ((e && e.message) || e);
+      $("grid").textContent = "";
+    }
+  }
+
+  function bind() {
+    $("search").addEventListener("input", (e) => { state.query = e.target.value; renderGrid(); });
+    $("langZh").addEventListener("click", () => setLang("zh"));
+    $("langEn").addEventListener("click", () => setLang("en"));
+    $("modalClose").addEventListener("click", closeModal);
+    $("playerPrev").addEventListener("click", () => playerNavigate(-1));
+    $("playerNext").addEventListener("click", () => playerNavigate(1));
+    $("playerFull").addEventListener("click", () => {
+      const stage = $("playerStage");
+      if (document.fullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      } else if (stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => {});
+      }
+    });
+    document.addEventListener("fullscreenchange", () => setTimeout(fitPlayer, 0));
+    window.addEventListener("resize", fitPlayer);
+    $("modalMask").addEventListener("click", (e) => { if (e.target === $("modalMask")) closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if ($("modalMask").hidden) return;
+      if (e.key === "Escape") {
+        if (document.fullscreenElement) return;
+        closeModal();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        playerNavigate(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        playerNavigate(1);
+      }
+    });
+  }
+
+  state.lang = detectLang();
+  bind();
+  setLang(state.lang, false);
+  load();
+})();
+</script>
+</body>
+</html>

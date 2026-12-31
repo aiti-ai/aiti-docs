@@ -1,0 +1,69 @@
+{
+  "id": "monochrome-ledger",
+  "name": "黑白账本",
+  "nameEn": "Monochrome Ledger",
+  "description": "象牙纸底 + 全黑字，仅靠字号、衬线与留白分级的极简排版风。",
+  "descriptionEn": "Ivory paper with all-black type; a minimal typographic system built on scale, serif and whitespace.",
+  "tags": [
+    "极简",
+    "黑白",
+    "排版",
+    "浅色"
+  ],
+  "tagsEn": [
+    "Minimal",
+    "Monochrome",
+    "Typography",
+    "Light"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#FAFADF",
+    "surface": "#F2F2D2",
+    "ink": "#1A1A16",
+    "muted": "#5E5E54",
+    "accent": "#1A1A16",
+    "accent2": "#5E5E54",
+    "line": "#C9C8B0"
+  },
+  "fonts": {
+    "heading": "serif",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "monochrome-ledger/preview.png",
+  "previewEn": "monochrome-ledger/preview.en.png",
+  "html": "monochrome-ledger/template.ppt.html",
+  "htmlEn": "monochrome-ledger/template.en.ppt.html",
+  "design": "monochrome-ledger/design.md",
+  "designEn": "monochrome-ledger/design.en.md",
+  "license": "monochrome-ledger/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "commit": "e5e204fb1f3b",
+    "upstreamPath": "templates/monochrome",
+    "modified": true
+  },
+  "sha256": {
+    "html": "c46a9b881fd0fb214274f42e81292ee5cc1dce5dac229067c4e4fa9274cf17c6",
+    "htmlEn": "6bd7e83d5d4b273b79fba40357787857552be9a3a02dc9d8bc9c6838e76e9b8f",
+    "design": "d6aa4fee9dc5415b371ae56573e99e257546f66da3956b1ffaa6927c04800595",
+    "designEn": "669ac772bb327f90e4b23fe24bc9d3cd4a79f91d729aa8d4b5ce0fc70eaa5be8",
+    "preview": "1b8f0e922ec1e5f83bc654b13ec2349446ff82705540c90d0b01c142f743a86d",
+    "previewEn": "513bb2455cc835ac759407d0b7500c9ac124970309bbdf2d722db6ba9337ac80"
+  }
+}

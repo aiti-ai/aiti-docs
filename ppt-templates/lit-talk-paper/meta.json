@@ -1,0 +1,69 @@
+{
+  "id": "lit-talk-paper",
+  "name": "方格纸手账",
+  "nameEn": "Grid Notebook",
+  "description": "淡方格纸 + 墨蓝字 + 荧光黄重点，手绘感便签与活页孔的教学/分享风。",
+  "descriptionEn": "Faint grid paper with ink-blue type and highlighter-yellow accents; hand-drawn notebook feel for teaching and sharing.",
+  "tags": [
+    "手账",
+    "校园",
+    "手绘",
+    "浅色"
+  ],
+  "tagsEn": [
+    "Notebook",
+    "Campus",
+    "Hand-drawn",
+    "Light"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#FAF8EF",
+    "surface": "#FFFFFF",
+    "ink": "#24324A",
+    "muted": "#6A7280",
+    "accent": "#E6B422",
+    "accent2": "#24324A",
+    "line": "#D5D9E3"
+  },
+  "fonts": {
+    "heading": "kai",
+    "body": "kai",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "lit-talk-paper/preview.png",
+  "previewEn": "lit-talk-paper/preview.en.png",
+  "html": "lit-talk-paper/template.ppt.html",
+  "htmlEn": "lit-talk-paper/template.en.ppt.html",
+  "design": "lit-talk-paper/design.md",
+  "designEn": "lit-talk-paper/design.en.md",
+  "license": "lit-talk-paper/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/xiaoli1999/li-talk-skills",
+    "license": "Apache-2.0",
+    "commit": "6f648eca4d86",
+    "upstreamPath": "skills/li-talk-skills (style: paper)",
+    "modified": true
+  },
+  "sha256": {
+    "html": "fca199e6cfc9ea4d25905f84b910af139073c9689edc216825034684e923e81e",
+    "htmlEn": "80f10e76f1f047e5d34b84413b24a65caf333397054941defa697d725507b332",
+    "design": "9bafedbfb84b0576eb6ffbb0b6bb6bc7fd1ec4662e343ac636a87ff462f6b242",
+    "designEn": "b7dfc7e5791beb0cf5803f0d9022905839dde3dfeecc387c99df002bc5bca524",
+    "preview": "98a5c28b4e98b1c1656a8b5fec94d0d6fcc7d92b97d3fe3f560f5919301c2ad7",
+    "previewEn": "9721a135b71aea1212aaa27a50bfbf185aec85dc83d375e89fa021e76fb4c5a1"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "slideforge-bauhaus",
+  "name": "包豪斯三原色",
+  "nameEn": "Bauhaus",
+  "description": "红黄蓝三原色 + 黑白几何构成，强形式感的复古创意风。",
+  "descriptionEn": "Primary red, yellow and blue with black-and-white geometry; bold formalist retro creative style.",
+  "tags": [
+    "包豪斯",
+    "几何",
+    "创意",
+    "浅色"
+  ],
+  "tagsEn": [
+    "Bauhaus",
+    "Geometry",
+    "Creative",
+    "Light"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#F4F1EA",
+    "surface": "#FFFFFF",
+    "ink": "#111111",
+    "muted": "#6B6B6B",
+    "accent": "#E2231A",
+    "accent2": "#1F49C4",
+    "line": "#DCD8CE"
+  },
+  "fonts": {
+    "heading": "sans",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "slideforge-bauhaus/preview.png",
+  "previewEn": "slideforge-bauhaus/preview.en.png",
+  "html": "slideforge-bauhaus/template.ppt.html",
+  "htmlEn": "slideforge-bauhaus/template.en.ppt.html",
+  "design": "slideforge-bauhaus/design.md",
+  "designEn": "slideforge-bauhaus/design.en.md",
+  "license": "slideforge-bauhaus/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/fanquanpp/slide-forge",
+    "license": "MIT",
+    "commit": "4d6bf3ea06e8",
+    "upstreamPath": "generator/themes.py#bauhaus",
+    "modified": true
+  },
+  "sha256": {
+    "html": "1ed0f3fc2c383d660129a83bc7455b601d458af7bbb2dbf863f8f004a4f97393",
+    "htmlEn": "df0649a5fe509229e373bbec43be792686e016af02f97e40fbf46b52f9a194a7",
+    "design": "f2456b40b46564f1e4365c484e37260463e06bfce82171b7455f25070aac0941",
+    "designEn": "20e41a538464b3e41374bb47a7712926bfd55a3b3b09944c10a6d438b2c97553",
+    "preview": "2f0d6e4fe2dab737c11391d6bfb83bbebc99da6142a8ba24ace63e49a0db14d5",
+    "previewEn": "cf064f3df57aad50c00c60ce37ed852921213930c1ccf56186947831c967f705"
+  }
+}

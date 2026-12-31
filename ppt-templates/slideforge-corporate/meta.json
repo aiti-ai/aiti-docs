@@ -1,0 +1,69 @@
+{
+  "id": "slideforge-corporate",
+  "name": "商务海军蓝",
+  "nameEn": "Corporate Blue",
+  "description": "白底 + 沉稳海军蓝 + 金色点缀，通用商务汇报与方案风格。",
+  "descriptionEn": "White canvas with steady navy blue and gold accents; general business reporting and proposals.",
+  "tags": [
+    "商务",
+    "汇报",
+    "海军蓝",
+    "浅色"
+  ],
+  "tagsEn": [
+    "Business",
+    "Reporting",
+    "Navy",
+    "Light"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#FFFFFF",
+    "surface": "#F2F5FA",
+    "ink": "#10233F",
+    "muted": "#5B6B82",
+    "accent": "#1E5FBF",
+    "accent2": "#C9A227",
+    "line": "#D7E0EE"
+  },
+  "fonts": {
+    "heading": "sans",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "slideforge-corporate/preview.png",
+  "previewEn": "slideforge-corporate/preview.en.png",
+  "html": "slideforge-corporate/template.ppt.html",
+  "htmlEn": "slideforge-corporate/template.en.ppt.html",
+  "design": "slideforge-corporate/design.md",
+  "designEn": "slideforge-corporate/design.en.md",
+  "license": "slideforge-corporate/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/fanquanpp/slide-forge",
+    "license": "MIT",
+    "commit": "4d6bf3ea06e8",
+    "upstreamPath": "generator/themes.py#corporate",
+    "modified": true
+  },
+  "sha256": {
+    "html": "57c8fcbcd79beae85528abf9e45d439b8dff821e953cf0cff153b9533dce713b",
+    "htmlEn": "07533a3e167a93fbfb1eb77f3aba912ea918ad7ac66c0ee591e49f4769ede53b",
+    "design": "e374196d03d68253e1e92d8333ed09f18a9bdc9fec829f3dc32101412584c460",
+    "designEn": "856a830030f80ba6731afb76712a7faaa07c866a0d302a8cd597af8e4c30e9d1",
+    "preview": "86abb7fb42897520c7f5f95f08f91b819ae9c223941ecc0e957ad68e9c3f09a5",
+    "previewEn": "3f44bdadc1be30ecf92bedf2033681fe6d846b8568095a92f7323673ffc6b9d9"
+  }
+}

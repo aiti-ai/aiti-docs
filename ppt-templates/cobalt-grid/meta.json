@@ -1,0 +1,69 @@
+{
+  "id": "cobalt-grid",
+  "name": "钴蓝网格",
+  "nameEn": "Cobalt Grid",
+  "description": "米色方格纸 + 电光钴蓝衬线字与技术感几何块，工程/技术主题风格。",
+  "descriptionEn": "Cream graph paper with electric cobalt serif type and technical geometric blocks; engineering and tech theme.",
+  "tags": [
+    "技术",
+    "工程",
+    "钴蓝",
+    "浅色"
+  ],
+  "tagsEn": [
+    "Tech",
+    "Engineering",
+    "Cobalt",
+    "Light"
+  ],
+  "scheme": "light",
+  "palette": {
+    "bg": "#F0EBDE",
+    "surface": "#F7F4EA",
+    "ink": "#1F2BE0",
+    "muted": "#5560E5",
+    "accent": "#1F2BE0",
+    "accent2": "#1F2BE0",
+    "line": "#C6C0AE"
+  },
+  "fonts": {
+    "heading": "serif",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "cobalt-grid/preview.png",
+  "previewEn": "cobalt-grid/preview.en.png",
+  "html": "cobalt-grid/template.ppt.html",
+  "htmlEn": "cobalt-grid/template.en.ppt.html",
+  "design": "cobalt-grid/design.md",
+  "designEn": "cobalt-grid/design.en.md",
+  "license": "cobalt-grid/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+    "license": "MIT",
+    "commit": "e5e204fb1f3b",
+    "upstreamPath": "templates/cobalt-grid",
+    "modified": true
+  },
+  "sha256": {
+    "html": "ad4a24f3c6cf65bd26b8e15f3608675bd873d1a06468be0c6713a14f501e4dbe",
+    "htmlEn": "a69d2f24e9d00ea88c9c5d77ac1906cb8a59a3981724f5084575f751de5ae471",
+    "design": "ba9e2adb610422ec791a6abd9593ef3c019ded4d6b3a4b31d31a9cc6d5777628",
+    "designEn": "747ed5615f0e6dbd1b11da89281daab6cbf135d01699f26d9f05219164a2289a",
+    "preview": "4f5fa4874ce909bad2b8c1023bffad9977601480916050ceb5a5c5dca167826b",
+    "previewEn": "b2d53d5db6539e9ede7a6c82107346f8520c28ebdb6348515b66155a2554104f"
+  }
+}

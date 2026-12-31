@@ -1,0 +1,687 @@
+<!-- aiti-ppt-deck:1 -->
+<!DOCTYPE html>
+<!-- aiti-ppt-deck-ai:2
+  AI authoring note: this is a .ppt.html slide deck (aiti-ppt v1). Each slide is one .slide
+  block, fixed 1920x1080 px (or the imported native size), position:relative; overflow:hidden.
+  Use fixed-px layout, real text elements and data-pptx-notes="..." for speaker notes.
+  Images: https (CORS), relative asset paths or data: URI. Narration: per-slide <ppt-narration>
+  custom elements (script text + timing/subtitle + audio source).
+  Elements (optional): ppt-background / ppt-header / ppt-footer / ppt-page-number / ppt-narration
+  in slides (attributes are the config); run scripts/ppt-elements.mjs sync after manual edits.
+  Keep this note and the byte-0 deck marker; leave the data-aiti-player block untouched.
+  Full spec: https://aiti.pw/guide/ppt-html-spec.html
+-->
+<html lang="en" data-aiti-template-id="minimal-elegant" data-aiti-template-lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="generator" content="aiti-ppt template minimal-elegant" />
+<title>Minimal Elegant · aiti-ppt template</title>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface: #F7F9F7;
+  --ink: #29342F;
+  --muted: #58635D;
+  --accent: #315F4D;
+  --accent-ink: #FFFFFF;
+  --accent2: #20382F;
+  --line: #D6DFD9;
+  --soft: #EDF2EE;
+  --radius: 8px;
+  --font-heading: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  --font-body: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  --font-mono: Consolas, Menlo, "Noto Sans CJK SC", monospace;
+  --section-bg: #20382F;
+  --section-ink: #F7F9F7;
+  --section-muted: #B9C8BF;
+  --cover-bg: #FFFFFF;
+  --cover-ink: #29342F;
+  --cover-muted: #58635D;
+  --closing-bg: #20382F;
+  --closing-ink: #F7F9F7;
+  --closing-muted: #B9C8BF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #d8d8dc; }
+body { font-family: var(--font-body); }
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.15; }
+.slide {
+  width: 1920px; height: 1080px; position: relative; overflow: hidden;
+  background: var(--bg); color: var(--ink);
+  padding: 92px 112px 128px; font-family: var(--font-body);
+}
+.kicker { font-family: var(--font-mono); font-size: 28px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.kicker-row { display: flex; align-items: center; gap: 20px; margin-bottom: 26px; }
+.accent-line { width: 72px; height: 8px; background: var(--accent); display: block; }
+.title { font-size: 68px; letter-spacing: -1px; margin-bottom: 22px; }
+.subtitle { font-size: 36px; color: var(--muted); line-height: 1.5; }
+.head { margin-bottom: 52px; }
+ppt-footer.slide-footer {
+  position: absolute; left: 112px; right: 112px; bottom: 44px;
+  display: block; font-family: var(--font-mono); font-size: 24px; color: var(--muted); letter-spacing: 1px;
+  opacity: 1; line-height: 1.25; width: auto; text-align: left;
+}
+ppt-footer.slide-footer[align="left"] { left: 112px; right: auto; width: auto; max-width: 76%; text-align: left; }
+ppt-footer.slide-footer[align="right"] { left: auto; right: 112px; width: auto; text-align: right; }
+.deco-corner { position: absolute; pointer-events: none; }
+.decor-corner .deco-corner { top: 0; right: 0; width: 240px; height: 16px; background: var(--accent); }
+.decor-line .deco-corner { top: 56px; right: 112px; width: 260px; height: 2px; background: var(--line); }
+.decor-bar .deco-corner { top: 0; left: 0; width: 100%; height: 12px; background: var(--accent); }
+.decor-none .deco-corner { display: none; }
+
+/* Cover */
+.layout-cover { background: var(--cover-bg); color: var(--cover-ink); padding: 0 120px; display: flex; align-items: center; }
+.layout-cover .kicker { color: var(--accent); }
+.layout-cover h1 { font-size: 116px; line-height: 1.08; letter-spacing: -2px; margin-bottom: 36px; }
+.cover-body { position: relative; z-index: 2; max-width: 1180px; }
+.cover-sub { font-size: 40px; line-height: 1.5; color: var(--cover-muted); max-width: 1040px; }
+.cover-meta { margin-top: 60px; display: flex; font-family: var(--font-mono); font-size: 28px; color: var(--cover-muted); letter-spacing: 1px; }
+.cover-meta span { padding-right: 28px; margin-right: 28px; border-right: 2px solid var(--cover-muted); }
+.cover-meta span:last-child { border-right: none; margin-right: 0; }
+.cover-mark { position: absolute; z-index: 1; }
+.cover-mark span, .cover-mark small { font-size: 24px; }
+.cover-frame-deco { position: absolute; inset: 42px; border: 2px solid var(--line); display: none; }
+.cover-deco { position: absolute; display: none; }
+
+.cover-split .cover-mark {
+  right: 0; top: 0; bottom: 0; width: 430px; background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.cover-split .cover-mark span { font-family: var(--font-heading); font-weight: 800; font-size: 280px; color: var(--accent-ink); line-height: 1; }
+.cover-split .cover-mark small { display: none; }
+.cover-split .cover-body { max-width: 1140px; }
+.cover-split h1 { font-size: 104px; }
+
+.cover-editorial { align-items: flex-start; padding-top: 130px; }
+.cover-editorial .cover-mark { top: 0; right: 0; width: 560px; height: 300px; background: var(--accent); display:flex; align-items:center; justify-content:center; }
+.cover-editorial .cover-mark span { font-size: 120px; color: var(--accent-ink); font-family: var(--font-heading); font-weight: 700; }
+.cover-editorial .cover-mark small { display: none; }
+.cover-editorial .cover-body { margin-top: 140px; max-width: 1480px; }
+.cover-editorial h1 { font-size: 124px; }
+.cover-editorial .cover-meta { border-top: 2px solid var(--cover-ink); padding-top: 28px; margin-top: 48px; display: flex; }
+.cover-editorial .cover-meta span { border-right: none; padding-right: 44px; margin-right: 0; }
+
+.cover-poster { align-items: flex-end; padding-bottom: 150px; }
+.cover-poster h1 { font-size: 142px; line-height: 1.02; letter-spacing: -3px; }
+.cover-poster .cover-sub { font-size: 40px; max-width: 1200px; }
+.cover-poster .cover-mark { right: 112px; bottom: 76px; text-align: right; }
+.cover-poster .cover-mark span { font-family: var(--font-heading); font-size: 220px; font-weight: 800; color: var(--accent); line-height: 1; }
+.cover-poster .cover-mark small { display: none; }
+.cover-poster .cover-body { max-width: 1500px; }
+
+.cover-center { justify-content: center; text-align: center; }
+.cover-center .cover-frame-deco { display: block; }
+.cover-center .cover-body { max-width: 1320px; padding: 0 80px; }
+.cover-center h1 { font-size: 108px; }
+.cover-center .cover-sub { margin: 0 auto; }
+.cover-center .cover-meta { justify-content: center; }
+.cover-center .cover-mark { left: 0; right: 0; bottom: 64px; text-align: center; }
+.cover-center .cover-mark span { display: none; }
+.cover-center .cover-mark small { font-family: var(--font-mono); font-size: 24px; letter-spacing: 6px; color: var(--cover-muted); }
+
+.cover-grid .cover-body { max-width: 1120px; }
+.cover-grid .cover-mark {
+  right: 112px; top: 170px; width: 470px; height: 560px;
+  background: var(--surface); border: 3px solid var(--cover-ink);
+  box-shadow: 18px 18px 0 var(--accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.cover-grid .cover-mark span { font-family: var(--font-heading); font-size: 190px; font-weight: 800; color: var(--accent); }
+.cover-grid .cover-mark small { display: none; }
+.cover-grid h1 { font-size: 100px; }
+
+.cover-frame { align-content: center; }
+.cover-frame .cover-frame-deco { display: block; border: 3px solid var(--cover-ink); inset: 36px; }
+.cover-frame .cover-body { padding: 0 80px; max-width: 1320px; }
+.cover-frame h1 { font-size: 112px; }
+.cover-frame .cover-mark { right: 120px; bottom: 96px; }
+.cover-frame .cover-mark span { font-family: var(--font-heading); font-size: 160px; font-weight: 700; color: var(--accent); line-height: 1; }
+.cover-frame .cover-mark small { display: none; }
+
+.cover-band .cover-deco { display: block; left: 0; top: 0; bottom: 0; width: 40px; background: var(--accent); }
+.cover-band .cover-body { margin-left: 36px; max-width: 1320px; }
+.cover-band h1 { font-size: 112px; }
+.cover-band .cover-mark { right: 112px; bottom: 88px; }
+.cover-band .cover-mark span { font-family: var(--font-heading); font-size: 170px; font-weight: 700; color: var(--accent); line-height: 1; }
+.cover-band .cover-mark small { display: none; }
+
+/* Agenda */
+.agenda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 64px; margin-top: 26px; }
+.agenda-item { display: flex; gap: 34px; padding: 30px 0 28px; border-top: 2px solid var(--line); }
+.agenda-num { font-family: var(--font-mono); font-size: 34px; font-weight: 700; color: var(--accent); min-width: 76px; padding-top: 4px; }
+.agenda-item h3 { font-size: 46px; margin-bottom: 10px; }
+.agenda-item p { font-size: 30px; line-height: 1.45; color: var(--muted); }
+
+/* Section */
+.layout-section { background: var(--section-bg); color: var(--section-ink); display: flex; align-items: center; }
+.layout-section .deco-corner, .layout-section .slide-footer { display: none; }
+.section-wrap { display: flex; align-items: center; gap: 80px; max-width: 1650px; }
+.section-num { font-family: var(--font-heading); font-size: 260px; font-weight: 800; line-height: 0.9; color: var(--section-muted); min-width: 330px; }
+.section-copy h2 { font-size: 92px; margin-bottom: 26px; }
+.section-copy p { font-size: 38px; line-height: 1.5; color: var(--section-muted); max-width: 1040px; }
+.section-kicker { font-family: var(--font-mono); font-size: 28px; letter-spacing: 3px; color: var(--section-muted); margin-bottom: 20px; text-transform: uppercase; }
+
+/* Bullets */
+.bullets-grid { display: flex; gap: 64px; align-items: flex-start; }
+.bullet-list { flex: 1 1 62%; list-style: none; }
+.bullet-list li { display: flex; gap: 28px; padding: 26px 0; border-bottom: 2px solid var(--line); }
+.bullet-list li:last-child { border-bottom: none; }
+.bullet-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); margin-top: 18px; flex-shrink: 0; }
+.bullet-list b { display: block; font-size: 40px; font-weight: 700; margin-bottom: 8px; }
+.bullet-list p { font-size: 30px; line-height: 1.45; color: var(--muted); }
+.aside-card { flex: 0 0 440px; background: var(--soft); border-left: 10px solid var(--accent); padding: 44px 40px; border-radius: var(--radius); }
+.aside-card .kicker { margin-bottom: 22px; }
+.aside-card p { font-size: 34px; line-height: 1.55; }
+
+/* Cards */
+.cards-grid { display: flex; gap: 28px; margin-top: 12px; }
+.card { flex: 1; padding: 44px 40px; display: flex; flex-direction: column; min-height: 540px; }
+.card-kicker { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 26px; letter-spacing: 2px; }
+.card h3 { font-size: 48px; margin-bottom: 22px; }
+.card p { font-size: 31px; line-height: 1.55; color: var(--muted); }
+.cards-soft .card { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+.cards-outline .card { background: transparent; border: 2px solid var(--line); border-radius: var(--radius); }
+.cards-filled .card { background: var(--surface); border-radius: var(--radius); }
+.cards-top .card { background: var(--surface); border-top: 10px solid var(--accent); border-radius: 0; }
+.cards-hard .card { background: var(--surface); border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--accent); border-radius: 0; }
+
+/* Compare */
+.compare-grid { display: flex; gap: 36px; margin-top: 12px; }
+.compare-panel { flex: 1; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 44px 46px; min-height: 560px; }
+.compare-label { display: inline-block; font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 24px; letter-spacing: 2px; }
+.compare-panel h3 { font-size: 52px; margin-bottom: 26px; }
+.compare-list { list-style: none; }
+.compare-list li { font-size: 32px; line-height: 1.45; padding: 18px 0; border-top: 2px solid var(--line); display: flex; gap: 18px; }
+.compare-list li:last-child { border-bottom: 2px solid var(--line); }
+.compare-list .mark { color: var(--accent); font-weight: 700; }
+
+/* Metrics */
+.metrics-grid { display: flex; gap: 28px; margin-top: 8px; }
+.metric { flex: 1; background: var(--surface); border-top: 10px solid var(--accent); padding: 46px 40px; min-height: 430px; border-radius: var(--radius); }
+.metric-value { font-family: var(--font-heading); font-size: 112px; font-weight: 700; color: var(--accent); line-height: 1.05; margin-bottom: 22px; }
+.metric-label { font-size: 34px; font-weight: 700; margin-bottom: 12px; }
+.metric-desc { font-size: 27px; line-height: 1.45; color: var(--muted); }
+.metrics-note { margin-top: 38px; font-size: 26px; color: var(--muted); }
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 31px; }
+.data-table th { background: var(--accent); color: var(--accent-ink); text-align: left; padding: 26px 30px; font-size: 30px; font-weight: 700; }
+.data-table td { padding: 26px 30px; border-bottom: 2px solid var(--line); }
+.data-table tr.alt td { background: var(--soft); }
+.data-table td:first-child { font-weight: 700; }
+
+/* Timeline */
+.timeline { display: flex; gap: 22px; margin-top: 24px; }
+.step { flex: 1; }
+.step-top { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+.step-dot { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.step-line { flex: 1; height: 4px; background: var(--line); }
+.step:last-child .step-line { background: transparent; }
+.step-num { font-family: var(--font-mono); font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 14px; }
+.step h3 { font-size: 44px; margin-bottom: 16px; }
+.step p { font-size: 29px; line-height: 1.5; color: var(--muted); }
+
+/* Closing */
+.layout-closing { background: var(--closing-bg); color: var(--closing-ink); display: flex; flex-direction: column; justify-content: center; }
+.layout-closing .deco-corner, .layout-closing .slide-footer { display: none; }
+.layout-closing .kicker { color: var(--closing-muted); }
+.layout-closing h2 { font-size: 132px; margin-bottom: 30px; }
+.layout-closing .closing-sub { font-size: 40px; color: var(--closing-muted); line-height: 1.5; max-width: 1200px; }
+.closing-meta { margin-top: 64px; display: flex; gap: 48px; font-family: var(--font-mono); font-size: 28px; color: var(--closing-muted); }
+</style>
+<style data-ppt-elements="1">
+ppt-background { position: absolute; inset: 0; z-index: -1; display: block; pointer-events: none; }
+.slide:has(> ppt-background) { isolation: isolate; }
+ppt-header, ppt-footer { position: absolute; display: block; box-sizing: border-box; margin: 0; padding: 0; font-family: inherit; font-size: 24px; line-height: 1.25; color: inherit; opacity: .62; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 9; left: 96px; width: 30%; text-align: left; }
+ppt-header { top: 44px; }
+ppt-footer { bottom: 44px; }
+ppt-header[align="center"], ppt-footer[align="center"] { left: 35%; text-align: center; }
+ppt-header[align="right"], ppt-footer[align="right"] { left: auto; right: 96px; text-align: right; }
+ppt-header .ppt-el, ppt-footer .ppt-el { display: inline; }
+ppt-page-number { display: inline; white-space: nowrap; font-variant-numeric: tabular-nums; }
+ppt-page-number[hidden] { display: none !important; }
+.slide > ppt-page-number { position: absolute; z-index: 9; pointer-events: none; font-family: inherit; font-size: 24px; line-height: 1.25; color: inherit; opacity: .62; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.slide > ppt-page-number:not([hidden]) { right: 96px; bottom: 44px; }
+ppt-narration { display: none !important; }
+</style>
+</head>
+<body class="decor-line">
+<section class="slide layout-cover cover-center" data-layout="cover" data-pptx-notes="Cover: replace title, subtitle, presenter and date">
+  <div class="cover-frame-deco"></div>
+  <div class="cover-deco"></div>
+  <div class="cover-body">
+    <div class="kicker">PRESENTATION · 2026</div>
+    <h1>Enter presentation title</h1>
+    <p class="cover-sub">One sentence on the topic, audience and core value</p>
+    <div class="cover-meta"><span>Presenter / Team</span><span>Department</span><span>2026.12</span></div>
+  </div>
+  <div class="cover-mark"><span>01</span><small>COVER</small></div>
+</section>
+<section class="slide layout-agenda" data-layout="agenda" data-pptx-notes="Agenda: list the 3–4 main sections">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">AGENDA</span></div><h2 class="title">Four parts of this talk</h2><p class="subtitle">Give the audience a clear map first</p></div>
+  <div class="agenda-grid">
+    <div class="agenda-item"><span class="agenda-num">01</span><div><h3>Background & Goals</h3><p>Why this matters now and what we want to achieve</p></div></div>
+    <div class="agenda-item"><span class="agenda-num">02</span><div><h3>Core Approach</h3><p>Key ideas, methods and trade-offs</p></div></div>
+    <div class="agenda-item"><span class="agenda-num">03</span><div><h3>Practice & Data</h3><p>Real cases, metrics and validation</p></div></div>
+    <div class="agenda-item"><span class="agenda-num">04</span><div><h3>Next Steps</h3><p>Actions, milestones and how we collaborate</p></div></div>
+  </div>
+  <ppt-footer class="slide-footer" align="left"><span class="ppt-el" data-ppt-el="1">Minimal Elegant · Template placeholder deck · Replace with real content</span></ppt-footer>
+  <ppt-footer class="slide-footer" align="right"><span class="ppt-el" data-ppt-el="1"><ppt-page-number format="{n:2} / {total:2}">02 / 10</ppt-page-number></span></ppt-footer>
+</section>
+<section class="slide layout-section" data-layout="section" data-pptx-notes="Section divider: big number and one line introducing the next part">
+  <div class="section-wrap">
+    <div class="section-num">01</div>
+    <div class="section-copy">
+      <div class="section-kicker">PART ONE</div>
+      <h2>Background & Goals</h2>
+      <p>One sentence on the question this section answers and why the audience should care.</p>
+    </div>
+  </div>
+</section>
+<section class="slide layout-bullets" data-layout="bullets" data-pptx-notes="Key points: up to 4 items, each a title line plus a short explanation">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">KEY POINTS</span></div><h2 class="title">Three key takeaways</h2><p class="subtitle">One idea per slide; put the evidence on the next point</p></div>
+  <div class="bullets-grid">
+    <ul class="bullet-list">
+      <li><span class="bullet-dot"></span><div><b>Point 1: Lead with the conclusion</b><p>Summarize in one repeatable sentence, then add the necessary context and evidence.</p></div></li>
+      <li><span class="bullet-dot"></span><div><b>Point 2: Back it up</b><p>Support the claim with data, cases or comparisons instead of adjectives.</p></div></li>
+      <li><span class="bullet-dot"></span><div><b>Point 3: End with action</b><p>Make clear who does what by when and what outcome to expect.</p></div></li>
+    </ul>
+    <div class="aside-card">
+      <div class="kicker">TAKEAWAY</div>
+      <p>Put the one sentence you most want the audience to remember here.</p>
+    </div>
+  </div>
+  <ppt-footer class="slide-footer" align="left"><span class="ppt-el" data-ppt-el="1">Minimal Elegant · Template placeholder deck · Replace with real content</span></ppt-footer>
+  <ppt-footer class="slide-footer" align="right"><span class="ppt-el" data-ppt-el="1"><ppt-page-number format="{n:2} / {total:2}">04 / 10</ppt-page-number></span></ppt-footer>
+</section>
+<section class="slide layout-cards" data-layout="cards" data-pptx-notes="Cards: three parallel strategies, modules or capabilities">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">FRAMEWORK</span></div><h2 class="title">Three core modules</h2><p class="subtitle">Use cards for parallel items; use the timeline for sequence</p></div>
+  <div class="cards-grid cards-soft">
+    <div class="card"><div class="card-kicker">01 / STRATEGY</div><h3>Card title one</h3><p>Use 2–3 lines for the key idea, evidence or action and keep the three cards balanced.</p></div>
+    <div class="card"><div class="card-kicker">02 / EXECUTION</div><h3>Card title two</h3><p>One point per card; when comparing, state differences along the same dimension.</p></div>
+    <div class="card"><div class="card-kicker">03 / OUTCOME</div><h3>Card title three</h3><p>Validate the judgment with concrete results; leave numbers for the data slide if needed.</p></div>
+  </div>
+  <ppt-footer class="slide-footer" align="left"><span class="ppt-el" data-ppt-el="1">Minimal Elegant · Template placeholder deck · Replace with real content</span></ppt-footer>
+  <ppt-footer class="slide-footer" align="right"><span class="ppt-el" data-ppt-el="1"><ppt-page-number format="{n:2} / {total:2}">05 / 10</ppt-page-number></span></ppt-footer>
+</section>
+<section class="slide layout-compare" data-layout="compare" data-pptx-notes="Comparison: two columns for two options, objects or before/after">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">COMPARE</span></div><h2 class="title">Option comparison</h2><p class="subtitle">Keep both columns on the same dimensions so differences stand out</p></div>
+  <div class="compare-grid">
+    <div class="compare-panel">
+      <div class="compare-label">Option A</div>
+      <h3>Describe the first option</h3>
+      <ul class="compare-list">
+        <li><span class="mark">—</span><span>Dimension 1: performance</span></li>
+        <li><span class="mark">—</span><span>Dimension 2: cost & efficiency</span></li>
+        <li><span class="mark">—</span><span>Dimension 3: risks & scope</span></li>
+      </ul>
+    </div>
+    <div class="compare-panel">
+      <div class="compare-label">Option B</div>
+      <h3>Describe the second option</h3>
+      <ul class="compare-list">
+        <li><span class="mark">—</span><span>Dimension 1: performance</span></li>
+        <li><span class="mark">—</span><span>Dimension 2: cost & efficiency</span></li>
+        <li><span class="mark">—</span><span>Dimension 3: risks & scope</span></li>
+      </ul>
+    </div>
+  </div>
+  <ppt-footer class="slide-footer" align="left"><span class="ppt-el" data-ppt-el="1">Minimal Elegant · Template placeholder deck · Replace with real content</span></ppt-footer>
+  <ppt-footer class="slide-footer" align="right"><span class="ppt-el" data-ppt-el="1"><ppt-page-number format="{n:2} / {total:2}">06 / 10</ppt-page-number></span></ppt-footer>
+</section>
+<section class="slide layout-metrics" data-layout="metrics" data-pptx-notes="Metrics: three key figures; replace with real numbers and state definitions">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">METRICS</span></div><h2 class="title">Key metrics at a glance</h2><p class="subtitle">Use a few metrics to tell the result</p></div>
+  <div class="metrics-grid">
+    <div class="metric"><div class="metric-value">87%</div><div class="metric-label">Core metric one</div><div class="metric-desc">Up 12 points year over year; state the definition and period.</div></div>
+    <div class="metric"><div class="metric-value">3.2×</div><div class="metric-label">Core metric two</div><div class="metric-desc">Efficiency or scale change; include the baseline.</div></div>
+    <div class="metric"><div class="metric-value">12 items</div><div class="metric-label">Core metric three</div><div class="metric-desc">Scope or completed count; note the data source.</div></div>
+  </div>
+  <div class="metrics-note">Placeholder data only — replace with real metrics and definitions.</div>
+  <ppt-footer class="slide-footer" align="left"><span class="ppt-el" data-ppt-el="1">Minimal Elegant · Template placeholder deck · Replace with real content</span></ppt-footer>
+  <ppt-footer class="slide-footer" align="right"><span class="ppt-el" data-ppt-el="1"><ppt-page-number format="{n:2} / {total:2}">07 / 10</ppt-page-number></span></ppt-footer>
+</section>
+<section class="slide layout-table" data-layout="table" data-pptx-notes="Table: up to 5 rows and 4 columns; short headers, conclusion in the last column">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">MATRIX</span></div><h2 class="title">Option matrix</h2><p class="subtitle">Condense a complex comparison into one table with at most 5 rows</p></div>
+  <table class="data-table">
+    <tr><th>Dimension</th><th>Option A</th><th>Option B</th><th>Verdict</th></tr>
+    <tr><td>Cost</td><td>Medium, one-time investment</td><td>Lower, usage-based</td><td>Choose by scale</td></tr>
+    <tr class="alt"><td>Efficiency</td><td>High process automation</td><td>Relies on manual coordination</td><td>A fits better</td></tr>
+    <tr><td>Risk</td><td>Manageable migration cost</td><td>Long-term maintenance load</td><td>Assess the timeline</td></tr>
+    <tr class="alt"><td>Fit</td><td>Standardized, at scale</td><td>Flexible, small teams</td><td>Roll out in phases</td></tr>
+  </table>
+  <ppt-footer class="slide-footer" align="left"><span class="ppt-el" data-ppt-el="1">Minimal Elegant · Template placeholder deck · Replace with real content</span></ppt-footer>
+  <ppt-footer class="slide-footer" align="right"><span class="ppt-el" data-ppt-el="1"><ppt-page-number format="{n:2} / {total:2}">08 / 10</ppt-page-number></span></ppt-footer>
+</section>
+<section class="slide layout-timeline" data-layout="timeline" data-pptx-notes="Timeline: 3–5 phases with actions, outputs and dates">
+  <div class="deco-corner"></div>
+  <div class="head"><div class="kicker-row"><span class="accent-line"></span><span class="kicker">ROADMAP</span></div><h2 class="title">Implementation roadmap</h2><p class="subtitle">Four phases, each with a clear output</p></div>
+  <div class="timeline">
+    <div class="step"><div class="step-top"><span class="step-dot"></span><span class="step-line"></span></div><div class="step-num">PHASE 01</div><h3>Research</h3><p>Clarify the problem, users and constraints; produce a requirements list.</p></div>
+    <div class="step"><div class="step-top"><span class="step-dot"></span><span class="step-line"></span></div><div class="step-num">PHASE 02</div><h3>Design</h3><p>Define the approach and key metrics; finish prototype and review.</p></div>
+    <div class="step"><div class="step-top"><span class="step-dot"></span><span class="step-line"></span></div><div class="step-num">PHASE 03</div><h3>Build</h3><p>Deliver by milestones and keep validating quality and experience.</p></div>
+    <div class="step"><div class="step-top"><span class="step-dot"></span><span class="step-line"></span></div><div class="step-num">PHASE 04</div><h3>Review</h3><p>Review results against goals and capture methods and next steps.</p></div>
+  </div>
+  <ppt-footer class="slide-footer" align="left"><span class="ppt-el" data-ppt-el="1">Minimal Elegant · Template placeholder deck · Replace with real content</span></ppt-footer>
+  <ppt-footer class="slide-footer" align="right"><span class="ppt-el" data-ppt-el="1"><ppt-page-number format="{n:2} / {total:2}">09 / 10</ppt-page-number></span></ppt-footer>
+</section>
+<section class="slide layout-closing" data-layout="closing" data-pptx-notes="Closing: thanks, contact details or next action">
+  <div class="deco-corner"></div>
+  <div class="kicker">THANK YOU</div>
+  <h2>Thank you</h2>
+  <p class="closing-sub">Questions and feedback welcome — let's turn ideas into results together.</p>
+  <div class="closing-meta"><span>Contact: name@example.com</span><span>Project link / QR placeholder</span></div>
+</section>
+
+<!-- aiti-ppt-player:start -->
+<style data-aiti-player-style="1" data-aiti-player-version="1" data-aiti-player-hash="94122ab1286dc34eb1030c0bc3d442bccbbbe9b50f444cd76a97f9c0e3e147cb">
+/* Built-in template presentation player (scoped; dormant in ?static=1 mode). */
+[data-aiti-player] { display: none !important; }
+html.aiti-player-on, html.aiti-player-on body { margin: 0 !important; padding: 0 !important; width: 100% !important; height: 100% !important; overflow: hidden !important; background: #0b0d12 !important; }
+html.aiti-player-on .slide { position: fixed !important; left: 50% !important; top: 50% !important; margin: 0 !important; transform: translate(-50%, -50%) scale(var(--aiti-play-scale, 1)) !important; transform-origin: center center !important; z-index: 1 !important; }
+html.aiti-player-on #aiti-player-top { display: flex !important; position: fixed; left: 0; right: 0; top: 0; z-index: 20; align-items: center; gap: 12px; padding: 10px 16px; background: linear-gradient(to bottom, rgba(11,13,18,.88), rgba(11,13,18,0)); color: #e5e7eb; font: 13px/1.4 "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Inter, system-ui, Arial, sans-serif; }
+html.aiti-player-on #aiti-player-top * { box-sizing: border-box; }
+html.aiti-player-on #aiti-player-top a, html.aiti-player-on #aiti-player-top button { color: #cbd5e1; text-decoration: none; border: 1px solid #2c3543; background: rgba(17,20,27,.78); border-radius: 8px; padding: 5px 10px; font: inherit; cursor: pointer; white-space: nowrap; }
+html.aiti-player-on #aiti-player-top a:hover, html.aiti-player-on #aiti-player-top button:hover { background: #232c3a; color: #fff; }
+html.aiti-player-on #aiti-player-name { font-weight: 700; font-size: 14px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.aiti-player-on #aiti-player-meta { font-size: 11.5px; color: #94a3b8; white-space: nowrap; }
+html.aiti-player-on .aiti-player-spacer { margin-left: auto; }
+html.aiti-player-on .aiti-player-lang { display: inline-flex; border: 1px solid #2c3543; border-radius: 8px; overflow: hidden; background: rgba(17,20,27,.78); }
+html.aiti-player-on .aiti-player-lang a { border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 5px 8px !important; }
+html.aiti-player-on .aiti-player-lang a + a { border-left: 1px solid #2c3543 !important; }
+html.aiti-player-on .aiti-player-lang a.on { background: #e5e7eb !important; color: #111827 !important; font-weight: 600; }
+html.aiti-player-on #aiti-player-full { width: 30px; padding: 5px 0 !important; text-align: center; }
+html.aiti-player-on #aiti-player-bar { display: flex !important; position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 20; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; background: rgba(17,20,27,.86); border: 1px solid #2c3543; box-shadow: 0 8px 30px rgba(0,0,0,.4); color: #cbd5e1; font: 12px/1 "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", Inter, system-ui, Arial, sans-serif; max-width: calc(100vw - 20px); }
+html.aiti-player-on #aiti-player-bar button { border: 0; background: transparent; color: #cbd5e1; cursor: pointer; font-size: 15px; line-height: 1; padding: 5px 8px; border-radius: 6px; }
+html.aiti-player-on #aiti-player-bar button:hover { background: #232c3a; color: #fff; }
+html.aiti-player-on #aiti-player-bar button.on { color: #60a5fa; }
+html.aiti-player-on #aiti-player-count { font: 11.5px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #94a3b8; min-width: 52px; text-align: center; }
+html.aiti-player-on .aiti-player-progress { width: 140px; height: 4px; border-radius: 2px; background: #2c3543; overflow: hidden; }
+html.aiti-player-on .aiti-player-progress > div { height: 100%; width: 0; background: #4f8cff; transition: width .2s ease; }
+html.aiti-player-on #aiti-player-layout { font-size: 11px; color: #94a3b8; min-width: 42px; white-space: nowrap; }
+@media (max-width: 720px) {
+  html.aiti-player-on #aiti-player-top { gap: 8px; padding: 8px 10px; flex-wrap: wrap; }
+  html.aiti-player-on #aiti-player-meta { display: none; }
+  html.aiti-player-on .aiti-player-progress { width: 64px; }
+  html.aiti-player-on #aiti-player-layout { display: none; }
+}
+</style>
+<div id="aiti-player-top" data-aiti-player="1">
+  <a id="aiti-player-home" href="../">←</a>
+  <b id="aiti-player-name"></b>
+  <span id="aiti-player-meta"></span>
+  <span class="aiti-player-spacer"></span>
+  <span class="aiti-player-lang"><a id="aiti-player-lang-zh" href="./template.ppt.html">中文</a><a id="aiti-player-lang-en" href="./template.en.ppt.html?lang=en">English</a></span>
+  <a id="aiti-player-guide" href="#">设计规范</a>
+  <button id="aiti-player-full" type="button">⛶</button>
+</div>
+<div id="aiti-player-bar" data-aiti-player="1">
+  <button id="aiti-player-prev" type="button">‹</button>
+  <button id="aiti-player-auto" type="button">▶</button>
+  <button id="aiti-player-voice" type="button" style="display:none">🔊</button>
+  <span id="aiti-player-count">– / –</span>
+  <div class="aiti-player-progress"><div id="aiti-player-progress"></div></div>
+  <span id="aiti-player-layout"></span>
+  <button id="aiti-player-next" type="button">›</button>
+</div>
+<script data-aiti-player-script="1" data-aiti-player-version="1" data-aiti-player-hash="94122ab1286dc34eb1030c0bc3d442bccbbbe9b50f444cd76a97f9c0e3e147cb">
+(function () {
+  var docEl = document.documentElement;
+  if (/[?&]static=1(?:&|$)/.test(location.search) || window.__AITI_PPT_STATIC__ === true) return;
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  if (!slides.length) return;
+  var id = docEl.getAttribute("data-aiti-template-id") || "";
+  var lang = docEl.getAttribute("data-aiti-template-lang") === "en" ? "en" : "zh";
+  var zh = lang === "zh";
+  var SITE = "https://aiti.pw";
+  var L = zh
+    ? { home: "← 模板库", guide: "设计规范", prev: "上一页", next: "下一页", auto: "自动播放", pause: "暂停自动播放", full: "全屏 (F)", meta: "10 页 · 1920×1080 HTML 模板", voiceOn: "语音：开（点击静音）", voiceOff: "语音：关（点击开启）" }
+    : { home: "← Template library", guide: "Design guide", prev: "Previous slide", next: "Next slide", auto: "Auto play", pause: "Pause auto play", full: "Fullscreen (F)", meta: "10 slides · 1920×1080 HTML template", voiceOn: "Voice: on (click to mute)", voiceOff: "Voice: off (click to unmute)" };
+  var slidesBase = 1920, slidesBaseH = 1080;
+  try { slidesBase = slides[0].offsetWidth || 1920; slidesBaseH = slides[0].offsetHeight || 1080; } catch (e) { /* ignore */ }
+  var displays = slides.map(function (el) {
+    try { var d = getComputedStyle(el).display; return d && d !== "none" ? d : "block"; } catch (e) { return "block"; }
+  });
+  var state = { index: 0, auto: false, token: 0 };
+  var $ = function (x) { return document.getElementById(x); };
+  var countEl = $("aiti-player-count"), progressEl = $("aiti-player-progress"), layoutEl = $("aiti-player-layout"), autoBtn = $("aiti-player-auto"), voiceBtn = $("aiti-player-voice");
+  if (!countEl || !autoBtn) return;
+  var TAIL_MS = 900, DEFAULT_DWELL_MS = 5000;
+  // Narration lives in each slide's hidden <ppt-narration> element (same model as preset players):
+  // attributes duration/audio-duration/src/subtitle + inner script text; src wins over speech.
+  var narrEls = slides.map(function (s) { return s.querySelector ? s.querySelector("ppt-narration") : null; });
+  var notes = narrEls.map(function (el) {
+    if (!el) return {};
+    return {
+      text: String(el.textContent || "").trim(),
+      durationMs: Number(el.getAttribute("duration")) || 0,
+      audioDuration: Number(el.getAttribute("audio-duration")) || 0,
+      audio: String(el.getAttribute("src") || "").trim(),
+      subtitle: el.getAttribute("subtitle") || ""
+    };
+  });
+  var siteHasVoice = notes.some(function (n) { return !!(n.text || n.audio); });
+  var voiceOn = siteHasVoice;
+  var audioEl = null, audioResolve = null;
+
+  function title() { var t = String(document.title || "").split(" · ")[0]; return t || id; }
+  function setLink(id, href, text) { var a = $(id); if (!a) return; a.href = href; a.textContent = text; }
+  $("aiti-player-name").textContent = title();
+  $("aiti-player-meta").textContent = L.meta;
+  setLink("aiti-player-home", SITE + "/ppt-templates/" + (zh ? "" : "?lang=en"), L.home);
+  setLink("aiti-player-guide", SITE + (zh ? "" : "/en") + "/guide/ppt-templates/" + encodeURIComponent(id) + ".html", L.guide);
+  $("aiti-player-guide").target = "_blank";
+  $("aiti-player-guide").rel = "noreferrer";
+  setLink("aiti-player-lang-zh", "./template.ppt.html", "中文");
+  setLink("aiti-player-lang-en", "./template.en.ppt.html?lang=en", "English");
+  $("aiti-player-lang-" + (zh ? "zh" : "en")).className = "on";
+  var fullBtn = $("aiti-player-full");
+  fullBtn.title = L.full;
+  fullBtn.setAttribute("aria-label", L.full);
+  var prevBtn = $("aiti-player-prev"), nextBtn = $("aiti-player-next");
+  prevBtn.title = L.prev; prevBtn.setAttribute("aria-label", L.prev);
+  nextBtn.title = L.next; nextBtn.setAttribute("aria-label", L.next);
+
+  function fit() {
+    var s = Math.min(window.innerWidth / slidesBase, window.innerHeight / slidesBaseH);
+    docEl.style.setProperty("--aiti-play-scale", String(s));
+  }
+  function syncAuto() {
+    autoBtn.classList.toggle("on", state.auto);
+    autoBtn.textContent = state.auto ? "⏸" : "▶";
+    autoBtn.title = state.auto ? L.pause : L.auto;
+    autoBtn.setAttribute("aria-label", state.auto ? L.pause : L.auto);
+  }
+  function syncVoice() {
+    if (!voiceBtn) return;
+    voiceBtn.style.display = siteHasVoice ? "" : "none";
+    voiceBtn.classList.toggle("on", voiceOn && siteHasVoice);
+    voiceBtn.textContent = voiceOn && siteHasVoice ? "🔊" : "🔇";
+    voiceBtn.title = voiceOn && siteHasVoice ? L.voiceOn : L.voiceOff;
+    voiceBtn.setAttribute("aria-label", voiceBtn.title);
+  }
+  function stopVoice() {
+    if (audioEl) { try { audioEl.pause(); } catch (e) { /* ignore */ } audioEl = null; }
+    if (audioResolve) { var r = audioResolve; audioResolve = null; r({ ok: false, blocked: false }); }
+    try { if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+  }
+  function sleep(ms, tk) {
+    return new Promise(function (res) { setTimeout(res, Math.max(0, ms)); }).then(function () { return tk === state.token; });
+  }
+  function segmentText(text) {
+    var re = /\[\[\s*pause(?:\s*[:=]?\s*(\d+(?:\.\d+)?)\s*(ms|s)?)?\s*\]\]/gi, out = [], last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) out.push({ text: text.slice(last, m.index) });
+      var ms = 1000;
+      if (m[1] != null) { var v = Number(m[1]), u = (m[2] || (v < 100 ? "s" : "ms")).toLowerCase(); ms = u === "s" ? v * 1000 : v; }
+      out.push({ pause: ms }); last = m.index + m[0].length;
+    }
+    if (last < text.length) out.push({ text: text.slice(last) });
+    return out;
+  }
+  function playAudio(src, tk) {
+    return new Promise(function (res) {
+      var a = new Audio(src);
+      audioEl = a;
+      function done(v) { if (audioResolve === res) audioResolve = null; if (audioEl === a) audioEl = null; res(v); }
+      audioResolve = res;
+      a.onended = function () { done({ ok: true, blocked: false }); };
+      a.onerror = function () { done({ ok: false, blocked: false }); };
+      try {
+        var p = a.play();
+        if (p && p.catch) p.catch(function (err) { done({ ok: false, blocked: !!(err && err.name === "NotAllowedError") }); });
+      } catch (e) { done({ ok: false, blocked: false }); }
+      if (tk !== state.token) done({ ok: false, blocked: false });
+    });
+  }
+  async function speakText(text, tk) {
+    var segs = segmentText(String(text || ""));
+    for (var i = 0; i < segs.length; i++) {
+      if (tk !== state.token) return { ok: false, blocked: false };
+      var seg = segs[i];
+      if (seg.pause) { if (!(await sleep(seg.pause, tk))) return { ok: false, blocked: false }; continue; }
+      var t = (seg.text || "").trim();
+      if (!t) continue;
+      if (typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined") {
+        var r = await new Promise(function (res) {
+          var u = new SpeechSynthesisUtterance(t);
+          u.onend = function () { res({ ok: true, blocked: false }); };
+          u.onerror = function (ev) { res({ ok: false, blocked: !!ev && ev.error === "not-allowed" }); };
+          try { speechSynthesis.speak(u); } catch (e) { res({ ok: false, blocked: false }); }
+        });
+        if (tk !== state.token) return { ok: false, blocked: false };
+        if (!r.ok) return r;
+      } else if (!(await sleep(Math.max(800, t.length * 220), tk))) {
+        return { ok: false, blocked: false };
+      }
+    }
+    return { ok: true, blocked: false };
+  }
+  async function runSlide(i, tk) {
+    if (tk !== state.token || !state.auto) return;
+    show(i, true);
+    var n = notes[i] || {};
+    var t0 = Date.now();
+    var wantVoice = voiceOn && siteHasVoice;
+    var spoke = false, blocked = false;
+    if (wantVoice) {
+      if (n.audio) {
+        var ar = await playAudio(n.audio, tk);
+        if (tk !== state.token) return;
+        if (ar.ok) spoke = true;
+        else if (n.text) {
+          var sr = await speakText(n.text, tk);
+          if (tk !== state.token) return;
+          spoke = sr.ok; blocked = sr.blocked;
+        } else if (ar.blocked) blocked = true;
+      } else if (n.text) {
+        var sr2 = await speakText(n.text, tk);
+        if (tk !== state.token) return;
+        spoke = sr2.ok; blocked = sr2.blocked;
+      }
+    }
+    if (blocked) { stopAuto(); return; }
+    var explicit = Number(n.durationMs) || 0;
+    var wait;
+    if (explicit > 0) wait = explicit - (Date.now() - t0);
+    else if (wantVoice && spoke) wait = TAIL_MS;
+    else if (!wantVoice && n.audioDuration > 0) wait = n.audioDuration + TAIL_MS - (Date.now() - t0);
+    else wait = DEFAULT_DWELL_MS - (Date.now() - t0);
+    if (wait > 0 && !(await sleep(wait, tk))) return;
+    if (tk !== state.token) return;
+    if (i + 1 < slides.length) runSlide(i + 1, tk);
+    else stopAuto();
+  }
+  function startAutoSlide() {
+    state.token++;
+    stopVoice();
+    if (state.auto) runSlide(state.index, state.token);
+  }
+  function stopAuto() {
+    state.auto = false;
+    state.token++;
+    stopVoice();
+    syncAuto();
+  }
+  function toggleAuto() {
+    if (state.auto) { stopAuto(); return; }
+    state.auto = true;
+    syncAuto();
+    startAutoSlide();
+  }
+  function show(i, fromAuto) {
+    var n = Math.max(0, Math.min(slides.length - 1, i));
+    state.index = n;
+    slides.forEach(function (el, k) {
+      el.style.display = k === n ? displays[k] : "none";
+    });
+    countEl.textContent = (n + 1) + " / " + slides.length;
+    if (progressEl) progressEl.style.width = ((n + 1) / slides.length * 100) + "%";
+    var layout = slides[n].getAttribute("data-layout") || "";
+    layoutEl.textContent = layout;
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + (n + 1)); } catch (e) { /* ignore */ }
+    if (!fromAuto && state.auto) startAutoSlide();
+  }
+  function navigate(delta) { show(state.index + delta, false); }
+  function initIndexFromHash() {
+    var m = /^#(\d+)$/.exec(location.hash || "");
+    var n = m ? Number(m[1]) - 1 : 0;
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  }
+
+  docEl.classList.add("aiti-player-on");
+  state.index = initIndexFromHash();
+  fit();
+  syncVoice();
+  show(state.index, false);
+  window.addEventListener("resize", fit);
+  document.addEventListener("fullscreenchange", function () { setTimeout(fit, 0); });
+  prevBtn.addEventListener("click", function () { navigate(-1); });
+  nextBtn.addEventListener("click", function () { navigate(1); });
+  autoBtn.addEventListener("click", toggleAuto);
+  if (voiceBtn) voiceBtn.addEventListener("click", function () {
+    if (!siteHasVoice) return;
+    voiceOn = !voiceOn;
+    syncVoice();
+    if (state.auto) startAutoSlide();
+  });
+  fullBtn.addEventListener("click", function () {
+    if (document.fullscreenElement) {
+      if (document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    } else if (docEl.requestFullscreen) {
+      docEl.requestFullscreen().catch(function () {});
+    }
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.defaultPrevented) return;
+    var k = e.key;
+    if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); navigate(-1); }
+    else if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); navigate(1); }
+    else if (k === "Home") { e.preventDefault(); show(0, false); }
+    else if (k === "End") { e.preventDefault(); show(slides.length - 1, false); }
+    else if (k === "f" || k === "F") { e.preventDefault(); fullBtn.click(); }
+    else if (k === "a" || k === "A") { e.preventDefault(); toggleAuto(); }
+    else if (k === "v" || k === "V") { e.preventDefault(); if (siteHasVoice) { voiceOn = !voiceOn; syncVoice(); if (state.auto) startAutoSlide(); } }
+  });
+  var tx = 0, ty = 0;
+  window.addEventListener("touchstart", function (e) { var t = e.touches[0]; tx = t.clientX; ty = t.clientY; }, { passive: true });
+  window.addEventListener("touchend", function (e) {
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) navigate(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  window.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaY) < 20) return;
+    if (Date.now() < (window.__aitiWheelAt || 0)) return;
+    window.__aitiWheelAt = Date.now() + 650;
+    navigate(e.deltaY > 0 ? 1 : -1);
+  }, { passive: true });
+})();
+</script>
+<!-- aiti-ppt-player:end -->
+</body>
+</html>

@@ -1,0 +1,1255 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-31T06:54:47.632Z",
+  "base_path": "/ppt-templates/",
+  "default_locale": "zh",
+  "locales": [
+    "zh",
+    "en"
+  ],
+  "template_count": 18,
+  "templates": [
+    {
+      "id": "blue-professional",
+      "name": "商务蓝调",
+      "nameEn": "Blue Professional",
+      "description": "暖米纸底 + 电光钴蓝单一强调色，干净克制的现代商务/咨询风格。",
+      "descriptionEn": "Warm cream paper with a single electric cobalt accent; clean, restrained modern business and consulting style.",
+      "tags": [
+        "商务",
+        "咨询",
+        "浅色",
+        "现代"
+      ],
+      "tagsEn": [
+        "Business",
+        "Consulting",
+        "Light",
+        "Modern"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#FDFAE7",
+        "surface": "#F3F0DE",
+        "ink": "#111111",
+        "muted": "#6B6B6B",
+        "accent": "#1E2BFA",
+        "accent2": "#111111",
+        "line": "#D4D1BE"
+      },
+      "fonts": {
+        "heading": "sans",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "blue-professional/preview.png",
+      "previewEn": "blue-professional/preview.en.png",
+      "html": "blue-professional/template.ppt.html",
+      "htmlEn": "blue-professional/template.en.ppt.html",
+      "design": "blue-professional/design.md",
+      "designEn": "blue-professional/design.en.md",
+      "license": "blue-professional/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+        "license": "MIT",
+        "commit": "e5e204fb1f3b",
+        "upstreamPath": "templates/blue-professional",
+        "modified": true
+      },
+      "sha256": {
+        "html": "945d41e32cf0a44e42e7392b5fdb50ff2e748bef856d6953625de8595d31242e",
+        "htmlEn": "54895487f941bedf97de9297165336ec5b4eff45f370ba750aed02854d140a7e",
+        "design": "999f3bdaf5bd751ec141d5df674c63cdb7e0e7fcd94de392145756627cdd7f6f",
+        "designEn": "e71c6448609c9bda8ddc33225e5f1f44af6bf58b28dfffe9265fb369e4e2a89e",
+        "preview": "e739749f890507ff3997243e1347f121a9fe16487f5b2f9b887808c8e66bf923",
+        "previewEn": "5cd6937fc05ab17f0978f61e7f19803f26fbe0167771422366898aca33c1e199"
+      }
+    },
+    {
+      "id": "soft-editorial",
+      "name": "柔和编辑",
+      "nameEn": "Soft Editorial",
+      "description": "暖纸底搭配鼠尾草绿、腮红粉与柠檬黄，衬线标题的杂志编辑风。",
+      "descriptionEn": "Warm paper with sage, blush and lemon accents; a magazine-editorial style led by serif headlines.",
+      "tags": [
+        "编辑",
+        "杂志",
+        "柔和",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Editorial",
+        "Magazine",
+        "Soft",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#F2EEDF",
+        "surface": "#FBF8EE",
+        "ink": "#2A241B",
+        "muted": "#6E665A",
+        "accent": "#9BAF4E",
+        "accent2": "#E1A4C2",
+        "line": "#DAD3C0"
+      },
+      "fonts": {
+        "heading": "serif",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "soft-editorial/preview.png",
+      "previewEn": "soft-editorial/preview.en.png",
+      "html": "soft-editorial/template.ppt.html",
+      "htmlEn": "soft-editorial/template.en.ppt.html",
+      "design": "soft-editorial/design.md",
+      "designEn": "soft-editorial/design.en.md",
+      "license": "soft-editorial/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+        "license": "MIT",
+        "commit": "e5e204fb1f3b",
+        "upstreamPath": "templates/soft-editorial",
+        "modified": true
+      },
+      "sha256": {
+        "html": "af2303d4a4149649321d7dc19ea5e6cd1a8835b11a99f18f897d2b58f3fdd146",
+        "htmlEn": "4a7d73a7562534bed5e174b72158d6584201f64a9cf7a535c03bdbf19118c812",
+        "design": "90475163d321cc4c4a3f341c4f46aefec07c18a6fd0e15abacc4d323fb989204",
+        "designEn": "875c929ca06340fa8ee14b8860ba874ae5e7f800939fcfde57ef8213117a4f35",
+        "preview": "2b5e93f1ab9521c05d18530cf433cb2bf85ebd77e4a1a13b2c9d6fb8831872d3",
+        "previewEn": "983b3b71fa4dfb883938450774c7f733a896a8d0584ca931ace8dcbcb8416bd7"
+      }
+    },
+    {
+      "id": "signal-institution",
+      "name": "机构深蓝",
+      "nameEn": "Signal Institution",
+      "description": "深海军蓝底 + 暖骨白纸 + 哑光金强调色，克制庄重的机构/研究汇报风。",
+      "descriptionEn": "Deep navy canvas, warm bone paper and a muted gold accent; restrained institutional research reporting style.",
+      "tags": [
+        "机构",
+        "研究",
+        "深色",
+        "庄重"
+      ],
+      "tagsEn": [
+        "Institution",
+        "Research",
+        "Dark",
+        "Formal"
+      ],
+      "scheme": "dark",
+      "palette": {
+        "bg": "#1C2644",
+        "surface": "#232F55",
+        "ink": "#E2DCD0",
+        "muted": "#9AA3BC",
+        "accent": "#C8A870",
+        "accent2": "#F0ECE3",
+        "line": "#3A466B"
+      },
+      "fonts": {
+        "heading": "serif",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "signal-institution/preview.png",
+      "previewEn": "signal-institution/preview.en.png",
+      "html": "signal-institution/template.ppt.html",
+      "htmlEn": "signal-institution/template.en.ppt.html",
+      "design": "signal-institution/design.md",
+      "designEn": "signal-institution/design.en.md",
+      "license": "signal-institution/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+        "license": "MIT",
+        "commit": "e5e204fb1f3b",
+        "upstreamPath": "templates/signal",
+        "modified": true
+      },
+      "sha256": {
+        "html": "b6c1cc31301e3a0658350bdfd1e43e0e731b73509e9f19587d152a5c51606a51",
+        "htmlEn": "5cd2743469d31455c2b1177bb83db59e383a7b86d2a17e9a0671750aa03a5f57",
+        "design": "f089b467d98fe7b1fea9e491a7bf5b35250ccec1ba28b57727fa4717bf9fdf33",
+        "designEn": "6bf70244784378fa363df0b9c01b1513909ad69f2bc8620d53beb6143325c24c",
+        "preview": "636a4089cec1afd93212541d8f46a1d8ddb93fe5fa19b680a2b3e945266a3f91",
+        "previewEn": "e568ec904c91a698879bb5277010c1d309682c3ce25d6f8d7a90662e0e21b121"
+      }
+    },
+    {
+      "id": "monochrome-ledger",
+      "name": "黑白账本",
+      "nameEn": "Monochrome Ledger",
+      "description": "象牙纸底 + 全黑字，仅靠字号、衬线与留白分级的极简排版风。",
+      "descriptionEn": "Ivory paper with all-black type; a minimal typographic system built on scale, serif and whitespace.",
+      "tags": [
+        "极简",
+        "黑白",
+        "排版",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Minimal",
+        "Monochrome",
+        "Typography",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#FAFADF",
+        "surface": "#F2F2D2",
+        "ink": "#1A1A16",
+        "muted": "#5E5E54",
+        "accent": "#1A1A16",
+        "accent2": "#5E5E54",
+        "line": "#C9C8B0"
+      },
+      "fonts": {
+        "heading": "serif",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "monochrome-ledger/preview.png",
+      "previewEn": "monochrome-ledger/preview.en.png",
+      "html": "monochrome-ledger/template.ppt.html",
+      "htmlEn": "monochrome-ledger/template.en.ppt.html",
+      "design": "monochrome-ledger/design.md",
+      "designEn": "monochrome-ledger/design.en.md",
+      "license": "monochrome-ledger/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+        "license": "MIT",
+        "commit": "e5e204fb1f3b",
+        "upstreamPath": "templates/monochrome",
+        "modified": true
+      },
+      "sha256": {
+        "html": "c46a9b881fd0fb214274f42e81292ee5cc1dce5dac229067c4e4fa9274cf17c6",
+        "htmlEn": "6bd7e83d5d4b273b79fba40357787857552be9a3a02dc9d8bc9c6838e76e9b8f",
+        "design": "d6aa4fee9dc5415b371ae56573e99e257546f66da3956b1ffaa6927c04800595",
+        "designEn": "669ac772bb327f90e4b23fe24bc9d3cd4a79f91d729aa8d4b5ce0fc70eaa5be8",
+        "preview": "1b8f0e922ec1e5f83bc654b13ec2349446ff82705540c90d0b01c142f743a86d",
+        "previewEn": "513bb2455cc835ac759407d0b7500c9ac124970309bbdf2d722db6ba9337ac80"
+      }
+    },
+    {
+      "id": "studio-yellow",
+      "name": "高压工作室",
+      "nameEn": "Studio Yellow",
+      "description": "近黑底 + 电光黄巨字，高对比的创意工作室/设计提案风。",
+      "descriptionEn": "Near-black canvas with oversized electric yellow type; high-contrast design studio and creative pitch style.",
+      "tags": [
+        "设计",
+        "工作室",
+        "高对比",
+        "深色"
+      ],
+      "tagsEn": [
+        "Design",
+        "Studio",
+        "High Contrast",
+        "Dark"
+      ],
+      "scheme": "dark",
+      "palette": {
+        "bg": "#1C1C1C",
+        "surface": "#242422",
+        "ink": "#F5D200",
+        "muted": "#A8A27A",
+        "accent": "#F5D200",
+        "accent2": "#F5D200",
+        "line": "#3B3A32"
+      },
+      "fonts": {
+        "heading": "sans",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "studio-yellow/preview.png",
+      "previewEn": "studio-yellow/preview.en.png",
+      "html": "studio-yellow/template.ppt.html",
+      "htmlEn": "studio-yellow/template.en.ppt.html",
+      "design": "studio-yellow/design.md",
+      "designEn": "studio-yellow/design.en.md",
+      "license": "studio-yellow/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+        "license": "MIT",
+        "commit": "e5e204fb1f3b",
+        "upstreamPath": "templates/studio",
+        "modified": true
+      },
+      "sha256": {
+        "html": "7ea3042ee40e4540aa2c53f511208f1c5e11daa0614b7227c17cd51db3398718",
+        "htmlEn": "678ba7ac256793639d3e0379c46b20b33650e08d049140a88a1450cbca06b305",
+        "design": "bfb65eceb78a2bd310dab33c397edf16d622fa1af8c291d6a4722c9a8e5fa5f8",
+        "designEn": "78077b2a24716bb216b6d19c66cfee3b8d8e38b3630f566c27aa3c9e87287bb8",
+        "preview": "9a571c588fc2060cfc3e94bcc4cc20dbace5c3affa69c68baadd5472e3559434",
+        "previewEn": "9ba559a5c6e5d46014040b852d1efadc9d56dd70268f69ff0c7e8fca7fc55de1"
+      }
+    },
+    {
+      "id": "coral-cream",
+      "name": "珊瑚黑",
+      "nameEn": "Coral Cream",
+      "description": "近黑封面 + 奶油纸内页 + 珊瑚红强调色，杂志感强的大标题风格。",
+      "descriptionEn": "Near-black cover, cream inner pages and a coral accent; bold magazine-style headlines.",
+      "tags": [
+        "创意",
+        "杂志",
+        "高对比",
+        "混合"
+      ],
+      "tagsEn": [
+        "Creative",
+        "Magazine",
+        "High Contrast",
+        "Mixed"
+      ],
+      "scheme": "mixed",
+      "palette": {
+        "bg": "#F5F0E8",
+        "surface": "#FFFFFF",
+        "ink": "#1A1A1A",
+        "muted": "#6B6B6B",
+        "accent": "#E85D5D",
+        "accent2": "#1A1A1A",
+        "line": "#DCD4C6"
+      },
+      "fonts": {
+        "heading": "sans",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "coral-cream/preview.png",
+      "previewEn": "coral-cream/preview.en.png",
+      "html": "coral-cream/template.ppt.html",
+      "htmlEn": "coral-cream/template.en.ppt.html",
+      "design": "coral-cream/design.md",
+      "designEn": "coral-cream/design.en.md",
+      "license": "coral-cream/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+        "license": "MIT",
+        "commit": "e5e204fb1f3b",
+        "upstreamPath": "templates/coral",
+        "modified": true
+      },
+      "sha256": {
+        "html": "2b04bd0aa80d05931ddd60897e4b950468ba0bb54edb109eba2571514b0a0de0",
+        "htmlEn": "0c500ef39747ac000b53cb36414b2def5a2f2bb3f6e2fb44956fbc55921a4ac8",
+        "design": "0d479c424672ec8b5abd2891b0a978309d766acd752ea4b9bcbfc2f42864bc5f",
+        "designEn": "2dfff7dcd09554d6737ec21f63b567a339fa75b141ce2295b5d6001a2da72909",
+        "preview": "f90a2c9fffd448dad0c62d85e6cc13004a1eaf1200569a33d6282d4482d2a515",
+        "previewEn": "08aad8f4574d9e93a14bc0ff3cb29aa71ac81efd6d64d56933cafcc0c90683d0"
+      }
+    },
+    {
+      "id": "cobalt-grid",
+      "name": "钴蓝网格",
+      "nameEn": "Cobalt Grid",
+      "description": "米色方格纸 + 电光钴蓝衬线字与技术感几何块，工程/技术主题风格。",
+      "descriptionEn": "Cream graph paper with electric cobalt serif type and technical geometric blocks; engineering and tech theme.",
+      "tags": [
+        "技术",
+        "工程",
+        "钴蓝",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Tech",
+        "Engineering",
+        "Cobalt",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#F0EBDE",
+        "surface": "#F7F4EA",
+        "ink": "#1F2BE0",
+        "muted": "#5560E5",
+        "accent": "#1F2BE0",
+        "accent2": "#1F2BE0",
+        "line": "#C6C0AE"
+      },
+      "fonts": {
+        "heading": "serif",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "cobalt-grid/preview.png",
+      "previewEn": "cobalt-grid/preview.en.png",
+      "html": "cobalt-grid/template.ppt.html",
+      "htmlEn": "cobalt-grid/template.en.ppt.html",
+      "design": "cobalt-grid/design.md",
+      "designEn": "cobalt-grid/design.en.md",
+      "license": "cobalt-grid/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+        "license": "MIT",
+        "commit": "e5e204fb1f3b",
+        "upstreamPath": "templates/cobalt-grid",
+        "modified": true
+      },
+      "sha256": {
+        "html": "ad4a24f3c6cf65bd26b8e15f3608675bd873d1a06468be0c6713a14f501e4dbe",
+        "htmlEn": "a69d2f24e9d00ea88c9c5d77ac1906cb8a59a3981724f5084575f751de5ae471",
+        "design": "ba9e2adb610422ec791a6abd9593ef3c019ded4d6b3a4b31d31a9cc6d5777628",
+        "designEn": "747ed5615f0e6dbd1b11da89281daab6cbf135d01699f26d9f05219164a2289a",
+        "preview": "4f5fa4874ce909bad2b8c1023bffad9977601480916050ceb5a5c5dca167826b",
+        "previewEn": "b2d53d5db6539e9ede7a6c82107346f8520c28ebdb6348515b66155a2554104f"
+      }
+    },
+    {
+      "id": "editorial-forest",
+      "name": "森林编辑",
+      "nameEn": "Editorial Forest",
+      "description": "森林绿 + 灰粉 + 暖奶油的三色编辑系统，人文衬线标题的季度回顾风。",
+      "descriptionEn": "A three-color editorial system of forest green, dusty pink and warm cream with humanist serif headlines.",
+      "tags": [
+        "自然",
+        "编辑",
+        "森林绿",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Nature",
+        "Editorial",
+        "Forest Green",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#EFE7D4",
+        "surface": "#F7F1E2",
+        "ink": "#1A1A17",
+        "muted": "#6B6558",
+        "accent": "#2E4A2A",
+        "accent2": "#E89CB1",
+        "line": "#D8CEBA"
+      },
+      "fonts": {
+        "heading": "serif",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "editorial-forest/preview.png",
+      "previewEn": "editorial-forest/preview.en.png",
+      "html": "editorial-forest/template.ppt.html",
+      "htmlEn": "editorial-forest/template.en.ppt.html",
+      "design": "editorial-forest/design.md",
+      "designEn": "editorial-forest/design.en.md",
+      "license": "editorial-forest/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/zarazhangrui/beautiful-html-templates",
+        "license": "MIT",
+        "commit": "e5e204fb1f3b",
+        "upstreamPath": "templates/editorial-forest",
+        "modified": true
+      },
+      "sha256": {
+        "html": "f3c76b7fc8236eb9c6a57ead27dcb42bb3b62bb460c560598c432dbca85c0808",
+        "htmlEn": "2c76ac9ec40e64113694e9ef4732e664e67ea60ae6a790092a2d04015cf812e0",
+        "design": "05cac9059b24ba985327aa6778b77bf1009e8f26744352c9e6d3a332e72433c9",
+        "designEn": "f3c1fff1c64cbc67ec30aa81553fc01475875e03086d9c4bf963517a96c694c3",
+        "preview": "52ee5cf13f7daa65bd0212002d52899f2431ee6e99bdda341d0d18a0ef5b221d",
+        "previewEn": "e814b342880fe3286e62dbc88c593671ab99e43cb210e0dca462e836e2794893"
+      }
+    },
+    {
+      "id": "slideforge-brockmann",
+      "name": "瑞士网格",
+      "nameEn": "Swiss Grid",
+      "description": "白底 + 严格网格对齐 + 红色强调的瑞士国际主义功能风。",
+      "descriptionEn": "White canvas, strict grid alignment and a red accent; Swiss International Style functionalism.",
+      "tags": [
+        "瑞士",
+        "网格",
+        "商务",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Swiss",
+        "Grid",
+        "Business",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F7F7F5",
+        "ink": "#111111",
+        "muted": "#6B6B6B",
+        "accent": "#E2231A",
+        "accent2": "#111111",
+        "line": "#D8D8D4"
+      },
+      "fonts": {
+        "heading": "sans",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "slideforge-brockmann/preview.png",
+      "previewEn": "slideforge-brockmann/preview.en.png",
+      "html": "slideforge-brockmann/template.ppt.html",
+      "htmlEn": "slideforge-brockmann/template.en.ppt.html",
+      "design": "slideforge-brockmann/design.md",
+      "designEn": "slideforge-brockmann/design.en.md",
+      "license": "slideforge-brockmann/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/fanquanpp/slide-forge",
+        "license": "MIT",
+        "commit": "4d6bf3ea06e8",
+        "upstreamPath": "generator/themes.py#brockmann",
+        "modified": true
+      },
+      "sha256": {
+        "html": "6182fe405b8adf177321672ec5a3495810096175294b39aa038f3c215648d63b",
+        "htmlEn": "3f7cc536e31858618ebd52fb26edf1e8f52e9acfb0d191b12303f565dc1dd45e",
+        "design": "f998d8cf22c3ee1e889f8a0013971d7d3db0c8ab7e7eb8fc42a8cb4641e2e122",
+        "designEn": "a18472a472ed832395ed81f3abca595ce266ef9585d0ad2d231c38686f528ddb",
+        "preview": "e52438f103f804034bc1b2885c8ee586d9cc476bd516a5111ddab32899dc9bd7",
+        "previewEn": "eebac697efc99e59569c8d8472ff8eb80a2b9fa0fa4339bef17179953caeec1a"
+      }
+    },
+    {
+      "id": "slideforge-corporate",
+      "name": "商务海军蓝",
+      "nameEn": "Corporate Blue",
+      "description": "白底 + 沉稳海军蓝 + 金色点缀，通用商务汇报与方案风格。",
+      "descriptionEn": "White canvas with steady navy blue and gold accents; general business reporting and proposals.",
+      "tags": [
+        "商务",
+        "汇报",
+        "海军蓝",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Business",
+        "Reporting",
+        "Navy",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F2F5FA",
+        "ink": "#10233F",
+        "muted": "#5B6B82",
+        "accent": "#1E5FBF",
+        "accent2": "#C9A227",
+        "line": "#D7E0EE"
+      },
+      "fonts": {
+        "heading": "sans",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "slideforge-corporate/preview.png",
+      "previewEn": "slideforge-corporate/preview.en.png",
+      "html": "slideforge-corporate/template.ppt.html",
+      "htmlEn": "slideforge-corporate/template.en.ppt.html",
+      "design": "slideforge-corporate/design.md",
+      "designEn": "slideforge-corporate/design.en.md",
+      "license": "slideforge-corporate/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/fanquanpp/slide-forge",
+        "license": "MIT",
+        "commit": "4d6bf3ea06e8",
+        "upstreamPath": "generator/themes.py#corporate",
+        "modified": true
+      },
+      "sha256": {
+        "html": "57c8fcbcd79beae85528abf9e45d439b8dff821e953cf0cff153b9533dce713b",
+        "htmlEn": "07533a3e167a93fbfb1eb77f3aba912ea918ad7ac66c0ee591e49f4769ede53b",
+        "design": "e374196d03d68253e1e92d8333ed09f18a9bdc9fec829f3dc32101412584c460",
+        "designEn": "856a830030f80ba6731afb76712a7faaa07c866a0d302a8cd597af8e4c30e9d1",
+        "preview": "86abb7fb42897520c7f5f95f08f91b819ae9c223941ecc0e957ad68e9c3f09a5",
+        "previewEn": "3f44bdadc1be30ecf92bedf2033681fe6d846b8568095a92f7323673ffc6b9d9"
+      }
+    },
+    {
+      "id": "slideforge-academic",
+      "name": "学术严谨",
+      "nameEn": "Academic",
+      "description": "冷静灰蓝 + 衬线标题 + 严谨结构，适合研究汇报、课程与数据报告。",
+      "descriptionEn": "Calm gray-blue palette with serif headings and rigorous structure for research, teaching and data reports.",
+      "tags": [
+        "学术",
+        "研究",
+        "严谨",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Academic",
+        "Research",
+        "Rigorous",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F4F6F8",
+        "ink": "#22252A",
+        "muted": "#6B7280",
+        "accent": "#34508C",
+        "accent2": "#B4552D",
+        "line": "#DDE3EA"
+      },
+      "fonts": {
+        "heading": "serif",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "slideforge-academic/preview.png",
+      "previewEn": "slideforge-academic/preview.en.png",
+      "html": "slideforge-academic/template.ppt.html",
+      "htmlEn": "slideforge-academic/template.en.ppt.html",
+      "design": "slideforge-academic/design.md",
+      "designEn": "slideforge-academic/design.en.md",
+      "license": "slideforge-academic/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/fanquanpp/slide-forge",
+        "license": "MIT",
+        "commit": "4d6bf3ea06e8",
+        "upstreamPath": "generator/themes.py#academic",
+        "modified": true
+      },
+      "sha256": {
+        "html": "7fff0ae6aced829ffa46161a99758a50d238093fd7a0ea1c1df9e38038c994f5",
+        "htmlEn": "ebbd4e4919a792ff0e27284b94cf3e40d1f808f7f68255d55c879d941ad9ffce",
+        "design": "fe4a8d14f7fd40d6cc95c0b58ed705ff9e83cde102da060a5cdbb52db0a7ef05",
+        "designEn": "66ba94a373710497fcc2f58946e0813732d2906efa70106a3de28eb601772cc8",
+        "preview": "f7f66fd0fc82a6e2a917ad34744c260a50447991a4d09b12dfd731546acb52fa",
+        "previewEn": "bfdfcb2142af2750ea09acf0e22924c1eb65604badb5aeb1cf0c5b6ee6cd8bfe"
+      }
+    },
+    {
+      "id": "slideforge-terminal",
+      "name": "赛博终端",
+      "nameEn": "Cyber Terminal",
+      "description": "黑底绿字等宽字体 + 命令行气质，适合技术教学与极客分享。",
+      "descriptionEn": "Black canvas with green monospace type and a command-line feel for technical teaching and geek talks.",
+      "tags": [
+        "终端",
+        "极客",
+        "深色",
+        "技术"
+      ],
+      "tagsEn": [
+        "Terminal",
+        "Geek",
+        "Dark",
+        "Tech"
+      ],
+      "scheme": "dark",
+      "palette": {
+        "bg": "#0A0E0A",
+        "surface": "#111711",
+        "ink": "#C8FACC",
+        "muted": "#6F9E78",
+        "accent": "#38D39F",
+        "accent2": "#E2E23F",
+        "line": "#1E2A1E"
+      },
+      "fonts": {
+        "heading": "mono",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "slideforge-terminal/preview.png",
+      "previewEn": "slideforge-terminal/preview.en.png",
+      "html": "slideforge-terminal/template.ppt.html",
+      "htmlEn": "slideforge-terminal/template.en.ppt.html",
+      "design": "slideforge-terminal/design.md",
+      "designEn": "slideforge-terminal/design.en.md",
+      "license": "slideforge-terminal/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/fanquanpp/slide-forge",
+        "license": "MIT",
+        "commit": "4d6bf3ea06e8",
+        "upstreamPath": "generator/themes.py#terminal",
+        "modified": true
+      },
+      "sha256": {
+        "html": "b1bcdb10e3f464013d244286601563a9dd977a182d9f690ac114c7def9cbaa60",
+        "htmlEn": "b208737ef2b257fba6e6c5fa9a38b1f2446285122f83e0def5f51dcc2f7fa779",
+        "design": "1f3e7db577f47eb5ec04ef049b33ab8bfa7e92712f1c171491bec8e8a91a5042",
+        "designEn": "7dd5c470952140eb7c2bb1214527a0fe3a7ef4fcda12cf2b29ef2f6d4179ace9",
+        "preview": "e927164f197bbca6d88153c2ddda2692e4ebb85ab0a8100d067bcb543c9b434a",
+        "previewEn": "37d998c4f04d96aeacd861172484cf4576660b9beb4ebd8168457473459754ef"
+      }
+    },
+    {
+      "id": "slideforge-luxury",
+      "name": "轻奢金黑",
+      "nameEn": "Luxury Noir",
+      "description": "近黑底 + 香槟金细线 + 衬线标题，高端品牌与品质方案风格。",
+      "descriptionEn": "Near-black canvas with champagne gold hairlines and serif headings; premium brand and quality proposals.",
+      "tags": [
+        "轻奢",
+        "品牌",
+        "金黑",
+        "深色"
+      ],
+      "tagsEn": [
+        "Luxury",
+        "Brand",
+        "Gold on Black",
+        "Dark"
+      ],
+      "scheme": "dark",
+      "palette": {
+        "bg": "#14120F",
+        "surface": "#1E1B16",
+        "ink": "#F5EFE3",
+        "muted": "#A79B84",
+        "accent": "#C9A227",
+        "accent2": "#E8D9B5",
+        "line": "#2E2A22"
+      },
+      "fonts": {
+        "heading": "serif",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "slideforge-luxury/preview.png",
+      "previewEn": "slideforge-luxury/preview.en.png",
+      "html": "slideforge-luxury/template.ppt.html",
+      "htmlEn": "slideforge-luxury/template.en.ppt.html",
+      "design": "slideforge-luxury/design.md",
+      "designEn": "slideforge-luxury/design.en.md",
+      "license": "slideforge-luxury/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/fanquanpp/slide-forge",
+        "license": "MIT",
+        "commit": "4d6bf3ea06e8",
+        "upstreamPath": "generator/themes.py#luxury",
+        "modified": true
+      },
+      "sha256": {
+        "html": "28da460128a178187070ede8c5389c0967aa81ea32570a19b598f3280aaa210d",
+        "htmlEn": "afdb0059d2898390b0ff59651b4f9a28f5d19bb9d24adf48bdedcc0336b05bd2",
+        "design": "256064bea882bb5370d7ba682f75fd61a61e17bb3cf523ba54afd99145697aa7",
+        "designEn": "8901366f759a1d1347d69d31d3141234abbf7bd04e18ddad77efc18d37134690",
+        "preview": "368535c7dacac46a574078adc6d9423ab505a598bc53293c4ad018c803d7a51c",
+        "previewEn": "5420cec0d77eb7ba75ba8259a0fd4e9a3934fc682ae59a0c5368a83718ca932d"
+      }
+    },
+    {
+      "id": "slideforge-bauhaus",
+      "name": "包豪斯三原色",
+      "nameEn": "Bauhaus",
+      "description": "红黄蓝三原色 + 黑白几何构成，强形式感的复古创意风。",
+      "descriptionEn": "Primary red, yellow and blue with black-and-white geometry; bold formalist retro creative style.",
+      "tags": [
+        "包豪斯",
+        "几何",
+        "创意",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Bauhaus",
+        "Geometry",
+        "Creative",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#F4F1EA",
+        "surface": "#FFFFFF",
+        "ink": "#111111",
+        "muted": "#6B6B6B",
+        "accent": "#E2231A",
+        "accent2": "#1F49C4",
+        "line": "#DCD8CE"
+      },
+      "fonts": {
+        "heading": "sans",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "slideforge-bauhaus/preview.png",
+      "previewEn": "slideforge-bauhaus/preview.en.png",
+      "html": "slideforge-bauhaus/template.ppt.html",
+      "htmlEn": "slideforge-bauhaus/template.en.ppt.html",
+      "design": "slideforge-bauhaus/design.md",
+      "designEn": "slideforge-bauhaus/design.en.md",
+      "license": "slideforge-bauhaus/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/fanquanpp/slide-forge",
+        "license": "MIT",
+        "commit": "4d6bf3ea06e8",
+        "upstreamPath": "generator/themes.py#bauhaus",
+        "modified": true
+      },
+      "sha256": {
+        "html": "1ed0f3fc2c383d660129a83bc7455b601d458af7bbb2dbf863f8f004a4f97393",
+        "htmlEn": "df0649a5fe509229e373bbec43be792686e016af02f97e40fbf46b52f9a194a7",
+        "design": "f2456b40b46564f1e4365c484e37260463e06bfce82171b7455f25070aac0941",
+        "designEn": "20e41a538464b3e41374bb47a7712926bfd55a3b3b09944c10a6d438b2c97553",
+        "preview": "2f0d6e4fe2dab737c11391d6bfb83bbebc99da6142a8ba24ace63e49a0db14d5",
+        "previewEn": "cf064f3df57aad50c00c60ce37ed852921213930c1ccf56186947831c967f705"
+      }
+    },
+    {
+      "id": "minimal-elegant",
+      "name": "简约深绿",
+      "nameEn": "Minimal Elegant",
+      "description": "白底 + 大面积留白 + 深绿标题，清晰层级的中文工作汇报风。",
+      "descriptionEn": "White canvas with generous whitespace and deep green headings; clear hierarchy for business reports.",
+      "tags": [
+        "极简",
+        "深绿",
+        "留白",
+        "商务"
+      ],
+      "tagsEn": [
+        "Minimal",
+        "Deep Green",
+        "Whitespace",
+        "Business"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#FFFFFF",
+        "surface": "#F7F9F7",
+        "ink": "#29342F",
+        "muted": "#58635D",
+        "accent": "#315F4D",
+        "accent2": "#20382F",
+        "line": "#D6DFD9"
+      },
+      "fonts": {
+        "heading": "sans",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "minimal-elegant/preview.png",
+      "previewEn": "minimal-elegant/preview.en.png",
+      "html": "minimal-elegant/template.ppt.html",
+      "htmlEn": "minimal-elegant/template.en.ppt.html",
+      "design": "minimal-elegant/design.md",
+      "designEn": "minimal-elegant/design.en.md",
+      "license": "minimal-elegant/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/sky-awe/minimal-elegant-ppt-skill",
+        "license": "MIT",
+        "commit": "ad62d688bc5e",
+        "upstreamPath": "skills/minimal-elegant-ppt",
+        "modified": true
+      },
+      "sha256": {
+        "html": "5199b5c9171ecd0307986d97da96392964d4fc9a47ffcd0be8403a46d7f33c22",
+        "htmlEn": "328e4154540e61d4de555734212a1c889eed04e7b26bf1dc5ef55168c57b13cb",
+        "design": "d47656a4042c206c2ae8519bb0d943f94ebfa44ac090a3f3849543946d79d63c",
+        "designEn": "775c2237b4653de37d535d77e424d924771ebd56448abcaeee7f8401e56ddbcd",
+        "preview": "0db0f07a33853f841be3256f25838c7d8d605de79a66befd29498f6cceffa29e",
+        "previewEn": "feb949c817954decb9d500216413b7afd0bff4c4fbeb07711a4394b631886e51"
+      }
+    },
+    {
+      "id": "lit-talk-ink",
+      "name": "水墨国风",
+      "nameEn": "Ink Wash",
+      "description": "宣纸底 + 墨色层次 + 朱砂点题，人文、方法论与仪式感场合的水墨风格。",
+      "descriptionEn": "Rice-paper background with ink tones and cinnabar accents; ink-wash style for humanities, methodology and ceremonial talks.",
+      "tags": [
+        "国风",
+        "水墨",
+        "人文",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Chinese",
+        "Ink Wash",
+        "Humanities",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#F5EFE2",
+        "surface": "#FBF7EC",
+        "ink": "#1F201D",
+        "muted": "#6B6559",
+        "accent": "#B33A2A",
+        "accent2": "#2A2A28",
+        "line": "#D8CEBC"
+      },
+      "fonts": {
+        "heading": "serif",
+        "body": "serif",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "lit-talk-ink/preview.png",
+      "previewEn": "lit-talk-ink/preview.en.png",
+      "html": "lit-talk-ink/template.ppt.html",
+      "htmlEn": "lit-talk-ink/template.en.ppt.html",
+      "design": "lit-talk-ink/design.md",
+      "designEn": "lit-talk-ink/design.en.md",
+      "license": "lit-talk-ink/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/xiaoli1999/li-talk-skills",
+        "license": "Apache-2.0",
+        "commit": "6f648eca4d86",
+        "upstreamPath": "skills/li-talk-skills (style: ink)",
+        "modified": true
+      },
+      "sha256": {
+        "html": "9657144075e1671565a62fcab24a7dd9544e445fd2aae7316ec0321e1d507447",
+        "htmlEn": "c429fa6d3484a8bc9ca2bd19748057eb1f4f5d07f18714bc7198d6e04765fba5",
+        "design": "54570eec9bbba9c54ef181e87237bb92d44d82d89a632aab9987c372553d8e1f",
+        "designEn": "d69c1716127ce751b20eb9e295e13f0af0a3aed961c25362f9655ec0570b42b8",
+        "preview": "293f8582eb036fc779bc5bc63a0044cbef069f44a48d86598189296f46ab6545",
+        "previewEn": "3632330eae47a8cc9af0fa84a79b33981fc9c58182b0760dc555d8c50abbb1ee"
+      }
+    },
+    {
+      "id": "lit-talk-paper",
+      "name": "方格纸手账",
+      "nameEn": "Grid Notebook",
+      "description": "淡方格纸 + 墨蓝字 + 荧光黄重点，手绘感便签与活页孔的教学/分享风。",
+      "descriptionEn": "Faint grid paper with ink-blue type and highlighter-yellow accents; hand-drawn notebook feel for teaching and sharing.",
+      "tags": [
+        "手账",
+        "校园",
+        "手绘",
+        "浅色"
+      ],
+      "tagsEn": [
+        "Notebook",
+        "Campus",
+        "Hand-drawn",
+        "Light"
+      ],
+      "scheme": "light",
+      "palette": {
+        "bg": "#FAF8EF",
+        "surface": "#FFFFFF",
+        "ink": "#24324A",
+        "muted": "#6A7280",
+        "accent": "#E6B422",
+        "accent2": "#24324A",
+        "line": "#D5D9E3"
+      },
+      "fonts": {
+        "heading": "kai",
+        "body": "kai",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "lit-talk-paper/preview.png",
+      "previewEn": "lit-talk-paper/preview.en.png",
+      "html": "lit-talk-paper/template.ppt.html",
+      "htmlEn": "lit-talk-paper/template.en.ppt.html",
+      "design": "lit-talk-paper/design.md",
+      "designEn": "lit-talk-paper/design.en.md",
+      "license": "lit-talk-paper/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/xiaoli1999/li-talk-skills",
+        "license": "Apache-2.0",
+        "commit": "6f648eca4d86",
+        "upstreamPath": "skills/li-talk-skills (style: paper)",
+        "modified": true
+      },
+      "sha256": {
+        "html": "fca199e6cfc9ea4d25905f84b910af139073c9689edc216825034684e923e81e",
+        "htmlEn": "80f10e76f1f047e5d34b84413b24a65caf333397054941defa697d725507b332",
+        "design": "9bafedbfb84b0576eb6ffbb0b6bb6bc7fd1ec4662e343ac636a87ff462f6b242",
+        "designEn": "b7dfc7e5791beb0cf5803f0d9022905839dde3dfeecc387c99df002bc5bca524",
+        "preview": "98a5c28b4e98b1c1656a8b5fec94d0d6fcc7d92b97d3fe3f560f5919301c2ad7",
+        "previewEn": "9721a135b71aea1212aaa27a50bfbf185aec85dc83d375e89fa021e76fb4c5a1"
+      }
+    },
+    {
+      "id": "lit-talk-dark",
+      "name": "科技暗黑",
+      "nameEn": "Tech Dark",
+      "description": "深蓝黑底 + 天蓝/紫渐变感强调色，适合产品发布、技术分享与 AI 主题。",
+      "descriptionEn": "Deep blue-black canvas with sky-blue and violet accents; product launches, tech talks and AI themes.",
+      "tags": [
+        "科技",
+        "暗黑",
+        "发布",
+        "深色"
+      ],
+      "tagsEn": [
+        "Tech",
+        "Dark",
+        "Launch",
+        "Dark"
+      ],
+      "scheme": "dark",
+      "palette": {
+        "bg": "#0B1220",
+        "surface": "#141C2E",
+        "ink": "#E6EEF8",
+        "muted": "#8FA1B8",
+        "accent": "#38BDF8",
+        "accent2": "#A78BFA",
+        "line": "#243044"
+      },
+      "fonts": {
+        "heading": "sans",
+        "body": "sans",
+        "mono": "mono"
+      },
+      "slideCount": 10,
+      "layouts": [
+        "cover",
+        "agenda",
+        "section",
+        "bullets",
+        "cards",
+        "compare",
+        "metrics",
+        "table",
+        "timeline",
+        "closing"
+      ],
+      "preview": "lit-talk-dark/preview.png",
+      "previewEn": "lit-talk-dark/preview.en.png",
+      "html": "lit-talk-dark/template.ppt.html",
+      "htmlEn": "lit-talk-dark/template.en.ppt.html",
+      "design": "lit-talk-dark/design.md",
+      "designEn": "lit-talk-dark/design.en.md",
+      "license": "lit-talk-dark/LICENSE.txt",
+      "source": {
+        "repo": "https://github.com/xiaoli1999/li-talk-skills",
+        "license": "Apache-2.0",
+        "commit": "6f648eca4d86",
+        "upstreamPath": "skills/li-talk-skills (style: dark)",
+        "modified": true
+      },
+      "sha256": {
+        "html": "0b54624d4e43008c2cf04795ec12cc44edde4154b543961fca9192c3e2c1dced",
+        "htmlEn": "39014e1e42cfa6f069524343ab1b374ee48673f0a59182d930b82f4d8549149a",
+        "design": "d9a2c7f8a1cc8eacdf303e33c4cc57c5496f7067d4427e5b49e6432acc5b7bbe",
+        "designEn": "4a807363057ea62951c6e19f3b809fc59dfce8e51ef787b0c25b33112612f517",
+        "preview": "81a8e0f0e618210267afa9b43f64bd9505c0b9847c0fdcfd4ade647025a905cc",
+        "previewEn": "ce54ec245b2793d2b12f63d508f07d11dd13c58cc2d64c3e27c7f1f3b86bd8c2"
+      }
+    }
+  ]
+}

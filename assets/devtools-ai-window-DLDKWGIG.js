@@ -1,0 +1,1 @@
+var e=`/images/en/shared/devtools-ai-window.png`;export{e as t};

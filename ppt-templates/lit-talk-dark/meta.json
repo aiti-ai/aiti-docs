@@ -1,0 +1,69 @@
+{
+  "id": "lit-talk-dark",
+  "name": "科技暗黑",
+  "nameEn": "Tech Dark",
+  "description": "深蓝黑底 + 天蓝/紫渐变感强调色，适合产品发布、技术分享与 AI 主题。",
+  "descriptionEn": "Deep blue-black canvas with sky-blue and violet accents; product launches, tech talks and AI themes.",
+  "tags": [
+    "科技",
+    "暗黑",
+    "发布",
+    "深色"
+  ],
+  "tagsEn": [
+    "Tech",
+    "Dark",
+    "Launch",
+    "Dark"
+  ],
+  "scheme": "dark",
+  "palette": {
+    "bg": "#0B1220",
+    "surface": "#141C2E",
+    "ink": "#E6EEF8",
+    "muted": "#8FA1B8",
+    "accent": "#38BDF8",
+    "accent2": "#A78BFA",
+    "line": "#243044"
+  },
+  "fonts": {
+    "heading": "sans",
+    "body": "sans",
+    "mono": "mono"
+  },
+  "slideCount": 10,
+  "layouts": [
+    "cover",
+    "agenda",
+    "section",
+    "bullets",
+    "cards",
+    "compare",
+    "metrics",
+    "table",
+    "timeline",
+    "closing"
+  ],
+  "preview": "lit-talk-dark/preview.png",
+  "previewEn": "lit-talk-dark/preview.en.png",
+  "html": "lit-talk-dark/template.ppt.html",
+  "htmlEn": "lit-talk-dark/template.en.ppt.html",
+  "design": "lit-talk-dark/design.md",
+  "designEn": "lit-talk-dark/design.en.md",
+  "license": "lit-talk-dark/LICENSE.txt",
+  "source": {
+    "repo": "https://github.com/xiaoli1999/li-talk-skills",
+    "license": "Apache-2.0",
+    "commit": "6f648eca4d86",
+    "upstreamPath": "skills/li-talk-skills (style: dark)",
+    "modified": true
+  },
+  "sha256": {
+    "html": "0b54624d4e43008c2cf04795ec12cc44edde4154b543961fca9192c3e2c1dced",
+    "htmlEn": "39014e1e42cfa6f069524343ab1b374ee48673f0a59182d930b82f4d8549149a",
+    "design": "d9a2c7f8a1cc8eacdf303e33c4cc57c5496f7067d4427e5b49e6432acc5b7bbe",
+    "designEn": "4a807363057ea62951c6e19f3b809fc59dfce8e51ef787b0c25b33112612f517",
+    "preview": "81a8e0f0e618210267afa9b43f64bd9505c0b9847c0fdcfd4ade647025a905cc",
+    "previewEn": "ce54ec245b2793d2b12f63d508f07d11dd13c58cc2d64c3e27c7f1f3b86bd8c2"
+  }
+}
