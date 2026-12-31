@@ -19,7 +19,10 @@ export default hopeTheme({
 
   favicon: "/favicon.svg",
 
-  repo: "aiti-ai/aiti-docs",
+  // Navbar repo button points at the main project repository; edit links keep
+  // pointing at this docs repository via docsRepo.
+  repo: "aiti-ai/aiti-ai",
+  docsRepo: "aiti-ai/aiti-docs",
 
   docsDir: "docs",
 
