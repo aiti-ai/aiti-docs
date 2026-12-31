@@ -12,7 +12,7 @@ ext:
   soulEn: "Diagrams live in the file — preview and edit are self-hosted, nothing leaves the intranet."
   type: aiti-ext
   category: 开发工具
-  version: "0.1.0"
+  version: "0.1.1"
   status: active
   author: aiti-ai
   publisher: aiti-ai

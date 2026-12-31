@@ -12,7 +12,7 @@ ext:
   soul: 一条总线，全部帧。
   type: aiti-ext
   category: 系统工具
-  version: "0.1.22"
+  version: "0.1.23"
   status: active
   author: aiti-ai
   publisher: aiti-ai

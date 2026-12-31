@@ -12,7 +12,7 @@ ext:
   soulEn: "Write the script, get the film in one click."
   type: extension
   category: 媒体
-  version: "0.18.6"
+  version: "0.18.7"
   status: beta
   author: aiti-ai
   publisher: aiti-ai

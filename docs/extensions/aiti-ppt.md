@@ -12,7 +12,7 @@ ext:
   soulEn: "Decks and PPTX, finally speaking both ways."
   type: extension
   category: 媒体
-  version: "0.1.2"
+  version: "0.1.11"
   status: active
   author: aiti-ai
   publisher: aiti-ai
