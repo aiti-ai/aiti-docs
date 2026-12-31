@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T07:26:56.147Z",
+  "generated_at": "2026-12-31T06:54:47.632Z",
   "base_path": "/ppt-templates/",
   "default_locale": "zh",
   "locales": [
@@ -70,8 +70,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "80d79a3552346e8056d602bb7ec6635d6298ba53ba58714eed193a68ee1449b7",
-        "htmlEn": "3cddb963d6c74022fd125155f4fa55b9d0e73862cb48e6834b066045ee83ae22",
+        "html": "945d41e32cf0a44e42e7392b5fdb50ff2e748bef856d6953625de8595d31242e",
+        "htmlEn": "54895487f941bedf97de9297165336ec5b4eff45f370ba750aed02854d140a7e",
         "design": "999f3bdaf5bd751ec141d5df674c63cdb7e0e7fcd94de392145756627cdd7f6f",
         "designEn": "e71c6448609c9bda8ddc33225e5f1f44af6bf58b28dfffe9265fb369e4e2a89e",
         "preview": "e739749f890507ff3997243e1347f121a9fe16487f5b2f9b887808c8e66bf923",
@@ -139,8 +139,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "54861c343814c76d3ce952fa95f33c7f5cf79089aca945ad394e42a2af16dfd5",
-        "htmlEn": "8cc6a034f6629d962d9b0edef79b8df38af365b93c8c3bb8a78d0de7a4b541dc",
+        "html": "af2303d4a4149649321d7dc19ea5e6cd1a8835b11a99f18f897d2b58f3fdd146",
+        "htmlEn": "4a7d73a7562534bed5e174b72158d6584201f64a9cf7a535c03bdbf19118c812",
         "design": "90475163d321cc4c4a3f341c4f46aefec07c18a6fd0e15abacc4d323fb989204",
         "designEn": "875c929ca06340fa8ee14b8860ba874ae5e7f800939fcfde57ef8213117a4f35",
         "preview": "2b5e93f1ab9521c05d18530cf433cb2bf85ebd77e4a1a13b2c9d6fb8831872d3",
@@ -208,8 +208,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "8389bc06657552d0243208e1e23f51ae4ae435f35f2a3201c707bcca31033fee",
-        "htmlEn": "a5b72978aa5f31957fd6121c14856994d150d871be3a164607eadd436cc0a1ae",
+        "html": "b6c1cc31301e3a0658350bdfd1e43e0e731b73509e9f19587d152a5c51606a51",
+        "htmlEn": "5cd2743469d31455c2b1177bb83db59e383a7b86d2a17e9a0671750aa03a5f57",
         "design": "f089b467d98fe7b1fea9e491a7bf5b35250ccec1ba28b57727fa4717bf9fdf33",
         "designEn": "6bf70244784378fa363df0b9c01b1513909ad69f2bc8620d53beb6143325c24c",
         "preview": "636a4089cec1afd93212541d8f46a1d8ddb93fe5fa19b680a2b3e945266a3f91",
@@ -277,8 +277,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "03db9edb5839d65efbec570a8c76d5763970fa27375ec7a420240d6ec6fdd880",
-        "htmlEn": "b11566ff57478e6a56519b63c1022509c8608fb93fe4b3008ac9a86794e44735",
+        "html": "c46a9b881fd0fb214274f42e81292ee5cc1dce5dac229067c4e4fa9274cf17c6",
+        "htmlEn": "6bd7e83d5d4b273b79fba40357787857552be9a3a02dc9d8bc9c6838e76e9b8f",
         "design": "d6aa4fee9dc5415b371ae56573e99e257546f66da3956b1ffaa6927c04800595",
         "designEn": "669ac772bb327f90e4b23fe24bc9d3cd4a79f91d729aa8d4b5ce0fc70eaa5be8",
         "preview": "1b8f0e922ec1e5f83bc654b13ec2349446ff82705540c90d0b01c142f743a86d",
@@ -346,8 +346,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "7a4ca6e602d2203dd41e3e2f58bf897c5cdbe759100a6a3599789cfa4d441986",
-        "htmlEn": "63c0ac9cc9be91c95cbaee00416c13c0eedf6557e10cc97963f7daebcefad3dc",
+        "html": "7ea3042ee40e4540aa2c53f511208f1c5e11daa0614b7227c17cd51db3398718",
+        "htmlEn": "678ba7ac256793639d3e0379c46b20b33650e08d049140a88a1450cbca06b305",
         "design": "bfb65eceb78a2bd310dab33c397edf16d622fa1af8c291d6a4722c9a8e5fa5f8",
         "designEn": "78077b2a24716bb216b6d19c66cfee3b8d8e38b3630f566c27aa3c9e87287bb8",
         "preview": "9a571c588fc2060cfc3e94bcc4cc20dbace5c3affa69c68baadd5472e3559434",
@@ -415,8 +415,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "b68a7aed38e2ca8000ecfde19c174be754e5e78eb0643959c8e6e0c2d768f72d",
-        "htmlEn": "0b9b21d6b6ce03db53c5e6832118e02fb1027383dd8c11917a47146d5935521d",
+        "html": "2b04bd0aa80d05931ddd60897e4b950468ba0bb54edb109eba2571514b0a0de0",
+        "htmlEn": "0c500ef39747ac000b53cb36414b2def5a2f2bb3f6e2fb44956fbc55921a4ac8",
         "design": "0d479c424672ec8b5abd2891b0a978309d766acd752ea4b9bcbfc2f42864bc5f",
         "designEn": "2dfff7dcd09554d6737ec21f63b567a339fa75b141ce2295b5d6001a2da72909",
         "preview": "f90a2c9fffd448dad0c62d85e6cc13004a1eaf1200569a33d6282d4482d2a515",
@@ -484,8 +484,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "899c45994203e358115c62372471384b2e5ca2514207e9eec1b3a9e07b5bd564",
-        "htmlEn": "a0539c1a28023926e1d08dcf70cafd46362e146dd1fb0dfe89018f3fd9a838ff",
+        "html": "ad4a24f3c6cf65bd26b8e15f3608675bd873d1a06468be0c6713a14f501e4dbe",
+        "htmlEn": "a69d2f24e9d00ea88c9c5d77ac1906cb8a59a3981724f5084575f751de5ae471",
         "design": "ba9e2adb610422ec791a6abd9593ef3c019ded4d6b3a4b31d31a9cc6d5777628",
         "designEn": "747ed5615f0e6dbd1b11da89281daab6cbf135d01699f26d9f05219164a2289a",
         "preview": "4f5fa4874ce909bad2b8c1023bffad9977601480916050ceb5a5c5dca167826b",
@@ -553,8 +553,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "dbd84cb167021736527485a95f99902219d6baa188e7b9ecd18aeb365f707f6b",
-        "htmlEn": "5b7c6e30d92b179d6f86b3a8e32ec6c392bf6c684f589e4ab861fb803b5dc707",
+        "html": "f3c76b7fc8236eb9c6a57ead27dcb42bb3b62bb460c560598c432dbca85c0808",
+        "htmlEn": "2c76ac9ec40e64113694e9ef4732e664e67ea60ae6a790092a2d04015cf812e0",
         "design": "05cac9059b24ba985327aa6778b77bf1009e8f26744352c9e6d3a332e72433c9",
         "designEn": "f3c1fff1c64cbc67ec30aa81553fc01475875e03086d9c4bf963517a96c694c3",
         "preview": "52ee5cf13f7daa65bd0212002d52899f2431ee6e99bdda341d0d18a0ef5b221d",
@@ -622,8 +622,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "672b33003b2150e030e924f181e02dd9b36d1f854fd72f631eeaeaa36e91f20a",
-        "htmlEn": "eb04a1482291885f8a6a2c05dea978ef66eff321ac1bba1014733e2ed143478b",
+        "html": "6182fe405b8adf177321672ec5a3495810096175294b39aa038f3c215648d63b",
+        "htmlEn": "3f7cc536e31858618ebd52fb26edf1e8f52e9acfb0d191b12303f565dc1dd45e",
         "design": "f998d8cf22c3ee1e889f8a0013971d7d3db0c8ab7e7eb8fc42a8cb4641e2e122",
         "designEn": "a18472a472ed832395ed81f3abca595ce266ef9585d0ad2d231c38686f528ddb",
         "preview": "e52438f103f804034bc1b2885c8ee586d9cc476bd516a5111ddab32899dc9bd7",
@@ -691,8 +691,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "19bf12fa2f17e09710d6f1569fb1e1d2740da511082f103d060151bf035fd81a",
-        "htmlEn": "8d86bc0f13b143c2571282ddd50eea9a8d77ea9fb45a2be6daef0636ad956fb2",
+        "html": "57c8fcbcd79beae85528abf9e45d439b8dff821e953cf0cff153b9533dce713b",
+        "htmlEn": "07533a3e167a93fbfb1eb77f3aba912ea918ad7ac66c0ee591e49f4769ede53b",
         "design": "e374196d03d68253e1e92d8333ed09f18a9bdc9fec829f3dc32101412584c460",
         "designEn": "856a830030f80ba6731afb76712a7faaa07c866a0d302a8cd597af8e4c30e9d1",
         "preview": "86abb7fb42897520c7f5f95f08f91b819ae9c223941ecc0e957ad68e9c3f09a5",
@@ -760,8 +760,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "b3a1d46b9992617e6d2b4e740eab92d585918a7e838db1b0b0126ae3d8a77ff9",
-        "htmlEn": "c51999980b08e974b58cdb59e57e12e1c38cbf5beedc1d5e2ecf789260f4e2ab",
+        "html": "7fff0ae6aced829ffa46161a99758a50d238093fd7a0ea1c1df9e38038c994f5",
+        "htmlEn": "ebbd4e4919a792ff0e27284b94cf3e40d1f808f7f68255d55c879d941ad9ffce",
         "design": "fe4a8d14f7fd40d6cc95c0b58ed705ff9e83cde102da060a5cdbb52db0a7ef05",
         "designEn": "66ba94a373710497fcc2f58946e0813732d2906efa70106a3de28eb601772cc8",
         "preview": "f7f66fd0fc82a6e2a917ad34744c260a50447991a4d09b12dfd731546acb52fa",
@@ -829,8 +829,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "5f3d4c9f6e4566090f11ef92bfebe60f62ecbfd865f82a9fb3cb7a3405598e40",
-        "htmlEn": "6f0d111edae6648bb8ec3fea9035eec4dfffcfc0605c78f290503d5404d794b4",
+        "html": "b1bcdb10e3f464013d244286601563a9dd977a182d9f690ac114c7def9cbaa60",
+        "htmlEn": "b208737ef2b257fba6e6c5fa9a38b1f2446285122f83e0def5f51dcc2f7fa779",
         "design": "1f3e7db577f47eb5ec04ef049b33ab8bfa7e92712f1c171491bec8e8a91a5042",
         "designEn": "7dd5c470952140eb7c2bb1214527a0fe3a7ef4fcda12cf2b29ef2f6d4179ace9",
         "preview": "e927164f197bbca6d88153c2ddda2692e4ebb85ab0a8100d067bcb543c9b434a",
@@ -898,8 +898,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "c3ade22d25f6c1f210c8bf60612e782107791dd004668054c97daf7b15f00269",
-        "htmlEn": "84f572c8848c91f0a103782081457ef8aca1635e75f6d37619c8f7b87f382402",
+        "html": "28da460128a178187070ede8c5389c0967aa81ea32570a19b598f3280aaa210d",
+        "htmlEn": "afdb0059d2898390b0ff59651b4f9a28f5d19bb9d24adf48bdedcc0336b05bd2",
         "design": "256064bea882bb5370d7ba682f75fd61a61e17bb3cf523ba54afd99145697aa7",
         "designEn": "8901366f759a1d1347d69d31d3141234abbf7bd04e18ddad77efc18d37134690",
         "preview": "368535c7dacac46a574078adc6d9423ab505a598bc53293c4ad018c803d7a51c",
@@ -967,8 +967,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "6f85a0b8b0b3c9cf9ddea0e7166aacdba83c3a17669014c9ad320b4ce64631b2",
-        "htmlEn": "9afe4df7e9041d01085a64641edfdce324144a4b033a5117ff477e902e39c30c",
+        "html": "1ed0f3fc2c383d660129a83bc7455b601d458af7bbb2dbf863f8f004a4f97393",
+        "htmlEn": "df0649a5fe509229e373bbec43be792686e016af02f97e40fbf46b52f9a194a7",
         "design": "f2456b40b46564f1e4365c484e37260463e06bfce82171b7455f25070aac0941",
         "designEn": "20e41a538464b3e41374bb47a7712926bfd55a3b3b09944c10a6d438b2c97553",
         "preview": "2f0d6e4fe2dab737c11391d6bfb83bbebc99da6142a8ba24ace63e49a0db14d5",
@@ -1036,8 +1036,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "26fad4e8615be61bc3c8c50f85d6b949fbb908d4e7ea585c1d355ae9526aea26",
-        "htmlEn": "a3aacb5a75aa1f0118dc98f4841c346b87c33040cb2ff13d41d383e85ec79882",
+        "html": "5199b5c9171ecd0307986d97da96392964d4fc9a47ffcd0be8403a46d7f33c22",
+        "htmlEn": "328e4154540e61d4de555734212a1c889eed04e7b26bf1dc5ef55168c57b13cb",
         "design": "d47656a4042c206c2ae8519bb0d943f94ebfa44ac090a3f3849543946d79d63c",
         "designEn": "775c2237b4653de37d535d77e424d924771ebd56448abcaeee7f8401e56ddbcd",
         "preview": "0db0f07a33853f841be3256f25838c7d8d605de79a66befd29498f6cceffa29e",
@@ -1105,8 +1105,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "38a14f02ca1185d9e2316027ce72e31cc4908e984d44ffb1b4858fc00579d0bb",
-        "htmlEn": "9b160a32abaa9f34d3a4e4aa3e503e173f57536c5e3bd7d4495fcde9affc9f69",
+        "html": "9657144075e1671565a62fcab24a7dd9544e445fd2aae7316ec0321e1d507447",
+        "htmlEn": "c429fa6d3484a8bc9ca2bd19748057eb1f4f5d07f18714bc7198d6e04765fba5",
         "design": "54570eec9bbba9c54ef181e87237bb92d44d82d89a632aab9987c372553d8e1f",
         "designEn": "d69c1716127ce751b20eb9e295e13f0af0a3aed961c25362f9655ec0570b42b8",
         "preview": "293f8582eb036fc779bc5bc63a0044cbef069f44a48d86598189296f46ab6545",
@@ -1174,8 +1174,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "de4f56023420b7bafe755f6eaab80e2fe723e355377f39136566af654987a612",
-        "htmlEn": "4c898da506750fdc8065c3d58f5778eb1f01df180678484b4f891a8a4042cdf2",
+        "html": "fca199e6cfc9ea4d25905f84b910af139073c9689edc216825034684e923e81e",
+        "htmlEn": "80f10e76f1f047e5d34b84413b24a65caf333397054941defa697d725507b332",
         "design": "9bafedbfb84b0576eb6ffbb0b6bb6bc7fd1ec4662e343ac636a87ff462f6b242",
         "designEn": "b7dfc7e5791beb0cf5803f0d9022905839dde3dfeecc387c99df002bc5bca524",
         "preview": "98a5c28b4e98b1c1656a8b5fec94d0d6fcc7d92b97d3fe3f560f5919301c2ad7",
@@ -1243,8 +1243,8 @@
         "modified": true
       },
       "sha256": {
-        "html": "16490c3902a3d646565557fb4f05fabc240fdc539965c7b453235ae95de051a8",
-        "htmlEn": "102a523a19afd9ffb35e00bf8632e4108732c4651578bbf87b7ed31620b8dad6",
+        "html": "0b54624d4e43008c2cf04795ec12cc44edde4154b543961fca9192c3e2c1dced",
+        "htmlEn": "39014e1e42cfa6f069524343ab1b374ee48673f0a59182d930b82f4d8549149a",
         "design": "d9a2c7f8a1cc8eacdf303e33c4cc57c5496f7067d4427e5b49e6432acc5b7bbe",
         "designEn": "4a807363057ea62951c6e19f3b809fc59dfce8e51ef787b0c25b33112612f517",
         "preview": "81a8e0f0e618210267afa9b43f64bd9505c0b9847c0fdcfd4ade647025a905cc",

@@ -379,7 +379,7 @@ ppt-narration { display: none !important; }
 </section>
 
 <!-- aiti-ppt-player:start -->
-<style data-aiti-player-style="1" data-aiti-player-version="1" data-aiti-player-hash="98a1df8f7fec79a1a4c7f6671f866b9549f8517cc9cd8a813f4bb4bfe22c869c">
+<style data-aiti-player-style="1" data-aiti-player-version="1" data-aiti-player-hash="94122ab1286dc34eb1030c0bc3d442bccbbbe9b50f444cd76a97f9c0e3e147cb">
 /* Built-in template presentation player (scoped; dormant in ?static=1 mode). */
 [data-aiti-player] { display: none !important; }
 html.aiti-player-on, html.aiti-player-on body { margin: 0 !important; padding: 0 !important; width: 100% !important; height: 100% !important; overflow: hidden !important; background: #0b0d12 !important; }
@@ -429,7 +429,7 @@ html.aiti-player-on #aiti-player-layout { font-size: 11px; color: #94a3b8; min-w
   <span id="aiti-player-layout"></span>
   <button id="aiti-player-next" type="button">›</button>
 </div>
-<script data-aiti-player-script="1" data-aiti-player-version="1" data-aiti-player-hash="98a1df8f7fec79a1a4c7f6671f866b9549f8517cc9cd8a813f4bb4bfe22c869c">
+<script data-aiti-player-script="1" data-aiti-player-version="1" data-aiti-player-hash="94122ab1286dc34eb1030c0bc3d442bccbbbe9b50f444cd76a97f9c0e3e147cb">
 (function () {
   var docEl = document.documentElement;
   if (/[?&]static=1(?:&|$)/.test(location.search) || window.__AITI_PPT_STATIC__ === true) return;
@@ -474,7 +474,7 @@ html.aiti-player-on #aiti-player-layout { font-size: 11px; color: #94a3b8; min-w
   $("aiti-player-name").textContent = title();
   $("aiti-player-meta").textContent = L.meta;
   setLink("aiti-player-home", SITE + "/ppt-templates/" + (zh ? "" : "?lang=en"), L.home);
-  setLink("aiti-player-guide", SITE + (zh ? "" : "/en") + "/guide/ppt-templates/" + id + ".html", L.guide);
+  setLink("aiti-player-guide", SITE + (zh ? "" : "/en") + "/guide/ppt-templates/" + encodeURIComponent(id) + ".html", L.guide);
   $("aiti-player-guide").target = "_blank";
   $("aiti-player-guide").rel = "noreferrer";
   setLink("aiti-player-lang-zh", "./template.ppt.html", "中文");

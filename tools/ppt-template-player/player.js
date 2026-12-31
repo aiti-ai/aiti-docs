@@ -42,7 +42,7 @@
   $("aiti-player-name").textContent = title();
   $("aiti-player-meta").textContent = L.meta;
   setLink("aiti-player-home", SITE + "/ppt-templates/" + (zh ? "" : "?lang=en"), L.home);
-  setLink("aiti-player-guide", SITE + (zh ? "" : "/en") + "/guide/ppt-templates/" + id + ".html", L.guide);
+  setLink("aiti-player-guide", SITE + (zh ? "" : "/en") + "/guide/ppt-templates/" + encodeURIComponent(id) + ".html", L.guide);
   $("aiti-player-guide").target = "_blank";
   $("aiti-player-guide").rel = "noreferrer";
   setLink("aiti-player-lang-zh", "./template.ppt.html", "中文");
